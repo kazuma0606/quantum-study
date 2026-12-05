@@ -120,7 +120,12 @@ def changed_blocks(base_text: str, text: str, boundary: re.Pattern[str] = BLOCK_
     for tag, _i1, _i2, j1, j2 in difflib.SequenceMatcher(a=old, b=new, autojunk=False).get_opcodes():
         if tag == "equal":
             continue
-        changed.extend(range(j1, j2) if j2 > j1 else [min(j1, len(new) - 1)])
+        if j2 > j1:
+            changed.extend(range(j1, j2))
+        else:
+            # 行を消しただけのとき：消した位置の前の行と後ろの行の両方を入れる。消した行が項目の末尾なら
+            # 前の項目、先頭なら後ろの項目に属するので、両方を含めて、消した側の項目を落とさない
+            changed.extend(k for k in (j1 - 1, j1) if 0 <= k < len(new))
     starts = [k for k, line in enumerate(new) if boundary.match(line)]
     blocks: list[tuple[int, int]] = []
     for k in sorted(set(changed)):
@@ -206,12 +211,14 @@ def main(argv: list[str] | None = None) -> int:
     base_text = args.base.read_text(encoding="utf-8") if args.base else None
     blocks = changed_blocks(base_text, text) if base_text is not None else None
     sections = changed_blocks(base_text, text, SECTION_RE) if base_text is not None else None
+    # 指示は、ドライランと実際の起動で同じものを使う（差分は、起動する前に make_patch がこの場所に書く）
+    patch_path = out / "changes.patch" if args.base else None
+    jobs = build_jobs(note, text, only, patch_path, blocks, sections)
+    if not jobs:
+        print("起動する監査がありません", file=sys.stderr)
+        return 1
 
     if args.dry_run:
-        jobs = build_jobs(note, text, only, out / "changes.patch" if args.base else None, blocks, sections)
-        if not jobs:
-            print("起動する監査がありません", file=sys.stderr)
-            return 1
         print("起動する監査：" + "、".join(jobs))
         if blocks:
             print("流れの監査の範囲（行）：" + "、".join(f"{a}–{b}" for a, b in blocks))
@@ -222,11 +229,8 @@ def main(argv: list[str] | None = None) -> int:
         print("Codex CLI が見つかりません", file=sys.stderr)
         return 1
     out.mkdir(parents=True, exist_ok=True)
-    patch = make_patch(args.base.resolve(), note, out) if args.base else None
-    jobs = build_jobs(note, text, only, patch, blocks)
-    if not jobs:
-        print("起動する監査がありません", file=sys.stderr)
-        return 1
+    if args.base:
+        make_patch(args.base.resolve(), note, out)  # patch_path（out / "changes.patch"）に書く
     log_file = out / "log.txt"
     lock = threading.Lock()
     failed: list[str] = []

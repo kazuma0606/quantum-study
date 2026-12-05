@@ -86,6 +86,51 @@ def test_changed_blocks_merges_and_handles_deletion():
     assert cna.changed_blocks(ITEMS_OLD, ITEMS_OLD) == []
 
 
+def test_changed_blocks_deletion_at_item_end_keeps_that_item():
+    # 項目の末尾の行を消して、消した位置が次の項目の見出しに接するとき、消した側の項目も範囲に入れる（Codex 指摘 #122）
+    base = "# A\n**One**\nclaim\nremoved\n**Two**\nnext\n"
+    new = "# A\n**One**\nclaim\n**Two**\nnext\n"
+    # 「**One**」（2〜3行）と「**Two**」（4〜5行）の両方。隣り合うので1つにまとまる
+    assert cna.changed_blocks(base, new) == [(2, 5)]
+
+
+def test_changed_blocks_deletion_inside_item_stays_in_item():
+    base = "# A\n**One**\na\nb\nc\n**Two**\nnext\n"
+    new = "# A\n**One**\na\nc\n**Two**\nnext\n"
+    assert cna.changed_blocks(base, new) == [(2, 4)]
+
+
+def test_changed_blocks_deletion_at_start_and_end_of_file():
+    assert cna.changed_blocks("x\n# A\nb\n", "# A\nb\n") == [(1, 2)]
+    assert cna.changed_blocks("# A\nb\nx\n", "# A\nb\n") == [(1, 2)]
+
+
+def test_run_uses_section_range_for_flow(tmp_path, monkeypatch):
+    # 実際の起動でも、flow の「読む範囲」を節の全体にする（ドライランだけでなく。Codex 指摘 #121）
+    note = tmp_path / "note.md"
+    base = tmp_path / "old.md"
+    base.write_text(ITEMS_OLD, encoding="utf-8")
+    note.write_text(ITEMS_OLD.replace("結び", "直した結び"), encoding="utf-8")
+    prompts: dict[str, str] = {}
+
+    def fake_run(command, input, **kwargs):
+        answer = Path(command[command.index("--output-last-message") + 1])
+        prompts[answer.stem] = input
+        answer.write_text("指摘なし", encoding="utf-8")
+        return cna.subprocess.CompletedProcess(command, 0, "", "")
+
+    monkeypatch.setattr(cna, "REPORTS", tmp_path / "reports")
+    monkeypatch.setattr(cna.shutil, "which", lambda name: "codex")
+    monkeypatch.setattr(cna.subprocess, "run", fake_run)
+    assert cna.main([str(note), "--base", str(base), "--only", "diff", "flow"]) == 0
+    assert set(prompts) == {"diff", "flow"}
+    # 項目は 3〜8 行、節（「# 付録A」から最後まで）は 1〜10 行
+    assert "3–8 行" in prompts["flow"]
+    assert "読む範囲：1–10 行" in prompts["flow"]
+    patch = next((tmp_path / "reports").glob("*/changes.patch"))
+    assert str(patch) in prompts["diff"] and "+直した結び" in patch.read_text(encoding="utf-8")
+
+
 def test_build_jobs_adds_flow_only_with_blocks():
     assert "flow" not in cna.build_jobs(Path("note.md"), NOTE, {"flow"}, None, None)
     jobs = cna.build_jobs(Path("note.md"), NOTE, {"flow"}, None, [(3, 8), (12, 20)])
