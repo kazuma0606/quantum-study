@@ -11,6 +11,8 @@
    このノートの \\tag で定義されている番号だけ。半角・全角の括弧に対応する。）
 4. タグの重複：同じ \\tag が2回以上定義されている。
 5. 記法の混在：複素共役を ^\\ast と \\overline（または \\bar）で併用している。同じものに別の記法を使わない。
+6. 添え字の呼び方：添え字を「番号」と呼んでいる（「番号 $j$」「番号を $0$ から」「番号はいくらでも」）。
+   範囲を宣言した添え字は、そのまま $j$ と書く。「$j$ 番目」と、式番号・行番号のような語は対象外。
 
 コードブロック（``` と ~~~）、インラインコード、HTML コメントの中は点検しない。
 
@@ -47,7 +49,10 @@ FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
 LIST_ITEM_RE = re.compile(r"^(?:[-*+]|\d+[.)])\s")
 MANY_INLINE = 7          # 1つの段落に、文中の式がこの個数以上あれば報告する
 LONG_PARAGRAPH = 450     # 文字数の目安（式が多い段落のみ対象）
-CATEGORIES = ("飛ばし表現", "式の埋没", "先取りの参照", "タグの重複", "記法の混在")
+CATEGORIES = ("飛ばし表現", "式の埋没", "先取りの参照", "タグの重複", "記法の混在", "添え字の呼び方")
+# 添え字を「番号」と呼ぶ形：「番号 $j$」「番号を $0$」「番号はいくらでも」。直前が式・行などなら、番号そのものを指す語なので除く。
+INDEX_BANGO_RE = re.compile(r"番号(?:[をはが]?\s*\$|はいくらでも)")
+BANGO_OK_PREFIXES = ("式", "行", "通し", "原子", "節", "章", "版", "ページ", "タグ", "問題", "項目")
 CONJ_OVERLINE_RE = re.compile(r"\\overline(?![a-zA-Z])")
 CONJ_BAR_RE = re.compile(r"\\bar(?![a-zA-Z])")
 CONJ_AST_RE = re.compile(r"\^\s*\\ast")
@@ -254,6 +259,14 @@ def lint(path: Path) -> dict[str, list[str]]:
     if len(used) >= 2:
         detail = "、".join(f"{k} {counts[k]} 個" for k in used)
         result["記法の混在"].append(f"{path.name}：複素共役の記法が混在（{detail}）。1つに統一する")
+
+    # 6. 添え字の呼び方（インラインコードの中は除く）
+    for i, line in body:
+        s = mask_code_spans(line, " ")
+        for m in INDEX_BANGO_RE.finditer(s):
+            if s[:m.start()].endswith(BANGO_OK_PREFIXES):
+                continue
+            result["添え字の呼び方"].append(f"{path.name}:{i}：添え字を「番号」と呼んでいる…{s[max(0, m.start() - 12):m.end() + 12].strip()}…")
     return result
 
 

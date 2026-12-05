@@ -50,6 +50,49 @@ def test_build_jobs_adds_diff_only_with_patch():
     assert "changes.patch" in jobs["diff"]
 
 
+def test_every_job_asks_for_intent_and_classification():
+    # 字面だけの読み方で誤りとしないよう、どの監査にも、書き手の意図と、誤り・曖昧・好みの分類を求める（2026-12-02）
+    jobs = cna.build_jobs(Path("note.md"), NOTE, set(cna.ASPECTS), Path("changes.patch"), [(3, 8)])
+    assert {"math", "consistency", "diff", "flow"} <= set(jobs)
+    for prompt in jobs.values():
+        assert "書き手の意図" in prompt
+        assert "誤り：" in prompt and "曖昧：" in prompt and "好み：" in prompt
+        assert "字面だけの読み方" in prompt
+
+
+ITEMS_OLD = """# 付録A：補足
+
+**項目1**：一行目
+$$
+a=b
+$$
+結び
+
+**項目2**：別の項目
+本文
+"""
+
+
+def test_changed_blocks_expands_to_whole_item():
+    new = ITEMS_OLD.replace("結び", "直した結び")
+    # 3〜7 行目が「**項目1**」の項目の全体（次の「**項目2**」の前まで）
+    assert cna.changed_blocks(ITEMS_OLD, new) == [(3, 8)]
+
+
+def test_changed_blocks_merges_and_handles_deletion():
+    new = ITEMS_OLD.replace("結び\n", "").replace("本文", "直した本文")
+    # 1行消したので、直した後のノートは9行。2つの項目が隣り合うので1つにまとまる
+    assert cna.changed_blocks(ITEMS_OLD, new) == [(3, 9)]
+    assert cna.changed_blocks(ITEMS_OLD, ITEMS_OLD) == []
+
+
+def test_build_jobs_adds_flow_only_with_blocks():
+    assert "flow" not in cna.build_jobs(Path("note.md"), NOTE, {"flow"}, None, None)
+    jobs = cna.build_jobs(Path("note.md"), NOTE, {"flow"}, None, [(3, 8), (12, 20)])
+    assert list(jobs) == ["flow"]
+    assert "3–8、12–20 行" in jobs["flow"]
+
+
 def test_make_patch_writes_unified_diff(tmp_path):
     base = tmp_path / "old.md"
     note = tmp_path / "new.md"
@@ -80,17 +123,20 @@ def test_only_diff_without_base_is_an_error(tmp_path, capsys):
     assert cna.main([str(note), "--dry-run", "--only", "diff"]) == 1
     assert "--base" in capsys.readouterr().err
     assert cna.main([str(note), "--only", "math", "diff"]) == 1
+    assert cna.main([str(note), "--dry-run", "--only", "flow"]) == 1
 
 
-def test_default_runs_diff_only_with_base(tmp_path, capsys):
+def test_default_runs_diff_and_flow_only_with_base(tmp_path, capsys):
     note = tmp_path / "note.md"
     base = tmp_path / "old.md"
-    note.write_text(NOTE, encoding="utf-8")
+    note.write_text(NOTE.replace("本文", "") + "直した行\n", encoding="utf-8")
     base.write_text(NOTE, encoding="utf-8")
     assert cna.main([str(note), "--dry-run"]) == 0
-    assert "diff" not in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "diff" not in out and "flow" not in out
     assert cna.main([str(note), "--dry-run", "--base", str(base)]) == 0
-    assert "diff" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "diff" in out and "flow" in out and "流れの監査の範囲" in out
 
 
 def test_missing_note_returns_error(tmp_path):

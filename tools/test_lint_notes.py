@@ -217,6 +217,21 @@ def test_duplicate_tags_are_reported(tmp_path: Path) -> None:
     assert len(res["タグの重複"]) == 1
 
 
+# ---- 添え字の呼び方 ----
+def test_index_called_bango_is_reported(tmp_path: Path) -> None:
+    for text in ("$j>t$ となる番号 $j$ をとる。", "番号を $0$ から始める。", "（番号はいくらでも大きくとれます）", "番号$i$ ごとに"):
+        assert len(run(tmp_path, text + "\n")["添え字の呼び方"]) == 1, text
+
+
+def test_jth_and_equation_numbers_are_not_reported(tmp_path: Path) -> None:
+    for text in ("$j$ 番目の区間", "式番号 $(A-1)$ を付ける。", "行番号 $10$ の文", "通し番号 $3$", "原子番号 $1$ の水素", "番号の集合 $[n]$"):
+        assert run(tmp_path, text + "\n")["添え字の呼び方"] == [], text
+
+
+def test_bango_inside_inline_code_is_ignored(tmp_path: Path) -> None:
+    assert run(tmp_path, "コード `番号 $j$` の例。\n")["添え字の呼び方"] == []
+
+
 # ---- ファイルの収集 ----
 def test_note_files_skips_excluded_directories_by_relative_path(tmp_path: Path) -> None:
     (tmp_path / "figures").mkdir()
