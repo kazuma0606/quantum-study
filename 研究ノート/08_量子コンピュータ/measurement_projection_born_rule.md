@@ -9105,7 +9105,7 @@ $$
 
 したがって、$a|w\rangle+b|w'\rangle$ も $S^\perp$ に属し、$S^\perp$ は部分空間です。次の項目で、性質 (b) の「加えたベクトル」が、この $S^\perp$ の正規直交基底であることを示します。
 
-**直交補空間の正規直交基底と次元**：$S$ の正規直交基底 $|u_1\rangle,\dots,|u_p\rangle$ を、性質 (a) で、$\mathbb C^n$ の正規直交基底 $|u_1\rangle,\dots,|u_n\rangle$ に広げます。このとき、加えた $|u_{p+1}\rangle,\dots,|u_n\rangle$ が $S^\perp$ の正規直交基底であること（性質 (b)）を示します。加えたベクトルどうしが正規直交であることは、広げた組が正規直交なので、成り立っています。残るのは、加えたベクトルが張る空間が $S^\perp$ に等しいことです。張る空間が等しいことの定義から、次の2つを示します。
+**直交補空間の正規直交基底と次元**：$S$ の正規直交基底 $|u_1\rangle,\dots,|u_p\rangle$ を、性質 (a) で、$\mathbb C^n$ の正規直交基底 $|u_1\rangle,\dots,|u_n\rangle$ に広げます。このとき、加えた $|u_{p+1}\rangle,\dots,|u_n\rangle$ が $S^\perp$ の正規直交基底であること（性質 (b)）を示します。加えるベクトルがある $p<n$ の場合を先に示し、加えるベクトルがない $p=n$ の場合は、そのあとで扱います。加えたベクトルどうしが正規直交であることは、広げた組が正規直交なので、成り立っています。残るのは、加えたベクトルが張る空間が $S^\perp$ に等しいことです。張る空間が等しいことの定義から、次の2つを示します。
 
 (i) 加えたベクトルと、その線形結合は、すべて $S^\perp$ に属します。まず、加えた $|u_i\rangle$（$i=p+1,\dots,n$）を1つ取ります。$|u_i\rangle$ は $\mathbb C^n$ のベクトルです。$|u_1\rangle,\dots,|u_p\rangle$ が張る空間は $S$ に等しいので、$S$ の任意のベクトルは、係数 $c_1,\dots,c_p$ を使って $|s\rangle=\sum_{j=1}^pc_j|u_j\rangle$ と書けます。ブラ $\langle s|=\sum_jc_j^\ast\langle u_j|$ を使い、広げた組の正規直交性から $\langle u_j|u_i\rangle=0$（$j\le p<i$）なので、次のとおりです。
 
@@ -9129,7 +9129,11 @@ $$
 
 右辺は、加えたベクトルの線形結合です。
 
-(i) と (ii) から、$|u_{p+1}\rangle,\dots,|u_n\rangle$ が張る空間は $S^\perp$ に等しく、組は正規直交なので、$S^\perp$ の正規直交基底です。本数は $n-p$ なので、$S^\perp$ の次元は $n-p$ です。グラム・シュミットの数値例では、$S=\operatorname{span}\{|u_1\rangle\}$（次元 $1$）の直交補空間の正規直交基底は、加えた $|u_2\rangle=\frac1{\sqrt2}(1,-1)^T$ の1本で、次元は $2-1=1$ です。これで、性質 (b) を示しました。第1〜第3で使う概念と、性質 (a)・(b) が、これでそろいました。
+(i) と (ii) から、$|u_{p+1}\rangle,\dots,|u_n\rangle$ が張る空間は $S^\perp$ に等しく、組は正規直交なので、$S^\perp$ の正規直交基底です。本数は $n-p$ なので、$S^\perp$ の次元は $n-p$ です。グラム・シュミットの数値例では、$S=\operatorname{span}\{|u_1\rangle\}$（次元 $1$）の直交補空間の正規直交基底は、加えた $|u_2\rangle=\frac1{\sqrt2}(1,-1)^T$ の1本で、次元は $2-1=1$ です。
+
+$p=n$ のときは、加えるベクトルはなく、広げた組は初めの組 $|u_1\rangle,\dots,|u_n\rangle$ のままです。$|w\rangle\in S^\perp$ を取ります。(ii) と同じく、$|w\rangle=\sum_{i=1}^n\langle u_i|w\rangle\,|u_i\rangle$ と展開すると、どの $i$ でも $|u_i\rangle$ は $S$ に属するので、$S^\perp$ の定義から $\langle u_i|w\rangle=0$ です。すべての項が消えるので、$|w\rangle=0$ です。零ベクトルは部分空間 $S^\perp$ に属するので、$S^\perp=\{0\}$ です。
+
+そこで、$0$ 本の組も正規直交な組とみなし、それが張る空間を $\{0\}$、$\{0\}$ の次元を $0$ と約束します。この約束で、$p=n$ のときも、加えたベクトル（$0$ 本）が張る空間は $S^\perp=\{0\}$ に等しく、加えたベクトルは $S^\perp$ の正規直交基底で、$S^\perp$ の次元は $n-p=0$ です。これで、性質 (b) を示しました。第1〜第3で使う概念と、性質 (a)・(b) が、これでそろいました。
 
 ここから、第1〜第3を順に示します。目標は、すべての $|v\rangle\in\mathcal H$ で次の式を満たすユニタリ演算子 $U$ を作ることです。
 
@@ -9210,6 +9214,8 @@ $$
 
 $\mathcal H\otimes|0_E\rangle$ と $\operatorname{im}V$ は、どちらも $\mathbb C^{dr}$ の次元 $d$ の部分空間です。性質 (a) で、それぞれの正規直交基底に、ベクトルを $dr-d$ 個ずつ加えて、$\mathbb C^{dr}$ の正規直交基底に広げます。$|k\rangle\otimes|0_E\rangle$ の組に加えたベクトルを $|a_1\rangle,\dots,|a_{dr-d}\rangle$、$V|k\rangle$ の組に加えたベクトルを $|b_1\rangle,\dots,|b_{dr-d}\rangle$ と書きます。性質 (b) から、$|a_j\rangle$ は $\mathcal H\otimes|0_E\rangle$ の直交補空間の、$|b_j\rangle$ は $\operatorname{im}V$ の直交補空間の、正規直交基底です。
 
+$r=1$ のときは、$dr-d=0$ で、加えるベクトルはありません。性質 (b) の $p=n$ の場合で、2つの直交補空間は、どちらも $\{0\}$ です。このとき、以下の $j$ についての和は、足す項がないので $0$ とします。
+
 これで、第2（2つの組を、それぞれ $\mathbb C^{dr}$ の正規直交基底に広げること）を示しました。広げた基底は、$|k\rangle\otimes|0_E\rangle$ と $|a_j\rangle$ を合わせた組と、$V|k\rangle$ と $|b_j\rangle$ を合わせた組です。
 
 第3に、広げた2つの正規直交基底のベクトルを1つずつ対応させて、$U$ を作ります。$|k\rangle\otimes|0_E\rangle$ を $V|k\rangle$ に、$|a_j\rangle$ を $|b_j\rangle$ に移す行列を、ケットとブラの積の和で定めます。この作り方を、誤差のある $Z$ 測定に当てはめた数値例は、このあとの「例での確かめ」で計算します。
@@ -9224,7 +9230,7 @@ $$
 U\big(|k'\rangle\otimes|0_E\rangle\big)=\sum_{k=0}^{d-1}V|k\rangle\,\big(\langle k|\langle0_E|\big)\big(|k'\rangle|0_E\rangle\big)+\sum_{j=1}^{dr-d}|b_j\rangle\,\langle a_j|\big(|k'\rangle|0_E\rangle\big)=V|k'\rangle
 $$
 
-同じように、$j'$ を $1,\dots,dr-d$ のどれか1つに決め、$|a_{j'}\rangle$ に $U$ を掛けると、第1項の和の内積は、別々の基底ベクトルどうしなので $0$ で、第2項の和は、$\langle a_j|a_{j'}\rangle=\delta_{jj'}$ から $j=j'$ の項だけが残ります。
+$r\ge2$ のときは、同じように、$j'$ を $1,\dots,dr-d$ のどれか1つに決め、$|a_{j'}\rangle$ に $U$ を掛けると、第1項の和の内積は、別々の基底ベクトルどうしなので $0$ で、第2項の和は、$\langle a_j|a_{j'}\rangle=\delta_{jj'}$ から $j=j'$ の項だけが残ります（$r=1$ のときは、$|a_{j'}\rangle$ がないので、この確かめは要りません）。
 
 $$
 U|a_{j'}\rangle=\sum_{k=0}^{d-1}V|k\rangle\,\big(\langle k|\langle0_E|\big)|a_{j'}\rangle+\sum_{j=1}^{dr-d}|b_j\rangle\,\langle a_j|a_{j'}\rangle=|b_{j'}\rangle
