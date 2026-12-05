@@ -15,6 +15,7 @@
 - **付録B**：結果レジスタを測る、係数行列とエンタングルメント
 - **付録C**：Qiskit の並び順
 - **付録D**：検算の一覧
+- **付録E**：グラム行列で見直す（ノートで使ってきた内積の表を、1つの概念として整理する）
 
 **関連ファイル**：図は [figures/make_measurement_projection_figures.py](figures/make_measurement_projection_figures.py) で作っていて、各図の値はスクリプトの中で本文の式と照合しています。式と数値の検算は [experiments/measurement_projection/](../../experiments/measurement_projection/README.md)（スクリプトと52件のテスト、Qiskit での確認と、別ノートの部分トレースの検算を含む）。密度行列と完全性関係は[密度行列のノート](../05_量子力学/density_matrix_bracket_notation.md)、ブラケット記法とボルン則は[ブラケット記法のノート](../05_量子力学/bra_ket_notation_path_integral.md)、パウリ行列とブロッホ球は[パウリ行列のノート](../04_群論・代数/pauli_matrices_derivation_and_group.md)、指数関数とトロッター分解は[行列の指数関数のノート](../04_群論・代数/matrix_exponential_commutator_bch_trotter.md)、ノイズと量子チャネルは[ノイズのノート](../05_量子力学/noise_modeling_through_mri.md)にあります。
 
@@ -63,6 +64,10 @@
 - [付録C：Qiskit の並び順](#appC)
   - [C-1. Qiskit の並び順](#C-1)
 - [付録D：検算の一覧](#appD)
+- [付録E：グラム行列で見直す](#appE)
+  - [E-1. 定義と性質](#E-1)
+  - [E-2. ノートの中のグラム行列](#E-2)
+  - [E-3. まとめ](#E-3)
 
 <!-- toc:end -->
 
@@ -1292,13 +1297,19 @@ $$
 
 となります。つまり**$X$ の第 $(k,l)$ 列が取り出されます**。したがって、2つの $mn\times mn$ 行列が、すべての基底ベクトル $|k\rangle\otimes|l\rangle$ に対して同じベクトルを返すなら、すべての列が一致するので、行列として等しくなります。
 
-**事実1：スカラーは、テンソル積の外に出せる**。$c\in\mathbb C$（複素数）、$|u\rangle,|u_1\rangle,|u_2\rangle\in\mathcal H_A$、$|v\rangle\in\mathcal H_B$ のとき
+**事実1：スカラーは、テンソル積の外に出せる**。$c\in\mathbb C$（複素数）、$|u\rangle,|u_1\rangle,|u_2\rangle\in\mathcal H_A$、$|v\rangle,|v_1\rangle,|v_2\rangle\in\mathcal H_B$ のとき
 
 $$
 (c|u\rangle)\otimes|v\rangle=c\,\big(|u\rangle\otimes|v\rangle\big)=|u\rangle\otimes(c|v\rangle),\qquad(|u_1\rangle+|u_2\rangle)\otimes|v\rangle=|u_1\rangle\otimes|v\rangle+|u_2\rangle\otimes|v\rangle
 $$
 
-です（第2因子の和も同様）。これはテンソル積の定義（成分は $u_kv_l$）から、成分ごとに確かめられます。第 $(k,l)$ 成分を、定義 $(|u\rangle\otimes|v\rangle)_{(k,l)}=u_kv_l$ で計算すると
+です。第2因子の和についても、次の式が成り立ちます。
+
+$$
+|u\rangle\otimes(|v_1\rangle+|v_2\rangle)=|u\rangle\otimes|v_1\rangle+|u\rangle\otimes|v_2\rangle
+$$
+
+どの式も、テンソル積の定義（成分は $u_kv_l$）から、成分ごとに確かめられます。第 $(k,l)$ 成分を、定義 $(|u\rangle\otimes|v\rangle)_{(k,l)}=u_kv_l$ で計算すると
 
 $$
 \big((c|u\rangle)\otimes|v\rangle\big)_{(k,l)}=(cu_k)\,v_l=c\,(u_kv_l)=\big(c\,(|u\rangle\otimes|v\rangle)\big)_{(k,l)}
@@ -1310,6 +1321,10 @@ $$
 
 $$
 \big((|u_1\rangle+|u_2\rangle)\otimes|v\rangle\big)_{(k,l)}=(u_{1,k}+u_{2,k})\,v_l=u_{1,k}v_l+u_{2,k}v_l
+$$
+
+$$
+\big(|u\rangle\otimes(|v_1\rangle+|v_2\rangle)\big)_{(k,l)}=u_k\,(v_{1,l}+v_{2,l})=u_kv_{1,l}+u_kv_{2,l}
 $$
 
 です。2つ目の式の途中で $u_k(cv_l)=c(u_kv_l)$ としているのは、**複素数どうしの積は順序を入れ替えてよい**（$\mathbb C$ の積の可換性：$u_kc=cu_k$）からです。すべての成分が等しいので、ベクトルとして等しくなります。ここで使っているのは、「成分が数どうしの積 $u_kv_l$ で定義されている」ことだけで、行列の性質ではありません。
@@ -1328,13 +1343,25 @@ $$
 
 です。右辺 $AA'\otimes BB'$ に (III-1) を使っても、同じ $AA'|k\rangle\otimes BB'|l\rangle$ です。すべての基底ベクトルで一致するので、事実0から行列として等しくなります。$\square$
 
-**証明（成分で、(III-1) を使わない確認）**：左辺の第 $(k,l),(k',l')$ 成分は、行列の積の定義で、途中の添字 $(k'',l'')$ について足して
+**証明（成分で、(III-1) を使わない確認）**：左辺の第 $(k,l),(k',l')$ 成分は、行列の積の定義で、途中の添字 $(k'',l'')$ について足したものです。
 
 $$
-\sum_{k''=0}^{m-1}\sum_{l''=0}^{n-1}A_{kk''}B_{ll''}\,A'_{k''k'}B'_{l''l'}=\Big(\sum_{k''}A_{kk''}A'_{k''k'}\Big)\Big(\sum_{l''}B_{ll''}B'_{l''l'}\Big)=(AA')_{kk'}\,(BB')_{ll'}
+\big[(A\otimes B)(A'\otimes B')\big]_{(k,l),(k',l')}=\sum_{k''=0}^{m-1}\sum_{l''=0}^{n-1}A_{kk''}B_{ll''}\,A'_{k''k'}B'_{l''l'}
 $$
 
-です。これは $AA'\otimes BB'$ の第 $(k,l),(k',l')$ 成分そのものです（和が $k''$ と $l''$ に分かれて、因子ごとにまとまる）。$\square$
+複素数の積の順序を入れ替えて、$A$ と $A'$ の成分、$B$ と $B'$ の成分をまとめます。
+
+$$
+\sum_{k'',l''}A_{kk''}B_{ll''}\,A'_{k''k'}B'_{l''l'}=\sum_{k'',l''}\big(A_{kk''}A'_{k''k'}\big)\big(B_{ll''}B'_{l''l'}\big)
+$$
+
+分配法則 $\big(\sum_{k''}s_{k''}\big)\big(\sum_{l''}t_{l''}\big)=\sum_{k'',l''}s_{k''}t_{l''}$ を右から左に使うと、和が $k''$ と $l''$ に分かれ、それぞれ行列の積の成分になります。
+
+$$
+\sum_{k'',l''}\big(A_{kk''}A'_{k''k'}\big)\big(B_{ll''}B'_{l''l'}\big)=\Big(\sum_{k''}A_{kk''}A'_{k''k'}\Big)\Big(\sum_{l''}B_{ll''}B'_{l''l'}\Big)=(AA')_{kk'}\,(BB')_{ll'}
+$$
+
+右辺は、$AA'\otimes BB'$ の第 $(k,l),(k',l')$ 成分そのものです。$\square$
 
 **補題2（和に対する線形性、単位行列）**：$(A+A')\otimes B=A\otimes B+A'\otimes B$、$A\otimes(B+B')=A\otimes B+A\otimes B'$、$I_m\otimes I_n=I_{mn}$。
 
@@ -1365,13 +1392,25 @@ $$
 **帰結**：
 
 - $A'=I_m$、$B=I_n$ とすると、$(A\otimes I_n)(I_m\otimes B')=AI_m\otimes I_nB'=A\otimes B'$ になります（Part III §2-f-7 の式）。
-- 両方がテンソル積なら、積もテンソル積です。例：(A-1) で $A=X$、$A'=I_2$、$B=I_2$、$B'=Z$ とすると、$(X\otimes I_2)(I_2\otimes Z)=XI_2\otimes I_2Z=X\otimes Z$ です。ブロック行列で確かめると、$X\otimes I_2$ は $X$ の各成分に $I_2$ を掛けて並べたもの、$I_2\otimes Z$ は $I_2$ の各成分に $Z$ を掛けて並べたもの（$Z$ が2個、対角に並ぶ）なので
+- 両方がテンソル積なら、積もテンソル積です。例：(A-1) で $A=X$、$A'=I_2$、$B=I_2$、$B'=Z$ とすると、$(X\otimes I_2)(I_2\otimes Z)=XI_2\otimes I_2Z=X\otimes Z$ です。ブロック行列で確かめます。$X\otimes I_2$ は $X$ の各成分に $I_2$ を掛けて並べたもの、$I_2\otimes Z$ は $I_2$ の各成分に $Z$ を掛けて並べたもの（$Z$ が2個、対角に並ぶ）です。
 
-$$
-(X\otimes I_2)(I_2\otimes Z)=\begin{pmatrix}0\cdot I_2&1\cdot I_2\\1\cdot I_2&0\cdot I_2\end{pmatrix}\begin{pmatrix}Z&0\\0&Z\end{pmatrix}=\begin{pmatrix}0\cdot Z+I_2\cdot0&0\cdot0+I_2Z\\I_2Z+0\cdot0&I_2\cdot0+0\cdot Z\end{pmatrix}=\begin{pmatrix}0&Z\\Z&0\end{pmatrix}=\begin{pmatrix}0\cdot Z&1\cdot Z\\1\cdot Z&0\cdot Z\end{pmatrix}=X\otimes Z
-$$
+  $$
+  X\otimes I_2=\begin{pmatrix}0\cdot I_2&1\cdot I_2\\1\cdot I_2&0\cdot I_2\end{pmatrix},\qquad I_2\otimes Z=\begin{pmatrix}Z&0\\0&Z\end{pmatrix}
+  $$
 
-で、一致します。
+  ブロック行列の積は、成分の行列の積と同じ形で、ブロックどうしを掛けて足します。
+
+  $$
+  (X\otimes I_2)(I_2\otimes Z)=\begin{pmatrix}0\cdot Z+I_2\cdot0&0\cdot0+I_2Z\\I_2Z+0\cdot0&I_2\cdot0+0\cdot Z\end{pmatrix}
+  $$
+
+  零行列との積は零行列で、$I_2Z=Z$ なので、次の行列になります。右端は、$X$ の各成分に $Z$ を掛けて並べた $X\otimes Z$ です。
+
+  $$
+  (X\otimes I_2)(I_2\otimes Z)=\begin{pmatrix}0&Z\\Z&0\end{pmatrix}=\begin{pmatrix}0\cdot Z&1\cdot Z\\1\cdot Z&0\cdot Z\end{pmatrix}=X\otimes Z
+  $$
+
+  (A-1) の結果と一致します。
 - 因子がテンソル積でなくても、積がテンソル積になることがあります。例：$\mathrm{CNOT}\cdot\mathrm{CNOT}=I_4=I_2\otimes I_2$（導出は下の例）。
 - したがって、「行列の積で書かれているから分けられない」のではなく、**結果の行列が $B_1\otimes B_2$ の形に書けるか**で判断します（Part III §2-g-1）。
 
@@ -1403,7 +1442,7 @@ $$
 \mathrm{CNOT}=P_0\otimes I_2+P_1\otimes X
 $$
 
-です。この形は、$P_0\otimes I_2$ と $P_1\otimes X$ という**2つのテンソル積の和**で、1つのテンソル積 $B_1\otimes B_2$ の形ではありません（和は積の形を保たない）。
+です。右辺は、$P_0\otimes I_2$ と $P_1\otimes X$ という**2つのテンソル積の和**です。CNOT が1つのテンソル積 $B_1\otimes B_2$ の形に書けないことは、Part III §2-g-2 で示しました。
 
 *(3) 2乗を展開する*：補題2（和に対する線形性）で展開し、各項に (A-1) を使うと
 
@@ -1425,18 +1464,46 @@ $$
 X^2=\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}=\begin{pmatrix}0\cdot0+1\cdot1&0\cdot1+1\cdot0\\1\cdot0+0\cdot1&1\cdot1+0\cdot0\end{pmatrix}=I_2
 $$
 
-です。零行列とのテンソル積は零行列なので（成分が $0\cdot B_{ll'}=0$）、2番目と3番目の項は $0$ になり、
+です。零行列とのテンソル積は零行列なので（成分が $0\cdot B_{ll'}=0$）、2番目と3番目の項は $0$ になります。
 
 $$
-\mathrm{CNOT}^2=P_0\otimes I_2+P_1\otimes I_2=(P_0+P_1)\otimes I_2=I_2\otimes I_2=I_4
+\mathrm{CNOT}^2=P_0\otimes I_2+P_1\otimes I_2
 $$
 
-です（補題2 の線形性と、$P_0+P_1=\begin{pmatrix}1&0\\0&1\end{pmatrix}=I_2$、$I_2\otimes I_2=I_4$）。
-
-*(4) ブロック行列での確認*：(1) のブロック表示どうしの積は、ブロックごとに計算できて
+補題2 の和に対する線形性で、第1因子をまとめます。
 
 $$
-\begin{pmatrix}I_2&0\\0&X\end{pmatrix}\begin{pmatrix}I_2&0\\0&X\end{pmatrix}=\begin{pmatrix}I_2I_2+0\cdot0&I_2\cdot0+0\cdot X\\0\cdot I_2+X\cdot0&0\cdot0+XX\end{pmatrix}=\begin{pmatrix}I_2&0\\0&X^2\end{pmatrix}=\begin{pmatrix}I_2&0\\0&I_2\end{pmatrix}=I_4
+\mathrm{CNOT}^2=(P_0+P_1)\otimes I_2
+$$
+
+$P_0+P_1=\begin{pmatrix}1&0\\0&1\end{pmatrix}=I_2$ と、補題2 の $I_2\otimes I_2=I_4$ を使います。
+
+$$
+\mathrm{CNOT}^2=I_2\otimes I_2=I_4
+$$
+
+*(4) ブロック行列での確認*：(1) のブロック表示どうしの積は、成分の行列の積と同じ形で、ブロックどうしを掛けて足します。
+
+$$
+\begin{pmatrix}I_2&0\\0&X\end{pmatrix}\begin{pmatrix}I_2&0\\0&X\end{pmatrix}=\begin{pmatrix}I_2I_2+0\cdot0&I_2\cdot0+0\cdot X\\0\cdot I_2+X\cdot0&0\cdot0+XX\end{pmatrix}
+$$
+
+零行列との積は零行列で、$I_2I_2=I_2$ です。
+
+$$
+\begin{pmatrix}I_2I_2+0\cdot0&I_2\cdot0+0\cdot X\\0\cdot I_2+X\cdot0&0\cdot0+XX\end{pmatrix}=\begin{pmatrix}I_2&0\\0&X^2\end{pmatrix}
+$$
+
+右下の $X^2$ は、行列の積で $I_2$ です。
+
+$$
+X^2=\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}=I_2
+$$
+
+$X^2=I_2$ を入れます。
+
+$$
+\begin{pmatrix}I_2&0\\0&X^2\end{pmatrix}=\begin{pmatrix}I_2&0\\0&I_2\end{pmatrix}=I_4
 $$
 
 で、(3) と一致します。右下のブロックが $X^2$ で、$X^2=I_2$ だから単位行列になる点が肝心です。$X^2\ne I_2$ の行列なら、右下は $X^2$ のまま残り、単位行列にはなりません。
@@ -1501,7 +1568,13 @@ $$
 
 となることによります（$A_{kk}$ は $l$ によらない定数なので、$l$ の和の外に出せます。内側の和 $\sum_lB_{ll}$ は $k$ によらない定数なので、$k$ の和の外に出せます）。$\square$
 
-**例**：$A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$（$\operatorname{tr}A=5$）、$B=I_2$（$\operatorname{tr}B=2$）のとき、$A\otimes I_2$ は $A$ の各成分に $I_2$ を掛けて並べた $4\times4$ 行列で、対角成分は $1\cdot1,\ 1\cdot1,\ 4\cdot1,\ 4\cdot1$ です。
+**例**：$A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$（$\operatorname{tr}A=5$）、$B=I_2$（$\operatorname{tr}B=2$）のとき、$A\otimes I_2$ は $A$ の各成分に $I_2$ を掛けて並べた $4\times4$ 行列です。
+
+$$
+A\otimes I_2=\begin{pmatrix}1\cdot I_2&2\cdot I_2\\3\cdot I_2&4\cdot I_2\end{pmatrix}=\begin{pmatrix}1&0&2&0\\0&1&0&2\\3&0&4&0\\0&3&0&4\end{pmatrix}
+$$
+
+対角成分は $1,\ 1,\ 4,\ 4$ です。
 
 $$
 \operatorname{tr}(A\otimes I_2)=1+1+4+4=10=5\cdot2=\operatorname{tr}A\cdot\operatorname{tr}I_2
@@ -1559,7 +1632,22 @@ $$
 
 *(6) $u\otimes v\neq0$ を確かめる*（固有ベクトルは零ベクトルでないことが必要）：$u\neq0$ なので $u_{k_0}\neq0$ となる $k_0$ があり、$v\neq0$ なので $v_{l_0}\neq0$ となる $l_0$ があります。すると $u\otimes v$ の第 $(k_0,l_0)$ 成分は $u_{k_0}v_{l_0}$ で、零でない2つの複素数の積は零でないので、$u\otimes v\neq0$ です。$\square$
 
-**数値例**：$A=X$、$|u\rangle=(1,-1)^T$（$X|u\rangle=-|u\rangle$、$\lambda=-1$）、$B=Z$、$|v\rangle=(0,1)^T$（$Z|v\rangle=-|v\rangle$、$\mu=-1$）とします。$|u\rangle\otimes|v\rangle=(0,1,0,-1)^T$ で、Part III §2-e の数値例と同じ行列 $X\otimes Z=\begin{pmatrix}0&0&1&0\\0&0&0&-1\\1&0&0&0\\0&-1&0&0\end{pmatrix}$ を掛けると
+**数値例**：$A=X$、$|u\rangle=(1,-1)^T$（$X|u\rangle=-|u\rangle$、$\lambda=-1$）、$B=Z$、$|v\rangle=(0,1)^T$（$Z|v\rangle=-|v\rangle$、$\mu=-1$）とします。$|u\rangle\otimes|v\rangle=(0,1,0,-1)^T$ で、Part III §2-e の数値例と同じ行列を掛けます。
+
+$$
+X\otimes Z=\begin{pmatrix}0&0&1&0\\0&0&0&-1\\1&0&0&0\\0&-1&0&0\end{pmatrix}
+$$
+
+積の各成分は、行列の各行と、ベクトル $(0,1,0,-1)^T$ の成分を順に掛けて足したものです。
+
+$$
+\begin{aligned}
+\text{第1成分}&=0\cdot0+0\cdot1+1\cdot0+0\cdot(-1)=0,&\text{第2成分}&=0\cdot0+0\cdot1+0\cdot0+(-1)\cdot(-1)=1\\
+\text{第3成分}&=1\cdot0+0\cdot1+0\cdot0+0\cdot(-1)=0,&\text{第4成分}&=0\cdot0+(-1)\cdot1+0\cdot0+0\cdot(-1)=-1
+\end{aligned}
+$$
+
+積は、元のベクトルの $+1$ 倍です。
 
 $$
 (X\otimes Z)\,(0,1,0,-1)^T=(0,\ 1,\ 0,\ -1)^T=(+1)\cdot(0,1,0,-1)^T
@@ -1583,10 +1671,22 @@ $$
 \big[(A\otimes B\otimes C)(u\otimes v\otimes w)\big]_{(k,l,r)}=\sum_{k',l',r'}A_{kk'}B_{ll'}C_{rr'}\;u_{k'}v_{l'}w_{r'}
 $$
 
-*(2) 和を因子ごとに分ける*：複素数の積の順序を入れ替えて $A_{kk'}u_{k'}$、$B_{ll'}v_{l'}$、$C_{rr'}w_{r'}$ をまとめ、分配法則を右から左に使うと
+*(2) 和を因子ごとに分ける*：複素数の積の順序を入れ替えて、$A_{kk'}u_{k'}$、$B_{ll'}v_{l'}$、$C_{rr'}w_{r'}$ をまとめます。
 
 $$
-\sum_{k',l',r'}\big(A_{kk'}u_{k'}\big)\big(B_{ll'}v_{l'}\big)\big(C_{rr'}w_{r'}\big)=\Big(\sum_{k'}A_{kk'}u_{k'}\Big)\Big(\sum_{l'}B_{ll'}v_{l'}\Big)\Big(\sum_{r'}C_{rr'}w_{r'}\Big)=(Au)_k\,(Bv)_l\,(Cw)_r
+\sum_{k',l',r'}A_{kk'}B_{ll'}C_{rr'}\;u_{k'}v_{l'}w_{r'}=\sum_{k',l',r'}\big(A_{kk'}u_{k'}\big)\big(B_{ll'}v_{l'}\big)\big(C_{rr'}w_{r'}\big)
+$$
+
+分配法則を右から左に使うと、和が $k'$、$l'$、$r'$ の3つに分かれます。
+
+$$
+\sum_{k',l',r'}\big(A_{kk'}u_{k'}\big)\big(B_{ll'}v_{l'}\big)\big(C_{rr'}w_{r'}\big)=\Big(\sum_{k'}A_{kk'}u_{k'}\Big)\Big(\sum_{l'}B_{ll'}v_{l'}\Big)\Big(\sum_{r'}C_{rr'}w_{r'}\Big)
+$$
+
+それぞれの和は、行列とベクトルの積の成分です。
+
+$$
+\Big(\sum_{k'}A_{kk'}u_{k'}\Big)\Big(\sum_{l'}B_{ll'}v_{l'}\Big)\Big(\sum_{r'}C_{rr'}w_{r'}\Big)=(Au)_k\,(Bv)_l\,(Cw)_r
 $$
 
 *(3) 固有値の式を代入する*：$Au=\lambda u$ なので $(Au)_k=\lambda u_k$、$Bv=\mu v$ なので $(Bv)_l=\mu v_l$、$Cw=\varphi w$ なので $(Cw)_r=\varphi w_r$ です。複素数の積の順序を入れ替えて
@@ -1605,7 +1705,7 @@ $$
 
 で、零でない複素数3つの積は零でないので、$u\otimes v\otimes w$ は零ベクトルではありません。
 
-**系（対角化できるとき、すべての固有値が出る）**：$A=S\Lambda S^{-1}$、$B=T\Theta T^{-1}$（$S\in\mathbb C^{m\times m}$、$T\in\mathbb C^{n\times n}$ は正則、$\Lambda=\mathrm{diag}(\lambda_1,\dots,\lambda_m)$、$\Theta=\mathrm{diag}(\mu_1,\dots,\mu_n)$）と対角化できるなら、$A\otimes B$ の固有値は、$\lambda_k\mu_l$（$k=1,\dots,m$、$l=1,\dots,n$）の $mn$ 個すべてです。
+**系（対角化できるとき、すべての固有値が出る）**：$A=S\Lambda S^{-1}$、$B=T\Theta T^{-1}$（$S\in\mathbb C^{m\times m}$、$T\in\mathbb C^{n\times n}$ は正則、$\Lambda=\mathrm{diag}(\lambda_0,\dots,\lambda_{m-1})$、$\Theta=\mathrm{diag}(\mu_0,\dots,\mu_{n-1})$）と対角化できるなら、$A\otimes B$ の固有値は、$\lambda_k\mu_l$（$k=0,\dots,m-1$、$l=0,\dots,n-1$。固有値の添字も、基底の添字と同じく $0$ から数えます）の $mn$ 個すべてです。
 
 **証明の方針**：$A\otimes B$ が、対角行列 $\Lambda\otimes\Theta$ と相似（$P(\Lambda\otimes\Theta)P^{-1}$ の形）であることを示し、相似な行列の固有値は等しいことを使います。
 
@@ -1658,15 +1758,33 @@ $$
 なので、対角行列で、第 $(k,l)$ 対角成分は $\lambda_k\mu_l$ です。$m=n=2$ なら
 
 $$
-\Lambda\otimes\Theta=\mathrm{diag}\big(\lambda_1\mu_1,\ \lambda_1\mu_2,\ \lambda_2\mu_1,\ \lambda_2\mu_2\big)
+\Lambda\otimes\Theta=\mathrm{diag}\big(\lambda_0\mu_0,\ \lambda_0\mu_1,\ \lambda_1\mu_0,\ \lambda_1\mu_1\big)
 $$
 
 です。
 
-*(5) 相似な行列の固有値は等しい*：$A\otimes B=PDP^{-1}$（$D:=\Lambda\otimes\Theta$）なら、固有多項式は
+*(5) 相似な行列の固有値は等しい*：$A\otimes B=PDP^{-1}$（$D:=\Lambda\otimes\Theta$）なら、固有多項式 $\det\big(xI-PDP^{-1}\big)$（$x$ は複素数の変数）を、$\det(xI-D)$ に直します。単位行列の $x$ 倍 $xI$ はどの行列とも可換で、$PP^{-1}=I$ なので、$xI=P(xI)P^{-1}$ です。$P$ と $P^{-1}$ を外にくくり出します。
 
 $$
-\det\big(xI-PDP^{-1}\big)=\det\big(P(xI-D)P^{-1}\big)=\det P\cdot\det(xI-D)\cdot(\det P)^{-1}=\det(xI-D)
+xI-PDP^{-1}=P(xI)P^{-1}-PDP^{-1}=P(xI-D)P^{-1}
+$$
+
+両辺の行列式を取ります。行列式は積を積に移す（$\det(MN)=\det M\cdot\det N$）ので、3つの積に2回使います。
+
+$$
+\det\big(xI-PDP^{-1}\big)=\det\big(P(xI-D)P^{-1}\big)=\det P\cdot\det(xI-D)\cdot\det\big(P^{-1}\big)
+$$
+
+同じ規則で、$\det P$ と $\det(P^{-1})$ の積は $1$ です。
+
+$$
+\det P\cdot\det\big(P^{-1}\big)=\det\big(PP^{-1}\big)=\det I=1
+$$
+
+数の積は順序を入れ替えられるので、$\det P$ と $\det(P^{-1})$ を掛けて $1$ にします。
+
+$$
+\det\big(xI-PDP^{-1}\big)=\det(xI-D)
 $$
 
 で、$A\otimes B$ と $D$ の固有多項式が一致します。したがって固有値も等しく、$D$ の固有値は対角成分 $\lambda_k\mu_l$（$mn$ 個）なので、$A\otimes B$ の固有値は $\lambda_k\mu_l$ の $mn$ 個すべてです。$\square$
@@ -1887,7 +2005,19 @@ $$
 \sum_xP_x=\sum_x|x\rangle\langle x|=I_m
 $$
 
-を示します。任意のベクトル $|\psi\rangle=\sum_{x'}\psi_{x'}|x'\rangle$ に作用させると、$\langle x|\psi\rangle=\psi_x$ なので $\sum_x|x\rangle\langle x|\psi\rangle=\sum_x\psi_x|x\rangle=|\psi\rangle$ で、すべてのベクトルを変えないから $I_m$ です。補題2（和に対する線形性、$I_m\otimes I_n=I_{mn}$）を使うと
+を示します。任意のベクトル $|\psi\rangle=\sum_{x'}\psi_{x'}|x'\rangle$ に、左辺を作用させます。正規直交性 $\langle x|x'\rangle=\delta_{xx'}$ から、$x'=x$ の項だけが残ります。
+
+$$
+\langle x|\psi\rangle=\sum_{x'}\psi_{x'}\langle x|x'\rangle=\psi_x
+$$
+
+$\langle x|\psi\rangle=\psi_x$ を入れます。
+
+$$
+\sum_x|x\rangle\langle x|\psi\rangle=\sum_x\psi_x|x\rangle
+$$
+
+右辺は $|\psi\rangle$ の展開そのものなので、$\sum_x|x\rangle\langle x|$ はすべてのベクトルを変えず、$I_m$ です。補題2（和に対する線形性、$I_m\otimes I_n=I_{mn}$）を使うと
 
 $$
 \sum_xM_x=\Big(\sum_xP_x\Big)\otimes I_n=I_m\otimes I_n=I_{mn}\tag{A-3}
@@ -1895,7 +2025,7 @@ $$
 
 です。
 
-**(c) 確率の和**：Part IV §7 の括弧書きの式 $P(x)=\langle\Phi|M_x|\Phi\rangle$ を $x$ について足し、(A-3) を使うと
+**(c) 確率の和**：Part IV §7 の括弧書きの式 $P(x)=\langle\Phi|M_x|\Phi\rangle$ を $x$ について足し、(A-3) $\sum_xM_x=I_{mn}$ を使います。$I_{mn}|\Phi\rangle=|\Phi\rangle$ で、状態は規格化されている（$\langle\Phi|\Phi\rangle=1$）ので
 
 $$
 \sum_xP(x)=\Big\langle\Phi\Big|\Big(\sum_xM_x\Big)\Big|\Phi\Big\rangle=\langle\Phi|I_{mn}|\Phi\rangle=\langle\Phi|\Phi\rangle=1\tag{A-4}
@@ -1988,7 +2118,7 @@ $$
 
 ## A-5. 一般の測定と POVM
 
-**記法と次元の宣言**：測定される系の状態空間を $\mathcal H=\mathbb C^d$ とし、$|\Phi\rangle\in\mathcal H$（$\langle\Phi|\Phi\rangle=1$）、$K_m\in\mathbb C^{d\times d}$（結果の添字 $m$ ごとに1つ）とします。入力レジスタの射影測定なら、系は全体 $\mathcal H_A\otimes\mathcal H_B$ で $d=d_Ad_B$（A-1 節の $mn$。ここでは $m$ を結果の添字に使うので、次元は $d_A,d_B$ と書きます）、$K_m=M_x$ です。下の例では1量子ビットで $d=2$ です。
+**記法と次元の宣言**：測定される系の状態空間を $\mathcal H=\mathbb C^d$ とし、$|\Phi\rangle\in\mathcal H$（$\langle\Phi|\Phi\rangle=1$）、$K_m\in\mathbb C^{d\times d}$（結果の添字 $m$ ごとに1つ）とします。入力レジスタの射影測定なら、系は全体 $\mathcal H_A\otimes\mathcal H_B$ で $d=d_Ad_B$（A-1 節の $mn$。付録A-5 では $m$ を結果の添字に使うので、次元は $d_A,d_B$ と書きます）、結果の添字 $m$ を入力の値 $x$ に読み替えて、$K_m$ を $M_x$ とします。下の例では1量子ビットで $d=2$ です。
 
 <a id="A-5-1"></a>
 
@@ -2000,19 +2130,25 @@ $$
 \sum_mK_m^\dagger K_m=I\tag{A-6}
 $$
 
-を満たす演算子の組 $\{K_m\}$ を、**測定演算子**として一般に扱えます。結果 $m$ の確率と測定後の状態は
+を満たす演算子の組 $\{K_m\}$ を、**測定演算子**として一般に扱えます。射影測定のボルン則と射影仮説（(A-5)）を一般の $K_m$ に広げる規則として、結果 $m$ の確率と測定後の状態を、次のように定めます。
 
 $$
 P(m)=\|K_m\Phi\|^2=\langle\Phi|K_m^\dagger K_m|\Phi\rangle,\qquad|\Phi_m\rangle=\frac{K_m|\Phi\rangle}{\sqrt{P(m)}}\tag{A-7}
 $$
 
-です（$P(m)>0$ の結果についてです。$P(m)=0$ の結果は起こらないので、測定後の状態は定めません）。(A-6) は、すべての結果の確率の和を $1$ にするための条件です：
+（$P(m)>0$ の結果についてです。$P(m)=0$ の結果は起こらないので、測定後の状態は定めません。）(A-6) は、すべての結果の確率の和を $1$ にするための条件です。(A-7) の確率を $m$ で足し、行列の積の分配法則で、和を $\langle\Phi|$ と $|\Phi\rangle$ の間に入れます。
 
 $$
-\sum_mP(m)=\sum_m\langle\Phi|K_m^\dagger K_m|\Phi\rangle=\Big\langle\Phi\Big|\Big(\sum_mK_m^\dagger K_m\Big)\Big|\Phi\Big\rangle=\langle\Phi|\Phi\rangle=1
+\sum_mP(m)=\sum_m\langle\Phi|K_m^\dagger K_m|\Phi\rangle=\Big\langle\Phi\Big|\Big(\sum_mK_m^\dagger K_m\Big)\Big|\Phi\Big\rangle
 $$
 
-**$K_m$ とクラウス表現の関係**：ここでの $K_m$ は、量子チャネルのクラウス表現に出てくるクラウス演算子と**同じもの**です。密度行列 $\rho$ の状態で結果 $m$ が出たときの（規格化前の）状態は $K_m\rho K_m^\dagger$ で、結果を区別せずに平均した状態は $\sum_mK_m\rho K_m^\dagger$ です。以下で、この形の意味を確かめます。トレースがなぜ確率になるかは、付録A-5-1 の後半の (T1)〜(T5) で証明します。
+(A-6) から真ん中の和は $I$ で、状態は規格化されているので、和は $1$ です。
+
+$$
+\sum_mP(m)=\langle\Phi|\Phi\rangle=1
+$$
+
+**$K_m$ とクラウス表現の関係**：状態を行列（密度行列 $\rho$。純粋状態なら $\rho=|\Phi\rangle\langle\Phi|$）で書いたとき、(A-6) $\sum_mK_m^\dagger K_m=I$ を満たす $K_m$ で、$\rho$ を $\sum_mK_m\rho K_m^\dagger$ に写す形の変換を、量子チャネルの**クラウス表現**と呼び、$K_m$ を**クラウス演算子**と呼びます。以下では、(A-7) の測定で結果を記録しない場合の状態を行列で書くと $\sum_mK_m\rho K_m^\dagger$ になり、(A-7) の $K_m$ がクラウス演算子として現れることを導きます。トレースがなぜ確率になるかは、付録A-5-1 の後半の (T1)〜(T5) で証明します。
 
 **$K_m\rho K_m^\dagger$ の意味（純粋状態の場合）**：$\rho=|\Phi\rangle\langle\Phi|$ とします。結果 $m$ の後の状態は、(A-7) で
 
@@ -2044,7 +2180,7 @@ $$
 
 となり、(A-5) と、本編 Part IV §7 の確率に一致します。規格化前のケットは $M_x|\Phi\rangle$ で、そのノルムの2乗が $P(x)$ です。たとえば本編 Part VIII では、$M_{11}|\Psi\rangle=\frac12|111\rangle$ で、そのノルムの2乗は $\frac14=P(11)$ です。
 
-規格化前のケットのブラ（共役転置）は
+規格化前のケットのブラ（共役転置）は、積の共役転置は順序を逆にした共役転置の積になる（$(ST)^\dagger=T^\dagger S^\dagger$。Part IV §7 の補足）ので、$S=K_m$、$T=|\Phi\rangle$ として
 
 $$
 \big(K_m|\Phi\rangle\big)^\dagger=\langle\Phi|K_m^\dagger
@@ -2060,13 +2196,13 @@ $$
 P(m)=\langle\Phi|K_m^\dagger K_m|\Phi\rangle
 $$
 
-結果を記録しない場合は、起こりうる各結果と、それぞれが出る確率を、**合わせて**扱う必要があります（実験では、記録せずに次の操作に使うことがあります）。このように合わせたものを表すために、状態を行列で表します。先に示した等式 $K_m|\Phi\rangle=\sqrt{P(m)}\,|\Phi_m\rangle$ から、結果を記録しない場合の観測量 $A$ の期待値を計算します。これは、各結果 $m$ の状態 $|\Phi_m\rangle$ での期待値の、確率 $P(m)$ による平均です。
+結果を記録しない場合は、起こりうる各結果と、それぞれが出る確率を、**合わせて**扱う必要があります（実験では、記録せずに次の操作に使うことがあります）。合わせたものを表すために、状態を行列で表します。結果を記録しない場合の観測量の期待値を、行列でまとめて表す方法を見ます。観測量 $A$ は、$\mathcal H$ 上のエルミート行列（$d\times d$）です。結果を記録しない場合の期待値は、各結果 $m$ の状態 $|\Phi_m\rangle$ での期待値を、確率 $P(m)$ で平均したものです。
 
 $$
 \langle A\rangle=\sum_mP(m)\,\langle\Phi_m|A|\Phi_m\rangle\tag{A-8}
 $$
 
-この式の意味を確かめます。出発点は、物理量の期待値の定義です。物理量 $X$ が、値 $x_i$ を確率 $p_i$ で取るとき、$X$ の期待値は、値と確率の積の和です。
+(A-8) の意味を確かめます。出発点は、物理量の期待値の定義です。物理量 $X$ が、値 $x_i$ を確率 $p_i$ で取るとき、$X$ の期待値は、値と確率の積の和です。
 
 $$
 \langle X\rangle=\sum_ip_i\,x_i
@@ -2596,7 +2732,7 @@ $$
 P(m)=\|K_m\Phi\|^2=\langle\Phi|K_m^\dagger K_m|\Phi\rangle,\qquad|\Phi_m\rangle=\frac{K_m|\Phi\rangle}{\sqrt{P(m)}}
 $$
 
-これは、射影測定の確率 $P(x)=\|M_x\Phi\|^2$（(A-4)）と、測定後の状態 $|\Phi_x\rangle=M_x|\Phi\rangle/\sqrt{P(x)}$（(A-5)）を、射影演算子 $M_x$ から、一般の $K_m$ に広げたものです（$K_m=M_x$ のとき、一致します）。$\sum_mP(m)=1$ は、(A-6) $\sum_mK_m^\dagger K_m=I$ から出ます。
+これは、射影測定の確率 $P(x)=\|M_x\Phi\|^2$（Part IV §7）と、測定後の状態 $|\Phi_x\rangle=M_x|\Phi\rangle/\sqrt{P(x)}$（(A-5)）を、射影演算子 $M_x$ から、一般の $K_m$ に広げたものです（$K_m=M_x$ のとき、一致します）。$\sum_mP(m)=1$ は、(A-6) $\sum_mK_m^\dagger K_m=I$ から出ます。
 
 **添字 $m$ と $j$ の違い**：$m$ は、測定 $\{K_m\}$ の結果の番号です。$j$ は、① と同じで、観測量 $A$ の固有ベクトルの基底 $\{|a_j\rangle\}$ の番号です。別の測定の、別の番号なので、文字を分けています。
 
@@ -2609,7 +2745,13 @@ $$
 > | 式 | $p_j=\lvert\langle a_j\vert\varphi\rangle\rvert^2$ | $P(m)=\lVert K_m\Phi\rVert^2$ |
 > | 式の形 | 内積（数）の絶対値の2乗 | ベクトル $K_m\lvert\Phi\rangle$ のノルムの2乗 |
 >
-> **関係**：$K_j=\lvert a_j\rangle\langle a_j\rvert$ とすると、$K_j\lvert\Phi\rangle=\lvert a_j\rangle\langle a_j\vert\Phi\rangle$ で、$\lVert a_j\rVert=1$ なので、$\lVert K_j\Phi\rVert^2=\lvert\langle a_j\vert\Phi\rangle\rvert^2$ となります。つまり、状態を同じ（$|\varphi\rangle=|\Phi\rangle$）にすると、$p_j$ は、$P(m)$ の、$K_m=\lvert a_j\rangle\langle a_j\rvert$ の場合です。
+> **関係**：$K_j=\lvert a_j\rangle\langle a_j\rvert$ とすると、$K_j\lvert\Phi\rangle=\lvert a_j\rangle\langle a_j\vert\Phi\rangle$ です。$\langle a_j\vert\Phi\rangle$ は数なので、ノルムの2乗の外に、絶対値の2乗として出せます。$\lVert a_j\rVert=1$ なので、次のとおりです。
+>
+> $$
+> \lVert K_j\Phi\rVert^2=\lvert\langle a_j\vert\Phi\rangle\rvert^2\,\lVert a_j\rVert^2=\lvert\langle a_j\vert\Phi\rangle\rvert^2
+> $$
+>
+> つまり、状態を同じ（$|\varphi\rangle=|\Phi\rangle$）にすると、$p_j$ は、$P(m)$ の、$m=j$ で $K_m=\lvert a_j\rangle\langle a_j\rvert$ の場合です。
 >
 > この項目では、まず $K_m$ で測り（結果 $m$、確率 $P(m)$）、結果を記録せずに、そのあと基底 $\{\lvert a_j\rangle\}$ で測る（結果 $j$）、という2回の測定を考えます。
 
@@ -2647,27 +2789,41 @@ $$
 
 これは、期待値の定義 $\sum_ip_ix_i$ そのものです。
 
-**$P(m)=0$ の項**：(A-8) の和には、$P(m)=0$ の $m$ も含まれますが、そのときは $|\Phi_m\rangle$ が定まりません。しかし、① の結果から、規格化された任意の状態 $|\varphi\rangle$ で、$\langle\varphi|A|\varphi\rangle=\sum_ja_jp_j$ です（$p_j=|\langle a_j|\varphi\rangle|^2$）。① の展開 $|\varphi\rangle=\sum_jc_j|a_j\rangle$ と、そのブラ $\langle\varphi|=\sum_kc_k^\ast\langle a_k|$ から
+**$P(m)=0$ の項**：(A-8) の和には、$P(m)=0$ の $m$ も含まれますが、$P(m)=0$ では $|\Phi_m\rangle$ が定まりません。しかし、① の結果から、規格化された任意の状態 $|\varphi\rangle$ で、$\langle\varphi|A|\varphi\rangle=\sum_ja_jp_j$ です（$p_j=|\langle a_j|\varphi\rangle|^2$）。① の展開 $|\varphi\rangle=\sum_jc_j|a_j\rangle$ と、$|\varphi\rangle$ のブラ $\langle\varphi|=\sum_kc_k^\ast\langle a_k|$ で $\langle\varphi|\varphi\rangle$ を書き、正規直交性 $\langle a_k|a_j\rangle=\delta_{kj}$ で $k=j$ の項だけを残します。
 
 $$
-\langle\varphi|\varphi\rangle=\sum_k\sum_jc_k^\ast c_j\,\langle a_k|a_j\rangle=\sum_j|c_j|^2=\sum_jp_j
+\langle\varphi|\varphi\rangle=\sum_k\sum_jc_k^\ast c_j\,\delta_{kj}=\sum_j|c_j|^2
 $$
 
-（$\langle a_k|a_j\rangle=\delta_{kj}$）で、$\langle\varphi|\varphi\rangle=1$ なので、$\sum_jp_j=1$ です。$a_j$ は実数で、$p_j\ge0$ なので、$\big|\sum_ja_jp_j\big|\le\sum_j|a_j|\,p_j\le\max_j|a_j|$ で、有限の値です。そのため、$P(m)\,\langle\Phi_m|A|\Phi_m\rangle$ は、$|\Phi_m\rangle$ をどう決めても、$0\times(\text{有限})=0$ です。$P(m)\,P(j\mid m)$ も同じで、$P(m)=0$ の項は、和に足しても足さなくても、同じ値なので、$0$ とみなせます。
+① の $c_j=\langle a_j|\varphi\rangle$ から $|c_j|^2=p_j$ で、$\langle\varphi|\varphi\rangle=1$ なので、$\sum_jp_j=1$ です。
 
-**確認（同じ基底で測る場合）**：$K_m=|a_m\rangle\langle a_m|$（$m=1,\dots,d$）とすると、$K_m=|a_m\rangle\langle a_m|$ なので、(A-7) から、$K_m|\Phi\rangle=|a_m\rangle\langle a_m|\Phi\rangle$（$\langle a_m|\Phi\rangle$ は数）で、$\sqrt{P(m)}=\|K_m\Phi\|=|\langle a_m|\Phi\rangle|$ です。$P(m)>0$ のとき、$e^{i\theta}:=\langle a_m|\Phi\rangle/|\langle a_m|\Phi\rangle|$（$|e^{i\theta}|=1$）と置くと
+$\sum_ja_jp_j$ が有限であることを、2段で確かめます。$p_j\ge0$ なので $|a_jp_j|=|a_j|\,p_j$ で、三角不等式（和の絶対値は、絶対値の和以下）から、次の式です。
+
+$$
+\Big|\sum_ja_jp_j\Big|\le\sum_j|a_j|\,p_j
+$$
+
+各 $|a_j|$ は最大値 $\max_k|a_k|$ 以下で、$\sum_jp_j=1$ なので、右辺は $\max_k|a_k|$ 以下です。
+
+$$
+\sum_j|a_j|\,p_j\le\max_k|a_k|\sum_jp_j=\max_k|a_k|
+$$
+
+したがって、$P(m)\,\langle\Phi_m|A|\Phi_m\rangle$ は、$|\Phi_m\rangle$ をどう決めても、$0\times(\text{有限})=0$ です。$P(m)\,P(j\mid m)$ も同じで、$P(m)=0$ の項は、和に足しても足さなくても、同じ値なので、$0$ とみなせます。
+
+**確認（同じ基底で測る場合）**：$K_m=|a_m\rangle\langle a_m|$（$m=1,\dots,d$）を (A-7) に代入すると、$K_m|\Phi\rangle=|a_m\rangle\langle a_m|\Phi\rangle$（$\langle a_m|\Phi\rangle$ は数）で、$\sqrt{P(m)}=\|K_m\Phi\|=|\langle a_m|\Phi\rangle|$ です。$P(m)>0$ のとき、$e^{i\theta}:=\langle a_m|\Phi\rangle/|\langle a_m|\Phi\rangle|$（$|e^{i\theta}|=1$）と置くと
 
 $$
 |\Phi_m\rangle=\frac{K_m|\Phi\rangle}{\sqrt{P(m)}}=e^{i\theta}|a_m\rangle
 $$
 
-で、$|a_m\rangle$ に絶対値 $1$ の数が掛かったものです。内積はケットについて線形なので、$\langle a_j|\big(e^{i\theta}|a_m\rangle\big)=e^{i\theta}\langle a_j|a_m\rangle$ で、次のようになります。
+で、$|a_m\rangle$ に絶対値 $1$ の数が掛かったものです。内積はケットについて線形なので、$\langle a_j|\big(e^{i\theta}|a_m\rangle\big)=e^{i\theta}\langle a_j|a_m\rangle$ です。数の積の絶対値は絶対値の積で、$|e^{i\theta}|=1$ なので、絶対値の2乗は $|\langle a_j|a_m\rangle|^2$ です。正規直交性から $\langle a_j|a_m\rangle=\delta_{jm}$ で、$\delta_{jm}$ は $0$ か $1$ なので、2乗しても $\delta_{jm}$ です。
 
 $$
-P(j\mid m)=\big|e^{i\theta}\langle a_j|a_m\rangle\big|^2=|\langle a_j|a_m\rangle|^2=\delta_{jm}
+P(j\mid m)=\big|e^{i\theta}\langle a_j|a_m\rangle\big|^2=|\langle a_j|a_m\rangle|^2=|\delta_{jm}|^2=\delta_{jm}
 $$
 
-（$|e^{i\theta}|=1$、$\langle a_j|a_m\rangle=\delta_{jm}$）。したがって、$q_j=\sum_mP(m)\,\delta_{jm}=P(j)$ で、先に基底 $\{|a_j\rangle\}$ で測ってから、もう一度、同じ基底で測ると、1回目と同じ結果 $j$ が、確率 $P(j)$ で、出ることを表しています。
+したがって、$q_j=\sum_mP(m)\,\delta_{jm}=P(j)$ で、先に基底 $\{|a_j\rangle\}$ で測ってから、もう一度、同じ基底で測ると、1回目と同じ結果 $j$ が、確率 $P(j)$ で、出ることを表しています。
 
 まとめると、次の2つの式は、どちらも、定義 $\sum_ip_ix_i$ を当てはめたものです。
 
@@ -3543,7 +3699,7 @@ $$
 
 $$\sum_mK_m^\dagger K_m=I\qquad(\text{A-6：再掲})$$
 
-射影測定は、各 $K_m$ が射影演算子（$K_m^2=K_m=K_m^\dagger$）という、強い条件を満たす場合です。測定演算子は、この条件をゆるめて、(A-6) だけを求めたものです。同じ $A$ を測る場合でも、測る方法によって、$\{K_m\}$ は変わります。具体例を2つ挙げます。
+射影測定は、各 $K_m$ が射影演算子（$K_m^2=K_m=K_m^\dagger$）という、強い条件を満たす場合です。測定演算子は、射影演算子という条件をゆるめて、(A-6) だけを求めたものです。射影演算子の組の例と、射影演算子でない組の例を、1つずつ挙げます。
 
 射影測定では、$K_m$ は射影演算子です（入力レジスタを測る場合は $K_m=M_x$）。1量子ビットを基底 $\{|0\rangle,|1\rangle\}$ で測るなら、$M_x$ の代わりに $|x\rangle\langle x|$ そのものを使って、次のとおりです。
 
@@ -3553,7 +3709,7 @@ $$
 
 これらは、$K_m^2=K_m=K_m^\dagger$ を満たす射影演算子です。また、$K_0^\dagger K_0+K_1^\dagger K_1=|0\rangle\langle0|+|1\rangle\langle1|=I$（(A-14)：$\sum_j|j\rangle\langle j|=I$）なので、(A-6) も満たします。
 
-直前の数値例の測定演算子は、次のとおりでした。
+直前の数値例の測定演算子は、次の2つです。
 
 $$
 K_0=\begin{pmatrix}1&0\\0&\tfrac12\end{pmatrix},\qquad K_1=\begin{pmatrix}0&0\\0&\tfrac{\sqrt3}{2}\end{pmatrix}
@@ -3630,7 +3786,7 @@ $$
 \langle A\rangle=\sum_jp_j\operatorname{tr}\big(|\psi_j\rangle\langle\psi_j|\,A\big)
 $$
 
-トレースの線形性 $\operatorname{tr}(aX+bY)=a\operatorname{tr}X+b\operatorname{tr}Y$ で、確率 $p_j$ と和を、トレースの中に入れます。
+トレースの線形性 $\operatorname{tr}(aX+bY)=a\operatorname{tr}X+b\operatorname{tr}Y$ で、確率 $p_j$ と和を、トレースの中に入れます。トレースの中では、行列の積の分配法則 $\sum_jp_j\big(X_jA\big)=\big(\sum_jp_jX_j\big)A$（$X_j=|\psi_j\rangle\langle\psi_j|$）で、共通の $A$ を右にくくり出します。
 
 $$
 \langle A\rangle=\operatorname{tr}\Big(\Big[\sum_jp_j\,|\psi_j\rangle\langle\psi_j|\Big]A\Big)
@@ -3656,7 +3812,7 @@ $$
 
 $\rho_{\mathrm{ens}}$ のうち、ある状態ベクトル $|\psi\rangle$ の $\rho_{\mathrm{pure}}=|\psi\rangle\langle\psi|$ と等しいものが、純粋状態です。たとえば、混ぜる状態が1つだけ（ある $j$ で $p_j=1$、ほかは $p_j=0$）の場合や、混ぜる状態がすべて同じ状態の場合は、$\rho_{\mathrm{ens}}=|\psi_j\rangle\langle\psi_j|$ になるので、純粋状態です。
 
-$\rho_{\mathrm{ens}}$ のうち、どんな状態ベクトル $|\psi\rangle$ の $\rho_{\mathrm{pure}}$ とも等しくないものが、状態ベクトルでは記述できない状態で、これを混合状態と呼びます。等しくないかどうかの判定は、階数を使って、このあとで行います。
+$\rho_{\mathrm{ens}}$ のうち、どんな状態ベクトル $|\psi\rangle$ の $\rho_{\mathrm{pure}}$ とも等しくないものを、混合状態と呼びます。混合状態は、状態ベクトルでは記述できません。等しくないかどうかは、状態ベクトルで記述できない例（$|+\rangle$ を測って結果を記録しない場合）で、具体的な行列について確かめます。
 
 **純粋状態・アンサンブル・混合状態の違い**：ここまでに出てきた3つの語は、指すものの種類が違います。違いを、次の表と図にまとめます。
 
@@ -3698,13 +3854,13 @@ $$
 H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
 $$
 
-は、$|0\rangle,|1\rangle$ を
+は、$|0\rangle=(1,0)^T$ に掛けると第1列を、$|1\rangle=(0,1)^T$ に掛けると第2列を取り出すので、$|0\rangle,|1\rangle$ を $|\pm\rangle$ に移します。
 
 $$
-H|0\rangle=|+\rangle,\qquad H|1\rangle=|-\rangle
+H|0\rangle=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}=|+\rangle,\qquad H|1\rangle=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}=|-\rangle
 $$
 
-に移すので、$\{|+\rangle,|-\rangle\}$ は**アダマール基底**と同じものです（パウリ行列 $\sigma_x$ の固有状態です）。正規直交で、
+$\pm$ 基底 $\{|+\rangle,|-\rangle\}$ は、**アダマール基底**とも呼ばれます。パウリ行列 $\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ は成分を入れ替えるので、$\sigma_x|+\rangle=|+\rangle$、$\sigma_x|-\rangle=-|-\rangle$ で、$|\pm\rangle$ は $\sigma_x$ の固有値 $\pm1$ の固有状態です。$|\pm\rangle$ は正規直交で、
 
 $$
 \langle+|+\rangle=\frac12(1+1)=1,\qquad\langle+|-\rangle=\frac12(1-1)=0
@@ -3723,7 +3879,7 @@ $$
 **方針**：
 
 1. $X$ を計算して、$X=\frac12I$ になること。
-2. 行列の階数を復習して、零でない状態ベクトル $|\psi\rangle$ の $|\psi\rangle\langle\psi|$ の階数が $1$ であること。
+2. 行列の階数（列ベクトルから選べる、一次独立な列の最大の本数）を復習して、零でない状態ベクトル $|\psi\rangle$ の $|\psi\rangle\langle\psi|$ の階数が $1$ であること。
 3. $\frac12I$ の階数が $2$ であることから、$X$ が、どんな $|\psi\rangle\langle\psi|$ とも等しくないこと。
 
 以上の3つを、この順に示します。
@@ -3766,7 +3922,7 @@ $$
 \langle\psi|=|\psi\rangle^\dagger=\begin{pmatrix}a^\ast&b^\ast\end{pmatrix}
 $$
 
-です。列×行の積を作ると
+です。列×行の積を作り、$aa^\ast=|a|^2$、$bb^\ast=|b|^2$（複素数の絶対値の2乗）で書き直すと
 
 $$
 |\psi\rangle\langle\psi|=\begin{pmatrix}a\\b\end{pmatrix}\begin{pmatrix}a^\ast&b^\ast\end{pmatrix}=\begin{pmatrix}aa^\ast&ab^\ast\\ba^\ast&bb^\ast\end{pmatrix}=\begin{pmatrix}|a|^2&ab^\ast\\ba^\ast&|b|^2\end{pmatrix}
@@ -3939,7 +4095,7 @@ $$
 |+\rangle\langle+|+|-\rangle\langle-|=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}+\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}=I
 $$
 
-両辺を $\frac12$ 倍すると、右の式です。アンサンブルを決めると、(A-29) で、密度行列が1つに決まります。しかし、この例では、2つの異なるアンサンブルが、同じ密度行列 $\frac12I$ を作るので、密度行列から、アンサンブルは1つに決まりません。密度行列が同じなら、すべての観測量の期待値 $\operatorname{tr}(\rho A)$ が同じなので、測定で、この2つのアンサンブルを区別することもできません。状態を表すのは、アンサンブルではなく、密度行列です。
+両辺を $\frac12$ 倍すると、右の式です。アンサンブルを決めると、(A-29) で、密度行列が1つに決まります。しかし、例の2つの異なるアンサンブルは、同じ密度行列 $\frac12I$ を作るので、密度行列から、アンサンブルは1つに決まりません。密度行列が同じなら、すべての観測量の期待値 $\operatorname{tr}(\rho A)$ が同じなので、系を測るだけでは、2つのアンサンブルを区別できません。状態を表すのは、アンサンブルではなく、密度行列です。
 
 ![同じ密度行列を作るアンサンブルは、複数ある](figures/mp14_ensemble_many_to_one.png)
 
@@ -4224,7 +4380,13 @@ $$
 
 **系1（再掲）**：2つの量子ビットの状態をテンソル積の和で書いたときの、各項の1つ目（左）の因子が表す量子ビットです。2つ目（右）の因子が表す量子ビットが、系2です。$|\Phi^+\rangle=\frac1{\sqrt2}\big(|0\rangle|0\rangle+|1\rangle|1\rangle\big)$ では、各項 $|x\rangle|x\rangle=|x\rangle\otimes|x\rangle$ の左の $|x\rangle$ が系1、右の $|x\rangle$ が系2です。
 
-**2. 系2を $\{|0\rangle,|1\rangle\}$ で測る**：結果 $y$ の測定演算子は、系1に何もせず、系2を $|y\rangle$ に射影する $K_y=I\otimes|y\rangle\langle y|$ です。$|\Phi^+\rangle=\frac1{\sqrt2}\sum_{x=0,1}|x\rangle|x\rangle$ の各項に掛けると、$K_y|x\rangle|x\rangle=|x\rangle\otimes|y\rangle\langle y|x\rangle=\delta_{y,x}|x\rangle|y\rangle$ なので、$x=y$ の項だけが残ります。
+**2. 系2を $\{|0\rangle,|1\rangle\}$ で測る**：結果 $y$ の測定演算子は、系1に何もせず、系2を $|y\rangle$ に射影する $K_y=I\otimes|y\rangle\langle y|$ です。$|\Phi^+\rangle=\frac1{\sqrt2}\sum_{x=0,1}|x\rangle|x\rangle$ の各項に掛けます。(III-1) から、系1に $I$、系2に $|y\rangle\langle y|$ が掛かります。
+
+$$
+K_y|x\rangle|x\rangle=I|x\rangle\otimes|y\rangle\langle y|x\rangle=\delta_{y,x}\,|x\rangle|y\rangle
+$$
+
+$x=y$ の項だけが残ります。
 
 $$
 K_y|\Phi^+\rangle=\frac1{\sqrt2}\sum_{x=0,1}\delta_{y,x}|x\rangle|y\rangle=\frac1{\sqrt2}|y\rangle|y\rangle\qquad(y=0,1)
@@ -4236,7 +4398,19 @@ $$
 P(m)=\|K_m\Phi\|^2=\langle\Phi|K_m^\dagger K_m|\Phi\rangle,\qquad|\Phi_m\rangle=\frac{K_m|\Phi\rangle}{\sqrt{P(m)}}\qquad(\text{A-7：再掲})
 $$
 
-$m=y$、$|\Phi\rangle=|\Phi^+\rangle$ とします。$K_y|\Phi^+\rangle=\frac1{\sqrt2}|y\rangle|y\rangle$ のノルムの2乗は $\frac12$ なので、結果 $y$ は確率 $\frac12$ で出ます。測定後の状態は、$\frac1{\sqrt2}|y\rangle|y\rangle$ を $\sqrt{1/2}$ で割った $|y\rangle|y\rangle$ で、系1は $|y\rangle$ です。つまり、系1には、$|0\rangle$ と $|1\rangle$ が確率 $\frac12$ ずつで現れます。$|0\rangle$ と $|1\rangle$ を確率 $\frac12$ ずつ混ぜたアンサンブルの密度行列は、$\frac12|0\rangle\langle0|+\frac12|1\rangle\langle1|$ です。完全性関係で、$d=2$ とします。
+$m=y$、$|\Phi\rangle=|\Phi^+\rangle$ とします。(IV-2) から $|y\rangle|y\rangle$ のノルムは $1$ なので、確率は次のとおりです。
+
+$$
+P(y)=\Big\|\tfrac1{\sqrt2}|y\rangle|y\rangle\Big\|^2=\tfrac12
+$$
+
+測定後の状態は、$\frac1{\sqrt2}|y\rangle|y\rangle$ を $\sqrt{P(y)}=\frac1{\sqrt2}$ で割ったものです。
+
+$$
+|\Phi_y\rangle=\frac{\frac1{\sqrt2}|y\rangle|y\rangle}{\frac1{\sqrt2}}=|y\rangle|y\rangle
+$$
+
+系1は $|y\rangle$ です。つまり、系1には、$|0\rangle$ と $|1\rangle$ が確率 $\frac12$ ずつで現れます。$|0\rangle$ と $|1\rangle$ を確率 $\frac12$ ずつ混ぜたアンサンブルの密度行列は、$\frac12|0\rangle\langle0|+\frac12|1\rangle\langle1|$ です。完全性関係で、$d=2$ とします。
 
 $$
 \sum_j|j\rangle\langle j|=I\qquad(\text{A-14：再掲})
@@ -4262,7 +4436,13 @@ $$
 |\Phi^+\rangle=\frac1{\sqrt2}\big(|{+}\rangle|{+}\rangle+|{-}\rangle|{-}\rangle\big)
 $$
 
-$\langle +|-\rangle=0$ なので、結果 $\pm$ の測定演算子 $I\otimes|\pm\rangle\langle\pm|$ を掛けると、一致する項だけが残ります。さきほどと同じ計算で、結果 $\pm$ は確率 $\frac12$ ずつで出て、系1は $|\pm\rangle$ になります。
+結果 $\pm$ の測定演算子 $I\otimes|\pm\rangle\langle\pm|$ を、$|\Phi^+\rangle$ に掛けます。系2の部分は、$\langle\pm|\pm\rangle=1$、$\langle+|-\rangle=\langle-|+\rangle=0$ から、一致する項だけが残ります。
+
+$$
+\big(I\otimes|+\rangle\langle+|\big)|\Phi^+\rangle=\tfrac1{\sqrt2}|+\rangle|+\rangle,\qquad\big(I\otimes|-\rangle\langle-|\big)|\Phi^+\rangle=\tfrac1{\sqrt2}|-\rangle|-\rangle
+$$
+
+(IV-2) から、ノルムの2乗はどちらも $\frac12$ なので、結果 $\pm$ は確率 $\frac12$ ずつで出ます。測定後の状態は、$\frac1{\sqrt2}|\pm\rangle|\pm\rangle$ を $\sqrt{1/2}$ で割った $|\pm\rangle|\pm\rangle$ で、系1は $|\pm\rangle$ です。
 
 $$
 \frac12|+\rangle\langle+|+\frac12|-\rangle\langle-|=\frac12I
@@ -4270,9 +4450,9 @@ $$
 
 この式は、先に成分で確かめた $|+\rangle\langle+|+|-\rangle\langle-|=I$ の $\frac12$ 倍です。これで、3（系2を $\{|+\rangle,|-\rangle\}$ で測ると、系1に、$|+\rangle$ と $|-\rangle$ を確率 $\frac12$ ずつ混ぜたアンサンブルが現れること）が示せました。
 
-このように、系1の密度行列 $\rho_1=\frac12I$ は同じで、系2をどの基底で測るかによって、2つのアンサンブルのどちらも現れます。密度行列 $\rho_1$ を系1に作る、2つの系の純粋状態（ここでは $|\Phi^+\rangle$）を、$\rho_1$ の**純粋化**と呼びます。系1だけを調べる限り、2つのアンサンブルを区別できないのは、密度行列が同じなら、すべての観測量の期待値 $\operatorname{tr}(\rho A)$ が同じだからです。
+系1の密度行列 $\rho_1=\frac12I$ は同じで、系2を $\{|0\rangle,|1\rangle\}$ と $\{|+\rangle,|-\rangle\}$ のどちらの基底で測るかによって、2つのアンサンブルのどちらも現れます。密度行列 $\rho_1$ を系1に作る、2つの系の純粋状態（例では $|\Phi^+\rangle$）を、$\rho_1$ の**純粋化**と呼びます。系1だけを調べる限り、2つのアンサンブルを区別できないのは、密度行列が同じなら、すべての観測量の期待値 $\operatorname{tr}(\rho A)$ が同じだからです。
 
-区別できるのは、系2を測った基底と、出た結果が分かっている場合です。結果が分かっている場合、系1の状態は1つに決まります。基底 $\{|0\rangle,|1\rangle\}$ で測って結果が $y$ なら、系1は $|y\rangle$ です（2 の結果）。基底 $\{|+\rangle,|-\rangle\}$ で測って結果が $\pm$ なら、系1は $|\pm\rangle$ です（3 の結果）。測った基底で、2つのアンサンブルのどちらが現れたかが決まり、結果で、そのアンサンブルのどの状態になったかが決まります。
+どちらのアンサンブルが現れたかは、系2を測った基底で分かります。系1の測定後の状態まで1つに決めるには、出た結果も要ります。基底 $\{|0\rangle,|1\rangle\}$ で測って結果が $y$ なら、系1は $|y\rangle$ です（2 の結果）。基底 $\{|+\rangle,|-\rangle\}$ で測って結果が $\pm$ なら、系1は $|\pm\rangle$ です（3 の結果）。
 
 **重ね合わせと混合状態の違い**：2つのアンサンブルは区別できませんでしたが、純粋状態 $|+\rangle$ と混合状態 $\frac12I$ は、区別できます。$\pm$ 基底で測ると、違いが出ます。そのために、$\pm$ 基底で測ったときの確率の式を、先に求めます。
 
@@ -4351,7 +4531,11 @@ $$
 
 主張と一致します。
 
-**$A=|+\rangle\langle+|$ の固有値と期待値**：$A$ を $|\pm\rangle$ に掛けると、内積 $\langle+|\pm\rangle$ が現れます。成分から $\langle+|+\rangle=\frac12(1\cdot1+1\cdot1)=1$、$\langle+|-\rangle=\frac12\big(1\cdot1+1\cdot(-1)\big)=0$ です。
+**$A=|+\rangle\langle+|$ の固有値と期待値**：$A$ を $|\pm\rangle$ に掛けると、内積 $\langle+|\pm\rangle$ が現れます。成分から、次のとおりです。
+
+$$
+\langle+|+\rangle=\tfrac12(1\cdot1+1\cdot1)=1,\qquad\langle+|-\rangle=\tfrac12\big(1\cdot1+1\cdot(-1)\big)=0
+$$
 
 $$
 A|+\rangle=|+\rangle\langle+|+\rangle=1\cdot|+\rangle,\qquad A|-\rangle=|+\rangle\langle+|-\rangle=|+\rangle\cdot0=0\cdot|-\rangle
@@ -4363,7 +4547,11 @@ $$
 \langle A\rangle=1\cdot p_++0\cdot p_-=p_+\qquad(A=|+\rangle\langle+|)
 $$
 
-**$A=|-\rangle\langle-|$ の固有値と期待値**：$A$ を $|\pm\rangle$ に掛けると現れる内積 $\langle-|\pm\rangle$ は、成分から $\langle-|+\rangle=\frac12\big(1\cdot1+(-1)\cdot1\big)=0$、$\langle-|-\rangle=\frac12\big(1\cdot1+(-1)\cdot(-1)\big)=1$ です。
+**$A=|-\rangle\langle-|$ の固有値と期待値**：$A$ を $|\pm\rangle$ に掛けると、内積 $\langle-|\pm\rangle$ が現れます。成分から、次のとおりです。
+
+$$
+\langle-|+\rangle=\tfrac12\big(1\cdot1+(-1)\cdot1\big)=0,\qquad\langle-|-\rangle=\tfrac12\big(1\cdot1+(-1)\cdot(-1)\big)=1
+$$
 
 $$
 A|+\rangle=|-\rangle\langle-|+\rangle=|-\rangle\cdot0=0\cdot|+\rangle,\qquad A|-\rangle=|-\rangle\langle-|-\rangle=1\cdot|-\rangle
@@ -4398,8 +4586,8 @@ $$
 
 **なぜ密度行列とクラウス表現が必要か**：
 
-- 結果を記録しない（忘れる）と、状態は混合状態になる場合があります。たとえば、$|+\rangle$ を $|0\rangle,|1\rangle$ の基底で測って結果を忘れると、$\frac12I$ になります（(A-31)）。混合状態は、状態ベクトルでは記述できず、密度行列なら記述できます。入力が $|0\rangle$ で、$|0\rangle,|1\rangle$ の基底で測る場合のように、結果を忘れても純粋状態のままのときもあります。
-- 現実の測定には、読み出し誤差があります。後の [付録A-5-3](#A-5-3) の例（射影測定をして、結果のラベルを確率 $\epsilon$ で取り違える模型）では、結果 $0$ に**複数の演算子**が対応し、結果 $0$ の後の状態が階数 $2$ の混合状態になって、1つの $K_0|\Phi\rangle$ では表せません。演算子の組 $\{K_{m\alpha}\}$ と、クラウス表現が要ります。
+- 結果を記録しない（忘れる）と、状態は混合状態になる場合があります。たとえば、$|+\rangle$ を $|0\rangle,|1\rangle$ の基底で測って結果を忘れると、$\frac12I$ になります（(A-31)）。混合状態は、状態ベクトルでは記述できず、密度行列なら記述できます。測定前の状態が $|0\rangle$ で、$|0\rangle,|1\rangle$ の基底で測る場合のように、結果を忘れても純粋状態のままのときもあります。
+- 現実の測定には、読み出し誤差があります。後の [付録A-5-3](#A-5-3) では、射影測定のあと、確率 $\epsilon$ で結果の取り違えが起きる読み出し誤差の模型を調べます。1つの結果に至る経路が、取り違えが起きない経路と起きる経路の2つあり、経路ごとに演算子が要ります。結果のあとの状態が混合状態になる場合があり、1つの $K_m|\Phi\rangle$ では表せません。
 - 環境との相互作用（ノイズ）も、系だけを見ると、同じ形 $\sum_mK_m\rho K_m^\dagger$ になります（[部分トレースのノート](partial_trace_reduced_density_matrix.md#p6) Part VI）。
 
 **結果 $m$ が出たあとの状態と、確率**：純粋状態 $\rho=|\Phi\rangle\langle\Phi|$ で、結果 $m$ が出たあとの状態を表す行列から、確率 $P(m)$ を取り出す式を求めます。
@@ -4450,10 +4638,16 @@ $$
 \operatorname{tr}\big(|a\rangle\langle b|\big)=\sum_j\langle b|j\rangle\langle j|a\rangle
 $$
 
-和を、$\langle b|$ と $|a\rangle$ の間の、$\sum_j|j\rangle\langle j|$ にまとめ、完全性関係 (A-14) を使います。
+和を、$\langle b|$ と $|a\rangle$ の間の、$\sum_j|j\rangle\langle j|$ にまとめます。
 
 $$
-\operatorname{tr}\big(|a\rangle\langle b|\big)=\langle b|\Big(\sum_j|j\rangle\langle j|\Big)|a\rangle=\langle b|a\rangle\tag{A-41}
+\operatorname{tr}\big(|a\rangle\langle b|\big)=\langle b|\Big(\sum_j|j\rangle\langle j|\Big)|a\rangle
+$$
+
+完全性関係 (A-14) $\sum_j|j\rangle\langle j|=I$ を使います。
+
+$$
+\operatorname{tr}\big(|a\rangle\langle b|\big)=\langle b|a\rangle\tag{A-41}
 $$
 
 これで、1（外積 $|a\rangle\langle b|$ のトレースが、内積 $\langle b|a\rangle$ になること）が示せました。
@@ -4514,7 +4708,19 @@ $$
 
 ケットで見ても、$K_0|\Phi\rangle=\frac1{\sqrt2}|0\rangle$ で、$\big(K_0|\Phi\rangle\big)\big(K_0|\Phi\rangle\big)^\dagger=\frac1{\sqrt2}|0\rangle\cdot\frac1{\sqrt2}\langle0|=\frac12|0\rangle\langle0|$ と一致します。**結果 $0$ が出る確率は $\frac12$**（$|\Phi\rangle$ の $|0\rangle$ の係数 $\frac1{\sqrt2}$ の2乗）で、$K_0\rho K_0^\dagger$ のトレース（対角成分の和）$\frac12+0=\frac12$ に一致し、主張と一致します。
 
-行列 $K_0\rho K_0^\dagger=\frac12|0\rangle\langle0|$ からは、測定後の状態 $|0\rangle$ と確率 $\frac12$ の両方が分かります。結果 $1$ の測定演算子 $K_1=|1\rangle\langle1|$ でも、同じ手順で $K_1\rho K_1^\dagger=\frac12|1\rangle\langle1|$ となり、確率は同じ $\frac12$ ですが、測定後の状態は $|1\rangle$ です。確率 $\frac12$ という数だけからは、測定後の状態は分からないので、状態を保つには、行列の形で持つ必要があります。
+行列 $K_0\rho K_0^\dagger=\frac12|0\rangle\langle0|$ からは、測定後の状態 $|0\rangle$ と確率 $\frac12$ の両方が分かります。結果 $1$ の測定演算子 $K_1=|1\rangle\langle1|=\begin{pmatrix}0&0\\0&1\end{pmatrix}$ でも、同じ手順で計算します。左から $K_1$ を掛けると、第1行が零になります。
+
+$$
+K_1\rho=\frac12\begin{pmatrix}0&0\\0&1\end{pmatrix}\begin{pmatrix}1&1\\1&1\end{pmatrix}=\frac12\begin{pmatrix}0&0\\1&1\end{pmatrix}
+$$
+
+さらに右から $K_1^\dagger=K_1$ を掛けると、第1列が零になります。
+
+$$
+K_1\rho K_1^\dagger=\frac12\begin{pmatrix}0&0\\1&1\end{pmatrix}\begin{pmatrix}0&0\\0&1\end{pmatrix}=\frac12\begin{pmatrix}0&0\\0&1\end{pmatrix}=\frac12|1\rangle\langle1|
+$$
+
+確率は同じ $\frac12$ ですが、測定後の状態は $|1\rangle$ です。確率 $\frac12$ という数だけからは、測定後の状態は分からないので、状態を保つには、行列の形で持つ必要があります。
 
 **アンサンブルの場合と、確率の和**：(A-40) は、純粋状態 $\rho=|\Phi\rangle\langle\Phi|$ についての式です。$\rho$ をアンサンブルの密度行列に広げたときの、$K_m\rho K_m^\dagger$ のトレースと、すべての結果にわたるトレースの和を求めます。
 
@@ -4615,10 +4821,16 @@ $$
 \sum_m\operatorname{tr}\big(K_m\rho K_m^\dagger\big)=\sum_m\operatorname{tr}\big(K_m^\dagger K_m\,\rho\big)
 $$
 
-トレースの線形性で、和を、トレースの中に入れ、分配法則で、右端の $\rho$ を、和の外に括り出します。
+トレースの線形性で、和を、トレースの中に入れます。
 
 $$
-\sum_m\operatorname{tr}\big(K_m\rho K_m^\dagger\big)=\operatorname{tr}\Big(\Big[\sum_mK_m^\dagger K_m\Big]\rho\Big)
+\sum_m\operatorname{tr}\big(K_m^\dagger K_m\,\rho\big)=\operatorname{tr}\Big(\sum_mK_m^\dagger K_m\,\rho\Big)
+$$
+
+行列の積の分配法則で、右端の $\rho$ を、和の外にくくり出します。
+
+$$
+\operatorname{tr}\Big(\sum_mK_m^\dagger K_m\,\rho\Big)=\operatorname{tr}\Big(\Big[\sum_mK_m^\dagger K_m\Big]\rho\Big)
 $$
 
 (A-6) $\sum_mK_m^\dagger K_m=I$ を使います。
@@ -4627,10 +4839,16 @@ $$
 \sum_m\operatorname{tr}\big(K_m\rho K_m^\dagger\big)=\operatorname{tr}\rho
 $$
 
-$\operatorname{tr}\rho$ を求めます。(A-29) の $\rho$ に、トレースの線形性と、(A-41)（$|a\rangle=|b\rangle=|\psi_j\rangle$）を使います。$|\psi_j\rangle$ は規格化されているので $\langle\psi_j|\psi_j\rangle=1$ で、$\sum_jp_j=1$ です。
+$\operatorname{tr}\rho$ を求めます。(A-29) の $\rho$ にトレースの線形性を使い、各項に (A-41)（$|a\rangle=|b\rangle=|\psi_j\rangle$）を使います。
 
 $$
-\operatorname{tr}\rho=\sum_jp_j\operatorname{tr}\big(|\psi_j\rangle\langle\psi_j|\big)=\sum_jp_j\langle\psi_j|\psi_j\rangle=\sum_jp_j=1
+\operatorname{tr}\rho=\sum_jp_j\operatorname{tr}\big(|\psi_j\rangle\langle\psi_j|\big)=\sum_jp_j\langle\psi_j|\psi_j\rangle
+$$
+
+$|\psi_j\rangle$ は規格化されているので $\langle\psi_j|\psi_j\rangle=1$ で、確率の和は $\sum_jp_j=1$ です。
+
+$$
+\operatorname{tr}\rho=\sum_jp_j=1
 $$
 
 $\operatorname{tr}\rho=1$ を入れます。
@@ -4665,7 +4883,13 @@ $$
 
 (A-43) の右端は、$K_0^\dagger K_0=K_0$ なので、$\operatorname{tr}\big(K_0^\dagger K_0\,\rho\big)=\operatorname{tr}\big(K_0\rho\big)=\frac34$ です。行列 $K_0\rho$ と $K_0\rho K_0^\dagger$ は、$(1,2)$ 成分（$\frac14$ と $0$）が違いますが、トレースは一致し、(A-43) と一致します。
 
-結果 $1$ では、同じ手順で $K_1\rho K_1^\dagger=\frac14\begin{pmatrix}0&0\\0&1\end{pmatrix}$ で、トレースは $\frac14$ です（右辺は $\frac12\cdot0+\frac12\cdot\frac12=\frac14$）。2つの結果のトレースの和は $\frac34+\frac14=1$ で、(A-44) と一致します。
+結果 $1$ では、$K_1=|1\rangle\langle1|=\begin{pmatrix}0&0\\0&1\end{pmatrix}$ を、結果 $0$ と同じ手順で掛けます。左から掛けると第1行が、右から掛けると第1列が零になります。
+
+$$
+K_1\rho=\frac14\begin{pmatrix}0&0\\1&1\end{pmatrix},\qquad K_1\rho K_1^\dagger=\frac14\begin{pmatrix}0&0\\0&1\end{pmatrix}
+$$
+
+トレースは $\frac14$ です（右辺は $\frac12\cdot0+\frac12\cdot\frac12=\frac14$）。2つの結果のトレースの和は $\frac34+\frac14=1$ で、(A-44) と一致します。
 
 (A-42) と (A-43) から、結果 $m$ の確率は $\operatorname{tr}\big(K_m^\dagger K_m\,\rho\big)$ と書けます。確率の分布であるための2つの条件（各結果の値が $0$ 以上であること、すべての結果にわたる和が $1$ であること）を確かめます。
 
@@ -4689,7 +4913,7 @@ $K_m^\dagger K_m$ は、確率の式 $\operatorname{tr}\big(K_m^\dagger K_m\,\rh
 
 ### A-5-2. POVM とは
 
-**POVM の定義**：(A-6) を満たす測定演算子の組 $\{K_m\}$ から、結果 $m$ ごとに、次の行列 $E_m$ を作ります。
+**POVM の定義**：(A-6) $\sum_mK_m^\dagger K_m=I$ を満たす測定演算子の組 $\{K_m\}$ から、結果 $m$ ごとに、次の行列 $E_m$ を作ります。
 
 $$
 E_m:=K_m^\dagger K_m
@@ -4723,7 +4947,7 @@ $$
 
 **導出**：
 
-*(P1) 積の共役転置*：Part IV §7 の補足と、(A-27) の前半で使っている式を、成分で示します。$S,T$ を、$S$ の列の数と $T$ の行の数が等しい行列（積 $ST$ が定義できる行列）とします。共役転置の定義から、$(ST)^\dagger$ の $(r,s)$ 成分は、$ST$ の $(s,r)$ 成分の複素共役です。
+*(P1) 積の共役転置*：Part IV §7 の補足と、(A-27) の前半で使っている式を、成分で示します。$S$ を $n_1\times n_2$、$T$ を $n_2\times n_3$ の行列とします（$S$ の列の数と $T$ の行の数が等しいので、積 $ST$ が定義できます）。$(ST)^\dagger$ は $n_3\times n_1$ の行列で、成分の添字は $r=1,\dots,n_3$、$s=1,\dots,n_1$、積の和の添字は $t=1,\dots,n_2$ です。共役転置の定義から、$(ST)^\dagger$ の $(r,s)$ 成分は、$ST$ の $(s,r)$ 成分の複素共役です。
 
 $$
 \big((ST)^\dagger\big)_{rs}=\big((ST)_{sr}\big)^\ast
@@ -4735,16 +4959,28 @@ $$
 \big((ST)^\dagger\big)_{rs}=\Big(\sum_tS_{st}T_{tr}\Big)^\ast
 $$
 
-和の複素共役は複素共役の和で、積の複素共役は複素共役の積です。数の積の順序を入れ替えます。
+和の複素共役は複素共役の和で、積の複素共役は複素共役の積です。
+
+$$
+\big((ST)^\dagger\big)_{rs}=\sum_t(S_{st})^\ast(T_{tr})^\ast
+$$
+
+数の積の順序を入れ替えます。
 
 $$
 \big((ST)^\dagger\big)_{rs}=\sum_t(T_{tr})^\ast(S_{st})^\ast
 $$
 
-共役転置の定義から $(T_{tr})^\ast=(T^\dagger)_{rt}$、$(S_{st})^\ast=(S^\dagger)_{ts}$ なので、右辺は、$T^\dagger$ と $S^\dagger$ の積の $(r,s)$ 成分です。
+共役転置の定義から $(T_{tr})^\ast=(T^\dagger)_{rt}$、$(S_{st})^\ast=(S^\dagger)_{ts}$ です。右辺の2つの数を置き換えます。
 
 $$
-\big((ST)^\dagger\big)_{rs}=\sum_t(T^\dagger)_{rt}(S^\dagger)_{ts}=\big(T^\dagger S^\dagger\big)_{rs}
+\big((ST)^\dagger\big)_{rs}=\sum_t(T^\dagger)_{rt}(S^\dagger)_{ts}
+$$
+
+右辺は、行列の積の成分の定義で、$T^\dagger$ と $S^\dagger$ の積の $(r,s)$ 成分です。
+
+$$
+\big((ST)^\dagger\big)_{rs}=\big(T^\dagger S^\dagger\big)_{rs}
 $$
 
 すべての成分が等しいので、次の式が成り立ちます。
@@ -4755,10 +4991,16 @@ $$
 
 これで、1（積の共役転置が、順序を逆にした共役転置の積になること）が示せました。
 
-*(P2) エルミート*：(P1) を、$S=K_m^\dagger$、$T=K_m$ として使い、$(K_m^\dagger)^\dagger=K_m$ を使います。
+*(P2) エルミート*：(P1) を、$S=K_m^\dagger$、$T=K_m$ として使います。
 
 $$
-E_m^\dagger=\big(K_m^\dagger K_m\big)^\dagger=K_m^\dagger\big(K_m^\dagger\big)^\dagger=K_m^\dagger K_m=E_m
+E_m^\dagger=\big(K_m^\dagger K_m\big)^\dagger=K_m^\dagger\big(K_m^\dagger\big)^\dagger
+$$
+
+共役転置を2回行うと元に戻る（$(K_m^\dagger)^\dagger=K_m$）ので、定義 $E_m=K_m^\dagger K_m$ に戻ります。
+
+$$
+E_m^\dagger=K_m^\dagger K_m=E_m
 $$
 
 これで、2（$E_m$ がエルミートであること）が示せました。
@@ -4783,25 +5025,37 @@ $$
 
 固有値 $\lambda$ を調べるには、$\langle\Phi|E_m|\Phi\rangle$ の $|\Phi\rangle$ の位置に固有ベクトル $|v\rangle$ を入れ、$E_m|v\rangle$ を $\lambda|v\rangle$ に置き換えます（方針 3）。(A-7) の $|\Phi\rangle$ は規格化された状態ベクトルですが、固有ベクトルの定義（前提）が求めるのは $|v\rangle\neq0$ だけで、規格化されているとは限りません。固有ベクトルに使えるように、$|\Phi\rangle$ を、任意のケット $|v\rangle$ に置き換えた $\langle v|E_m|v\rangle$ を考えます。
 
-$|v\rangle$ が規格化されていれば、$\langle v|E_m|v\rangle$ は、状態 $|v\rangle$ で結果 $m$ が出る確率で、$0$ 以上です（A-5-1 の最後の式 $\operatorname{tr}\big(K_m^\dagger K_m\,\rho\big)=\sum_jp_j\,\|K_m\psi_j\|^2\ge0$ で、$j$ が1つ、$p_1=1$、$|\psi_1\rangle=|v\rangle$ の場合）。規格化されていない（$\langle v|v\rangle\neq1$）ときは、確率ではありません。(A-7) の直後の確率の和の式で、$|\Phi\rangle$ を $|v\rangle$ に置き換えると、$m$ で足した和は $\|v\|^2$ で、$1$ ではありません。
+$|v\rangle$ が規格化されていれば、$\langle v|E_m|v\rangle$ は、状態 $|v\rangle$ で結果 $m$ が出る確率で、$0$ 以上です（A-5-1 の最後の式 $\operatorname{tr}\big(K_m^\dagger K_m\,\rho\big)=\sum_jp_j\,\|K_m\psi_j\|^2\ge0$ で、$j$ が1つ、$p_1=1$、$|\psi_1\rangle=|v\rangle$ の場合）。規格化されていない（$\langle v|v\rangle\neq1$）ときは、確率ではありません。(A-7) の直後の確率の和の式で、$|\Phi\rangle$ を $|v\rangle$ に置き換えて、$m$ で足した和を求めます。行列の積の分配法則で、和を $\langle v|$ と $|v\rangle$ の間に入れます。
 
 $$
-\sum_m\langle v|K_m^\dagger K_m|v\rangle=\Big\langle v\Big|\Big(\sum_mK_m^\dagger K_m\Big)\Big|v\Big\rangle=\langle v|v\rangle=\|v\|^2
+\sum_m\langle v|K_m^\dagger K_m|v\rangle=\Big\langle v\Big|\Big(\sum_mK_m^\dagger K_m\Big)\Big|v\Big\rangle
 $$
 
-確率でなくても、(A-7) の確率の2つの形 $\|K_m\Phi\|^2=\langle\Phi|K_m^\dagger K_m|\Phi\rangle$ と同じ形の等式が成り立つことを、(P1) で求めた $K_m|v\rangle$ のブラ $\big(K_m|v\rangle\big)^\dagger=\langle v|K_m^\dagger$ で確かめます。左辺の $E_m$ に、定義 $E_m=K_m^\dagger K_m$ を戻し、$\langle v|K_m^\dagger$ を $\big(K_m|v\rangle\big)^\dagger$ に置き換えます。同じケットどうしの内積は、ノルムの2乗で、$0$ 以上です。
+(A-6) から、真ん中の和は $I$ です。$m$ で足した和は $\|v\|^2$ で、$1$ ではありません。
 
 $$
-\langle v|E_m|v\rangle=\langle v|K_m^\dagger K_m|v\rangle=\big(K_m|v\rangle\big)^\dagger\big(K_m|v\rangle\big)=\|K_mv\|^2\ge0
+\sum_m\langle v|K_m^\dagger K_m|v\rangle=\langle v|v\rangle=\|v\|^2
 $$
 
-$|v\rangle$ を、固有値 $\lambda$ の固有ベクトル（$E_m|v\rangle=\lambda|v\rangle$、$|v\rangle\neq0$）とします。$\langle v|E_m|v\rangle$ の $E_m|v\rangle$ を、$\lambda|v\rangle$ に置き換えます。
+確率でなくても、(A-7) の確率の2つの形 $\|K_m\Phi\|^2=\langle\Phi|K_m^\dagger K_m|\Phi\rangle$ と同じ形の等式が成り立つことを、(P1) で求めた $K_m|v\rangle$ のブラ $\big(K_m|v\rangle\big)^\dagger=\langle v|K_m^\dagger$ で確かめます。左辺の $E_m$ に、定義 $E_m=K_m^\dagger K_m$ を戻します。
+
+$$
+\langle v|E_m|v\rangle=\langle v|K_m^\dagger K_m|v\rangle
+$$
+
+$\langle v|K_m^\dagger$ を $\big(K_m|v\rangle\big)^\dagger$ に置き換えると、同じケット $K_m|v\rangle$ どうしの内積で、ノルムの2乗です。ノルムの2乗は $0$ 以上です。
+
+$$
+\langle v|E_m|v\rangle=\big(K_m|v\rangle\big)^\dagger\big(K_m|v\rangle\big)=\|K_mv\|^2\ge0
+$$
+
+$|v\rangle$ を、固有値 $\lambda$ の固有ベクトル（$E_m|v\rangle=\lambda|v\rangle$、$|v\rangle\neq0$）とします。$\langle v|E_m|v\rangle$ の $E_m|v\rangle$ を $\lambda|v\rangle$ に置き換え、内積がケットについて線形であることから、数 $\lambda$ を内積の外に出します。
 
 $$
 \langle v|E_m|v\rangle=\lambda\langle v|v\rangle=\lambda\|v\|^2
 $$
 
-2つの式から、$\lambda\|v\|^2=\|K_mv\|^2$ です。$|v\rangle\neq0$ なので $\|v\|^2>0$ で、両辺を $\|v\|^2$ で割ります。
+2つの式から、$\lambda\|v\|^2=\|K_mv\|^2$ です。$|v\rangle\neq0$ なので $\|v\|^2>0$ で、両辺を $\|v\|^2$ で割ります。分子 $\|K_mv\|^2$ は $0$ 以上、分母 $\|v\|^2$ は正なので、商は $0$ 以上です。
 
 $$
 \lambda=\frac{\|K_mv\|^2}{\|v\|^2}\ge0
@@ -4809,17 +5063,23 @@ $$
 
 これで、3（$E_m$ の固有値が $0$ 以上であること）が示せました。
 
-*(P4) 和*：$E_m=K_m^\dagger K_m$ を $m$ で足し、(A-6) を使います。
+*(P4) 和*：$E_m=K_m^\dagger K_m$ を $m$ で足します。
 
 $$
-\sum_mE_m=\sum_mK_m^\dagger K_m=I
+\sum_mE_m=\sum_mK_m^\dagger K_m
+$$
+
+(A-6) から、右辺は $I$ です。
+
+$$
+\sum_mE_m=I
 $$
 
 これで、4（$E_m$ をすべての結果にわたって足すと、単位行列になること）が示せました。$E_m$ の2つの性質が示せました。
 
 **数値例での確かめ**：
 
-1量子ビットで、$K_0=|+\rangle\langle0|$、$K_1=|+\rangle\langle1|$ とします。$|+\rangle=\frac1{\sqrt2}(1,1)^T$ なので、行列は次のとおりです。
+$K_m$ 自体がエルミートでなくても $E_m$ はエルミートになることを確かめる例として、1量子ビットで、$K_0=|+\rangle\langle0|$、$K_1=|+\rangle\langle1|$ とします。$|+\rangle=\frac1{\sqrt2}(1,1)^T$ なので、行列は次のとおりです。
 
 $$
 K_0=\frac1{\sqrt2}\begin{pmatrix}1&0\\1&0\end{pmatrix},\qquad K_1=\frac1{\sqrt2}\begin{pmatrix}0&1\\0&1\end{pmatrix}
@@ -4831,7 +5091,13 @@ $$
 E_0=K_0^\dagger K_0=\frac12\begin{pmatrix}1&1\\0&0\end{pmatrix}\begin{pmatrix}1&0\\1&0\end{pmatrix}=\frac12\begin{pmatrix}2&0\\0&0\end{pmatrix}=\begin{pmatrix}1&0\\0&0\end{pmatrix}
 $$
 
-同じ手順で、$E_1=\begin{pmatrix}0&0\\0&1\end{pmatrix}$ です。$E_0,E_1$ は実数の対角行列なので、エルミートで、固有値は対角成分の $1$ と $0$ で、$0$ 以上です。和は $E_0+E_1=I$ です。$K_0$ がエルミートでなくても、$E_0$ はエルミートで、主張と一致します。
+$E_1$ も同じ手順で求めます。$K_1^\dagger=\frac1{\sqrt2}\begin{pmatrix}0&0\\1&1\end{pmatrix}$ です。
+
+$$
+E_1=K_1^\dagger K_1=\frac12\begin{pmatrix}0&0\\1&1\end{pmatrix}\begin{pmatrix}0&1\\0&1\end{pmatrix}=\frac12\begin{pmatrix}0&0\\0&2\end{pmatrix}=\begin{pmatrix}0&0\\0&1\end{pmatrix}
+$$
+
+$E_0,E_1$ は実数の対角行列なので、エルミートで、固有値は対角成分の $1$ と $0$ で、$0$ 以上です。和は $E_0+E_1=I$ です。$K_0$ がエルミートでなくても、$E_0$ はエルミートで、主張と一致します。
 
 (P3) の式を、$|v\rangle=(1,2)^T$ で確かめます。$\langle v|E_0|v\rangle=1\cdot1\cdot1=1$ です。$K_0|v\rangle=\frac1{\sqrt2}(1,1)^T$ なので、$\|K_0v\|^2=\frac12+\frac12=1$ で、一致します。
 
@@ -4866,18 +5132,30 @@ $$
 
 **導出**：
 
-*確率*：(A-7) の確率の式と、(A-43) の右端の式に、$K_m^\dagger K_m=E_m$ を入れます。
+*確率*：(A-7) の確率の式に、$K_m^\dagger K_m=E_m$ を入れます。
 
 $$
-P(m)=\langle\Phi|K_m^\dagger K_m|\Phi\rangle=\langle\Phi|E_m|\Phi\rangle,\qquad\operatorname{tr}\big(K_m^\dagger K_m\,\rho\big)=\operatorname{tr}\big(E_m\rho\big)
+P(m)=\langle\Phi|K_m^\dagger K_m|\Phi\rangle=\langle\Phi|E_m|\Phi\rangle
+$$
+
+(A-43) の右端の式にも、同じく入れます。
+
+$$
+\operatorname{tr}\big(K_m^\dagger K_m\,\rho\big)=\operatorname{tr}\big(E_m\rho\big)
 $$
 
 右辺には $E_m$ だけが現れ、$K_m$ 自体は現れません。これで、1（結果 $m$ の確率が、$E_m$ だけで決まること）が示せました。
 
-*$W_m$ による置き換え*：(P1) を、$S=W_m$、$T=K_m$ として使うと、$\big(W_mK_m\big)^\dagger=K_m^\dagger W_m^\dagger$ です。$W_m$ はユニタリなので、$W_m^\dagger W_m=I$ です。
+*$W_m$ による置き換え*：(P1) を、$S=W_m$、$T=K_m$ として使うと、$\big(W_mK_m\big)^\dagger=K_m^\dagger W_m^\dagger$ です。
 
 $$
-\big(W_mK_m\big)^\dagger\big(W_mK_m\big)=K_m^\dagger W_m^\dagger W_mK_m=K_m^\dagger K_m=E_m
+\big(W_mK_m\big)^\dagger\big(W_mK_m\big)=K_m^\dagger W_m^\dagger W_mK_m
+$$
+
+$W_m$ はユニタリなので、真ん中の $W_m^\dagger W_m$ は $I$ で、$E_m$ の定義に戻ります。
+
+$$
+\big(W_mK_m\big)^\dagger\big(W_mK_m\big)=K_m^\dagger K_m=E_m
 $$
 
 $m$ で足すと、(A-6) から、組 $\{W_mK_m\}$ も (A-6) を満たす測定演算子の組です。
@@ -4886,7 +5164,7 @@ $$
 \sum_m\big(W_mK_m\big)^\dagger\big(W_mK_m\big)=\sum_mE_m=I
 $$
 
-$E_m$ が同じなので、1 から、確率 $P(m)$ も同じです。測定後の状態は、(A-7) の $K_m$ を $W_mK_m$ に置き換えたものです。
+$E_m$ が同じなので、1 から、確率 $P(m)$ も同じです。測定後の状態は、(A-7) の $K_m$ を $W_mK_m$ に置き換えたものです。数 $1/\sqrt{P(m)}$ は行列 $W_m$ と可換なので、$W_m$ を前に出し、(A-7) の $|\Phi_m\rangle$ にまとめます。
 
 $$
 \frac{W_mK_m|\Phi\rangle}{\sqrt{P(m)}}=W_m\frac{K_m|\Phi\rangle}{\sqrt{P(m)}}=W_m|\Phi_m\rangle
@@ -4898,13 +5176,31 @@ $$
 
 $Z$ 測定の測定演算子 $|0\rangle\langle0|$、$|1\rangle\langle1|$ と、$E_m$ の性質の数値例の $K_0=|+\rangle\langle0|$、$K_1=|+\rangle\langle1|$ を比べます。
 
-アダマールゲート $H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ は、実数の対称行列なので $H^\dagger=H$ です。$H$ と、次の $W_1$ がユニタリであることを、積で確かめます。
+$K_m=|+\rangle\langle m|$ は、$Z$ 測定の $|m\rangle\langle m|$ に、$|m\rangle$ を $|+\rangle$ に移すユニタリ行列 $W_m$ を左から掛けた形 $W_m|m\rangle\langle m|$ です。$W_0,W_1$ を選び、ユニタリであることを確かめます。$W_0$ には、アダマールゲート $H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ を選びます。$H$ は実数の対称行列なので、$H^\dagger=H$ です。
 
 $$
-H^\dagger H=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\frac12\begin{pmatrix}2&0\\0&2\end{pmatrix}=I,\qquad W_1=\frac1{\sqrt2}\begin{pmatrix}1&1\\-1&1\end{pmatrix},\qquad W_1^\dagger W_1=\frac12\begin{pmatrix}1&-1\\1&1\end{pmatrix}\begin{pmatrix}1&1\\-1&1\end{pmatrix}=\frac12\begin{pmatrix}2&0\\0&2\end{pmatrix}=I
+H^\dagger H=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\frac12\begin{pmatrix}2&0\\0&2\end{pmatrix}=I
 $$
 
-$H|0\rangle=\frac1{\sqrt2}(1,1)^T=|+\rangle$、$W_1|1\rangle=\frac1{\sqrt2}(1,1)^T=|+\rangle$ なので、$W_0=H$ とすると、$W_0|0\rangle\langle0|=|+\rangle\langle0|=K_0$、$W_1|1\rangle\langle1|=|+\rangle\langle1|=K_1$ です。
+$W_1$ には、次の行列を選びます。
+
+$$
+W_1=\frac1{\sqrt2}\begin{pmatrix}1&1\\-1&1\end{pmatrix}
+$$
+
+$W_1$ は実数の行列なので、$W_1^\dagger$ は転置です。
+
+$$
+W_1^\dagger W_1=\frac12\begin{pmatrix}1&-1\\1&1\end{pmatrix}\begin{pmatrix}1&1\\-1&1\end{pmatrix}=\frac12\begin{pmatrix}2&0\\0&2\end{pmatrix}=I
+$$
+
+$H|0\rangle$ は $H$ の第1列、$W_1|1\rangle$ は $W_1$ の第2列です。
+
+$$
+H|0\rangle=\tfrac1{\sqrt2}(1,1)^T=|+\rangle,\qquad W_1|1\rangle=\tfrac1{\sqrt2}(1,1)^T=|+\rangle
+$$
+
+$W_0=H$ とすると、$W_0|0\rangle\langle0|=|+\rangle\langle0|=K_0$、$W_1|1\rangle\langle1|=|+\rangle\langle1|=K_1$ です。
 
 $Z$ 測定の $E_m$ を求めます。(P1) を $S=|m\rangle$、$T=\langle m|$ として使うと、$\big(|m\rangle\langle m|\big)^\dagger=\big(\langle m|\big)^\dagger\big(|m\rangle\big)^\dagger=|m\rangle\langle m|$ です。$\langle m|m\rangle=1$ を使います。
 
@@ -4920,12 +5216,26 @@ $$
 |0\rangle\langle0|\Phi\rangle=\alpha\,|0\rangle,\qquad K_0|\Phi\rangle=|+\rangle\langle0|\Phi\rangle=\alpha\,|+\rangle
 $$
 
-$\sqrt{P(0)}=|\alpha|$ で割ると、測定後の状態は、$Z$ 測定では $\frac{\alpha}{|\alpha|}|0\rangle$、$K_0=|+\rangle\langle0|$ では $\frac{\alpha}{|\alpha|}|+\rangle$ です。$\frac{\alpha}{|\alpha|}$ は全体の位相で、状態を変えません。$|+\rangle=\frac1{\sqrt2}(|0\rangle+|1\rangle)$ は $|1\rangle$ の成分を持つので、$|0\rangle$ の数倍ではなく、2つの測定後の状態は違います。確率は同じで、測定後の状態は違い、主張と一致します。
-
-**入力レジスタの射影測定の場合**：入力レジスタの射影測定は、結果 $m$ を入力の値 $x$ とし、$K_m=M_x$（$M_x=P_x\otimes I$）とする場合です。Part IV §7 の補足の式（$P_x^\dagger=P_x$、$P_x^2=P_x$、$I^\dagger=I$、$I^2=I$ に、補題3 と (A-1) を使ったもの）を再掲します。
+$\sqrt{P(0)}=|\alpha|$ で割ると、測定後の状態は次のとおりです。
 
 $$
-(P_x\otimes I)^\dagger(P_x\otimes I)=P_x\otimes I\qquad(\text{Part IV §7 の補足：再掲})
+Z\ \text{測定}:\ \frac{\alpha}{|\alpha|}|0\rangle,\qquad K_0=|+\rangle\langle0|:\ \frac{\alpha}{|\alpha|}|+\rangle
+$$
+
+$\frac{\alpha}{|\alpha|}$ は全体の位相で、状態を変えません。$|+\rangle=\frac1{\sqrt2}(|0\rangle+|1\rangle)$ は $|1\rangle$ の成分を持つので、$|0\rangle$ の数倍ではなく、2つの測定後の状態は違います。
+
+たとえば $|\Phi\rangle=|+\rangle$（$\alpha=\beta=\frac1{\sqrt2}$）では、結果 $0$ の確率と、2つの測定後の状態は次のとおりです。
+
+$$
+P(0)=\Big|\tfrac1{\sqrt2}\Big|^2=\tfrac12,\qquad\frac{|0\rangle\langle0|+\rangle}{\sqrt{1/2}}=|0\rangle,\qquad\frac{K_0|+\rangle}{\sqrt{1/2}}=\frac{\frac1{\sqrt2}|+\rangle}{\frac1{\sqrt2}}=|+\rangle
+$$
+
+確率は同じで、測定後の状態は違い、主張と一致します。
+
+**入力レジスタの射影測定の場合**：入力レジスタの射影測定は、結果 $m$ を入力の値 $x$ とし、$K_m=M_x$（$M_x=P_x\otimes I$）とする場合です。Part IV §7 の補足の計算を再掲します。補題3 $(A\otimes B)^\dagger=A^\dagger\otimes B^\dagger$ で共役転置を各因子に分け、(A-1) $(A\otimes B)(A'\otimes B')=AA'\otimes BB'$ で積を各因子の積にし、$P_x^\dagger=P_x$、$P_x^2=P_x$、$I^\dagger=I$、$I^2=I$ を使います。
+
+$$
+(P_x\otimes I)^\dagger(P_x\otimes I)=(P_x^\dagger\otimes I^\dagger)(P_x\otimes I)=P_x^\dagger P_x\otimes I^\dagger I=P_x\otimes I\qquad(\text{Part IV §7 の補足：再掲})
 $$
 
 $M_x=P_x\otimes I$ なので、入力レジスタの射影測定では、$E_m$ は測定演算子 $M_x$ に等しいです。
@@ -4939,14 +5249,14 @@ $$
 **前提**：
 
 - 各 $E_m$ は $d\times d$ のエルミート行列で、固有値が $0$ 以上です。$\sum_mE_m=I$ です。
-- スペクトル分解（① の補足。スペクトル定理は証明なしで使います）：エルミート行列 $E_m$ は、固有値 $\lambda_j\in\mathbb R$ と、正規直交な固有ベクトル $|u_j\rangle$（$\langle u_j|u_k\rangle=\delta_{jk}$）で、$E_m=\sum_j\lambda_j|u_j\rangle\langle u_j|$ と書けます。$\lambda_j$ と $|u_j\rangle$ は、$m$ ごとに違います。
+- スペクトル分解（① の補足。スペクトル定理は証明なしで使います）：エルミート行列 $E_m$ は、固有値 $\lambda_j\in\mathbb R$ と、正規直交な固有ベクトル $|u_j\rangle$（$j,k=1,\dots,d$ で $\langle u_j|u_k\rangle=\delta_{jk}$。$\delta_{jk}$ は $j=k$ で $1$、それ以外で $0$）で、$E_m=\sum_j\lambda_j|u_j\rangle\langle u_j|$ と書けます。$\lambda_j$ と $|u_j\rangle$ は、$m$ ごとに違います。
 - 共役転置は、和を和に移し、数倍を、複素共役の数倍に移します（$(cS)^\dagger=c^\ast S^\dagger$）。
 - (P1)：$(ST)^\dagger=T^\dagger S^\dagger$ です。
 
 **方針**：
 
-1. エルミートな $G_m$ なら $G_m^\dagger G_m=G_m^2$ なので、$G_m^2=E_m$ となるエルミート行列を、スペクトル分解の固有値を平方根にして作る。
-2. $G_m^\dagger G_m=E_m$ を確かめ、$m$ で足して、(A-6) の $K_m$ を $G_m$ に置き換えた式を確かめる。
+1. エルミートな $G_m$ なら $G_m^\dagger G_m=G_m^2$ なので、$G_m^2=E_m$ となるエルミート行列を、スペクトル分解の固有値を平方根にして作る（*$E_m$ と $G_m$ の固有ベクトルと固有値*、*エルミート*）。
+2. $G_m^\dagger G_m=E_m$ を確かめ、$m$ で足して、(A-6) の $K_m$ を $G_m$ に置き換えた式を確かめる（*$G_m^\dagger G_m=E_m$*、*$\sum_mG_m^\dagger G_m=I$*）。
 
 **主張**：次の $G_m$（$E_m$ の平方根）は、エルミートで、$G_m^\dagger G_m=E_m$ を満たし、組 $\{G_m\}$ は (A-6) の $K_m$ を $G_m$ に置き換えた式を満たします。組 $\{G_m\}$ は測定演算子の組です。
 
@@ -4978,10 +5288,16 @@ $$
 G_m:=\sum_j\sqrt{\lambda_j}\,|u_j\rangle\langle u_j|\qquad(\text{主張の定義：再掲})
 $$
 
-$G_m$ は、スペクトル分解の $\lambda_j$ を $\sqrt{\lambda_j}$ に置き換えた行列です。同じ $|u_k\rangle$ に $G_m$ を作用させると、同じ計算で、$\lambda_k$ が $\sqrt{\lambda_k}$ に置き換わります。
+$G_m$ は、スペクトル分解の $\lambda_j$ を $\sqrt{\lambda_j}$ に置き換えた行列です。同じ $|u_k\rangle$ に $G_m$ を作用させ、$\langle u_j|u_k\rangle=\delta_{jk}$ を入れます。
 
 $$
-G_m|u_k\rangle=\sum_j\sqrt{\lambda_j}\,|u_j\rangle\langle u_j|u_k\rangle=\sqrt{\lambda_k}\,|u_k\rangle
+G_m|u_k\rangle=\sum_j\sqrt{\lambda_j}\,|u_j\rangle\langle u_j|u_k\rangle=\sum_j\sqrt{\lambda_j}\,\delta_{jk}\,|u_j\rangle
+$$
+
+$\delta_{jk}$ は $j=k$ のときだけ $1$ なので、$j=k$ の項だけが残ります。
+
+$$
+G_m|u_k\rangle=\sqrt{\lambda_k}\,|u_k\rangle
 $$
 
 $G_m|u_k\rangle=\sqrt{\lambda_k}|u_k\rangle$ は、固有ベクトルの定義の $E_m$ を $G_m$ に、$|v\rangle$ を $|u_k\rangle$ に、$\lambda$ を $\sqrt{\lambda_k}$ にした式です。$|u_k\rangle$ は、どれも $E_m$ と $G_m$ に共通の固有ベクトルで、$G_m$ の固有値 $\sqrt{\lambda_k}$ は、$E_m$ の固有値 $\lambda_k$ の平方根です。固有値が平方根になるのは、$G_m$ の定義から出る性質です。測定演算子 $K_m$ の固有値は、$E_m=K_m^\dagger K_m$ の固有値の平方根になるとは限りません。
@@ -5002,10 +5318,16 @@ $$
 
 固有ベクトルの定義で、$E_m$ を $|+\rangle\langle0|$ に置き換えると、$|+\rangle\langle0|$ は固有値 $\frac1{\sqrt2}$ を持ち（固有ベクトル $|+\rangle$）、$\frac1{\sqrt2}$ は、$E_0$ の固有値の平方根の $1$ と $0$ のどちらでもありません。
 
-*エルミート*：$G_m$ の共役転置を、項ごとに取ります（共役転置は和を和に移します）。各項の係数 $\sqrt{\lambda_j}$ は数なので、$(cS)^\dagger=c^\ast S^\dagger$ で、共役転置の外に出ると複素共役 $(\sqrt{\lambda_j})^\ast$ になります。$\lambda_j\ge0$ なので、$\sqrt{\lambda_j}$ は実数で、$(\sqrt{\lambda_j})^\ast=\sqrt{\lambda_j}$ です。(P1) を $S=|u_j\rangle$、$T=\langle u_j|$ として使うと、$\big(|u_j\rangle\langle u_j|\big)^\dagger=\big(\langle u_j|\big)^\dagger\big(|u_j\rangle\big)^\dagger=|u_j\rangle\langle u_j|$ です。
+*エルミート*：$G_m$ の共役転置を、項ごとに取ります（共役転置は和を和に移します）。各項の係数 $\sqrt{\lambda_j}$ は数なので、$(cS)^\dagger=c^\ast S^\dagger$ で、共役転置の外に出ると複素共役 $(\sqrt{\lambda_j})^\ast$ になります。
 
 $$
-G_m^\dagger=\sum_j\big(\sqrt{\lambda_j}\,|u_j\rangle\langle u_j|\big)^\dagger=\sum_j(\sqrt{\lambda_j})^\ast\big(|u_j\rangle\langle u_j|\big)^\dagger=\sum_j\sqrt{\lambda_j}\,|u_j\rangle\langle u_j|=G_m
+G_m^\dagger=\sum_j\big(\sqrt{\lambda_j}\,|u_j\rangle\langle u_j|\big)^\dagger=\sum_j(\sqrt{\lambda_j})^\ast\big(|u_j\rangle\langle u_j|\big)^\dagger
+$$
+
+$\lambda_j\ge0$ なので、$\sqrt{\lambda_j}$ は実数で、$(\sqrt{\lambda_j})^\ast=\sqrt{\lambda_j}$ です。(P1) を $S=|u_j\rangle$、$T=\langle u_j|$ として使うと、$\big(|u_j\rangle\langle u_j|\big)^\dagger=\big(\langle u_j|\big)^\dagger\big(|u_j\rangle\big)^\dagger=|u_j\rangle\langle u_j|$ です。2つを入れます。
+
+$$
+G_m^\dagger=\sum_j\sqrt{\lambda_j}\,|u_j\rangle\langle u_j|=G_m
 $$
 
 *$G_m^\dagger G_m=E_m$*：$G_m^\dagger$ を、エルミートの段の $G_m^\dagger=G_m$ で置き換えると、$G_m^\dagger G_m=G_mG_m$ です。2つの $G_m$ の和の添字を $j$ と $k$ に分けて書き、積を展開します。数 $\sqrt{\lambda_k}$ は、任意の行列と可換なので、$\sqrt{\lambda_j}$ の隣にまとめます。
@@ -5014,10 +5336,16 @@ $$
 G_m^\dagger G_m=G_mG_m=\Big(\sum_j\sqrt{\lambda_j}\,|u_j\rangle\langle u_j|\Big)\Big(\sum_k\sqrt{\lambda_k}\,|u_k\rangle\langle u_k|\Big)=\sum_j\sum_k\sqrt{\lambda_j}\sqrt{\lambda_k}\,|u_j\rangle\langle u_j|u_k\rangle\langle u_k|
 $$
 
-ブラとケットの積 $\langle u_j|u_k\rangle$ は数で、任意の行列と可換なので、係数の位置に移せます。$\langle u_j|u_k\rangle=\delta_{jk}$ から、$k=j$ の項だけが残ります。$\sqrt{\lambda_j}$ は $\lambda_j\ge0$ の平方根なので、$\sqrt{\lambda_j}\sqrt{\lambda_j}=\lambda_j$ です。残る和は、$E_m$ のスペクトル分解です。
+ブラとケットの積 $\langle u_j|u_k\rangle$ は数で、任意の行列と可換なので、係数の位置に移し、$\langle u_j|u_k\rangle=\delta_{jk}$ を入れます。
 
 $$
-G_m^\dagger G_m=\sum_j\sum_k\sqrt{\lambda_j}\sqrt{\lambda_k}\,\langle u_j|u_k\rangle\,|u_j\rangle\langle u_k|=\sum_j\sum_k\sqrt{\lambda_j}\sqrt{\lambda_k}\,\delta_{jk}\,|u_j\rangle\langle u_k|=\sum_j\lambda_j\,|u_j\rangle\langle u_j|=E_m
+G_m^\dagger G_m=\sum_j\sum_k\sqrt{\lambda_j}\sqrt{\lambda_k}\,\delta_{jk}\,|u_j\rangle\langle u_k|
+$$
+
+$k=j$ の項だけが残ります。$\sqrt{\lambda_j}$ は $\lambda_j\ge0$ の平方根なので、$\sqrt{\lambda_j}\sqrt{\lambda_j}=\lambda_j$ です。残る和は、$E_m$ のスペクトル分解です。
+
+$$
+G_m^\dagger G_m=\sum_j\lambda_j\,|u_j\rangle\langle u_j|=E_m
 $$
 
 *$\sum_mG_m^\dagger G_m=I$*：$m$ で足し、$\sum_mE_m=I$ を使います。
@@ -5030,7 +5358,7 @@ $$
 
 **数値例での確かめ**：
 
-1量子ビットで、$0\le\epsilon\le1$ として、次の $E_0,E_1$ を考えます。
+射影演算子でない $E_m$ からも測定演算子が作れることを確かめる例として、1量子ビットで、$0\le\epsilon\le1$ として、次の $E_0,E_1$ を考えます（$0<\epsilon<1$ では射影演算子ではありません）。
 
 $$
 E_0=\begin{pmatrix}1-\epsilon&0\\0&\epsilon\end{pmatrix},\qquad E_1=\begin{pmatrix}\epsilon&0\\0&1-\epsilon\end{pmatrix}
@@ -5042,14 +5370,36 @@ $$
 G_0=\sqrt{1-\epsilon}\,|0\rangle\langle0|+\sqrt\epsilon\,|1\rangle\langle1|=\begin{pmatrix}\sqrt{1-\epsilon}&0\\0&\sqrt\epsilon\end{pmatrix},\qquad G_0^\dagger G_0=G_0^2=\begin{pmatrix}1-\epsilon&0\\0&\epsilon\end{pmatrix}=E_0
 $$
 
-同じ手順で、$G_1=\begin{pmatrix}\sqrt\epsilon&0\\0&\sqrt{1-\epsilon}\end{pmatrix}$、$G_1^\dagger G_1=E_1$ です。主張と一致します。
+$E_1$ のスペクトル分解は、$\lambda_1=\epsilon$、$|u_1\rangle=|0\rangle$、$\lambda_2=1-\epsilon$、$|u_2\rangle=|1\rangle$ で、同じ手順で次のとおりです。
+
+$$
+G_1=\sqrt\epsilon\,|0\rangle\langle0|+\sqrt{1-\epsilon}\,|1\rangle\langle1|=\begin{pmatrix}\sqrt\epsilon&0\\0&\sqrt{1-\epsilon}\end{pmatrix},\qquad G_1^\dagger G_1=G_1^2=\begin{pmatrix}\epsilon&0\\0&1-\epsilon\end{pmatrix}=E_1
+$$
+
+数で確かめます。$\epsilon=0.1$ では、$G_0=\mathrm{diag}(\sqrt{0.9},\sqrt{0.1})$、$G_1=\mathrm{diag}(\sqrt{0.1},\sqrt{0.9})$ で、2乗すると対角成分が $0.9,0.1$ と $0.1,0.9$ になります。
+
+$$
+G_0^2=\begin{pmatrix}0.9&0\\0&0.1\end{pmatrix}=E_0,\qquad G_1^2=\begin{pmatrix}0.1&0\\0&0.9\end{pmatrix}=E_1,\qquad G_0^2+G_1^2=I
+$$
+
+主張と一致します。
 
 **POVM という見方が役に立つ理由**：
 
 - **確率を定めるだけなら、$E_m$ だけで測定を指定できます。** 結果 $m$ の確率は $E_m$ だけで決まり、$E_m$ の2つの性質を満たす組は、どれも、ある測定演算子の組から作れます。
-- **$E_m$ は射影演算子でなくてかまいません。** 射影測定では $E_m=M_x$ で、$x\neq x'$ なら $M_xM_{x'}=0$ です（(A-2)）。$E_m$ から測定演算子を作る数値例の $E_0,E_1$ は、$0<\epsilon<1$ では、$E_0^2=\mathrm{diag}\big((1-\epsilon)^2,\ \epsilon^2\big)\neq E_0$ で、$E_0E_1=\epsilon(1-\epsilon)I\neq0$ です（$\epsilon=0$ と $\epsilon=1$ では、$E_0^2=E_0$ の射影演算子です）。
-- **結果の個数が、空間の次元より多くてもかまいません。** たとえば、1量子ビット（$d=2$）で、$E_0=\frac12|0\rangle\langle0|$、$E_1=\frac12|1\rangle\langle1|$、$E_2=\frac12I$ の3つは、どれもエルミートで固有値が $0$ 以上（$\frac12$ と $0$、または $\frac12$ と $\frac12$）です。$\frac12|0\rangle\langle0|+\frac12|1\rangle\langle1|=\frac12I$ なので、和は $\frac12I+\frac12I=I$ です。
-- **同じ $E_m$ を与える測定でも、測定後の状態は違うことがあります。** $K_m$ を $W_mK_m$ に置き換えると、$E_m$ は同じで、測定後の状態は $W_m|\Phi_m\rangle$ になります（$Z$ 測定と、$K_m=|+\rangle\langle m|$ の数値例）。付録A-5-3 では、同じ $E_m$ で測定後の状態が違う、別の例（誤差のある測定と、ラベル取り違えの模型）を扱います。
+- **$E_m$ は射影演算子でなくてかまいません。** 射影測定では $E_m=M_x$ で、$x\neq x'$ なら $M_xM_{x'}=0$ です（(A-2)）。$E_m$ から測定演算子を作る数値例の $E_0,E_1$ は、$0<\epsilon<1$ では、$E_0^2\neq E_0$、$E_0E_1\neq0$ です（$\epsilon=0$ と $\epsilon=1$ では、$E_0^2=E_0$ の射影演算子です）。
+
+$$
+E_0^2=\begin{pmatrix}(1-\epsilon)^2&0\\0&\epsilon^2\end{pmatrix}\neq E_0,\qquad E_0E_1=\begin{pmatrix}\epsilon(1-\epsilon)&0\\0&\epsilon(1-\epsilon)\end{pmatrix}=\epsilon(1-\epsilon)I\neq0
+$$
+
+- **結果の個数が、空間の次元より多くてもかまいません。** たとえば、1量子ビット（$d=2$）で、次の3つの $E_m$ は、どれも実数の対角行列なのでエルミートで、固有値（対角成分）は $0$ 以上です。和は $I$ です。
+
+$$
+E_0=\begin{pmatrix}\frac12&0\\0&0\end{pmatrix},\qquad E_1=\begin{pmatrix}0&0\\0&\frac12\end{pmatrix},\qquad E_2=\begin{pmatrix}\frac12&0\\0&\frac12\end{pmatrix},\qquad E_0+E_1+E_2=\begin{pmatrix}1&0\\0&1\end{pmatrix}=I
+$$
+
+- **同じ $E_m$ を与える測定でも、測定後の状態は違うことがあります。** $K_m$ を $W_mK_m$ に置き換えると、$E_m$ は同じで、測定後の状態は $W_m|\Phi_m\rangle$ になります（$Z$ 測定と、$K_m=|+\rangle\langle m|$ の数値例）。付録A-5-3 では、同じ $E_m$ で測定後の状態が違う、別の例（誤差のある $Z$ 測定と、射影測定のあと結果の取り違えが起きる読み出し誤差の模型）を扱います。
 
 <a id="A-5-3"></a>
 
@@ -5097,7 +5447,13 @@ $$
 \epsilon=0:\ K_0=|0\rangle\langle0|,\ K_1=|1\rangle\langle1|,\ P(0)=\cos^2\frac\theta2,\qquad\epsilon=1:\ K_0=|1\rangle\langle1|,\ K_1=|0\rangle\langle0|,\ P(0)=\sin^2\frac\theta2
 $$
 
-$\epsilon=0$ では、$K_0=|0\rangle\langle0|$、$K_1=|1\rangle\langle1|$ が計算基底への射影演算子なので、計算基底 $|0\rangle,|1\rangle$ での射影測定です。計算基底での射影測定を、通常の $Z$ 測定と呼びます。$\epsilon=1$ では、結果 $0$ に $|1\rangle\langle1|$、結果 $1$ に $|0\rangle\langle0|$ が対応するので、通常の $Z$ 測定の結果の $0$ と $1$ を入れ替えた測定です。$0<\epsilon<1$ の測定が、通常の $Z$ 測定とどう違うかを調べます。
+$\epsilon=0$ では、$K_0=|0\rangle\langle0|$、$K_1=|1\rangle\langle1|$ が計算基底への射影演算子なので、計算基底 $|0\rangle,|1\rangle$ での射影測定です。計算基底での射影測定を、通常の $Z$ 測定と呼びます。
+
+$\epsilon=1$ では、結果 $0$ に $|1\rangle\langle1|$、結果 $1$ に $|0\rangle\langle0|$ が対応します。結果 $0$ の確率 $P(0)=\sin^2\frac\theta2$ は、どの $\theta$ でも、通常の $Z$ 測定で結果 $1$ が出る確率 $1-\cos^2\frac\theta2=\sin^2\frac\theta2$（$\epsilon=0$ の $P(0)=\cos^2\frac\theta2$ を $1$ から引いたもの）と等しくなります。$\epsilon=1$ は、誤差 $\epsilon$ が範囲 $0\le\epsilon\le1$ の中で最大の場合で、どの測定前の状態でも、結果 $0$ と $1$ の確率が、通常の $Z$ 測定と入れ替わります。
+
+通常の $Z$ 測定で結果が確実に決まる $|0\rangle$（$\theta=0$ で $P(0)=\cos^20=1$）と $|1\rangle$（$\theta=\pi$ で $P(0)=\cos^2\frac\pi2=0$）では、$\epsilon=1$ の測定でも結果は確実に決まり、通常の $Z$ 測定とは逆の結果が出ます。$|0\rangle$ では、$P(0)=\sin^20=0$、$P(1)=1-P(0)=1$ なので、必ず $1$ が出ます。$|1\rangle$ では、$P(0)=\sin^2\frac\pi2=1$ なので、必ず $0$ が出ます。
+
+$0<\epsilon<1$ の測定が、通常の $Z$ 測定とどう違うかを調べます。
 
 通常の $Z$ 測定では $P(0)=\cos^2\frac\theta2$ で、$0<P(0)<1$ になるのは、測定前の状態が $|0\rangle$ と $|1\rangle$ の重ね合わせ（$0<\theta<\pi$）のときだけです。通常の $Z$ 測定の結果のばらつきは、測定前の状態の重ね合わせから来ます。$0<\epsilon<1$ の測定で、どの測定前の状態でも結果がばらつくかを調べるため、すべての $\theta$ で $P(0)$ がとる値の範囲を求めます。範囲を求めやすいように、$\sin^2\frac\theta2=1-\cos^2\frac\theta2$ を入れて、$P(0)$ を $\cos^2\frac\theta2$ だけの式にします。
 
@@ -5133,7 +5489,7 @@ $$
 E_0=K_0^\dagger K_0=K_0^\dagger W_0^\dagger W_0K_0=(W_0K_0)^\dagger(W_0K_0)=M^\dagger M=M^2=M
 $$
 
-$E_0=\mathrm{diag}(1-\epsilon,\ \epsilon)$ は対角行列なので、$E_0^2$ の (1,1) 成分は $(1-\epsilon)^2$ です。$0<\epsilon<1$ では $(1-\epsilon)^2\neq1-\epsilon$ なので、$E_0^2\neq E_0$ で、$E_0$ は射影演算子ではありません。$W_0$ をどう選んでも、結果 $0$ の測定演算子は射影演算子になりません。
+$E_0=\mathrm{diag}(1-\epsilon,\ \epsilon)$ は対角行列なので、$E_0^2$ の (1,1) 成分は $(1-\epsilon)^2$ です。$0<\epsilon<1$ では $(1-\epsilon)^2\neq1-\epsilon$ なので、$E_0^2\neq E_0$ で、$E_0$ は射影演算子ではありません。$W_0K_0$ が射影演算子 $M$ なら、$E_0=M$ から $E_0$ も射影演算子になります。$0<\epsilon<1$ では $E_0$ が射影演算子でないので、どのユニタリ行列 $W_0$ を選んでも、$W_0K_0$ は射影演算子になりません。$W_0=I$ の場合が、$K_0$ が射影演算子でないことにあたります。
 
 $\epsilon=0$ では、$K_0=|0\rangle\langle0|$ から $K_0|\Phi\rangle=\cos\frac\theta2|0\rangle$、$P(0)=\cos^2\frac\theta2$ です。$0\le\theta<\pi$ では $\cos\frac\theta2>0$ なので、結果 $0$ のあとの状態は次のとおりです（$\theta=\pi$ では $P(0)=0$ で、結果 $0$ は出ません）。
 
@@ -5177,39 +5533,55 @@ $0<\theta<\pi$ では、$K_0|\Phi\rangle$ の2つの成分がどちらも零で�
 
 *点線は、ノルムが $1$ の状態の先端が並ぶ円弧で、測定前の状態も結果 $0$ のあとの状態も、先端が円弧の上にあります。図を描くときに、結果 $0$ のあとの状態を、本文の $K_0|\Phi\rangle/\sqrt{P(0)}$ で確かめています。*
 
-**環境から導く一般の測定**：(A-7) では、結果 $m$ に測定演算子 $K_m$ が1つ対応し、結果 $m$ のあとの状態は、純粋状態 $K_m|\Phi\rangle/\sqrt{P(m)}$ です。一方、同じ結果 $m$ に至る経路が複数ある測定があります。たとえば、射影測定の結果を確率的に取り違えて報告する測定では、報告 $m$ に至る経路が、取り違えなしと取り違えありの2つあります。経路の区別が残ると、結果 $m$ のあとの系の状態が混合状態になることがあります（「読み出し誤差との違い」で、具体例を計算します）。混合状態は、純粋状態 $K_m|\Phi\rangle/\sqrt{P(m)}$ では書けません。系に環境を付けてユニタリな時間発展を起こし、環境を射影測定する操作から、結果 $m$ に演算子の組 $\{K_{m\alpha}\}_\alpha$（$\alpha$ は経路）が対応する測定を導きます。
+**環境から導く一般の測定**：(A-7) では、結果 $m$ に測定演算子 $K_m$ が1つ対応し、結果 $m$ のあとの状態は、純粋状態 $K_m|\Phi\rangle/\sqrt{P(m)}$ です。一方、同じ結果 $m$ に至る経路が複数ある測定があります。たとえば、射影測定の結果を取り違える可能性がある測定では、結果 $m$ に至る経路として、射影測定の結果が $m$ で取り違えが起きない経路と、射影測定の結果が $m$ と違い、取り違えが起きて結果 $m$ になる経路があります。
+
+経路の区別が残ると、結果 $m$ のあとの系の状態が混合状態になることがあります（「読み出し誤差との違い」で、具体例を計算します）。混合状態は、純粋状態 $K_m|\Phi\rangle/\sqrt{P(m)}$ では書けません。系に環境を付けて全体にユニタリ演算子を掛け、環境を射影測定する操作から、結果 $m$ に演算子の組 $\{K_{m\alpha}\}_\alpha$（$\alpha$ は経路）が対応する測定を導きます。
 
 **設定**：系の空間を $\mathcal H=\mathbb C^d$、系の状態を規格化された $|\Phi\rangle\in\mathcal H$、$\rho=|\Phi\rangle\langle\Phi|$ とします。環境の空間を $\mathcal H_E=\mathbb C^r$ とし、環境を規格化された状態 $|0_E\rangle$ に用意して、系に付けます。全体の空間 $\mathcal H\otimes\mathcal H_E$ のユニタリ演算子 $U\in\mathbb C^{dr\times dr}$（$U^\dagger U=I$）を掛けたあとの全体の状態を、次のように書きます。
 
 $$
-|\Omega\rangle:=U\big(|\Phi\rangle\otimes|0_E\rangle\big)
+|\Omega\rangle:=U\big(|\Phi\rangle\otimes|0_E\rangle\big)\tag{A-45}
 $$
 
 環境の正規直交基底 $\{|m\alpha\rangle_E\}$ を、結果 $m$ と経路 $\alpha$ の組ごとに1つずつ選びます（組の個数が $r$）。環境を基底 $\{|m\alpha\rangle_E\}$ で測り、$m$ だけを読み取って、$\alpha$ は区別しません。系に環境の $|0_E\rangle$ を付けて $U$ を掛け、環境の成分 $|m\alpha\rangle_E$ を取り出す操作を表す、系の $d\times d$ 行列を、次のように書きます（[部分トレースのノート](partial_trace_reduced_density_matrix.md#p6) Part VI の $K_m$ と同じ定義で、添字を $(m,\alpha)$ にしたものです）。
 
 $$
-K_{m\alpha}:=\big(I\otimes\langle m\alpha|_E\big)\,U\,\big(I\otimes|0_E\rangle\big)
+K_{m\alpha}:=\big(I\otimes\langle m\alpha|_E\big)\,U\,\big(I\otimes|0_E\rangle\big)\tag{A-46}
 $$
 
 $K_{m\alpha}$ の両端の2つの写像は、任意の $|v\rangle\in\mathcal H$、$|e\rangle\in\mathcal H_E$ について、次のとおりです。
 
 $$
-I\otimes|0_E\rangle:\ |v\rangle\mapsto|v\rangle\otimes|0_E\rangle,\qquad I\otimes\langle m\alpha|_E:\ |v\rangle\otimes|e\rangle\mapsto\langle m\alpha|e\rangle\,|v\rangle
+I\otimes|0_E\rangle:\ |v\rangle\mapsto|v\rangle\otimes|0_E\rangle,\qquad I\otimes\langle m\alpha|_E:\ |v\rangle\otimes|e\rangle\mapsto\langle m\alpha|e\rangle\,|v\rangle\tag{A-47}
 $$
 
-$I\otimes|0_E\rangle$ は $d\times d$ の $I$ と $r\times1$ の $|0_E\rangle$ のテンソル積で $dr\times d$ 行列、$I\otimes\langle m\alpha|_E$ は $d\times dr$ 行列です。テンソル積の成分の定義 $(A\otimes B)_{(k,l),(k',l')}=A_{kk'}B_{ll'}$（Part III §2-d）は、行と列の数が違う行列にも、変えずに使います。補題1（(A-1)：$(A\otimes B)(A'\otimes B')=AA'\otimes BB'$）の成分による証明と、補題3（$(A\otimes B)^\dagger=A^\dagger\otimes B^\dagger$）の証明は、成分の計算だけを使うので、積が定義される大きさなら、長方形の行列でも成り立ちます。
+$I\otimes|0_E\rangle$ は $d\times d$ の $I$ と $r\times1$ の $|0_E\rangle$ のテンソル積で $dr\times d$ 行列、$I\otimes\langle m\alpha|_E$ は $d\times dr$ 行列です。テンソル積の成分の定義 $(A\otimes B)_{(k,l),(k',l')}=A_{kk'}B_{ll'}$（Part III §2-d）は、行と列の数が違う行列にも、変えずに使います。系の添字 $k,k'$ は $0,\dots,d-1$、環境の添字 $l,l'$ は $0,\dots,r-1$ を走ります（$|0_E\rangle$ のように列が1つの行列では列の添字が、$\langle m\alpha|_E$ のように行が1つの行列では行の添字が、$0$ だけです）。
+
+補題1（(A-1)：$(A\otimes B)(A'\otimes B')=AA'\otimes BB'$）の成分による証明と、補題3（$(A\otimes B)^\dagger=A^\dagger\otimes B^\dagger$）の証明は、成分の計算だけを使うので、積が定義される大きさなら、長方形の行列でも成り立ちます。
+
+**環境と経路の意味**：設定の「環境」と「経路」が何を表すかと、設定が使う仮定を書きます。設定が使う仮定は、次の3つです。
+
+1. 2つの系を合わせた系の状態空間は、2つの空間のテンソル積です（Part III §1）。
+2. 外と相互作用しない系の純粋状態（状態ベクトル）は、ユニタリ演算子を掛けて変わります（量子力学の仮定の1つです）。
+3. 射影測定では、ボルン則と射影仮説が成り立ちます（Part IV §2、付録A-3）。
+
+**環境**は、系と相互作用する、系以外のものをまとめて呼ぶ名前です。たとえば、測定器の針や読み出しの回路、系のまわりの量子ビットです。系と環境を合わせた全体が外と相互作用しないとみなすと、仮定 2 から、全体の変化はユニタリ演算子 $U$ で書けます。測定器が結果を示すことは、$U$ を掛けたあとの環境の状態が、結果ごとに直交する状態に分かれることで表します。仮定 3 から、環境を射影測定して、結果を読み取ります。
+
+**経路**は、同じ結果 $m$ に至る、途中で起きたことが違う道筋です。$\alpha$ は、同じ結果 $m$ に至る経路を区別する添字で、添字が $\alpha$ の経路を、経路 $\alpha$ と書きます。設定は、経路の違いが環境に残る場合で、環境の基底ベクトル $|m\alpha\rangle_E$ を結果 $m$ と経路 $\alpha$ の組ごとに1つずつ選ぶので、同じ結果 $m$ でも、経路が違えば、環境の基底ベクトルは直交します。たとえば、「環境から導く一般の測定」の初めに挙げた、射影測定の結果を取り違える可能性がある測定では、結果 $m$ に至る経路は、取り違えが起きない経路（$\alpha=1$）と、取り違えが起きる経路（$\alpha=2$）です。読み出しの回路に、取り違えが起きたかどうかの違いが残るので、2つの経路に、環境の直交する基底ベクトル $|m1\rangle_E$、$|m2\rangle_E$ を対応させます。
+
+経路の記録が環境に残ると、環境を見ずに系だけの状態を求めたとき、異なる経路の項どうしが干渉しなくなります。二重スリットの実験で、粒子がどちらのスリットを通ったかの記録が残ると、干渉縞が消えるのと同じ仕組みです。(E3) で、経路ごとの環境の基底ベクトルが直交することから、異なる経路の項（交差項）が消えることを計算します。
 
 **前提**：
 
 - ボルン則と射影仮説（Part IV §2・§7、付録A-2・A-3 の (A-5)）：規格化された状態を、互いに直交し（異なる $\Pi,\Pi'$ で $\Pi\Pi'=0$）、和が単位行列になる射影演算子の組で測ると、射影演算子 $\Pi$ に対応する結果の確率は、$\Pi$ を作用させた状態のノルムの2乗です。測定後の状態は、$\Pi$ を作用させた状態を、確率の平方根で割ったものです（確率が正のとき）。付録A-2・A-3 は入力レジスタの射影演算子 $M_x$ の場合で、環境の基底から作る射影演算子にも、同じ規則を仮定します。
-- 部分トレース（[部分トレースのノート](partial_trace_reduced_density_matrix.md#p6)）：全体の密度行列から、環境を見ないときの系の状態を得るには、環境をトレースアウトします。$\operatorname{Tr}_E$ は線形で、$\operatorname{Tr}_E\big(X\otimes|e\rangle\langle e'|\big)=\langle e'|e\rangle\,X$ で計算します。
+- 系だけを見たときの密度行列（付録A-5-1）：2つの系の純粋状態 $|\Phi\rangle=\sum_{x,y}c_{x,y}|x\rangle\otimes|y\rangle$ で、系1だけを見たときの状態は、系1のすべての観測量 $A$（$A^\dagger=A$）について、全体の期待値 $\langle\Phi|(A\otimes I)|\Phi\rangle$ を $\operatorname{tr}(\rho A)$ として再現する行列 $\rho$ です。付録A-5-1 では、2量子ビットで、再現する行列は、成分が (A-37) $(\rho_1)_{x,x'}=\sum_yc_{x,y}c_{x',y}^\ast$ の行列 $\rho_1$ だけであることを、(A-36)〜(A-38) と (A-20) で示しました。
 - アンサンブルと条件付き確率：確率 $p_j$（$p_j\ge0$、$\sum_jp_j=1$）で、規格化された状態 $|\psi_j\rangle$ にある系の密度行列は $\sum_jp_j|\psi_j\rangle\langle\psi_j|$ です（(A-29)）。結果 $m$ の確率は、各 $|\psi_j\rangle$ で結果 $m$ が出る確率の、重み $p_j$ による平均です（全確率の法則）。結果 $m$ が出たという条件のもとで状態が $|\psi_j\rangle$ だった確率は、$p_j$ と「$|\psi_j\rangle$ で結果 $m$ が出る確率」の積を、結果 $m$ の確率で割ったものです（条件付き確率）。結果 $m$ のあとの系の状態は、各 $|\psi_j\rangle$ の測定後の状態を、条件付き確率で重みづけて足した密度行列です。
 
 **方針**：
 
 1. 環境の完全性関係で $|\Omega\rangle$ を環境の基底で展開し、各項の系の部分が $K_{m\alpha}|\Phi\rangle$ になることを示す（(E1)）。
 2. 環境を測って結果 $m$ を読み取る確率を、ボルン則で求める（(E2)）。
-3. 結果 $m$ のあとの系の状態を、射影仮説と、環境のトレースアウトで求める（(E3)）。
+3. 結果 $m$ のあとの全体の状態を射影仮説で求め、環境を見ないときに系のすべての観測量の期待値を再現する行列（環境をトレースアウトした行列）として、系の状態を求める（(E3)）。
 4. 確率を、$E_m$ を $\alpha$ で足す形に広げて書く（(E4)）。
 5. $U^\dagger U=I$ から完全性の条件を導き、逆に、完全性の条件を満たす組が、ある環境と $U$ から作れることを示す（(E5)）。
 6. 状態がアンサンブルの場合に広げる（(E6)）。
@@ -5219,43 +5591,99 @@ $I\otimes|0_E\rangle$ は $d\times d$ の $I$ と $r\times1$ の $|0_E\rangle$ �
 1. 全体の状態 $|\Omega\rangle$ は、結果と経路の組ごとの、系の $K_{m\alpha}|\Phi\rangle$ と環境の $|m\alpha\rangle_E$ のテンソル積の和です。
 
 $$
-|\Omega\rangle=\sum_{m,\alpha}\big(K_{m\alpha}|\Phi\rangle\big)\otimes|m\alpha\rangle_E
+|\Omega\rangle=\sum_{m,\alpha}\big(K_{m\alpha}|\Phi\rangle\big)\otimes|m\alpha\rangle_E\tag{A-48}
 $$
 
 2. 環境を測って結果 $m$ を読み取る確率 $P(m)$ は、次のとおりです。
 
 $$
-P(m)=\sum_\alpha\big\|K_{m\alpha}\Phi\big\|^2
+P(m)=\sum_\alpha\big\|K_{m\alpha}\Phi\big\|^2\tag{A-49}
 $$
 
-3. 結果 $m$ のあとの系の状態（$P(m)>0$ のとき）は、次の密度行列です。
+3. 結果 $m$ のあとの系の状態 $\rho_m$（$P(m)>0$ のとき）は、次の密度行列です。
 
 $$
-\frac{\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger}{P(m)}
+\rho_m=\frac{\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger}{P(m)}\tag{A-50}
 $$
 
-4. A-5-2 の $E_m:=K_m^\dagger K_m$ を、$\alpha$ で足す形 $E_m:=\sum_\alpha K_{m\alpha}^\dagger K_{m\alpha}$ に広げると（各 $m$ に $\alpha$ が1つなら、A-5-2 の定義と同じです）、確率は $P(m)=\langle\Phi|E_m|\Phi\rangle$ です。
+4. A-5-2 の $E_m:=K_m^\dagger K_m$ を、$\alpha$ で足す形に広げます（各 $m$ に $\alpha$ が1つなら、A-5-2 の定義と同じです）。広げた $E_m$ で、確率は次のとおりです。
+
+$$
+E_m:=\sum_\alpha K_{m\alpha}^\dagger K_{m\alpha},\qquad P(m)=\langle\Phi|E_m|\Phi\rangle\tag{A-51}
+$$
 
 5. 組 $\{K_{m\alpha}\}$ は、次の完全性の条件を満たします。
 
 $$
-\sum_{m,\alpha}K_{m\alpha}^\dagger K_{m\alpha}=I
+\sum_{m,\alpha}K_{m\alpha}^\dagger K_{m\alpha}=I\tag{A-52}
 $$
 
-逆に、完全性の条件を満たす任意の組 $\{K_{m\alpha}\}$（$K_{m\alpha}\in\mathbb C^{d\times d}$）は、ある環境と、あるユニタリ演算子 $U$ から、$K_{m\alpha}$ の定義の形で作れます。
-
-6. 状態がアンサンブルの密度行列 $\rho=\sum_jp_j|\psi_j\rangle\langle\psi_j|$ のときも、結果 $m$ の確率 $P(m)$ と、測定後の状態 $\rho_m$（$P(m)>0$ のとき）は、次のとおりです（$\rho=|\Phi\rangle\langle\Phi|$ は、$j$ が1つで $p_1=1$ の場合です）。$E_m$ は 4 で広げたものです。
+逆に、完全性の条件を満たす任意の組 $\{K_{m\alpha}\}$（$K_{m\alpha}\in\mathbb C^{d\times d}$）は、ある環境と、あるユニタリ演算子 $U$ から、次の (A-46) の形で作れます。
 
 $$
-P(m)=\operatorname{tr}\Big(\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger\Big),\qquad\rho_m=\frac{\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger}{P(m)},\qquad E_m=\sum_\alpha K_{m\alpha}^\dagger K_{m\alpha}\tag{A-45}
+K_{m\alpha}:=\big(I\otimes\langle m\alpha|_E\big)\,U\,\big(I\otimes|0_E\rangle\big)\qquad(\text{A-46：再掲})
+$$
+
+6. 状態がアンサンブルの密度行列 $\rho=\sum_jp_j|\psi_j\rangle\langle\psi_j|$ のときも、結果 $m$ の確率 $P(m)$ と、測定後の状態 $\rho_m$（$P(m)>0$ のとき）は、次のとおりです（$\rho=|\Phi\rangle\langle\Phi|$ は、$j$ が1つで $p_1=1$ の場合です）。$E_m$ は (A-51) で広げたものです。
+
+$$
+P(m)=\operatorname{tr}\Big(\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger\Big),\qquad\rho_m=\frac{\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger}{P(m)},\qquad E_m=\sum_\alpha K_{m\alpha}^\dagger K_{m\alpha}\tag{A-53}
 $$
 
 **導出**：
 
-*(E1) 作用後の全体の状態*：環境の基底は正規直交なので、$\langle m\alpha|m'\alpha'\rangle_E=\delta_{mm'}\delta_{\alpha\alpha'}$ で、完全性関係 $\sum_{m,\alpha}|m\alpha\rangle_E\langle m\alpha|_E=I_E$ が成り立ちます。補題2（$A\otimes(B+B')=A\otimes B+A\otimes B'$、$I_m\otimes I_n=I_{mn}$）から、$\mathcal H\otimes\mathcal H_E$ の単位行列 $I\otimes I_E$ は、次のように和に分けられます。
+*(E1) 作用後の全体の状態*：環境の基底は正規直交なので、基底ベクトルどうしの内積は、次のとおりです。
 
 $$
-I\otimes I_E=I\otimes\sum_{m,\alpha}|m\alpha\rangle_E\langle m\alpha|_E=\sum_{m,\alpha}I\otimes|m\alpha\rangle_E\langle m\alpha|_E
+\langle m\alpha|m'\alpha'\rangle_E=\delta_{mm'}\delta_{\alpha\alpha'}\tag{A-54}
+$$
+
+環境の基底の完全性関係を導きます。計算基底の完全性関係 (A-14) を、再掲します。
+
+$$
+\sum_j|j\rangle\langle j|=I\qquad(\text{A-14：再掲})
+$$
+
+(A-14) は計算基底の場合なので、一般の正規直交基底で示します。$\mathbb C^n$ の正規直交基底を $\{|e_i\rangle\}$（$i=1,\dots,n$、$\langle e_i|e_j\rangle=\delta_{ij}$）とします。任意の $|v\rangle\in\mathbb C^n$ は、基底の線形結合 $|v\rangle=\sum_jc_j|e_j\rangle$ で書けます。左から $\langle e_i|$ を掛けると、正規直交性から $j=i$ の項だけが残り、係数は内積で求まります。
+
+$$
+\langle e_i|v\rangle=\sum_jc_j\langle e_i|e_j\rangle=c_i
+$$
+
+$|v\rangle$ の展開の係数 $c_i$ を $\langle e_i|v\rangle$ に置き換えます。数 $\langle e_i|v\rangle$ をケット $|e_i\rangle$ の右に書くと、$|v\rangle$ の左に行列 $\sum_i|e_i\rangle\langle e_i|$ が掛かった形になります。
+
+$$
+|v\rangle=\sum_i|e_i\rangle\langle e_i|v\rangle=\Big(\sum_i|e_i\rangle\langle e_i|\Big)|v\rangle
+$$
+
+すべての $|v\rangle$ で成り立つので、$|v\rangle$ に計算基底の各ベクトルを入れると、$\sum_i|e_i\rangle\langle e_i|$ の各列は、$I_n$ の同じ列と等しくなります。
+
+$$
+\sum_i|e_i\rangle\langle e_i|=I_n\tag{A-55}
+$$
+
+(A-55) の $\{|e_i\rangle\}$ を、環境の基底 $\{|m\alpha\rangle_E\}$（$n=r$）に置き換えます。
+
+$$
+\sum_{m,\alpha}|m\alpha\rangle_E\langle m\alpha|_E=I_E\tag{A-56}
+$$
+
+テンソル積の和と単位行列についての補題2 を、再掲します。
+
+$$
+A\otimes(B+B')=A\otimes B+A\otimes B',\qquad I_m\otimes I_n=I_{mn}\qquad(\text{補題2：再掲})
+$$
+
+補題2 の $I_m\otimes I_n=I_{mn}$ から、$I\otimes I_E$ は $\mathcal H\otimes\mathcal H_E$ の単位行列です。$I\otimes I_E$ の $I_E$ に、(A-56) を入れます。
+
+$$
+I\otimes I_E=I\otimes\sum_{m,\alpha}|m\alpha\rangle_E\langle m\alpha|_E
+$$
+
+補題2（$A\otimes(B+B')=A\otimes B+A\otimes B'$）を、和の項ごとにくり返し使って、和をテンソル積の外に出します。
+
+$$
+I\otimes I_E=\sum_{m,\alpha}I\otimes|m\alpha\rangle_E\langle m\alpha|_E
 $$
 
 $|\Omega\rangle$ に、両辺を作用させます。
@@ -5264,19 +5692,89 @@ $$
 |\Omega\rangle=\sum_{m,\alpha}\big(I\otimes|m\alpha\rangle_E\langle m\alpha|_E\big)|\Omega\rangle
 $$
 
-各項を、系の部分と環境の部分に分けます。任意の $|u\rangle\in\mathcal H$、$|f\rangle\in\mathcal H_E$ について、次の式が成り立ちます。第1の等号は、(III-1)（$(A\otimes B)(|u\rangle\otimes|v\rangle)=A|u\rangle\otimes B|v\rangle$）を $A=I$、$B=|m\alpha\rangle_E\langle m\alpha|_E$ として使ったものです。第2の等号は、数 $\langle m\alpha|f\rangle$ を前に出したものです。第3の等号は、$I\otimes\langle m\alpha|_E$ の写像の式です。
+テンソル積の作用の式 (III-1) と、$K_{m\alpha}$ の両端の写像 (A-47) を、再掲します。
+
+$$
+(A\otimes B)\big(|u\rangle\otimes|v\rangle\big)=A|u\rangle\otimes B|v\rangle\qquad(\text{III-1：再掲})
+$$
+
+$$
+I\otimes|0_E\rangle:\ |v\rangle\mapsto|v\rangle\otimes|0_E\rangle,\qquad I\otimes\langle m\alpha|_E:\ |v\rangle\otimes|e\rangle\mapsto\langle m\alpha|e\rangle\,|v\rangle\qquad(\text{A-47：再掲})
+$$
+
+各項を、系の部分と環境の部分に分けます。任意の $|u\rangle\in\mathcal H$、$|f\rangle\in\mathcal H_E$ について、次の式が成り立ちます。第1の等号は、(III-1) を $A=I$、$B=|m\alpha\rangle_E\langle m\alpha|_E$ として使ったものです。第2の等号は、数 $\langle m\alpha|f\rangle$ を前に出したものです。第3の等号は、(A-47) の $I\otimes\langle m\alpha|_E$ の写像です。
 
 $$
 \big(I\otimes|m\alpha\rangle_E\langle m\alpha|_E\big)\big(|u\rangle\otimes|f\rangle\big)=|u\rangle\otimes|m\alpha\rangle_E\langle m\alpha|f\rangle=\langle m\alpha|f\rangle\,|u\rangle\otimes|m\alpha\rangle_E=\Big[\big(I\otimes\langle m\alpha|_E\big)\big(|u\rangle\otimes|f\rangle\big)\Big]\otimes|m\alpha\rangle_E
 $$
 
-$|\Omega\rangle$ は、計算基底 $|k\rangle\otimes|l\rangle$（付録A-1）の線形結合です。両辺は $|u\rangle\otimes|f\rangle$ について線形なので、$|u\rangle\otimes|f\rangle$ を $|\Omega\rangle$ に置き換えても成り立ちます。$|\Omega\rangle$ の和の各項に使います。
+上の式は、$|u\rangle\otimes|f\rangle$ の形のベクトルについての式です。$|\Omega\rangle$ をこの形のベクトルの和で書いて、各項に使います。系の計算基底を $|k\rangle$（$k=0,\dots,d-1$）、環境の計算基底を $|l\rangle_E$（$l=0,\dots,r-1$）とします。
+
+付録A-1 節の記法の宣言で、$\mathcal H_A\otimes\mathcal H_B$ の基底は $|k\rangle\otimes|l\rangle$ でした。$\mathcal H_A$、$\mathcal H_B$ を $\mathcal H$、$\mathcal H_E$ に置き換えると、$\mathcal H\otimes\mathcal H_E$ の基底は $|k\rangle\otimes|l\rangle_E$ です。$|\Omega\rangle$ を、係数 $\gamma_{k,l}\in\mathbb C$ で展開します。
 
 $$
-|\Omega\rangle=\sum_{m,\alpha}\Big[\big(I\otimes\langle m\alpha|_E\big)|\Omega\rangle\Big]\otimes|m\alpha\rangle_E
+|\Omega\rangle=\sum_{k,l}\gamma_{k,l}\,|k\rangle\otimes|l\rangle_E
 $$
 
-角括弧の中に $|\Omega\rangle=U\big(|\Phi\rangle\otimes|0_E\rangle\big)$ を入れ、$|\Phi\rangle\otimes|0_E\rangle=\big(I\otimes|0_E\rangle\big)|\Phi\rangle$ と書くと、$K_{m\alpha}$ の定義の形になります。
+行列の線形性（Part III §4）を、再掲します。
+
+$$
+M\Big(\sum_ic_i|v_i\rangle\Big)=\sum_ic_i\,M|v_i\rangle\qquad(\text{Part III §4 の線形性：再掲})
+$$
+
+$I\otimes|m\alpha\rangle_E\langle m\alpha|_E$ を、線形性で、展開の各項に作用させます（第1の等号）。各項は、上の式の $|u\rangle=|k\rangle$、$|f\rangle=|l\rangle_E$ の場合です（第2の等号）。
+
+$$
+\big(I\otimes|m\alpha\rangle_E\langle m\alpha|_E\big)|\Omega\rangle=\sum_{k,l}\gamma_{k,l}\big(I\otimes|m\alpha\rangle_E\langle m\alpha|_E\big)\big(|k\rangle\otimes|l\rangle_E\big)=\sum_{k,l}\gamma_{k,l}\Big[\big(I\otimes\langle m\alpha|_E\big)\big(|k\rangle\otimes|l\rangle_E\big)\Big]\otimes|m\alpha\rangle_E
+$$
+
+テンソル積の左の因子についての線形性（付録A-1 節の事実1）を、再掲します。
+
+$$
+(c|u\rangle)\otimes|v\rangle=c\,\big(|u\rangle\otimes|v\rangle\big)=|u\rangle\otimes(c|v\rangle),\qquad(|u_1\rangle+|u_2\rangle)\otimes|v\rangle=|u_1\rangle\otimes|v\rangle+|u_2\rangle\otimes|v\rangle\qquad(\text{事実1：再掲})
+$$
+
+右辺の和と係数を、元に戻します。事実1 で、和と係数 $\gamma_{k,l}$ を、角括弧の中に入れます（第1の等号）。角括弧の中では、線形性で、和と係数を $I\otimes\langle m\alpha|_E$ の右に入れます（第2の等号）。右に入った和は、$|\Omega\rangle$ の展開そのものです（第3の等号）。
+
+$$
+\sum_{k,l}\gamma_{k,l}\Big[\big(I\otimes\langle m\alpha|_E\big)\big(|k\rangle\otimes|l\rangle_E\big)\Big]\otimes|m\alpha\rangle_E=\Big[\sum_{k,l}\gamma_{k,l}\big(I\otimes\langle m\alpha|_E\big)\big(|k\rangle\otimes|l\rangle_E\big)\Big]\otimes|m\alpha\rangle_E=\Big[\big(I\otimes\langle m\alpha|_E\big)\sum_{k,l}\gamma_{k,l}\,|k\rangle\otimes|l\rangle_E\Big]\otimes|m\alpha\rangle_E=\Big[\big(I\otimes\langle m\alpha|_E\big)|\Omega\rangle\Big]\otimes|m\alpha\rangle_E
+$$
+
+2つの式をつなぐと、$|\Omega\rangle$ でも、上の式と同じ形が成り立ちます。
+
+$$
+\big(I\otimes|m\alpha\rangle_E\langle m\alpha|_E\big)|\Omega\rangle=\Big[\big(I\otimes\langle m\alpha|_E\big)|\Omega\rangle\Big]\otimes|m\alpha\rangle_E
+$$
+
+$|\Omega\rangle$ に完全性関係を作用させた式（第1の等号）の、和の各項を、この式で置き換えます（第2の等号）。
+
+$$
+|\Omega\rangle=\sum_{m,\alpha}\big(I\otimes|m\alpha\rangle_E\langle m\alpha|_E\big)|\Omega\rangle=\sum_{m,\alpha}\Big[\big(I\otimes\langle m\alpha|_E\big)|\Omega\rangle\Big]\otimes|m\alpha\rangle_E
+$$
+
+全体の状態の定義 (A-45) を、再掲します。
+
+$$
+|\Omega\rangle:=U\big(|\Phi\rangle\otimes|0_E\rangle\big)\qquad(\text{A-45：再掲})
+$$
+
+角括弧の中に、(A-45) を入れます。
+
+$$
+\big(I\otimes\langle m\alpha|_E\big)|\Omega\rangle=\big(I\otimes\langle m\alpha|_E\big)\,U\big(|\Phi\rangle\otimes|0_E\rangle\big)
+$$
+
+$K_{m\alpha}$ の定義 (A-46) と、両端の写像 (A-47) を、再掲します。
+
+$$
+K_{m\alpha}:=\big(I\otimes\langle m\alpha|_E\big)\,U\,\big(I\otimes|0_E\rangle\big)\qquad(\text{A-46：再掲})
+$$
+
+$$
+I\otimes|0_E\rangle:\ |v\rangle\mapsto|v\rangle\otimes|0_E\rangle,\qquad I\otimes\langle m\alpha|_E:\ |v\rangle\otimes|e\rangle\mapsto\langle m\alpha|e\rangle\,|v\rangle\qquad(\text{A-47：再掲})
+$$
+
+(A-47) の $I\otimes|0_E\rangle$ の写像から $|\Phi\rangle\otimes|0_E\rangle=\big(I\otimes|0_E\rangle\big)|\Phi\rangle$ と書くと、(A-46) の形になります。
 
 $$
 \big(I\otimes\langle m\alpha|_E\big)|\Omega\rangle=\big(I\otimes\langle m\alpha|_E\big)\,U\,\big(I\otimes|0_E\rangle\big)|\Phi\rangle=K_{m\alpha}|\Phi\rangle
@@ -5288,18 +5786,46 @@ $$
 |\Omega\rangle=\sum_{m,\alpha}\big(K_{m\alpha}|\Phi\rangle\big)\otimes|m\alpha\rangle_E
 $$
 
-これで、1（全体の状態が、系の $K_{m\alpha}|\Phi\rangle$ と環境の $|m\alpha\rangle_E$ のテンソル積の和になること）が示せました。
+これで、主張 1 の (A-48)（全体の状態が、系の $K_{m\alpha}|\Phi\rangle$ と環境の $|m\alpha\rangle_E$ のテンソル積の和になること）が示せました。
 
 *(E2) 結果 $m$ の確率*：結果 $m$ だけを読み取り、経路 $\alpha$ は区別しないので、結果 $m$ に対応する演算子として、すべての $\alpha$ の $|m\alpha\rangle_E$ への射影を足した、次の $\Pi_m$ を使います。
 
 $$
-\Pi_m:=I\otimes\sum_\alpha|m\alpha\rangle_E\langle m\alpha|_E
+\Pi_m:=I\otimes\sum_\alpha|m\alpha\rangle_E\langle m\alpha|_E\tag{A-57}
 $$
 
-$\{\Pi_m\}$ が、ボルン則の射影演算子の組であることを確かめます。(P1)（$(ST)^\dagger=T^\dagger S^\dagger$）から $\big(|m\alpha\rangle_E\langle m\alpha|_E\big)^\dagger=|m\alpha\rangle_E\langle m\alpha|_E$ で、和の共役転置は共役転置の和です。補題3 と $I^\dagger=I$ から、$\Pi_m$ はエルミートです。$m$ で足すと、補題2 と完全性関係から、単位行列です。
+積の共役転置の式 (P1)（A-5-2）、テンソル積の共役転置の補題3、補題2、環境の基底の完全性関係 (A-56) を、再掲します。
+
+$$
+(ST)^\dagger=T^\dagger S^\dagger\qquad(\text{P1：再掲})
+$$
+
+$$
+(A\otimes B)^\dagger=A^\dagger\otimes B^\dagger\qquad(\text{補題3：再掲})
+$$
+
+$$
+A\otimes(B+B')=A\otimes B+A\otimes B',\qquad I_m\otimes I_n=I_{mn}\qquad(\text{補題2：再掲})
+$$
+
+$$
+\sum_{m,\alpha}|m\alpha\rangle_E\langle m\alpha|_E=I_E\qquad(\text{A-56：再掲})
+$$
+
+$\{\Pi_m\}$ が、ボルン則の射影演算子の組であることを確かめます。(P1) から $\big(|m\alpha\rangle_E\langle m\alpha|_E\big)^\dagger=|m\alpha\rangle_E\langle m\alpha|_E$ で、和の共役転置は共役転置の和です（成分ごとに、和の複素共役は複素共役の和だからです。A-5-2 の (P1) の導出）。補題3 と $I^\dagger=I$ から、$\Pi_m$ はエルミートです。$m$ で足すと、補題2 と (A-56) から、単位行列です。
 
 $$
 \Pi_m^\dagger=\Pi_m,\qquad\sum_m\Pi_m=I\otimes\sum_{m,\alpha}|m\alpha\rangle_E\langle m\alpha|_E=I\otimes I_E
+$$
+
+テンソル積どうしの積の式 (A-1) と、環境の基底の内積 (A-54) を、再掲します。
+
+$$
+(A\otimes B)(A'\otimes B')=AA'\otimes BB'\qquad(\text{A-1：再掲})
+$$
+
+$$
+\langle m\alpha|m'\alpha'\rangle_E=\delta_{mm'}\delta_{\alpha\alpha'}\qquad(\text{A-54：再掲})
 $$
 
 (A-1) で $\Pi_m\Pi_{m'}$ を作ると、環境の部分は、$\langle m\alpha|m'\alpha'\rangle_E=\delta_{mm'}\delta_{\alpha\alpha'}$ から、$\alpha'=\alpha$ の項だけが残り、係数 $\delta_{mm'}$ が付きます。$\delta_{mm'}$ が零でないのは $m'=m$ のときだけなので、$\langle m'\alpha|_E$ を $\langle m\alpha|_E$ と書けます。
@@ -5308,7 +5834,17 @@ $$
 \Pi_m\Pi_{m'}=I\otimes\sum_\alpha\sum_{\alpha'}|m\alpha\rangle_E\langle m\alpha|m'\alpha'\rangle_E\langle m'\alpha'|_E=\delta_{mm'}\,I\otimes\sum_\alpha|m\alpha\rangle_E\langle m\alpha|_E=\delta_{mm'}\,\Pi_m
 $$
 
-$m'=m$ では $\Pi_m^2=\Pi_m$、$m'\neq m$ では $\Pi_m\Pi_{m'}=0$ で、(A-2)（$M_xM_{x'}=\delta_{xx'}M_x$）と同じ形です。
+$m'=m$ では $\Pi_m^2=\Pi_m$、$m'\neq m$ では $\Pi_m\Pi_{m'}=0$ で、入力レジスタの射影演算子の式 (A-2) と同じ形です。
+
+$$
+M_xM_{x'}=\delta_{xx'}\,M_x\qquad(\text{A-2：再掲})
+$$
+
+(III-1) を、再掲します。
+
+$$
+(A\otimes B)\big(|u\rangle\otimes|v\rangle\big)=A|u\rangle\otimes B|v\rangle\qquad(\text{III-1：再掲})
+$$
 
 $\Pi_m$ を $|u\rangle\otimes|m'\alpha'\rangle_E$（$|u\rangle\in\mathcal H$）に作用させると、(III-1) と $\langle m\alpha|m'\alpha'\rangle_E=\delta_{mm'}\delta_{\alpha\alpha'}$ から、$\alpha=\alpha'$ の項だけが残ります。$\delta_{mm'}$ が零でないのは $m=m'$ のときだけなので、$|m\alpha'\rangle_E$ を $|m'\alpha'\rangle_E$ と書けます。
 
@@ -5316,13 +5852,29 @@ $$
 \Pi_m\big(|u\rangle\otimes|m'\alpha'\rangle_E\big)=|u\rangle\otimes\sum_\alpha|m\alpha\rangle_E\,\delta_{mm'}\delta_{\alpha\alpha'}=\delta_{mm'}\,|u\rangle\otimes|m'\alpha'\rangle_E
 $$
 
-$m'=m$ の項は変わらずに残り、$m'\neq m$ の項は零になります。主張 1 の $|\Omega\rangle$ の和に作用させると、結果 $m$ の項だけが残ります。
+(E1) で示した (A-48) を、再掲します。
 
 $$
-\Pi_m|\Omega\rangle=\sum_\alpha\big(K_{m\alpha}|\Phi\rangle\big)\otimes|m\alpha\rangle_E
+|\Omega\rangle=\sum_{m,\alpha}\big(K_{m\alpha}|\Phi\rangle\big)\otimes|m\alpha\rangle_E\qquad(\text{A-48：再掲})
 $$
 
-ボルン則を使うために、$|\Omega\rangle$ が規格化されていることを確かめます。テンソル積どうしの内積は、(IV-2)（$(\langle a|\langle b|)(|c\rangle|d\rangle)=\langle a|c\rangle\langle b|d\rangle$）から、内積の積です。(P1) から、$|\Omega\rangle$ のブラは $\big\langle\Phi\otimes0_E\big|U^\dagger$ です。$U^\dagger U=I$ と、内積の積と、$\langle\Phi|\Phi\rangle=\langle0_E|0_E\rangle=1$ を使います。
+$m'=m$ の項は変わらずに残り、$m'\neq m$ の項は零になります。(A-48) の $|\Omega\rangle$ の和に作用させると、結果 $m$ の項だけが残ります。
+
+$$
+\Pi_m|\Omega\rangle=\sum_\alpha\big(K_{m\alpha}|\Phi\rangle\big)\otimes|m\alpha\rangle_E\tag{A-58}
+$$
+
+テンソル積どうしの内積の式 (IV-2) と、(P1) を、再掲します。
+
+$$
+\big(\langle a|\langle b|\big)\big(|c\rangle|d\rangle\big)=\langle a|c\rangle\,\langle b|d\rangle\qquad(\text{IV-2：再掲})
+$$
+
+$$
+(ST)^\dagger=T^\dagger S^\dagger\qquad(\text{P1：再掲})
+$$
+
+ボルン則を使うために、$|\Omega\rangle$ が規格化されていることを確かめます。テンソル積どうしの内積は、(IV-2) から、内積の積です。(P1) から、$|\Omega\rangle$ のブラは $\big\langle\Phi\otimes0_E\big|U^\dagger$ です。$U^\dagger U=I$ と、内積の積と、$\langle\Phi|\Phi\rangle=\langle0_E|0_E\rangle=1$ を使います。
 
 $$
 \langle\Omega|\Omega\rangle=\big\langle\Phi\otimes0_E\big|U^\dagger U\big|\Phi\otimes0_E\big\rangle=\langle\Phi|\Phi\rangle\langle0_E|0_E\rangle=1
@@ -5340,66 +5892,415 @@ $$
 P(m)=\sum_\alpha\big\|K_{m\alpha}\Phi\big\|^2
 $$
 
-これで、2（環境を測って結果 $m$ を読み取る確率が、$\sum_\alpha\|K_{m\alpha}\Phi\|^2$ であること）が示せました。
+これで、主張 2 の (A-49)（環境を測って結果 $m$ を読み取る確率が、$\sum_\alpha\|K_{m\alpha}\Phi\|^2$ であること）が示せました。
 
-*(E3) 測定後の系の状態*：$P(m)>0$ とします。射影仮説から、結果 $m$ が出たあとの全体の状態は $\Pi_m|\Omega\rangle/\sqrt{P(m)}$ で、密度行列は $|\Pi_m\Omega\rangle\langle\Pi_m\Omega|/P(m)$ です（$\sqrt{P(m)}$ は正の実数です）。読み取るのは結果 $m$ だけで、環境の中身は見ないので、系の状態は、全体の密度行列から環境をトレースアウトした行列です。$\operatorname{Tr}_E$ は線形なので、$1/P(m)$ を外に出します。
-
-$$
-\frac{\operatorname{Tr}_E\big(|\Pi_m\Omega\rangle\langle\Pi_m\Omega|\big)}{P(m)}
-$$
-
-分子の $|\Pi_m\Omega\rangle\langle\Pi_m\Omega|$ を、$\Pi_m|\Omega\rangle$ の和から作ります。ケット $|u\rangle\otimes|e\rangle$ と、ケット $|u'\rangle\otimes|e'\rangle$ のブラの積を、$\big((k,l),(k',l')\big)$ 成分で求めます。ブラの成分は、ケットの成分の複素共役です。
+*(E3) 測定後の系の状態*：$P(m)>0$ とします。射影仮説から、結果 $m$ が出たあとの全体の状態は、次の規格化された状態です。
 
 $$
-\Big[\big(|u\rangle\otimes|e\rangle\big)\big(|u'\rangle\otimes|e'\rangle\big)^\dagger\Big]_{(k,l),(k',l')}=u_ke_l\,u'^\ast_{k'}e'^\ast_{l'}=\big(|u\rangle\langle u'|\big)_{kk'}\big(|e\rangle\langle e'|\big)_{ll'}
+|\Omega_m\rangle:=\frac{\Pi_m|\Omega\rangle}{\sqrt{P(m)}}\tag{A-59}
 $$
 
-右辺は、テンソル積の成分の定義 $(A\otimes B)_{(k,l),(k',l')}=A_{kk'}B_{ll'}$ で、$|u\rangle\langle u'|\otimes|e\rangle\langle e'|$ の成分です。
+読み取るのは結果 $m$ だけで、経路 $\alpha$ は読み取らず、環境はもう見ません。結果 $m$ のあとの系の状態を、測定前の系の状態 $\rho$ と区別して、$\rho_m$ と書きます。全体の状態 $|\Omega_m\rangle$ は、系のベクトルと環境のベクトルのテンソル積の和で、系だけの状態ベクトルが取り出せるとは限りません。その例が、付録A-5-1 で調べた2量子ビットの状態 $|\Phi^+\rangle$ です。
 
 $$
-\big(|u\rangle\otimes|e\rangle\big)\big(|u'\rangle\otimes|e'\rangle\big)^\dagger=|u\rangle\langle u'|\otimes|e\rangle\langle e'|
+|\Phi^+\rangle=\frac1{\sqrt2}\big(|0\rangle|0\rangle+|1\rangle|1\rangle\big)\qquad(\text{付録A-5-1：再掲})
 $$
 
-$|u\rangle=K_{m\alpha}|\Phi\rangle$、$|u'\rangle=K_{m\alpha'}|\Phi\rangle$、$|e\rangle=|m\alpha\rangle_E$、$|e'\rangle=|m\alpha'\rangle_E$ として、和の各項に使います。(P1) から $\big(K_{m\alpha'}|\Phi\rangle\big)^\dagger=\langle\Phi|K_{m\alpha'}^\dagger$ です。
+$|\Phi^+\rangle$ の各項 $|0\rangle|0\rangle$、$|1\rangle|1\rangle$ では、左の因子が系1の基底ベクトル、右の因子が系2の基底ベクトルです。$|\Phi^+\rangle$ という記号は、2量子ビット全体の状態ベクトルに付けた名前で、系1と系2のそれぞれの状態を表すものではありません。Part III §2-f-5 では、どんな1量子ビットの状態 $|u\rangle,|v\rangle$ を選んでも、$|\Phi^+\rangle$ が $|u\rangle\otimes|v\rangle$ と等しくならないことを示しました。
 
 $$
-|\Pi_m\Omega\rangle\langle\Pi_m\Omega|=\sum_{\alpha,\alpha'}K_{m\alpha}|\Phi\rangle\langle\Phi|K_{m\alpha'}^\dagger\otimes|m\alpha\rangle_E\langle m\alpha'|_E
+|\Phi^+\rangle\neq|u\rangle\otimes|v\rangle\qquad(\text{Part III §2-f-5：再掲})
 $$
 
-和の各項に、部分トレースの式を、$X=K_{m\alpha}|\Phi\rangle\langle\Phi|K_{m\alpha'}^\dagger$、$|e\rangle=|m\alpha\rangle_E$、$\langle e'|=\langle m\alpha'|_E$ として使います。$\langle m\alpha'|m\alpha\rangle_E=\delta_{\alpha\alpha'}$ から、$\alpha'\neq\alpha$ の項（交差項 $K_{m\alpha}\rho K_{m\alpha'}^\dagger$）が消え、$\alpha'=\alpha$ の項 $K_{m\alpha}|\Phi\rangle\langle\Phi|K_{m\alpha}^\dagger=K_{m\alpha}\rho K_{m\alpha}^\dagger$ が残ります。
+したがって、系1と系2に、状態ベクトルを1つずつ割り当てることはできません。全体の $|\Phi^+\rangle$ は状態ベクトルなので、全体としては純粋状態です。一方、付録A-5-1 では、系1だけを見たときの密度行列が $\rho_1=\frac12I$ になることを示しました。$\frac12I$ は、次の (A-33) から、どの状態ベクトル $|\psi\rangle$ の $|\psi\rangle\langle\psi|$ とも等しくないので、系1だけの状態は混合状態です（混合状態の定義は付録A-5-1）。
 
 $$
-\operatorname{Tr}_E\Big[|\Pi_m\Omega\rangle\langle\Pi_m\Omega|\Big]=\sum_{\alpha,\alpha'}K_{m\alpha}|\Phi\rangle\langle\Phi|K_{m\alpha'}^\dagger\,\langle m\alpha'|m\alpha\rangle_E=\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger
+\frac12I\neq|\psi\rangle\langle\psi|\qquad(\text{A-33：再掲})
 $$
 
-分子を右辺に置き換えると、$\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger/P(m)$ です。これで、3（結果 $m$ のあとの系の状態が、$\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger/P(m)$ であること）が示せました。
-
-**補足（経路が環境に記録されない場合）**：交差項が消えたのは、経路ごとの環境の基底ベクトル $|m\alpha\rangle_E$ が互いに直交し、経路が環境に記録されているからです。系の部分が同じ $K_{m\alpha}|\Phi\rangle$ で、環境の状態が $\alpha$ によらず同じ $|m\rangle_E\in\mathcal H_E$ になる場合（経路が環境に記録されない場合）は、結果 $m$ の項は、次のケットになります。
-
-$$
-\Big(\sum_\alpha K_{m\alpha}|\Phi\rangle\Big)\otimes|m\rangle_E
-$$
-
-$\alpha$ ごとの項が1つのケットに足し合わさるので、交差項 $K_{m\alpha}\rho K_{m\alpha'}^\dagger$（$\alpha'\neq\alpha$）が残りえます（経路どうしが干渉しえます）。(A-7) と同じく、1つの演算子 $\sum_\alpha K_{m\alpha}$ を $|\Phi\rangle$ に作用させた形です。
-
-*(E4) 確率と $E_m$*：(P1) から $K_{m\alpha}\rho K_{m\alpha}^\dagger=\big(K_{m\alpha}|\Phi\rangle\big)\big(K_{m\alpha}|\Phi\rangle\big)^\dagger$ です。(A-41)（$\operatorname{tr}(|a\rangle\langle b|)=\langle b|a\rangle$）を $|a\rangle=|b\rangle=K_{m\alpha}|\Phi\rangle$ として使うと、$\operatorname{tr}\big(K_{m\alpha}\rho K_{m\alpha}^\dagger\big)=\|K_{m\alpha}\Phi\|^2$ です。(E2) の $P(m)$ の各項を置き換え、トレースの線形性で、和をトレースの中に入れます。
+<!-- 出典（ベル状態）：Nielsen & Chuang, Quantum Computation and Quantum Information, 10th Anniversary Ed. (2010), §1.3.6 "Example: Bell states"（4つの状態をベル状態、または EPR 対と呼ぶ）。Wikipedia "Bell state"（|Φ±⟩=(|00⟩±|11⟩)/√2、|Ψ±⟩=(|01⟩±|10⟩)/√2）。 -->
+$|\Phi^+\rangle$ には、名前があります。2量子ビットの次の4つの状態を、**ベル状態**と呼びます（それぞれの式で、左辺と右辺の複号は同順です）。
 
 $$
-P(m)=\sum_\alpha\operatorname{tr}\big(K_{m\alpha}\rho K_{m\alpha}^\dagger\big)=\operatorname{tr}\Big(\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger\Big)
+|\Phi^\pm\rangle=\frac1{\sqrt2}\big(|0\rangle|0\rangle\pm|1\rangle|1\rangle\big),\qquad|\Psi^\pm\rangle=\frac1{\sqrt2}\big(|0\rangle|1\rangle\pm|1\rangle|0\rangle\big)
 $$
 
-一方、ノルムの2乗は自分自身との内積で、(P1) から $K_{m\alpha}|\Phi\rangle$ のブラは $\langle\Phi|K_{m\alpha}^\dagger$ なので、$\|K_{m\alpha}\Phi\|^2=\langle\Phi|K_{m\alpha}^\dagger K_{m\alpha}|\Phi\rangle$ です。(E2) の $P(m)$ の各項を置き換え、$\alpha$ の和を $\langle\Phi|$ と $|\Phi\rangle$ の間に入れると、主張 4 で広げた $E_m$ が現れます。
+記号の右上の $+$、$-$ は、式の中の符号を表します。$|\Phi^+\rangle$ は、$|\Phi^\pm\rangle$ の式で符号を $+$ に選んだもので、ベル状態の1つです。$|\Phi^-\rangle$、$|\Psi^\pm\rangle$ は、このノートでは、このあと使いません。
+
+ベル状態 $|\Phi^+\rangle$ の例のように、全体の状態が状態ベクトルでも、系だけの状態は、状態ベクトルで書けるとは限りません。結果 $m$ のあとの系の状態 $\rho_m$ も、状態ベクトルで書けるとは限りません。そこで、前提の「系だけを見たときの密度行列」のとおり、系の状態を、系の観測量の期待値で定めます。$\rho_m$ は、系のすべての観測量 $A$ について、全体の期待値 $\langle\Omega_m|(A\otimes I_E)|\Omega_m\rangle$ を $\operatorname{tr}(\rho_mA)$ として再現する $d\times d$ の行列です。
+
+**期待値から $\rho_m$ を求める**：付録A-5-1 の③では、結果を記録しない場合の状態を、期待値を (A-17) でトレースに書き直して (A-18)・(A-19) と求め、(A-20) で1つに決めました。$\rho_m$ も、同じ流れで求めます。(E2) の (A-58) を、再掲します。
+
+$$
+\Pi_m|\Omega\rangle=\sum_\alpha\big(K_{m\alpha}|\Phi\rangle\big)\otimes|m\alpha\rangle_E\qquad(\text{A-58：再掲})
+$$
+
+(A-59) に (A-58) を入れると、$|\Omega_m\rangle$ は次の和です。
+
+$$
+|\Omega_m\rangle=\frac{1}{\sqrt{P(m)}}\sum_\alpha\big(K_{m\alpha}|\Phi\rangle\big)\otimes|m\alpha\rangle_E
+$$
+
+(III-1) を、再掲します。
+
+$$
+(A\otimes B)\big(|u\rangle\otimes|v\rangle\big)=A|u\rangle\otimes B|v\rangle\qquad(\text{III-1：再掲})
+$$
+
+(III-1) を和の各項に、$A$ と $I_E$ のテンソル積として使います。$I_E|m\alpha\rangle_E=|m\alpha\rangle_E$ なので、$A\otimes I_E$ は、系の部分だけに $A$ を掛けます。
+
+$$
+(A\otimes I_E)|\Omega_m\rangle=\frac{1}{\sqrt{P(m)}}\sum_\alpha\big(AK_{m\alpha}|\Phi\rangle\big)\otimes|m\alpha\rangle_E
+$$
+
+(IV-2) と (P1) を、再掲します。
+
+$$
+\big(\langle a|\langle b|\big)\big(|c\rangle|d\rangle\big)=\langle a|c\rangle\,\langle b|d\rangle\qquad(\text{IV-2：再掲})
+$$
+
+$$
+(ST)^\dagger=T^\dagger S^\dagger\qquad(\text{P1：再掲})
+$$
+
+$|\Omega_m\rangle$ と $(A\otimes I_E)|\Omega_m\rangle$ の内積を、(E2) と同じく、和の項ごとに (IV-2) の内積の積で展開します。$\sqrt{P(m)}$ は正の実数なので、2つの係数の積は $1/P(m)$ です。(P1) から、$K_{m\alpha'}|\Phi\rangle$ のブラは $\langle\Phi|K_{m\alpha'}^\dagger$ です。
+
+$$
+\langle\Omega_m|(A\otimes I_E)|\Omega_m\rangle=\frac{1}{P(m)}\sum_{\alpha,\alpha'}\langle\Phi|K_{m\alpha'}^\dagger AK_{m\alpha}|\Phi\rangle\,\langle m\alpha'|m\alpha\rangle_E
+$$
+
+環境の基底の内積 (A-54) を、再掲します。
+
+$$
+\langle m\alpha|m'\alpha'\rangle_E=\delta_{mm'}\delta_{\alpha\alpha'}\qquad(\text{A-54：再掲})
+$$
+
+(A-54) から $\langle m\alpha'|m\alpha\rangle_E=\delta_{\alpha\alpha'}$ なので、$\alpha'\neq\alpha$ の項（交差項）が消え、$\alpha'=\alpha$ の項だけが残ります。交差項が消えるのは、経路ごとの環境の基底ベクトルが直交するからです。
+
+$$
+\langle\Omega_m|(A\otimes I_E)|\Omega_m\rangle=\frac{1}{P(m)}\sum_\alpha\langle\Phi|K_{m\alpha}^\dagger AK_{m\alpha}|\Phi\rangle
+$$
+
+付録A-5-1 の③の (A-15)・(A-16) と、そこから導いた (A-17) を、再掲します。
+
+$$
+\langle\varphi|B|\varphi\rangle=\operatorname{tr}\big(|\varphi\rangle\langle\varphi|\,B\big),\qquad\operatorname{tr}(XY)=\operatorname{tr}(YX)\qquad(\text{A-15・A-16：再掲})
+$$
+
+$$
+\langle\Phi|K_m^\dagger AK_m|\Phi\rangle=\operatorname{tr}\big(K_m\rho K_m^\dagger\,A\big)\qquad(\text{A-17：再掲})
+$$
+
+(A-17) の導出（(A-15) と (A-16)）は、$K_m$ が (A-6) を満たすことを使わないので、$K_m$ を $K_{m\alpha}$ に置き換えても成り立ちます。和の各項を、トレースに書き直します。
+
+$$
+\langle\Phi|K_{m\alpha}^\dagger AK_{m\alpha}|\Phi\rangle=\operatorname{tr}\big(K_{m\alpha}\rho K_{m\alpha}^\dagger\,A\big)
+$$
+
+(A-18) を、再掲します。
+
+$$
+\langle A\rangle=\operatorname{tr}\Big(\Big[\sum_mK_m\rho K_m^\dagger\Big]A\Big)\qquad(\text{A-18：再掲})
+$$
+
+(A-18) を導いたときと同じく、トレースの線形性（付録A-5-1）で、和と $1/P(m)$ をトレースの中に入れ、行列の積の分配法則で、共通の因子 $A$ を和の外に括り出します。
+
+$$
+\langle\Omega_m|(A\otimes I_E)|\Omega_m\rangle=\operatorname{tr}\Big(\Big[\frac{\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger}{P(m)}\Big]A\Big)
+$$
+
+角括弧の中の行列は $A$ によらず、系のすべての観測量 $A$ について、全体の期待値を再現します。$\rho_m$ も同じ期待値を再現するので、すべての $A$ で $\operatorname{tr}(\rho_mA)$ と右辺が等しくなります。トレースの等式から行列が等しいことを導く式は、(A-20) です。
+
+$$
+\Big[\ \operatorname{tr}(XA)=\operatorname{tr}(YA)\ \ (\forall A=A^\dagger\in\mathbb C^{d\times d})\ \Big]\ \Longrightarrow\ X=Y\qquad(\text{A-20：再掲})
+$$
+
+$X=\rho_m$、$Y$ を角括弧の中の行列とすると、$\rho_m$ は角括弧の中の行列に等しくなります。
+
+$$
+\rho_m=\frac{\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger}{P(m)}
+$$
+
+これで、主張 3 の (A-50)（結果 $m$ のあとの系の状態が、$\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger/P(m)$ であること）が示せました。
+
+結果を記録しない場合の状態を表す行列 (A-19) を、再掲します。
+
+$$
+\sum_mK_m\rho K_m^\dagger\qquad(\text{A-19：再掲})
+$$
+
+(A-50) の分子 $\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger$ を、結果 $m$ でも足すと、$\sum_{m,\alpha}K_{m\alpha}\rho K_{m\alpha}^\dagger$ です。(A-19) の結果の番号 $m$ を組 $(m,\alpha)$ に置き換えた行列で、結果 $m$ も経路 $\alpha$ も記録しない場合の状態です。
+
+**環境をトレースアウトする**：$\rho_m$ を、全体の密度行列 $|\Omega_m\rangle\langle\Omega_m|$ の成分から作る方法を書きます。(E1) と同じく、系の計算基底を $|k\rangle$（$k=0,\dots,d-1$）、環境の計算基底を $|l\rangle_E$（$l=0,\dots,r-1$）とし、$|\Omega_m\rangle$ を展開します。
+
+$$
+|\Omega_m\rangle=\sum_{k,l}w_{k,l}\,|k\rangle\otimes|l\rangle_E
+$$
+
+付録A-5-1 では、2量子ビットの純粋状態 $|\Phi\rangle=\sum_{x,y}c_{x,y}|x\rangle\otimes|y\rangle$ で、系1だけを見たときの状態 $\rho_1$ を求めました。
+
+$$
+(\rho_1)_{x,x'}=\sum_yc_{x,y}c_{x',y}^\ast,\qquad\langle\Phi|(A\otimes I)|\Phi\rangle=\operatorname{tr}(\rho_1A)\qquad(\text{A-37・A-38：再掲})
+$$
+
+(A-36)〜(A-38) の導出で使ったのは、(III-1)、(IV-2)、基底の正規直交性、トレースの定義、行列の積の成分の式で、どれも添字の範囲によりません。系1を系、系2を環境とし、$x$ を $k$（$0,\dots,d-1$）、$y$ を $l$（$0,\dots,r-1$）、$c_{x,y}$ を $w_{k,l}$、$|\Phi\rangle$ を $|\Omega_m\rangle$、$\rho_1$ を $\rho_m$ に置き換えます。
+
+$$
+(\rho_m)_{k,k'}=\sum_lw_{k,l}\,w_{k',l}^\ast,\qquad\langle\Omega_m|(A\otimes I_E)|\Omega_m\rangle=\operatorname{tr}(\rho_mA)\tag{A-60}
+$$
+
+(A-20) と、主張 3 の (A-50) を、再掲します。
+
+$$
+\Big[\ \operatorname{tr}(XA)=\operatorname{tr}(YA)\ \ (\forall A=A^\dagger\in\mathbb C^{d\times d})\ \Big]\ \Longrightarrow\ X=Y\qquad(\text{A-20：再掲})
+$$
+
+$$
+\rho_m=\frac{\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger}{P(m)}\qquad(\text{A-50：再掲})
+$$
+
+(A-60) の成分の行列も、すべての $A$ で期待値を再現するので、(A-20) から、(A-50) の $\rho_m$ と同じ行列です。
+
+全体の密度行列 $|\Omega_m\rangle\langle\Omega_m|$ は $dr\times dr$ 行列で、行の番号は系と環境の添字の組 $(k,l)$、列の番号は組 $(k',l')$ です。ケット $|\Omega_m\rangle$ の $(k,l)$ 成分は $w_{k,l}$ で、ブラ $\langle\Omega_m|$ は共役転置なので、$(k',l')$ 成分は $w_{k',l'}^\ast$ です。ケットとブラの積の成分は、2つの成分の積です。
+
+$$
+\big(|\Omega_m\rangle\langle\Omega_m|\big)_{(k,l),(k',l')}=w_{k,l}\,w_{k',l'}^\ast
+$$
+
+系の添字の組 $(k,k')$ を1つ決め、$|\Omega_m\rangle\langle\Omega_m|$ から、行が $(k,l)$、列が $(k',l')$（$l,l'=0,\dots,r-1$）の成分を取り出した $r\times r$ 行列（ブロック）を、$R^{(k,k')}$ と書きます。
+
+$$
+\big(R^{(k,k')}\big)_{l,l'}:=\big(|\Omega_m\rangle\langle\Omega_m|\big)_{(k,l),(k',l')}=w_{k,l}\,w_{k',l'}^\ast
+$$
+
+$R^{(k,k')}$ の対角成分は $l'=l$ の成分です。付録A-5-1 の③のトレースの定義を、再掲します。
+
+$$
+\operatorname{tr}M=\sum_jM_{jj}\qquad(\text{トレースの定義：再掲})
+$$
+
+ブロック $R^{(k,k')}$ のトレースを $(k,k')$ 成分とする $d\times d$ 行列を作る操作を、**環境をトレースアウトする**（部分トレースを取る）と呼び、$\operatorname{Tr}_E$ と書きます。$|\Omega_m\rangle\langle\Omega_m|$ の環境をトレースアウトした行列の成分は、次の式で定めます。
+
+$$
+\Big(\operatorname{Tr}_E\big(|\Omega_m\rangle\langle\Omega_m|\big)\Big)_{k,k'}:=\operatorname{tr}R^{(k,k')}\qquad(k,k'=0,\dots,d-1)\tag{A-61}
+$$
+
+(A-60) を、再掲します。
+
+$$
+(\rho_m)_{k,k'}=\sum_lw_{k,l}\,w_{k',l}^\ast,\qquad\langle\Omega_m|(A\otimes I_E)|\Omega_m\rangle=\operatorname{tr}(\rho_mA)\qquad(\text{A-60：再掲})
+$$
+
+(A-61) の成分を、(A-60) の成分まで書き直します。第1の等号は、(A-61) です。第2の等号は、トレースの定義です。第3の等号は、$R^{(k,k')}$ の成分の式で $l'=l$ としたものです。第4の等号は、(A-60) の左の式です。
+
+$$
+\Big(\operatorname{Tr}_E\big(|\Omega_m\rangle\langle\Omega_m|\big)\Big)_{k,k'}=\operatorname{tr}R^{(k,k')}=\sum_l\big(R^{(k,k')}\big)_{l,l}=\sum_lw_{k,l}\,w_{k',l}^\ast=(\rho_m)_{k,k'}
+$$
+
+![環境のトレースアウト：全体の密度行列をブロックに分け、各ブロックの対角成分を足す](figures/mp18_partial_trace_blocks.png)
+
+*$d=2$、$r=3$ の場合の、(A-61) の計算の形です。左は $|\Omega_m\rangle\langle\Omega_m|$（$6\times6$）で、成分は $w_{k,l}\,w_{k',l'}^\ast$ です。系の添字の組 $(k,k')$ ごとの $3\times3$ のブロック $R^{(k,k')}$ を、色で分けています。濃い色の成分は、ブロックの対角成分（$l=l'$）です。右の $2\times2$ 行列の $(k,k')$ 成分は、同じ色のブロックの濃い成分の和（ブロックのトレース）で、上の式のとおり $\sum_lw_{k,l}\,w_{k',l}^\ast$ です。図を描くときに、ランダムな複素数の $w_{k,l}$ で、ブロックのトレースが (A-60) の成分と一致することを、計算して確かめています。*
+
+すべての $(k,k')$ で成分が一致するので、$\operatorname{Tr}_E\big(|\Omega_m\rangle\langle\Omega_m|\big)$ は、(A-60) の成分の行列 $\rho_m$ と、行列として等しくなります。この $\rho_m$ は、(A-20) から、(A-50) の $\rho_m$ と同じ行列でした。(A-50) の右辺まで並べると、次の式になります。
+
+$$
+\operatorname{Tr}_E\big(|\Omega_m\rangle\langle\Omega_m|\big)=\rho_m=\frac{\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger}{P(m)}\tag{A-62}
+$$
+
+(A-62) の左の等号は、全体の密度行列 $|\Omega_m\rangle\langle\Omega_m|$ から系の状態を作る式で、右の等号は、系の演算子 $K_{m\alpha}$ から系の状態を作る式です。
+
+**成分の規格化**：$|\Omega_m\rangle$ の成分 $w_{k,l}$ の絶対値の2乗を、すべての $(k,l)$ で足すと $1$ になることを示します。$w_{k,l}$ は $|\Omega_m\rangle$ の成分なので、結果 $m$ ごとに値が違い、この式は結果 $m$ ごとに成り立ちます。全体の密度行列の成分の式、外積のトレースの式 (A-41)、$|\Omega_m\rangle$ の定義 (A-59)、(E2) の確率の式を、再掲します。
+
+$$
+\big(|\Omega_m\rangle\langle\Omega_m|\big)_{(k,l),(k',l')}=w_{k,l}\,w_{k',l'}^\ast\qquad(\text{全体の密度行列の成分：再掲})
+$$
+
+$$
+\operatorname{tr}\big(|a\rangle\langle b|\big)=\langle b|a\rangle\qquad(\text{A-41：再掲})
+$$
+
+$$
+|\Omega_m\rangle:=\frac{\Pi_m|\Omega\rangle}{\sqrt{P(m)}}\qquad(\text{A-59：再掲})
+$$
+
+$$
+P(m)=\big\|\Pi_m\Omega\big\|^2\qquad(\text{(E2) の確率の式：再掲})
+$$
+
+$|\Omega_m\rangle\langle\Omega_m|$ の対角成分は、$(k',l')=(k,l)$ の成分 $w_{k,l}\,w_{k,l}^\ast=|w_{k,l}|^2$ です。トレースは対角成分の和なので、$|w_{k,l}|^2$ の和は、$|\Omega_m\rangle\langle\Omega_m|$ のトレースです（第1の等号）。(A-41) を $|a\rangle=|b\rangle=|\Omega_m\rangle$ として使います（第2の等号）。(A-41) の導出は $\mathbb C^d$ の任意の $d$ で成り立つので、$dr$ 次元の $|\Omega_m\rangle$ にも使えます。
+
+(A-59) を入れると、$\sqrt{P(m)}$ は正の実数なので、ブラとケットから $\frac1{\sqrt{P(m)}}$ が1つずつ出ます（第3の等号）。(E2) の確率の式で、分母の $P(m)$ を $\|\Pi_m\Omega\|^2$ に置き換えます（第4の等号）。(E3) の初めで $P(m)>0$ としたので、分子と分母の同じ正の数を約分できます（第5の等号）。
+
+$$
+\sum_{k,l}|w_{k,l}|^2=\operatorname{tr}\big(|\Omega_m\rangle\langle\Omega_m|\big)=\langle\Omega_m|\Omega_m\rangle=\frac{\langle\Pi_m\Omega|\Pi_m\Omega\rangle}{P(m)}=\frac{\big\|\Pi_m\Omega\big\|^2}{\big\|\Pi_m\Omega\big\|^2}=1
+$$
+
+**数値例（$d=r=2$）**：$|\Omega_m\rangle\langle\Omega_m|$ が $4\times4$ 行列になる場合で、(A-61) の計算を具体的に書きます。$|\Omega_m\rangle$ の成分を、次の値にします。
+
+$$
+w_{0,0}=w_{0,1}=w_{1,0}=\frac1{\sqrt3},\qquad w_{1,1}=0
+$$
+
+絶対値の2乗の和は $1$ で、上の成分の規格化を満たします。
+
+$$
+|w_{0,0}|^2+|w_{0,1}|^2+|w_{1,0}|^2+|w_{1,1}|^2=\frac13+\frac13+\frac13+0=1
+$$
+
+行と列の番号を、$(k,l)=(0,0),(0,1),(1,0),(1,1)$ の順に並べます。$|\Omega_m\rangle\langle\Omega_m|$ の成分 $w_{k,l}\,w_{k',l'}^\ast$ は、$w_{1,1}$ を含めば $0$、含まなければ $\frac13$ です。縦線と横線で、系の添字の組 $(k,k')$ ごとのブロック $R^{(k,k')}$ に分けます。左上が $R^{(0,0)}$、右上が $R^{(0,1)}$、左下が $R^{(1,0)}$、右下が $R^{(1,1)}$ です。
+
+$$
+|\Omega_m\rangle\langle\Omega_m|=\frac13\left(\begin{array}{cc|cc}1&1&1&0\\1&1&1&0\\\hline1&1&1&0\\0&0&0&0\end{array}\right)
+$$
+
+各ブロックのトレース（ブロックの2つの対角成分の和）を取ります。
+
+$$
+\operatorname{tr}R^{(0,0)}=\frac13(1+1)=\frac23,\qquad\operatorname{tr}R^{(0,1)}=\frac13(1+0)=\frac13,\qquad\operatorname{tr}R^{(1,0)}=\frac13(1+0)=\frac13,\qquad\operatorname{tr}R^{(1,1)}=\frac13(1+0)=\frac13
+$$
+
+(A-61) から、ブロックのトレースを $(k,k')$ 成分に並べた $2\times2$ 行列が、環境をトレースアウトした行列です。
+
+$$
+\operatorname{Tr}_E\big(|\Omega_m\rangle\langle\Omega_m|\big)=\begin{pmatrix}\frac23&\frac13\\\frac13&\frac13\end{pmatrix}
+$$
+
+![数値例：4×4 の全体の密度行列から、2×2 の行列を作る](figures/mp19_partial_trace_example.png)
+
+*数値例の (A-61) の計算です。左の $4\times4$ 行列を、系の添字の組 $(k,k')$ ごとの $2\times2$ のブロックに色で分け、各ブロックの対角成分（濃い色）を足して、右の $2\times2$ 行列の同じ色の成分にします。図を描くときに、行列の値、ブロックのトレース、このあとの期待値 $\frac13$ を、計算して確かめています。*
+
+(A-60) の左の式で、成分を直接計算しても、同じ値になります。たとえば、$(0,1)$ 成分は次のとおりです。
+
+$$
+(\rho_m)_{0,1}=w_{0,0}\,w_{1,0}^\ast+w_{0,1}\,w_{1,1}^\ast=\frac13+0=\frac13
+$$
+
+(A-60) の右の式（期待値の再現）も確かめます。系の観測量を $A=\mathrm{diag}(1,-1)$ とします。テンソル積の成分の定義（Part III §2-d）から、$A\otimes I_E=\mathrm{diag}(1,1,-1,-1)$ です。全体の期待値は、$|\Omega_m\rangle$ の成分の絶対値の2乗に、対角成分を掛けて足したものです。
+
+$$
+\langle\Omega_m|(A\otimes I_E)|\Omega_m\rangle=|w_{0,0}|^2+|w_{0,1}|^2-|w_{1,0}|^2-|w_{1,1}|^2=\frac13+\frac13-\frac13-0=\frac13
+$$
+
+環境をトレースアウトした $2\times2$ 行列で計算しても、同じ値です。
+
+$$
+\operatorname{tr}\left[\begin{pmatrix}\frac23&\frac13\\\frac13&\frac13\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}\right]=\frac23-\frac13=\frac13
+$$
+
+系の観測量の期待値を求めるには、$4\times4$ の全体の行列の代わりに、環境をトレースアウトした $2\times2$ の行列を使えば足ります。
+
+**補足（経路が環境に記録されない場合）**：(E3) の「期待値から $\rho_m$ を求める」では、全体の期待値を、和の項ごとに展開しました（第1の等号）。そのあと、(A-54) から交差項が消えて、$\alpha'=\alpha$ の項だけが残りました（第2の等号）。この2つの式を、1つにつないで再掲します。
+
+$$
+\langle\Omega_m|(A\otimes I_E)|\Omega_m\rangle=\frac{1}{P(m)}\sum_{\alpha,\alpha'}\langle\Phi|K_{m\alpha'}^\dagger AK_{m\alpha}|\Phi\rangle\,\langle m\alpha'|m\alpha\rangle_E=\frac{1}{P(m)}\sum_\alpha\langle\Phi|K_{m\alpha}^\dagger AK_{m\alpha}|\Phi\rangle\qquad(\text{(E3) の期待値の展開：再掲})
+$$
+
+環境の基底の内積 (A-54) を、再掲します。
+
+$$
+\langle m\alpha|m'\alpha'\rangle_E=\delta_{mm'}\delta_{\alpha\alpha'}\qquad(\text{A-54：再掲})
+$$
+
+第1の等号の右辺の和のうち、$\alpha'\neq\alpha$ の項を、(E3) で交差項と呼びました。交差項は、経路 $\alpha$ のケット $K_{m\alpha}|\Phi\rangle$ と、別の経路 $\alpha'$ のブラ $\langle\Phi|K_{m\alpha'}^\dagger$ を組み合わせた項です。(A-54) で $m'=m$ とすると $\langle m\alpha'|m\alpha\rangle_E=\delta_{\alpha\alpha'}$ なので、$\alpha'=\alpha$ の項だけが残り、交差項は消えます。
+
+$$
+\sum_{\alpha,\alpha'}\langle\Phi|K_{m\alpha'}^\dagger AK_{m\alpha}|\Phi\rangle\,\delta_{\alpha\alpha'}=\sum_\alpha\langle\Phi|K_{m\alpha}^\dagger AK_{m\alpha}|\Phi\rangle
+$$
+
+交差項が消えたのは、経路ごとの環境の基底ベクトル $|m\alpha\rangle_E$ が互いに直交し、経路が環境に記録されているからです。
+
+経路が環境に記録されない場合を考えます。系の部分は同じ $K_{m\alpha}|\Phi\rangle$ で、環境の状態が $\alpha$ によらず、同じ規格化されたベクトル $|m\rangle_E\in\mathcal H_E$ になる場合です。結果 $m$ の項は、$\alpha$ ごとの項が1つのケットに足し合わさった、次のケットになります（規格化する前のケットです）。
+
+$$
+\Big(\sum_\alpha K_{m\alpha}|\Phi\rangle\Big)\otimes|m\rangle_E=\sum_\alpha\big(K_{m\alpha}|\Phi\rangle\big)\otimes|m\rangle_E
+$$
+
+テンソル積どうしの内積の式 (IV-2) を、再掲します。
+
+$$
+\big(\langle a|\langle b|\big)\big(|c\rangle|d\rangle\big)=\langle a|c\rangle\,\langle b|d\rangle\qquad(\text{IV-2：再掲})
+$$
+
+(E3) と同じく、このケットと、それに $A\otimes I_E$ を掛けたケットの内積を、和の項ごとに (IV-2) で展開します。$A\otimes I_E$ は、(E3) と同じく、系の部分だけに $A$ を掛けます。(P1) から、経路 $\alpha'$ の項のブラは $\langle\Phi|K_{m\alpha'}^\dagger\,\langle m|_E$ です。環境の内積は、$\alpha,\alpha'$ によらず $\langle m|m\rangle_E=1$ です。
+
+$$
+\sum_{\alpha,\alpha'}\big(\langle\Phi|K_{m\alpha'}^\dagger\,\langle m|_E\big)\big(AK_{m\alpha}|\Phi\rangle\,|m\rangle_E\big)=\sum_{\alpha,\alpha'}\langle\Phi|K_{m\alpha'}^\dagger AK_{m\alpha}|\Phi\rangle\,\langle m|m\rangle_E=\sum_{\alpha,\alpha'}\langle\Phi|K_{m\alpha'}^\dagger AK_{m\alpha}|\Phi\rangle
+$$
+
+記録される場合の $\delta_{\alpha\alpha'}$ と違い、環境の内積が $\alpha,\alpha'$ によらず $1$ なので、交差項（$\alpha'\neq\alpha$ の項）が消えずに残りえます（経路どうしが干渉しえます）。測定演算子による測定の規則 (A-7) を、再掲します。
+
+$$
+P(m)=\|K_m\Phi\|^2=\langle\Phi|K_m^\dagger K_m|\Phi\rangle,\qquad|\Phi_m\rangle=\frac{K_m|\Phi\rangle}{\sqrt{P(m)}}\qquad(\text{A-7：再掲})
+$$
+
+経路が記録されない場合の、結果 $m$ の項のケットを、再掲します。
+
+$$
+\Big(\sum_\alpha K_{m\alpha}|\Phi\rangle\Big)\otimes|m\rangle_E\qquad(\text{記録されない場合のケット：再掲})
+$$
+
+このケットの系の部分を書き直します。行列の積の分配法則で、$\alpha$ の和を演算子の側にまとめます。
+
+$$
+\sum_\alpha K_{m\alpha}|\Phi\rangle=\Big(\sum_\alpha K_{m\alpha}\Big)|\Phi\rangle
+$$
+
+右辺は、(A-7) の $K_m|\Phi\rangle$ と同じく、1つの演算子（ここでは $\sum_\alpha K_{m\alpha}$）を $|\Phi\rangle$ に作用させた形です。経路が記録される場合は、経路ごとの $K_{m\alpha}|\Phi\rangle$ が、互いに直交する環境の基底ベクトル $|m\alpha\rangle_E$ と組になり、別々の項として残りました。記録されない場合は、環境の部分 $|m\rangle_E$ が経路によらず同じなので、系の部分が1つのベクトルにまとまります。
+
+*(E4) 確率と $E_m$*：(A-7) の確率の式の2つ目の等号 $\|K_m\Phi\|^2=\langle\Phi|K_m^\dagger K_m|\Phi\rangle$ は、(P1) で $K_m|\Phi\rangle$ のブラを $\langle\Phi|K_m^\dagger$ と書いた式で（A-5-2 の (P3)）、$K_m$ が (A-6) を満たすことは使いません。$K_m$ を $K_{m\alpha}$ に置き換えます。
+
+$$
+\|K_{m\alpha}\Phi\|^2=\langle\Phi|K_{m\alpha}^\dagger K_{m\alpha}|\Phi\rangle
+$$
+
+主張 2 の (A-49) と、主張 4 の (A-51) を、再掲します。
+
+$$
+P(m)=\sum_\alpha\big\|K_{m\alpha}\Phi\big\|^2\qquad(\text{A-49：再掲})
+$$
+
+$$
+E_m:=\sum_\alpha K_{m\alpha}^\dagger K_{m\alpha},\qquad P(m)=\langle\Phi|E_m|\Phi\rangle\qquad(\text{A-51：再掲})
+$$
+
+(A-49) の各項を置き換え、$\alpha$ の和を $\langle\Phi|$ と $|\Phi\rangle$ の間に入れると、(A-51) の $E_m$ が現れます。
 
 $$
 P(m)=\sum_\alpha\langle\Phi|K_{m\alpha}^\dagger K_{m\alpha}|\Phi\rangle=\Big\langle\Phi\Big|\sum_\alpha K_{m\alpha}^\dagger K_{m\alpha}\Big|\Phi\Big\rangle=\langle\Phi|E_m|\Phi\rangle
 $$
 
-これで、4（確率が $P(m)=\langle\Phi|E_m|\Phi\rangle$ と書けること）が示せました。
+これで、主張 4 の (A-51)（確率が $P(m)=\langle\Phi|E_m|\Phi\rangle$ と書けること）が示せました。
 
-*(E5) 完全性の条件*：手順は、[部分トレースのノート](partial_trace_reduced_density_matrix.md#p6) Part VI の導出と同じです。$K_{m\alpha}$ の共役転置を、(P1) を2回使って求めます（3つの積の共役転置は、順序を逆にした共役転置の積です）。補題3 と $I^\dagger=I$ から、$\big(I\otimes\langle m\alpha|_E\big)^\dagger=I\otimes|m\alpha\rangle_E$、$\big(I\otimes|0_E\rangle\big)^\dagger=I\otimes\langle0_E|$ です。
+*(E5) 完全性の条件*：まず、主張 5 の完全性の条件 (A-52) を、$U$ がユニタリであること（$U^\dagger U=I$）から導きます。逆の向き（完全性の条件を満たす組が、ある環境と $U$ から作れること）は、そのあとで示します。(A-52) を、再掲します。
+
+$$
+\sum_{m,\alpha}K_{m\alpha}^\dagger K_{m\alpha}=I\qquad(\text{A-52：再掲})
+$$
+
+左辺の各項 $K_{m\alpha}^\dagger K_{m\alpha}$ を、$K_{m\alpha}$ の定義 (A-46) から作り、$(m,\alpha)$ で足します。そのために、まず $K_{m\alpha}$ の共役転置を求めます。(A-46) と、(P1)、補題3 を、再掲します。
+
+$$
+K_{m\alpha}:=\big(I\otimes\langle m\alpha|_E\big)\,U\,\big(I\otimes|0_E\rangle\big)\qquad(\text{A-46：再掲})
+$$
+
+$$
+(ST)^\dagger=T^\dagger S^\dagger\qquad(\text{P1：再掲})
+$$
+
+$$
+(A\otimes B)^\dagger=A^\dagger\otimes B^\dagger\qquad(\text{補題3：再掲})
+$$
+
+(A-46) の共役転置を、(P1) を2回使って求めます（3つの積の共役転置は、順序を逆にした共役転置の積です）。補題3 と $I^\dagger=I$ から、$\big(I\otimes\langle m\alpha|_E\big)^\dagger=I\otimes|m\alpha\rangle_E$、$\big(I\otimes|0_E\rangle\big)^\dagger=I\otimes\langle0_E|$ です。
 
 $$
 K_{m\alpha}^\dagger=\big(I\otimes\langle0_E|\big)\,U^\dagger\,\big(I\otimes|m\alpha\rangle_E\big)
+$$
+
+(A-1) を、再掲します。
+
+$$
+(A\otimes B)(A'\otimes B')=AA'\otimes BB'\qquad(\text{A-1：再掲})
 $$
 
 $K_{m\alpha}^\dagger K_{m\alpha}$ を作ります。真ん中の積は、(A-1) から $\big(I\otimes|m\alpha\rangle_E\big)\big(I\otimes\langle m\alpha|_E\big)=I\otimes|m\alpha\rangle_E\langle m\alpha|_E$ です。
@@ -5408,10 +6309,32 @@ $$
 K_{m\alpha}^\dagger K_{m\alpha}=\big(I\otimes\langle0_E|\big)\,U^\dagger\,\big(I\otimes|m\alpha\rangle_E\langle m\alpha|_E\big)\,U\,\big(I\otimes|0_E\rangle\big)
 $$
 
-$(m,\alpha)$ で足し、行列の積の分配法則で、和を真ん中に集めます。真ん中は、補題2 と完全性関係から $\sum_{m,\alpha}I\otimes|m\alpha\rangle_E\langle m\alpha|_E=I\otimes I_E$ です。
+$(m,\alpha)$ で足し、行列の積の分配法則で、和を真ん中に集めます。
+
+$$
+\sum_{m,\alpha}K_{m\alpha}^\dagger K_{m\alpha}=\big(I\otimes\langle0_E|\big)\,U^\dagger\Big(\sum_{m,\alpha}I\otimes|m\alpha\rangle_E\langle m\alpha|_E\Big)U\,\big(I\otimes|0_E\rangle\big)
+$$
+
+補題2 と、環境の基底の完全性関係 (A-56) を、再掲します。
+
+$$
+A\otimes(B+B')=A\otimes B+A\otimes B',\qquad I_m\otimes I_n=I_{mn}\qquad(\text{補題2：再掲})
+$$
+
+$$
+\sum_{m,\alpha}|m\alpha\rangle_E\langle m\alpha|_E=I_E\qquad(\text{A-56：再掲})
+$$
+
+真ん中の和は、補題2 と (A-56) から、全体の空間の単位行列 $I\otimes I_E$ なので、積から消えます。
 
 $$
 \sum_{m,\alpha}K_{m\alpha}^\dagger K_{m\alpha}=\big(I\otimes\langle0_E|\big)\,U^\dagger U\,\big(I\otimes|0_E\rangle\big)
+$$
+
+(A-1) を、再掲します。
+
+$$
+(A\otimes B)(A'\otimes B')=AA'\otimes BB'\qquad(\text{A-1：再掲})
 $$
 
 $U^\dagger U=I$ を入れます。(A-1) と $\langle0_E|0_E\rangle=1$ から、$\big(I\otimes\langle0_E|\big)\big(I\otimes|0_E\rangle\big)=I\otimes\langle0_E|0_E\rangle=I$ です。
@@ -5420,10 +6343,22 @@ $$
 \sum_{m,\alpha}K_{m\alpha}^\dagger K_{m\alpha}=I
 $$
 
-逆の向きを示します。$K_{m\alpha}\in\mathbb C^{d\times d}$ の組が、完全性の条件 $\sum_{m,\alpha}K_{m\alpha}^\dagger K_{m\alpha}=I$ を満たすとします。環境の次元 $r$ を組 $(m,\alpha)$ の個数とし、$\mathcal H_E=\mathbb C^r$ の正規直交基底 $\{|m\alpha\rangle_E\}$ と、規格化された $|0_E\rangle$ を選びます。主張 1 の右辺の形をまねて、線形写像 $V:\mathcal H\to\mathcal H\otimes\mathcal H_E$ を、任意の $|v\rangle\in\mathcal H$ について、次のように定めます。
+これで、主張 5 の完全性の条件 (A-52) が、$U^\dagger U=I$ から示せました。
+
+次に、逆の向きを示します。ここまでに示したのは、「環境と $U$ から (A-46) の形で作った組 $\{K_{m\alpha}\}$ は、(A-52) を満たす」ことです。逆の向きは、「(A-52) を満たす任意の組 $\{K_{m\alpha}\}$ は、ある環境とユニタリ演算子 $U$ から、(A-46) の形で作れる」ことで、主張 5 の後半です。$K_{m\alpha}$ の定義 (A-46) と、主張 1 の全体の状態の展開 (A-48) を、再掲します。
 
 $$
-V|v\rangle:=\sum_{m,\alpha}\big(K_{m\alpha}|v\rangle\big)\otimes|m\alpha\rangle_E
+K_{m\alpha}:=\big(I\otimes\langle m\alpha|_E\big)\,U\,\big(I\otimes|0_E\rangle\big)\qquad(\text{A-46：再掲})
+$$
+
+$$
+|\Omega\rangle=\sum_{m,\alpha}\big(K_{m\alpha}|\Phi\rangle\big)\otimes|m\alpha\rangle_E\qquad(\text{A-48：再掲})
+$$
+
+$K_{m\alpha}\in\mathbb C^{d\times d}$ の組が、完全性の条件 (A-52) を満たすとします。環境の次元 $r$ を組 $(m,\alpha)$ の個数とし、$\mathcal H_E=\mathbb C^r$ の正規直交基底 $\{|m\alpha\rangle_E\}$ と、規格化された $|0_E\rangle$ を選びます。(A-48) の右辺の形をまねて、線形写像 $V:\mathcal H\to\mathcal H\otimes\mathcal H_E$ を、任意の $|v\rangle\in\mathcal H$ について、次のように定めます。
+
+$$
+V|v\rangle:=\sum_{m,\alpha}\big(K_{m\alpha}|v\rangle\big)\otimes|m\alpha\rangle_E\tag{A-63}
 $$
 
 $V$ が内積を保つことを示します。任意の $|v\rangle,|w\rangle\in\mathcal H$ で、$V|v\rangle$ と $V|w\rangle$ の内積を、(E2) と同じく、和の項ごとに内積の積で展開します。
@@ -5432,131 +6367,3128 @@ $$
 \langle Vv|Vw\rangle=\sum_{m,\alpha}\sum_{m',\alpha'}\big\langle K_{m\alpha}v\big|K_{m'\alpha'}w\big\rangle\,\langle m\alpha|m'\alpha'\rangle_E
 $$
 
-$\langle m\alpha|m'\alpha'\rangle_E=\delta_{mm'}\delta_{\alpha\alpha'}$ なので、$(m',\alpha')=(m,\alpha)$ の項だけが残ります。(P1) から $\big\langle K_{m\alpha}v\big|K_{m\alpha}w\big\rangle=\langle v|K_{m\alpha}^\dagger K_{m\alpha}|w\rangle$ で、和を $\langle v|$ と $|w\rangle$ の間に入れ、完全性の条件を使います。
+(P1) を、再掲します。
 
 $$
-\langle Vv|Vw\rangle=\sum_{m,\alpha}\big\langle K_{m\alpha}v\big|K_{m\alpha}w\big\rangle=\Big\langle v\Big|\sum_{m,\alpha}K_{m\alpha}^\dagger K_{m\alpha}\Big|w\Big\rangle=\langle v|w\rangle
+(ST)^\dagger=T^\dagger S^\dagger\qquad(\text{P1：再掲})
+$$
+
+$\langle m\alpha|m'\alpha'\rangle_E=\delta_{mm'}\delta_{\alpha\alpha'}$ なので、$(m',\alpha')=(m,\alpha)$ の項だけが残ります。(P1) から $\big\langle K_{m\alpha}v\big|K_{m\alpha}w\big\rangle=\langle v|K_{m\alpha}^\dagger K_{m\alpha}|w\rangle$ で、和を $\langle v|$ と $|w\rangle$ の間に入れ、完全性の条件 (A-52) を使います。
+
+$$
+\langle Vv|Vw\rangle=\sum_{m,\alpha}\big\langle K_{m\alpha}v\big|K_{m\alpha}w\big\rangle=\Big\langle v\Big|\sum_{m,\alpha}K_{m\alpha}^\dagger K_{m\alpha}\Big|w\Big\rangle=\langle v|w\rangle\tag{A-64}
 $$
 
 次に、$V$ を、全体の空間 $\mathcal H\otimes\mathcal H_E$（次元 $dr$）のユニタリ演算子 $U$ に広げます。目標は、すべての $|v\rangle\in\mathcal H$ で次の式が成り立つ $U$ です。
 
 $$
-U\big(|v\rangle\otimes|0_E\rangle\big)=V|v\rangle
+U\big(|v\rangle\otimes|0_E\rangle\big)=V|v\rangle\tag{A-65}
 $$
 
 広げ方は、次の3段です。
 
-第1に、写像 $|v\rangle\otimes|0_E\rangle\mapsto V|v\rangle$ は、部分空間 $\mathcal H\otimes|0_E\rangle$（次元 $d$）から $\mathcal H\otimes\mathcal H_E$ への写像で、内積を保ちます。内積の積と $\langle0_E|0_E\rangle=1$ から、$\langle v\otimes0_E|w\otimes0_E\rangle=\langle v|w\rangle=\langle Vv|Vw\rangle$ だからです。内積を保つので、$\mathcal H\otimes|0_E\rangle$ の正規直交基底 $\{|k\rangle\otimes|0_E\rangle\}_{k=0}^{d-1}$ は、正規直交な $d$ 個のベクトル $\{V|k\rangle\}$ に移ります。
+第1に、$\mathcal H\otimes\mathcal H_E$ の $d$ 個の正規直交なベクトル $|k\rangle\otimes|0_E\rangle$（$k=0,\dots,d-1$）が、$|v\rangle\otimes|0_E\rangle\mapsto V|v\rangle$ で、正規直交な $d$ 個のベクトル $V|k\rangle$ に移ることを示します。
 
-第2に、$V$ の像は、正規直交な $d$ 個のベクトル $V|k\rangle$ で張られるので、次元は $d$ です。$\mathcal H\otimes|0_E\rangle$ の直交補空間と、$V$ の像の直交補空間は、どちらも次元が $dr-d$ です（直交補空間の次元は、全体の次元 $dr$ から、部分空間の次元 $d$ を引いたものです）。
+第2に、$|k\rangle\otimes|0_E\rangle$ の組と $V|k\rangle$ の組を、それぞれ、ベクトルを $dr-d$ 個ずつ加えて、$\mathcal H\otimes\mathcal H_E$ の正規直交基底に広げます。
 
-第3に、2つの直交補空間の正規直交基底を1つずつ選び（部分空間の正規直交基底に、全体の空間の基底ベクトルを続けて並べ、グラム・シュミットの直交化をして、零になったものを除くと作れます）、一方の基底ベクトルを、他方の基底ベクトルに1つずつ移す写像を定めます。第1の写像と合わせると、$\mathcal H\otimes\mathcal H_E$ の正規直交基底（$|k\rangle\otimes|0_E\rangle$ と、1つ目の直交補空間の基底）を、正規直交基底（$V|k\rangle$ と、2つ目の直交補空間の基底）に移す写像になります。合わせた写像を $U$ とします。写す元の正規直交基底を $\{|f_i\rangle\}$ と書くと、像 $\{U|f_i\rangle\}$ も正規直交なので、(P1) から次の式が成り立ちます。
+第3に、広げた2つの正規直交基底のベクトルを1つずつ対応させて、$|k\rangle\otimes|0_E\rangle$ を $V|k\rangle$ に移す行列 $U$ を定めます。$U$ がユニタリであることは、そのあとで確かめます。
+
+第2で正規直交基底に広げるために、線形代数の概念と性質を使います。使う概念は、部分集合、部分空間、ベクトルが張る空間、正規直交基底、次元、グラム・シュミットの直交化、像、直交補空間です。このうち「部分空間」「正規直交基底」は、これまでも説明の中で使いましたが、定義は書いていませんでした（正規直交基底による展開の係数だけは、(A-55) の導出で $\mathbb C^n$ 全体の基底について示しました）。使う性質は、次の2つです。
+
+性質 (a)：正規直交なベクトルの組（1本以上）は、グラム・シュミットの直交化で、ベクトルを加えて、全体の空間（下で $\mathbb C^n$ とします）の正規直交基底に広げられます。加えるベクトルの本数は、全体の次元から組の本数を引いた数です。
+
+性質 (b)：部分空間の正規直交基底を (a) で広げたとき、加えたベクトルは、その部分空間の直交補空間の正規直交基底です。
+
+第1〜第3に入る前に、これらの概念の定義と、性質 (a)・(b) の導出を書きます。全体の空間を $\mathbb C^n$ とし、2つのベクトルの内積を $\langle u|v\rangle$ と書きます。第1〜第3では、$n=dr$ として使います。
+
+<!-- 出典（部分集合）：Wikipedia「部分集合」の「定義」節（「集合 A の要素はすべて集合 B の要素でもあるとき」、∀x(x∈A→x∈B)、A⊆B）。 -->
+**部分集合と部分空間**：$S$ を、$\mathbb C^n$ のベクトルを集めた集合とします。記号 $|v\rangle\in S$ は、「$|v\rangle$ が集合 $S$ の要素である（$|v\rangle$ が $S$ に属する）」ことを表します。記号 $\forall$ は「すべての」を、$\Longrightarrow$ は「ならば」を表します。$S$ の要素が、すべて $\mathbb C^n$ の要素でもあるとき、つまり次の式が成り立つとき、$S$ を $\mathbb C^n$ の**部分集合**と呼び、$S\subseteq\mathbb C^n$ と書きます。
 
 $$
-\langle f_i|U^\dagger U|f_j\rangle=\langle Uf_i|Uf_j\rangle=\delta_{ij}
+\forall|v\rangle\ \big(|v\rangle\in S\ \Longrightarrow\ |v\rangle\in\mathbb C^n\big)
 $$
 
-$U^\dagger U|f_j\rangle$ を完全性関係 $\sum_i|f_i\rangle\langle f_i|=I$ で展開すると、係数は $\delta_{ij}$ で、$|f_j\rangle$ に戻ります。すべての基底ベクトルで $U^\dagger U|f_j\rangle=|f_j\rangle$ なので $U^\dagger U=I$ で、$U$ はユニタリです。$U\big(|k\rangle\otimes|0_E\rangle\big)=V|k\rangle$ なので、線形性から、すべての $|v\rangle$ で目標の式が成り立ちます。
+$\mathbb C^n$ の部分集合 $S$ が、次の2つの条件を満たすとき、$S$ を**部分空間**と呼びます。
 
-目標の式の両辺に、$I\otimes\langle m\alpha|_E$ を作用させます。右辺は、$V$ の定義と $I\otimes\langle m\alpha|_E$ の写像の式から、$\langle m\alpha|m'\alpha'\rangle_E=\delta_{mm'}\delta_{\alpha\alpha'}$ の付いた和になり、$(m',\alpha')=(m,\alpha)$ の項だけが残ります。
+条件 (1)：零ベクトルが $S$ に属します（$0\in S$）。
+
+条件 (2)：$S$ から任意に選んだ2つのベクトル $|u\rangle,|v\rangle$ と、任意の2つの数 $a,b$ について、線形結合 $a|u\rangle+b|v\rangle$ が、また $S$ に属します。足し算とスカラー倍で閉じている、とも言います。式で書くと、次のとおりです。
 
 $$
-\big(I\otimes\langle m\alpha|_E\big)V|v\rangle=\sum_{m',\alpha'}\langle m\alpha|m'\alpha'\rangle_E\,K_{m'\alpha'}|v\rangle=K_{m\alpha}|v\rangle
+|u\rangle,|v\rangle\in S,\quad a,b\in\mathbb C\quad\Longrightarrow\quad a|u\rangle+b|v\rangle\in S
 $$
 
-左辺の $|v\rangle\otimes|0_E\rangle$ を $\big(I\otimes|0_E\rangle\big)|v\rangle$ と書き、右辺の結果と等しいとおきます。
+選ぶ2つのベクトルは、$S$ のどの2つでもかまいません（同じベクトルを2回選んでもかまいません）。2つの線形結合で成り立てば、くり返し使うことで、3つ以上のベクトルの線形結合も $S$ に属します。
+
+たとえば、$\mathbb C^3$ で、第3成分が $0$ のベクトルの全体は、部分空間です。零ベクトル $(0,0,0)^T$ は第3成分が $0$ なので、この集合に属し、条件 (1) を満たします。この集合から任意に選んだ2つのベクトル $(a,b,0)^T$、$(a',b',0)^T$ と、任意の数 $\alpha,\beta$ について、線形結合を計算します。
+
+$$
+\alpha\,(a,b,0)^T+\beta\,(a',b',0)^T=\big(\alpha a+\beta a',\ \alpha b+\beta b',\ 0\big)^T
+$$
+
+線形結合の第3成分も $0$ なので、線形結合もこの集合に属し、条件 (2) を満たします。一方、第3成分が $1$ のベクトルの全体は、零ベクトルが属さないので、部分空間ではありません（[関数・線形写像のノート](../01_基礎・ベクトル解析/functions_linear_maps_derivatives_integrals.md#p2-5) Part II §5 にも同じ定義がありますが、そこではスカラーが実数です）。
+
+**ベクトルが張る空間**：ベクトル $|u_1\rangle,\dots,|u_p\rangle\in\mathbb C^n$ に、それぞれ複素数 $c_1,\dots,c_p$ を掛けて足したベクトルを、これらのベクトルの**線形結合**と呼びます。
+
+$$
+\sum_{i=1}^pc_i|u_i\rangle=c_1|u_1\rangle+\cdots+c_p|u_p\rangle\qquad(c_1,\dots,c_p\in\mathbb C)
+$$
+
+$|u_1\rangle,\dots,|u_p\rangle$ の線形結合で表せるベクトルの集合を、これらのベクトルが**張る空間**と呼び、$\operatorname{span}\{|u_1\rangle,\dots,|u_p\rangle\}$ と書きます（span は、英語で「張る」を意味する語です）。条件を満たすものを集めた集合は、縦線で区切って $\{\,x\mid y\,\}$ の形で書きます。$x$ は集めるもの、$y$ は $x$ に付ける条件で、条件 $y$ を満たす $x$ を、すべて集めた集合を表します。次の式では、$x$ にあたるのが線形結合 $\sum_ic_i|u_i\rangle$、$y$ にあたるのが係数の条件 $c_1,\dots,c_p\in\mathbb C$ です。
+
+$$
+\operatorname{span}\{|u_1\rangle,\dots,|u_p\rangle\}:=\Big\{\sum_{i=1}^pc_i|u_i\rangle\ \Big|\ c_1,\dots,c_p\in\mathbb C\Big\}
+$$
+
+たとえば、$\mathbb C^3$ で、$|u_1\rangle=(1,0,0)^T$、$|u_2\rangle=(0,1,0)^T$ の線形結合は、次のベクトルです。
+
+$$
+c_1(1,0,0)^T+c_2(0,1,0)^T=(c_1,c_2,0)^T
+$$
+
+$c_1,c_2$ を、すべての複素数にわたって動かすと、第3成分が $0$ のすべてのベクトルができます。したがって、この2つが張る空間は、上の部分空間の例（第3成分が $0$ のベクトルの全体）と同じ集合です。
+
+$$
+\operatorname{span}\big\{(1,0,0)^T,(0,1,0)^T\big\}=\big\{(c_1,c_2,0)^T\ \big|\ c_1,c_2\in\mathbb C\big\}
+$$
+
+張る空間は、部分空間です。係数をすべて $0$ にすると零ベクトルになるので、条件 (1) を満たします。2つの線形結合の線形結合は、係数をまとめると、また線形結合なので、条件 (2) を満たします。
+
+$$
+a\sum_{i=1}^pc_i|u_i\rangle+b\sum_{i=1}^pc_i'|u_i\rangle=\sum_{i=1}^p\big(ac_i+bc_i'\big)|u_i\rangle
+$$
+
+量子計算で使ってきたベクトルで、例を挙げます。$\mathbb C^2$ の $\operatorname{span}\{|0\rangle\}$ は、$c|0\rangle$（$c\in\mathbb C$）の全体で、部分空間です。Part II で、射影演算子 $|x^\ast\rangle\langle x^\ast|$ を「正解 $x^\ast$ の方向への射影」と呼んだときの「方向」は、$\operatorname{span}\{|x^\ast\rangle\}$ のことです。$\mathbb C^4$ の $\operatorname{span}\{|00\rangle,|11\rangle\}$ も、部分空間です。
+
+張る空間の例は、どれも部分空間でした。一方、$\mathbb C^n$ の部分集合であっても、部分空間でないものがあります。部分空間の定義のあとで挙げた、$\mathbb C^3$ の第3成分が $1$ のベクトルの全体は、その例です。第3成分が $1$ のベクトルの全体を式で書くと、次の集合です。
+
+$$
+\big\{(a,b,1)^T\ \big|\ a,b\in\mathbb C\big\}
+$$
+
+$\{\,x\mid y\,\}$ の $x$ にあたるのが $(a,b,1)^T$、$y$ にあたるのが $a,b\in\mathbb C$ です。零ベクトル $(0,0,0)^T$ は、第3成分が $0$ なので、第3成分が $1$ のベクトルの全体に属しません。したがって、第3成分が $1$ のベクトルの全体は、条件 (1) を満たさず、部分空間ではありません。
+
+ほかに、$\mathbb C^2$（1量子ビットのベクトルの空間）の部分集合で、部分空間でない例を2つ挙げます。$\mathbb C^2$ の計算基底は $|0\rangle=(1,0)^T$、$|1\rangle=(0,1)^T$ です。零ベクトルは、基底の $|0\rangle$ と区別するため、この2つの例では成分で $(0,0)^T$ と書きます。記号 $\mathcal B$、$\mathcal Q$ は、この2つの例の中だけで使います。
+
+1つめは、要素を並べて書いた集合 $\{|0\rangle,|1\rangle\}$ です。これは、$|0\rangle$ と $|1\rangle$ の2つだけを要素とする集合です。これを $\mathcal B$ と書きます。
+
+$$
+\mathcal B:=\{|0\rangle,|1\rangle\}
+$$
+
+$\mathcal B$ の要素は $(1,0)^T$ と $(0,1)^T$ の2つだけなので、零ベクトル $(0,0)^T$ は $\mathcal B$ に属しません。したがって、$\mathcal B$ は条件 (1) を満たさず、部分空間ではありません。
+
+2つめは、1量子ビットの状態ベクトル（ノルムが $1$ のベクトル）の全体です。ノルムは、記号の表で $\|\psi\|^2:=\langle\psi|\psi\rangle$ と定め、内積は成分で $\langle\phi|\psi\rangle=\sum_k\phi_k^\ast\psi_k$ と定めました。$|v\rangle=(v_0,v_1)^T$ では、ノルムの2乗は、成分の絶対値の2乗の和です。
+
+$$
+\|v\|^2=\langle v|v\rangle=v_0^\ast v_0+v_1^\ast v_1=|v_0|^2+|v_1|^2
+$$
+
+ノルム $\|v\|$ は、$0$ 以上の数 $\|v\|^2$ の、$0$ 以上の平方根です。したがって、ノルムが $1$ であることと、ノルムの2乗が $1$ であることは同じです。そこで、これまでの確率や規格化の計算と同じく、ノルムの2乗で書きます。状態ベクトルの全体を $\mathcal Q$ と書きます。
+
+$$
+\mathcal Q:=\big\{|v\rangle\ \big|\ |v\rangle\in\mathbb C^2\land\|v\|^2=1\big\}
+$$
+
+要素は $|v\rangle$、条件は $|v\rangle\in\mathbb C^2\land\|v\|^2=1$ です。$\mathcal Q$ の要素は、すべて $\mathbb C^2$ の要素なので、$\mathcal Q$ は $\mathbb C^2$ の部分集合です。
+
+$\mathcal Q$ は、条件 (1) を満たしません。零ベクトル $(0,0)^T$ のノルムの2乗は $|0|^2+|0|^2=0$ で、$1$ ではないので、零ベクトルは $\mathcal Q$ に属しません。
+
+$\mathcal Q$ は、条件 (2) も満たしません。条件 (2) の $S$ を $\mathcal Q$ にすると、次の式です。
+
+$$
+|u\rangle,|v\rangle\in\mathcal Q,\quad a,b\in\mathbb C\quad\Longrightarrow\quad a|u\rangle+b|v\rangle\in\mathcal Q
+$$
+
+右辺の「$a|u\rangle+b|v\rangle\in\mathcal Q$」は、$\mathcal Q$ の決め方から、「線形結合のノルムの2乗が $1$ である」ことです。条件 (2) の式にノルムは出てきませんが、$\mathcal Q$ に属するかどうかを確かめるために、線形結合のノルムの2乗を計算します。$|0\rangle=(1,0)^T$ と $|1\rangle=(0,1)^T$ のノルムの2乗は、どちらも $1$ なので、$|0\rangle,|1\rangle\in\mathcal Q$ です。$|u\rangle=|0\rangle$、$|v\rangle=|1\rangle$、$a=b=1$ とすると、線形結合とそのノルムの2乗は、次のとおりです。
+
+$$
+|0\rangle+|1\rangle=(1,1)^T,\qquad\big\||0\rangle+|1\rangle\big\|^2=|1|^2+|1|^2=2
+$$
+
+ノルムの2乗が $1$ ではないので、$|0\rangle+|1\rangle$ は $\mathcal Q$ に属しません。$\mathcal Q$ に属する2つのベクトルの線形結合が $\mathcal Q$ に属さない例があるので、$\mathcal Q$ は条件 (2) を満たしません。
+
+$\mathcal Q$ に属するベクトルの線形結合が $\mathcal Q$ から外れるのは、ベクトルに数を掛けたり、ベクトルどうしを足したりすると、ノルムが変わることがあるからです。たとえば、$|0\rangle$ を2倍した $2|0\rangle=(2,0)^T$ のノルムの2乗は、$|2|^2+|0|^2=4$ です。部分空間は、数を掛けても足しても、その外に出ない集合です。$\mathcal Q$ は「ノルムの2乗が $1$」という条件で決まる集合なので、数を掛けたり足したりすると、外に出ることがあります。
+
+次の図は、成分が実数のベクトルだけを、平面に描いたものです。成分が実数のとき、ノルムの2乗は、第1成分の2乗と第2成分の2乗の和なので、原点からの距離の2乗です。したがって、$\mathcal Q$ に属するベクトルは、原点からの距離が $1$ の点、つまり半径 $1$ の円周の上の点です。$|0\rangle$ と $|1\rangle$ は円周の上にありますが、$|0\rangle+|1\rangle$ と $2|0\rangle$ は円周の外にあります。
+
+![状態ベクトルの全体 Q（成分が実数の部分は半径 1 の円周）と、線形結合が Q から外れること](figures/mp20_state_vectors_not_subspace.png)
+
+*成分が実数のベクトルだけを描いた図です。緑の円周が、$\mathcal Q$ のうち成分が実数の部分で、青の $|0\rangle$、$|1\rangle$ は円周の上にあります。赤の $|0\rangle+|1\rangle$、$2|0\rangle$ は線形結合で、円周の外にあります。緑の点線の矢印は、ノルムで割って円周の上に戻す操作（規格化）です。図を描くときに、各ベクトルのノルムの2乗を計算して確かめています。*
+
+線形結合は $\mathbb C^2$ の中で作れますが、状態ベクトルとして使えるのは、そのうち $\mathcal Q$ に属するベクトルだけです。そこで、線形結合を状態ベクトルとして使うときは、零ベクトルでない線形結合を、そのノルムで割って、ノルムの2乗を $1$ に戻します。(A-5) で $M_x|\Phi\rangle$ を $\sqrt{P(x)}=\|M_x\Phi\|$ で割った規格化も、この操作です。$|0\rangle+|1\rangle$ のノルムの2乗は $2$ なので、ノルムは $\sqrt2$ です。$\sqrt2$ で割ると、ノルムの2乗が $1$ になり、$\mathcal Q$ に属します。
+
+$$
+\frac1{\sqrt2}\big(|0\rangle+|1\rangle\big)=\Big(\frac1{\sqrt2},\frac1{\sqrt2}\Big)^T,\qquad\Big|\frac1{\sqrt2}\Big|^2+\Big|\frac1{\sqrt2}\Big|^2=1
+$$
+
+$2|0\rangle$ も、ノルム $2$ で割ると $|0\rangle$ に戻ります。Part I の均等な重ね合わせ $\frac1{\sqrt N}\sum_i|x_i\rangle$ の係数 $\frac1{\sqrt N}$ も、同じ規格化の係数です。
+
+ベクトルの組 $|u_1\rangle,\dots,|u_p\rangle$ が張る空間が、部分空間 $S$ に等しいとは、$S$ のすべてのベクトルが組の線形結合で書け、組の線形結合がすべて $S$ に属することです。
+
+$$
+\operatorname{span}\{|u_1\rangle,\dots,|u_p\rangle\}=S
+$$
+
+**正規直交基底と、展開の係数**：部分空間 $S$ の中の、正規直交なベクトルの組 $|u_1\rangle,\dots,|u_p\rangle$（$\langle u_i|u_j\rangle=\delta_{ij}$）が張る空間が $S$ に等しいとき、この組を $S$ の**正規直交基底**と呼びます。
+
+$\mathbb C^n$ 自身も、$\mathbb C^n$ の部分空間です。$\mathbb C^n$ の要素は、すべて $\mathbb C^n$ の要素なので、$\mathbb C^n$ は $\mathbb C^n$ の部分集合です。零ベクトルは $\mathbb C^n$ に属するので、条件 (1) を満たします。$\mathbb C^n$ は、成分が $n$ 個の複素数の列ベクトルの全体です。$\mathbb C^n$ のベクトルに数を掛けたものや、$\mathbb C^n$ のベクトルどうしの和は、成分ごとに計算するので、やはり成分が $n$ 個の複素数の列ベクトルで、$\mathbb C^n$ に属します。したがって、$\mathbb C^n$ のベクトルの線形結合も $\mathbb C^n$ のベクトルで、条件 (2) を満たします。
+
+$S=\mathbb C^n$ のときの正規直交基底が、(A-55) の導出で使った $\{|e_i\rangle\}$（$i=1,\dots,n$）です。$|e_i\rangle$ は、計算基底のベクトルとは限らず、ノルムが $1$ で互いに直交するベクトルです。
+
+(A-55) の導出では、$|v\rangle=\sum_jc_j|e_j\rangle$ に左から $\langle e_i|$ を掛けて、展開の係数を内積で求めました。その式を、もう一度示します。
+
+$$
+\langle e_i|v\rangle=\sum_jc_j\langle e_i|e_j\rangle=c_i
+$$
+
+この式で使ったのは、$|v\rangle$ が $|e_j\rangle$ の線形結合で書けることと、正規直交性 $\langle e_i|e_j\rangle=\delta_{ij}$ の2つだけです。
+
+$S$ の正規直交基底 $\{|u_i\rangle\}$ でも、この2つは成り立ちます。$S$ のベクトル $|v\rangle$ は、組が張る空間が $S$ に等しいので $|v\rangle=\sum_jc_j|u_j\rangle$ と書け、正規直交性は組の仮定です。そこで、$\mathbb C^n$ を $S$ に、$|e_i\rangle$（$i=1,\dots,n$）を $|u_i\rangle$（$i=1,\dots,p$）に置き換えて、同じ計算をします。$i$ を $1,\dots,p$ のどれか1つに決め、$\langle u_i|$ を $|v\rangle=\sum_jc_j|u_j\rangle$ の両辺に左から掛けて、内積の線形性で和の各項に分けます。
+
+$$
+\langle u_i|v\rangle=\sum_{j=1}^pc_j\langle u_i|u_j\rangle
+$$
+
+正規直交性 $\langle u_i|u_j\rangle=\delta_{ij}$ から、和は $j=i$ の項だけが残り、係数は内積で決まります。
+
+$$
+\langle u_i|v\rangle=c_i
+$$
+
+この式は、$i=1,\dots,p$ のどれでも成り立ちます。係数 $c_i$ を $\langle u_i|v\rangle$ に置き換えると、$S$ のベクトルの展開は、次のとおりです。
+
+$$
+c_i=\langle u_i|v\rangle,\qquad|v\rangle=\sum_{i=1}^p\langle u_i|v\rangle\,|u_i\rangle
+$$
+
+ノルムの2乗も、展開 $|v\rangle=\sum_ic_i|u_i\rangle$ で計算します。ブラは、係数を複素共役にした $\langle v|=\sum_ic_i^\ast\langle u_i|$ で、ケットの側の和の添字を $l$ とします。
+
+$$
+\langle v|v\rangle=\sum_{i=1}^p\sum_{l=1}^pc_i^\ast c_l\langle u_i|u_l\rangle
+$$
+
+正規直交性 $\langle u_i|u_l\rangle=\delta_{il}$ から、$l$ の和は $l=i$ の項だけが残ります。
+
+$$
+\langle v|v\rangle=\sum_{i=1}^p|c_i|^2
+$$
+
+右辺の $c_i$ に $c_i=\langle u_i|v\rangle$ を代入します。
+
+$$
+\langle v|v\rangle=\sum_{i=1}^p\big|\langle u_i|v\rangle\big|^2
+$$
+
+まとめると、$S$ のベクトルを正規直交基底で展開したとき、係数は内積 $\langle u_i|v\rangle$ で決まり、ノルムの2乗は係数の絶対値の2乗の和になります。次の「次元」と、あとの「直交補空間の正規直交基底と次元」では、同じ計算を、別の基底で行います。
+
+**次元**：部分空間 $S$ の正規直交基底の本数を、$S$ の**次元**と呼びます。本数は、正規直交基底の選び方によりません。これを示します。$\{|u_i\rangle\}_{i=1}^p$ と $\{|w_j\rangle\}_{j=1}^q$ を、$S$ の2つの正規直交基底とします。$p$ と $q$ が等しいかどうかは、まだ分かりません。
+
+まず、$|u_i\rangle$ と $|w_1\rangle,\dots,|w_q\rangle$ の関係を、正規直交基底の定義から確かめます。$\{|u_i\rangle\}$ は $S$ の正規直交基底なので、$|u_i\rangle$ は $S$ のベクトルです。$\{|w_j\rangle\}$ は $S$ の正規直交基底なので、$|w_1\rangle,\dots,|w_q\rangle$ が張る空間は $S$ に等しいです。張る空間は、$|w_1\rangle,\dots,|w_q\rangle$ の線形結合の全体です。この3つを並べると、次の式です。
+
+$$
+|u_i\rangle\in S=\operatorname{span}\{|w_1\rangle,\dots,|w_q\rangle\}=\Big\{\sum_{j=1}^qc_j|w_j\rangle\ \Big|\ c_1,\dots,c_q\in\mathbb C\Big\}
+$$
+
+右端の集合の要素は、どれも $|w_1\rangle,\dots,|w_q\rangle$ の線形結合なので、$|u_i\rangle$ も線形結合で書けます。$|u_i\rangle$ になるときの係数 $c_1,\dots,c_q$ の値を、$c_{i1},\dots,c_{iq}$ と書きます。添字の $i$ は展開する $|u_i\rangle$ を、$j$ は掛かる相手の $|w_j\rangle$ を表します。係数の値は、まだ分かりません。このあと、$\{|w_j\rangle\}$ の正規直交性を使って求めます。
+
+$$
+|u_i\rangle=\sum_{j=1}^qc_{ij}|w_j\rangle
+$$
+
+係数を1つずつ取り出します。$k$ を $1,\dots,q$ のどれか1つに決め、基底ベクトル $|w_k\rangle$ のブラ $\langle w_k|$ を、展開の式の両辺に左から掛けます。右辺は、内積の線形性で、和の各項に分けます。
+
+$$
+\langle w_k|u_i\rangle=\sum_{j=1}^qc_{ij}\langle w_k|w_j\rangle
+$$
+
+$\{|w_j\rangle\}$ の正規直交性 $\langle w_k|w_j\rangle=\delta_{kj}$ から、和は $j=k$ の項だけが残ります。
+
+$$
+\langle w_k|u_i\rangle=c_{ik}
+$$
+
+この式は、$k=1,\dots,q$ のどれでも成り立ちます。展開の係数 $c_{ij}$ と同じ添字で使うので、$k$ を $j$ に付け替えて、左右を入れ替えて書きます。
+
+$$
+c_{ij}=\langle w_j|u_i\rangle\qquad(j=1,\dots,q)
+$$
+
+次に、$|u_i\rangle$ のノルムの2乗を、展開 $|u_i\rangle=\sum_jc_{ij}|w_j\rangle$ で計算します。ブラは、係数を複素共役にした $\langle u_i|=\sum_jc_{ij}^\ast\langle w_j|$ です。ブラの和とケットの和は別々の添字で書き、ケットの側を $l$ とします。
+
+$$
+\langle u_i|u_i\rangle=\sum_{j=1}^q\sum_{l=1}^qc_{ij}^\ast c_{il}\langle w_j|w_l\rangle
+$$
+
+正規直交性 $\langle w_j|w_l\rangle=\delta_{jl}$ から、$l$ の和は $l=j$ の項だけが残ります。
+
+$$
+\langle u_i|u_i\rangle=\sum_{j=1}^q|c_{ij}|^2
+$$
+
+左辺は、$\{|u_i\rangle\}$ の正規直交性から $1$ なので、係数の絶対値の2乗を $j$ について足すと $1$ です。
+
+$$
+\sum_{j=1}^q|c_{ij}|^2=1
+$$
+
+係数は $c_{ij}=\langle w_j|u_i\rangle$ なので、代入すると、内積の絶対値の2乗を $j$ について足した和が $1$ です。
+
+$$
+\sum_{j=1}^q\big|\langle w_j|u_i\rangle\big|^2=1\qquad(i=1,\dots,p)
+$$
+
+次に、2つの基底の役割を入れ替えます。$|w_j\rangle$ は $S$ のベクトルで、$|u_1\rangle,\dots,|u_p\rangle$ が張る空間は $S$ に等しいので、同じように次の式です。
+
+$$
+|w_j\rangle\in S=\operatorname{span}\{|u_1\rangle,\dots,|u_p\rangle\}=\Big\{\sum_{i=1}^pc_i|u_i\rangle\ \Big|\ c_1,\dots,c_p\in\mathbb C\Big\}
+$$
+
+したがって、$|w_j\rangle$ は $|u_1\rangle,\dots,|u_p\rangle$ の線形結合で書けます。$|w_j\rangle$ になるときの係数の値を、$d_{j1},\dots,d_{jp}$ と書きます（添字の $j$ は展開する $|w_j\rangle$ を、$i$ は掛かる相手の $|u_i\rangle$ を表します）。
+
+$$
+|w_j\rangle=\sum_{i=1}^pd_{ji}|u_i\rangle
+$$
+
+係数も、同じ手順で取り出します。$k$ を $1,\dots,p$ のどれか1つに決め、$\langle u_k|$ を両辺に左から掛けて、内積の線形性で和の各項に分けます。
+
+$$
+\langle u_k|w_j\rangle=\sum_{i=1}^pd_{ji}\langle u_k|u_i\rangle
+$$
+
+$\{|u_i\rangle\}$ の正規直交性 $\langle u_k|u_i\rangle=\delta_{ki}$ から、和は $i=k$ の項だけが残ります。
+
+$$
+\langle u_k|w_j\rangle=d_{jk}
+$$
+
+この式は、$k=1,\dots,p$ のどれでも成り立ちます。$k$ を $i$ に付け替えて、左右を入れ替えて書きます。
+
+$$
+d_{ji}=\langle u_i|w_j\rangle\qquad(i=1,\dots,p)
+$$
+
+ノルムの2乗も、同じ手順で計算します。ブラは $\langle w_j|=\sum_id_{ji}^\ast\langle u_i|$ で、ケットの側の和の添字を $l$ とします。
+
+$$
+\langle w_j|w_j\rangle=\sum_{i=1}^p\sum_{l=1}^pd_{ji}^\ast d_{jl}\langle u_i|u_l\rangle
+$$
+
+正規直交性 $\langle u_i|u_l\rangle=\delta_{il}$ から、$l$ の和は $l=i$ の項だけが残ります。
+
+$$
+\langle w_j|w_j\rangle=\sum_{i=1}^p|d_{ji}|^2
+$$
+
+左辺は、$\{|w_j\rangle\}$ の正規直交性から $1$ なので、係数の絶対値の2乗を $i$ について足すと $1$ です。
+
+$$
+\sum_{i=1}^p|d_{ji}|^2=1
+$$
+
+係数は $d_{ji}=\langle u_i|w_j\rangle$ なので、代入すると、内積の絶対値の2乗を $i$ について足した和が $1$ です。
+
+$$
+\sum_{i=1}^p\big|\langle u_i|w_j\rangle\big|^2=1\qquad(j=1,\dots,q)
+$$
+
+この2つの式から、$p=q$ を示します。まず、$\sum_j|\langle w_j|u_i\rangle|^2=1$ の両辺を $i=1,\dots,p$ で足します。右辺は、$1$ を $p$ 個足した $p$ です。
+
+$$
+\sum_{i=1}^p\Big(\sum_{j=1}^q\big|\langle w_j|u_i\rangle\big|^2\Big)=\sum_{i=1}^p1=p
+$$
+
+したがって、かっこを外した二重和は $p$ です。
+
+$$
+\sum_{i=1}^p\sum_{j=1}^q\big|\langle w_j|u_i\rangle\big|^2=p
+$$
+
+ここで、$\langle w_j|u_i\rangle$ と $\langle u_i|w_j\rangle$ は互いの複素共役で、絶対値の2乗が等しいので、書き換えます。さらに、和の順序を入れ替えて、$j$ の和を外側にします。
+
+$$
+\sum_{j=1}^q\Big(\sum_{i=1}^p\big|\langle u_i|w_j\rangle\big|^2\Big)=p
+$$
+
+かっこの中は、$\sum_i|\langle u_i|w_j\rangle|^2=1$ から $1$ なので、代入します。
+
+$$
+\sum_{j=1}^q1=p
+$$
+
+左辺は、$1$ を $q$ 個足した $q$ です。
+
+$$
+q=p
+$$
+
+したがって、正規直交基底の本数は、選び方によりません。
+
+ここまでは、部分空間 $S$ を一般のまま扱ってきました。ここからは、$S$ として $\mathbb C^n$ 自身をとり、その次元を求めます。「正規直交基底と、展開の係数」で確かめたとおり、$\mathbb C^n$ 自身も部分空間なので、次元の定義と、本数が選び方によらないことが、$S=\mathbb C^n$ にも当てはまります。求めた次元は、「正規直交基底に広げる」で、広げた組の本数を決めるのに使います。
+
+計算基底 $|0\rangle,\dots,|n-1\rangle$ を、第 $j+1$ 成分だけが $1$ で、ほかの成分が $0$ のベクトル $|j\rangle$ とします。量子ビットが $L$ 個で $n=2^L$ のとき、これは「記法と約束」の計算基底 $|j\rangle$（$j$ を2進数で書いたビット列の基底）と同じものです。たとえば $n=4$ では、$|2\rangle=|10\rangle$ です。計算基底が $\mathbb C^n$ の正規直交基底であれば、その本数 $n$ が $\mathbb C^n$ の次元です。そこで、計算基底が $\mathbb C^n$ の正規直交基底であることを、正規直交性と、計算基底が張る空間が $\mathbb C^n$ に等しいことに分けて確かめます。
+
+正規直交性：$j,k\in\{0,\dots,n-1\}$ について、$|j\rangle$ と $|k\rangle$ の内積は、$|j\rangle$ の成分の複素共役と $|k\rangle$ の成分の積の和です。成分は $0$ か $1$ なので、複素共役をとっても変わりません。$j\neq k$ なら、どの成分でも、少なくとも一方が $0$ なので、内積は $0$ です。$j=k$ なら、第 $j+1$ 成分の $1\cdot1$ だけが残り、内積は $1$ です。
+
+$$
+\langle j|k\rangle=\delta_{jk}
+$$
+
+張る空間が $\mathbb C^n$ に等しいこと：$\mathbb C^n$ の任意のベクトル $|v\rangle=(v_0,\dots,v_{n-1})^T$ は、成分ごとに分けると、計算基底の線形結合です。
+
+$$
+|v\rangle=\sum_{j=0}^{n-1}v_j|j\rangle
+$$
+
+逆に、計算基底の線形結合は、$\mathbb C^n$ のベクトルです。したがって、計算基底が張る空間は $\mathbb C^n$ に等しく、計算基底は $\mathbb C^n$ の正規直交基底で、本数は $n$ です。正規直交基底の本数は選び方によらないので、$\mathbb C^n$ の次元は $n$ です。
+
+**グラム・シュミットの直交化**：性質 (a) は、正規直交な組にベクトルを加えて、正規直交基底に広げる主張です。その道具として、まず、ベクトルを1つ加える操作を調べます。正規直交な組と1つのベクトル $|x\rangle$ から、組のすべてのベクトルと直交するベクトルを作り、それが零ベクトルでないときは規格化して組に加え、零ベクトルのときは何も加えない操作を、グラム・シュミットの直交化の1回の操作と呼びます。この操作をくり返すこと全体を、グラム・シュミットの直交化と呼びます。1回の操作について示すのは、操作のあとの組が正規直交であることと、$|x\rangle$ が操作のあとの組の線形結合になることの2つです。2つ目は、次の「正規直交基底に広げる」の項目で、組が張る空間を $\mathbb C^n$ にするのに使います。
+
+$\mathbb C^n$ の正規直交な組 $|u_1\rangle,\dots,|u_p\rangle$（$p\ge1$。この節で広げる組は1本以上なので、その場合だけを扱います）と、任意のベクトル $|x\rangle\in\mathbb C^n$ から始めます。この組を、初めの組と呼びます。$|x\rangle$ が組の線形結合 $|x\rangle=\sum_ic_i|u_i\rangle$ なら、$j$ を $1,\dots,p$ のどれか1つに決めて $\langle u_j|$ を両辺に左から掛けると、内積の線形性で和の各項に分かれ、正規直交性から $i=j$ の項だけが残り、係数は内積 $c_j=\langle u_j|x\rangle$ です。一般の $|x\rangle$ について、この内積を係数にした線形結合を $|x\rangle$ から引いたベクトルを、$|y\rangle$ とします。
+
+$$
+|y\rangle:=|x\rangle-\sum_{i=1}^p\langle u_i|x\rangle\,|u_i\rangle
+$$
+
+$|y\rangle$ が組のすべてのベクトルと直交することを示します。$j$ を $1,\dots,p$ のどれか1つに決め、$\langle u_j|$ を $|y\rangle$ の定義の両辺に左から掛け、内積の線形性で、和の各項に分けます。
+
+$$
+\langle u_j|y\rangle=\langle u_j|x\rangle-\sum_{i=1}^p\langle u_i|x\rangle\,\langle u_j|u_i\rangle
+$$
+
+正規直交性 $\langle u_j|u_i\rangle=\delta_{ji}$ から、和は $i=j$ の項だけが残ります。
+
+$$
+\langle u_j|y\rangle=\langle u_j|x\rangle-\langle u_j|x\rangle=0\qquad(j=1,\dots,p)
+$$
+
+組に何を加えるかは、$|y\rangle\neq0$ のときと $|y\rangle=0$ のときの、2つの場合に分けて決めます。
+
+$|y\rangle\neq0$ のときは、$|y\rangle$ を規格化したベクトルを、組に加えます。規格化では $\sqrt{\langle y|y\rangle}$ で割るので、先に $\langle y|y\rangle$ が正であることを確かめます。内積は、記号の表で、成分を使って次のように定めました。
+
+$$
+\langle\phi|\psi\rangle=\sum_k\phi_k^\ast\psi_k\qquad(\text{記号の表の内積：再掲})
+$$
+
+$|y\rangle$ の成分を $y_0,\dots,y_{n-1}$ と書き、$|\phi\rangle=|\psi\rangle=|y\rangle$ とすると、ノルムの2乗は成分の絶対値の2乗の和です。
+
+$$
+\langle y|y\rangle=\sum_{k=0}^{n-1}y_k^\ast y_k=\sum_{k=0}^{n-1}|y_k|^2
+$$
+
+各項 $|y_k|^2$ は $0$ 以上です。$|y\rangle\neq0$ なので、$y_k\neq0$ となる $k$ が少なくとも1つあり、その項 $|y_k|^2$ は正です。したがって、和 $\langle y|y\rangle$ は正です。
+
+規格化は、$|y\rangle$ を正の実数 $\kappa$ 倍して、ノルムの2乗を $1$ にすることです。$\kappa$ の値を求めます。$\kappa|y\rangle$ のブラは、係数を複素共役にした $\kappa^\ast\langle y|$ で、$\kappa$ は実数なので $\kappa^\ast=\kappa$ です。したがって、$\kappa|y\rangle$ のノルムの2乗は、次の式です。
+
+$$
+\big(\kappa\langle y|\big)\big(\kappa|y\rangle\big)=\kappa^2\langle y|y\rangle
+$$
+
+これが $1$ になる条件は、次の式です。
+
+$$
+\kappa^2\langle y|y\rangle=1
+$$
+
+$\langle y|y\rangle$ は正なので、両辺を $\langle y|y\rangle$ で割り、正の平方根をとります。
+
+$$
+\kappa=\frac{1}{\sqrt{\langle y|y\rangle}}
+$$
+
+この $\kappa$ を $|y\rangle$ に掛けたベクトルを、$|u_{p+1}\rangle$ とします。
+
+$$
+|u_{p+1}\rangle:=\frac{|y\rangle}{\sqrt{\langle y|y\rangle}}
+$$
+
+加えたあとの組 $|u_1\rangle,\dots,|u_{p+1}\rangle$ が正規直交であることを確かめます。初めの組どうしは、もとから正規直交です。$|u_{p+1}\rangle=\kappa|y\rangle$ のノルムの2乗は、上で計算した $\kappa^2\langle y|y\rangle$ で、$\kappa$ の決め方から $1$ です。
+
+$$
+\langle u_{p+1}|u_{p+1}\rangle=\kappa^2\langle y|y\rangle=1
+$$
+
+初めの組の各ベクトルとの内積は、内積の線形性で $\kappa$ を外に出すと、$\langle u_j|y\rangle=0$ から $0$ です。
+
+$$
+\langle u_j|u_{p+1}\rangle=\kappa\langle u_j|y\rangle=0\qquad(j=1,\dots,p)
+$$
+
+逆向きの内積 $\langle u_{p+1}|u_j\rangle$ は、$\langle u_j|u_{p+1}\rangle$ の複素共役なので、これも $0$ です。
+
+$$
+\langle u_{p+1}|u_j\rangle=\langle u_j|u_{p+1}\rangle^\ast=0\qquad(j=1,\dots,p)
+$$
+
+$|y\rangle=0$ のときは、何も加えません。$\langle y|y\rangle=0$ なので、$\kappa^2\langle y|y\rangle=1$ を満たす $\kappa$ がなく、規格化できないからです。組は、初めの $|u_1\rangle,\dots,|u_p\rangle$ のままで、正規直交です。
+
+ここまでの操作のあとの組は、$|y\rangle\neq0$ なら $|u_1\rangle,\dots,|u_{p+1}\rangle$、$|y\rangle=0$ なら $|u_1\rangle,\dots,|u_p\rangle$ です。どちらの場合も、$|x\rangle$ は、操作のあとの組の線形結合です。これを示すために、$|y\rangle$ の定義の和の項を左辺に移項し、左右を入れ替えます。
+
+$$
+|x\rangle=|y\rangle+\sum_{i=1}^p\langle u_i|x\rangle\,|u_i\rangle
+$$
+
+$|y\rangle\neq0$ なら、$|u_{p+1}\rangle$ の定義の両辺に $\sqrt{\langle y|y\rangle}$ を掛けると、$|y\rangle=\sqrt{\langle y|y\rangle}\,|u_{p+1}\rangle$ です。これを代入すると、右辺は $|u_1\rangle,\dots,|u_{p+1}\rangle$ の線形結合です。
+
+$$
+|x\rangle=\sum_{i=1}^p\langle u_i|x\rangle\,|u_i\rangle+\sqrt{\langle y|y\rangle}\,|u_{p+1}\rangle
+$$
+
+$|y\rangle=0$ なら、代入すると、右辺は $|u_1\rangle,\dots,|u_p\rangle$ の線形結合です。
+
+$$
+|x\rangle=\sum_{i=1}^p\langle u_i|x\rangle\,|u_i\rangle
+$$
+
+どちらの場合も、初めの組 $|u_1\rangle,\dots,|u_p\rangle$ は取り除かず、添字も変えません。加えるのは、$|y\rangle\neq0$ のときの $|u_{p+1}\rangle$ だけで、$|y\rangle=0$ のときは何も加えません。
+
+以上が、グラム・シュミットの直交化の1回の操作です。1回の操作で分かったのは、操作のあとの組が正規直交であることと、$|x\rangle$ が操作のあとの組の線形結合になることの2つです。次の項目では、計算基底を順に $|x\rangle$ にしてこの操作をくり返し、この2つと、初めの組を取り除かず添字も変えないこと、加えるベクトルが $|x\rangle$ と組のベクトルの線形結合 $|y\rangle$ の正の実数倍であることを使います。
+
+**正規直交基底に広げる**：この項目では、グラム・シュミットの直交化で、性質 (a) を示します。性質 (a) は、「正規直交なベクトルの組（1本以上）は、グラム・シュミットの直交化で、ベクトルを加えて、全体の空間の正規直交基底に広げられます。加えるベクトルの本数は、全体の次元から組の本数を引いた数です」という主張でした。
+
+$\mathbb C^n$ の正規直交な組 $|u_1\rangle,\dots,|u_p\rangle$ から始めて、1回の操作を、計算基底 $|0\rangle,\dots,|n-1\rangle$ を順に $|x\rangle$ にして $n$ 回くり返します。計算基底を使う理由は、次のとおりです。1回の操作のあと、$|x\rangle$ は操作のあとの組の線形結合になります。計算基底の $n$ 本をすべて $|x\rangle$ にすれば、どの計算基底のベクトルも組の線形結合になり、そこから、組が張る空間が $\mathbb C^n$ に等しいことを示せます。
+
+2回目からの操作では、「グラム・シュミットの直交化」の項目の $p$ と「初めの組」を、その回の操作の前の組の本数と、その組に読み替えます。この項目の $p$ と「初めの組」は、くり返しを始める前の組 $|u_1\rangle,\dots,|u_p\rangle$（$p\ge1$）の本数と、その組のまま使います。各回の操作では、「グラム・シュミットの直交化」の項目の前提（$\mathbb C^n$ の正規直交な組で、1本以上）が満たされている必要があります。これは、下で確かめます。
+
+各回の操作で加えるベクトルには、その回の操作の前の組の本数に $1$ を足した添字を付けます（「グラム・シュミットの直交化」の項目で $|u_{p+1}\rangle$ と書いたベクトルです。そこでの $p$ は、その回の操作の前の組の本数です）。したがって、組のベクトルの添字は、初めの組の $1,\dots,p$ に続けて、加えた順に $p+1,p+2,\dots$ と並びます。
+
+$n$ 回の操作が終わったときの組を $|u_1\rangle,\dots,|u_F\rangle$ と書き、$F$ を終わったときの組の本数とします。
+
+各回の操作の前の組が前提を満たすことを、回の順にたどって確かめます。正規直交であることと、1本以上であることは、1回の操作で組が正規直交のままで、本数が減らないことから分かります。残りは、組のベクトルがどれも $\mathbb C^n$ に属することです。
+
+1回目の操作の前の組は、初めの組で、各ベクトルは $\mathbb C^n$ に属します。ある回の操作の前の組の各ベクトルが $\mathbb C^n$ に属するとします。
+
+その回で $|y\rangle\neq0$ なら、加えるベクトルは、その回の $|y\rangle$ に正の実数 $\kappa$ を掛けたもので、$|y\rangle$ は、$\mathbb C^n$ のベクトル $|x\rangle$ と、その回の操作の前の組のベクトルの線形結合です。$\mathbb C^n$ のベクトルの線形結合は $\mathbb C^n$ に属するので（「正規直交基底と、展開の係数」の項目）、加えたベクトルも $\mathbb C^n$ に属します。$|y\rangle=0$ なら、何も加えないので、組は前の回のままです。どちらの場合も、次の回の操作の前の組の各ベクトルは $\mathbb C^n$ に属します。これを $n$ 回たどると、どの回の操作の前の組も前提を満たし、終わったときの組のベクトルは、どれも $\mathbb C^n$ に属します。
+
+どの回でも1回の操作を行えるので、1回の操作で組は正規直交のままで、操作は初めの組を取り除かず添字も変えないことから、終わったときの組は正規直交で、初めの $|u_1\rangle,\dots,|u_p\rangle$ をそのまま含みます。
+
+示すのは、終わったときの組が $\mathbb C^n$ の正規直交基底であることと、加えたベクトルの本数が $n-p$ であることです。正規直交基底の定義（正規直交な組で、張る空間が部分空間に等しいこと）のうち、正規直交であることは上で述べたので、残りは、張る空間が $\mathbb C^n$ に等しいことです。
+
+終わったときの組が張る空間が $\mathbb C^n$ に等しいことを示します。$\mathbb C^n$ 自身が部分空間であることは「正規直交基底と、展開の係数」の項目で確かめたので、張る空間が部分空間に等しいことの定義を、$\mathbb C^n$ に当てはめて使えます。その定義から、$\mathbb C^n$ のすべてのベクトルが組の線形結合で書けることと、組の線形結合がすべて $\mathbb C^n$ に属することの2つを示します。
+
+$\mathbb C^n$ のすべてのベクトルが組の線形結合で書けること：まず、計算基底の各ベクトルが、終わったときの組の線形結合で書けることを示し、次に、それを使って任意のベクトルに広げます。
+
+$j$ を $0,\dots,n-1$ のどれか1つに決めます。$j+1$ 回目の操作では、計算基底の $|j\rangle$ を $|x\rangle$ にします。$j+1$ 回目の操作のあとの組の本数を $F_j$ と書くと、そのときの組は $|u_1\rangle,\dots,|u_{F_j}\rangle$ です（$n$ 回目の操作のあとの本数 $F_{n-1}$ が $F$ です）。
+
+1回の操作では、$|x\rangle$ が操作のあとの組の線形結合になることを示しました。$|x\rangle=|j\rangle$ なので、$|j\rangle$ は $|u_1\rangle,\dots,|u_{F_j}\rangle$ の線形結合です。その係数を $a_{j1},\dots,a_{jF_j}$ と書きます。
+
+$$
+|j\rangle=\sum_{k=1}^{F_j}a_{jk}|u_k\rangle
+$$
+
+そのあとの操作は、組にベクトルを加えるだけで、取り除きません。したがって、終わったときの組 $|u_1\rangle,\dots,|u_F\rangle$ は、$|u_1\rangle,\dots,|u_{F_j}\rangle$ をそのまま含み、$F_j\le F$ です。あとで加えた $|u_{F_j+1}\rangle,\dots,|u_F\rangle$ の係数を $0$ とします。
+
+$$
+a_{jk}=0\qquad(k=F_j+1,\dots,F)
+$$
+
+終わったときの組での和、つまり $k=1$ から $F$ までの和を、$k=1,\dots,F_j$ の和と $k=F_j+1,\dots,F$ の和に分けます。$F_j=F$ のときは、後ろの和には項が1つもありません。項のない和は、零ベクトルとします。
+
+$$
+\sum_{k=1}^Fa_{jk}|u_k\rangle=\sum_{k=1}^{F_j}a_{jk}|u_k\rangle+\sum_{k=F_j+1}^Fa_{jk}|u_k\rangle
+$$
+
+後ろの和は、係数 $a_{jk}$ がすべて $0$ なので、零ベクトルです（$F_j=F$ のときも、項のない和なので零ベクトルです）。
+
+$$
+\sum_{k=F_j+1}^Fa_{jk}|u_k\rangle=0
+$$
+
+これを入れると、後ろの和は零ベクトルで、零ベクトルを足しても和は変わらないので、前の和だけが残ります。
+
+$$
+\sum_{k=1}^Fa_{jk}|u_k\rangle=\sum_{k=1}^{F_j}a_{jk}|u_k\rangle
+$$
+
+右辺は、$|j\rangle$ を $|u_1\rangle,\dots,|u_{F_j}\rangle$ で展開した上の式の右辺そのものなので、$|j\rangle$ に等しいです。したがって、$|j\rangle$ は、終わったときの組の線形結合として書けます。
+
+$$
+\sum_{k=1}^Fa_{jk}|u_k\rangle=|j\rangle\qquad(j=0,\dots,n-1)
+$$
+
+$\mathbb C^n$ の任意のベクトル $|v\rangle=(v_0,\dots,v_{n-1})^T$ を、計算基底で書きます。$|j\rangle$ は第 $j+1$ 成分だけが $1$ のベクトルなので、$v_j|j\rangle$ は、第 $j+1$ 成分だけが $v_j$ で、ほかの成分が $0$ のベクトルです。これを $j=0,\dots,n-1$ について足すと、第 $j+1$ 成分が $v_j$ のベクトル、つまり $|v\rangle$ になります。
+
+$$
+|v\rangle=\sum_{j=0}^{n-1}v_j|j\rangle
+$$
+
+各 $|j\rangle$ に、上で示した終わったときの組での展開の左辺 $\sum_ka_{jk}|u_k\rangle$ を代入します。
+
+$$
+|v\rangle=\sum_{j=0}^{n-1}v_j\sum_{k=1}^Fa_{jk}|u_k\rangle
+$$
+
+$v_j$ を内側の和の各項に掛けて、二重和にします。
+
+$$
+|v\rangle=\sum_{j=0}^{n-1}\sum_{k=1}^Fv_ja_{jk}|u_k\rangle
+$$
+
+有限個の項の和なので、足す順序を入れ替えて、$k$ の和を外側にします。
+
+$$
+|v\rangle=\sum_{k=1}^F\sum_{j=0}^{n-1}v_ja_{jk}|u_k\rangle
+$$
+
+$|u_k\rangle$ は $j$ によらないので、内側の $j$ の和の外に出します。
+
+$$
+|v\rangle=\sum_{k=1}^F\Big(\sum_{j=0}^{n-1}v_ja_{jk}\Big)|u_k\rangle
+$$
+
+括弧の中の $\sum_jv_ja_{jk}$ は、$|v\rangle$ の成分 $v_0,\dots,v_{n-1}$ と、計算基底を展開したときの係数 $a_{0k},\dots,a_{n-1,k}$ から決まる複素数で、$k$ ごとに1つ決まります。右辺は、$|u_k\rangle$ にこの複素数を掛けて $k=1,\dots,F$ について足したものなので、終わったときの組の線形結合です。$|v\rangle$ は $\mathbb C^n$ の任意のベクトルだったので、$\mathbb C^n$ のすべてのベクトルが、終わったときの組の線形結合で書けます。
+
+組の線形結合がすべて $\mathbb C^n$ に属すること：終わったときの組のベクトルがどれも $\mathbb C^n$ に属することは、この項目の初めで、回の順にたどって確かめました。「正規直交基底と、展開の係数」の項目で確かめたとおり、$\mathbb C^n$ のベクトルの線形結合は $\mathbb C^n$ に属するので、組の線形結合も $\mathbb C^n$ に属します。
+
+$\mathbb C^n$ のすべてのベクトルが終わったときの組の線形結合で書けることと、組の線形結合がすべて $\mathbb C^n$ に属することの2つが成り立つので、張る空間が等しいことの定義から、終わったときの組が張る空間は $\mathbb C^n$ に等しいです。組は正規直交なので、$\mathbb C^n$ の正規直交基底です。計算基底も $\mathbb C^n$ の正規直交基底で、本数は $n$ です。正規直交基底の本数は選び方によらないので、$F=n$ です。
+
+終わったときの組 $|u_1\rangle,\dots,|u_F\rangle$ は、初めの組 $|u_1\rangle,\dots,|u_p\rangle$ と、くり返しの中で加えたベクトルからなります。初めの組がそのまま含まれることは、この項目の初めで、操作がベクトルを加えるだけで取り除かないことから述べました。したがって、加えたベクトルの本数は、終わったときの本数 $F$ から初めの本数 $p$ を引いた $F-p$ で、$F=n$ を入れると $n-p$ です。
+
+以上で、グラム・シュミットの直交化の1回の操作を、計算基底を順に $|x\rangle$ にして $n$ 回くり返すと、正規直交な組が $\mathbb C^n$ の正規直交基底に広がることを示しました。示したのは、次の3つです。
+
+- 終わったときの組 $|u_1\rangle,\dots,|u_F\rangle$ は、$\mathbb C^n$ の正規直交基底である。
+- 終わったときの組は、初めの組 $|u_1\rangle,\dots,|u_p\rangle$ をそのまま含む。
+- 終わったときの組の本数は $F=n$ で、そのうち初めの $p$ 本を除いた $n-p$ 本が、加えたベクトルである。
+
+ここで、性質 (a) と、それを示すのに使ったことを振り返ります。性質 (a) は、「正規直交なベクトルの組（1本以上）は、グラム・シュミットの直交化で、ベクトルを加えて、全体の空間の正規直交基底に広げられます。加えるベクトルの本数は、全体の次元から組の本数を引いた数です」という主張でした。示した3つを導くのに、ここまでの項目から使ったのは、次の5つです。
+
+- 1回の操作のあと、組は正規直交で、$|x\rangle$ は操作のあとの組の線形結合であること。操作はベクトルを加えるだけで、初めの組を取り除かず添字も変えず、加えるベクトルは、$|x\rangle$ と組のベクトルの線形結合 $|y\rangle$ の正の実数倍であること（「グラム・シュミットの直交化」の項目）。
+- 張る空間が部分空間に等しいことの定義（「ベクトルが張る空間」の項目）と、正規直交基底の定義（「正規直交基底と、展開の係数」の項目）。
+- $\mathbb C^n$ は部分空間で、$\mathbb C^n$ のベクトルの線形結合は $\mathbb C^n$ に属すること（「正規直交基底と、展開の係数」の項目）。
+- 計算基底は $\mathbb C^n$ の正規直交基底で、本数は $n$ であること（「次元」の項目）。
+- 正規直交基底の本数は、選び方によらないこと（「次元」の項目）。
+
+示した3つのうち、1つ目と2つ目は、性質 (a) の前半（ベクトルを加えて、全体の空間の正規直交基底に広げられる）です。3つ目について、全体の空間 $\mathbb C^n$ の次元は $n$（「次元」の項目で示しました）、初めの組の本数は $p$ なので、加えた $n-p$ 本は、全体の次元から組の本数を引いた数で、性質 (a) の後半です。したがって、性質 (a) が成り立ちます。
+
+**数値例（グラム・シュミットの直交化、$n=2$、$p=1$）**：1量子ビットの空間 $\mathbb C^2$ で、正規直交な組を、$|u_1\rangle=\frac1{\sqrt2}(1,1)^T$ の1つとします。計算基底は $|0\rangle=(1,0)^T$、$|1\rangle=(0,1)^T$ です。
+
+$|u_1\rangle$ が正規直交な組であることを確かめます。成分は実数なので、ノルムの2乗は成分の2乗の和です。
+
+$$
+\langle u_1|u_1\rangle=\Big(\frac1{\sqrt2}\Big)^2+\Big(\frac1{\sqrt2}\Big)^2=1
+$$
+
+ノルムの2乗が $1$ なので、$|u_1\rangle$ の1本は正規直交な組で、本数は $p=1$ です。
+
+1回目は、$|0\rangle$ を $|x\rangle$ にします。「正規直交基底に広げる」の項目で、$j+1$ 回目の操作では計算基底の $|j\rangle$ を $|x\rangle$ にしたので、1回目は $j=0$ です。$|x\rangle$ は計算基底のベクトルそのもので、成分は次のとおりです。
+
+$$
+|x\rangle=|0\rangle=(1,0)^T
+$$
+
+$|y\rangle$ の定義は、次の式でした。
+
+$$
+|y\rangle:=|x\rangle-\sum_{i=1}^p\langle u_i|x\rangle\,|u_i\rangle\qquad(\text{$|y\rangle$ の定義：再掲})
+$$
+
+1回目の操作の前の組は、初めの組 $|u_1\rangle$ の1本なので、$p=1$ で、和は $i=1$ の項だけです。$|x\rangle=|0\rangle$ を入れます。
+
+$$
+|y\rangle=|0\rangle-\langle u_1|0\rangle\,|u_1\rangle
+$$
+
+係数は、内積 $\langle u_1|0\rangle$ です。$|u_1\rangle$ の成分は実数なので、複素共役をとっても変わりません。内積は、記号の表で、成分を使って次のように定めました。
+
+$$
+\langle\phi|\psi\rangle=\sum_k\phi_k^\ast\psi_k\qquad(\text{記号の表の内積：再掲})
+$$
+
+$|\phi\rangle=|u_1\rangle$、$|\psi\rangle=|0\rangle$ とし、成分 $\frac1{\sqrt2},\frac1{\sqrt2}$ と $1,0$ を入れて、共通の $\frac1{\sqrt2}$ をくくり出します。
+
+$$
+\langle u_1|0\rangle=\frac1{\sqrt2}(1\cdot1+1\cdot0)=\frac1{\sqrt2}
+$$
+
+この係数を使うと、$|y\rangle$ は次のとおりです。上の $|y\rangle$ の式に、$|0\rangle=(1,0)^T$、$\langle u_1|0\rangle=\frac1{\sqrt2}$、$|u_1\rangle=\frac1{\sqrt2}(1,1)^T$ を入れます。
+
+$$
+|y\rangle=(1,0)^T-\frac1{\sqrt2}\cdot\frac1{\sqrt2}(1,1)^T=\frac12(1,-1)^T
+$$
+
+最後の等号は、次のとおりです。係数と、ベクトルの前の $\frac1{\sqrt2}$ の積は $\frac12$ です。$(1,0)^T$ から成分ごとに引き、$\frac12$ をくくり出します。
+
+$$
+(1,0)^T-\frac12(1,1)^T=\Big(1-\frac12,\ 0-\frac12\Big)^T=\Big(\frac12,-\frac12\Big)^T=\frac12(1,-1)^T
+$$
+
+$|y\rangle\neq0$ で、ノルムの2乗は、成分の絶対値の2乗の和です。
+
+$$
+\langle y|y\rangle=\Big(\frac12\Big)^2+\Big(-\frac12\Big)^2=\frac12
+$$
+
+規格化の $\kappa$ は、次の値です。
+
+$$
+\kappa=\frac1{\sqrt{\langle y|y\rangle}}=\frac1{\sqrt{1/2}}=\sqrt2
+$$
+
+$|y\rangle$ に $\kappa$ を掛けて、$|u_2\rangle$ を加えます。添字の $2$ は、1回目の操作の前の組の本数 $1$ に $1$ を足した数です。
+
+$$
+|u_2\rangle=\sqrt2\cdot\frac12(1,-1)^T=\frac1{\sqrt2}(1,-1)^T
+$$
+
+1回の操作の1つ目の結果のとおり、操作のあとの組 $|u_1\rangle,|u_2\rangle$ が正規直交であることを、内積の成分の式で確かめます。成分はどれも実数で、複素共役をとっても変わりません。
+
+$$
+\langle u_2|u_2\rangle=\frac12\big(1\cdot1+(-1)\cdot(-1)\big)=1,\qquad\langle u_1|u_2\rangle=\frac12\big(1\cdot1+1\cdot(-1)\big)=0
+$$
+
+成分が実数なので、$\langle u_2|u_1\rangle$ も $0$ です。
+
+1回の操作の2つ目の結果のとおり、$|x\rangle=|0\rangle$ が、操作のあとの組 $|u_1\rangle,|u_2\rangle$ の線形結合であることを確かめます。上の $|y\rangle=|0\rangle-\langle u_1|0\rangle\,|u_1\rangle$ の第2項を移項し、左右を入れ替えます。
+
+$$
+|0\rangle=|y\rangle+\langle u_1|0\rangle\,|u_1\rangle
+$$
+
+$|u_2\rangle=\sqrt2\,|y\rangle$ の両辺を $\sqrt2$ で割ります。
+
+$$
+|y\rangle=\frac1{\sqrt2}|u_2\rangle
+$$
+
+これと $\langle u_1|0\rangle=\frac1{\sqrt2}$ を入れます。得られる式は、「正規直交基底に広げる」の項目の式 $|j\rangle=\sum_{k=1}^{F_j}a_{jk}|u_k\rangle$ の、$j=0$ の場合です。1回目の操作のあとの組は2本なので、$F_0=2$ です。
+
+$$
+|0\rangle=\frac1{\sqrt2}|u_1\rangle+\frac1{\sqrt2}|u_2\rangle
+$$
+
+係数は、$a_{01}=a_{02}=\frac1{\sqrt2}$ です。
+
+2回目は、$|1\rangle$ を $|x\rangle$ にします。$j=1$ で、成分は $|x\rangle=|1\rangle=(0,1)^T$ です。2回目の操作の前の組は $|u_1\rangle,|u_2\rangle$ の2本です。「正規直交基底に広げる」の項目の取り決めで、$|y\rangle$ の定義の $p$ を、この本数 $2$ に読み替えます（見出しの $p=1$ は、初めの組の本数のままです）。和は $i=1,2$ の2項です。$|x\rangle=|1\rangle$ を入れます。
+
+$$
+|y\rangle=|1\rangle-\langle u_1|1\rangle\,|u_1\rangle-\langle u_2|1\rangle\,|u_2\rangle
+$$
+
+係数は、内積 $\langle u_1|1\rangle$ と $\langle u_2|1\rangle$ です。$|u_2\rangle$ の成分も実数です。
+
+$$
+\langle u_1|1\rangle=\frac1{\sqrt2}(1\cdot0+1\cdot1)=\frac1{\sqrt2},\qquad\langle u_2|1\rangle=\frac1{\sqrt2}\big(1\cdot0+(-1)\cdot1\big)=-\frac1{\sqrt2}
+$$
+
+この係数を使うと、$|y\rangle$ は次のとおりです。係数と、ベクトルの前の $\frac1{\sqrt2}$ の積は、第2項で $\frac12$、第3項で $-\frac12$ です。第3項は、定義の引き算の $-$ と合わせて $+\frac12$ になります。
+
+$$
+|y\rangle=(0,1)^T-\frac1{\sqrt2}\cdot\frac1{\sqrt2}(1,1)^T-\Big(-\frac1{\sqrt2}\Big)\cdot\frac1{\sqrt2}(1,-1)^T=(0,1)^T-\frac12(1,1)^T+\frac12(1,-1)^T
+$$
+
+成分ごとに計算します。
+
+$$
+|y\rangle=\Big(0-\frac12+\frac12,\ 1-\frac12-\frac12\Big)^T=(0,0)^T
+$$
+
+$|y\rangle=0$ なので、何も加えません。1回目と同じく、$|x\rangle=|1\rangle$ が、組 $|u_1\rangle,|u_2\rangle$ の線形結合であることを確かめます。2回目の初めに書いた、内積を係数にした $|y\rangle$ の式の第2項と第3項を移項し、左右を入れ替えます。
+
+$$
+|1\rangle=|y\rangle+\langle u_1|1\rangle\,|u_1\rangle+\langle u_2|1\rangle\,|u_2\rangle
+$$
+
+$|y\rangle=0$ と、上の2つの内積を入れます。得られる式は、$|j\rangle=\sum_{k=1}^{F_j}a_{jk}|u_k\rangle$ の、$j=1$ の場合です。2回目は何も加えないので、組は2本のままで、$F_1=2$ です。
+
+$$
+|1\rangle=\frac1{\sqrt2}|u_1\rangle-\frac1{\sqrt2}|u_2\rangle
+$$
+
+係数は、$a_{11}=\frac1{\sqrt2}$、$a_{12}=-\frac1{\sqrt2}$ です。
+
+終わったときの組は $|u_1\rangle,|u_2\rangle$ の2本で、終わったときの組の本数 $F$ は $2$ です。これは $n=2$ と一致します。$\mathbb C^2$ のベクトルは、計算基底 $|0\rangle,|1\rangle$ の線形結合で、上の2つの式を代入すると、$|u_1\rangle,|u_2\rangle$ の線形結合になります。逆に、$|u_1\rangle,|u_2\rangle$ の線形結合は $\mathbb C^2$ のベクトルです。組が正規直交であることは、1回目のあとに確かめました。したがって、$|u_1\rangle,|u_2\rangle$ は $\mathbb C^2$ の正規直交基底です。初めの組の本数は $p=1$ なので、初めの $|u_1\rangle$ に $n-p=2-1=1$ 本を加えたことになり、性質 (a) の本数と一致します。
+
+**無限次元の場合**：「正規直交基底に広げる」の項目では、組は $n$ 本で $\mathbb C^n$ を張り、加わったのは $n-p$ 本でした。張ったあとは、どの $|x\rangle$ も組の線形結合です。グラム・シュミットの直交化の項目の初めで示したとおり、そのときの係数は内積 $\langle u_i|x\rangle$ なので、$|y\rangle=0$ になり、それ以上は加わりません。
+
+関数の空間のように、有限個のベクトルでは張れない空間（無限次元の空間）では、$|y\rangle\neq0$ の回が限りなく続くことがあります。たとえば、区間 $[-1,1]$ の上の実数値の連続関数に、積分で内積を入れます（関数の変数は、入力のベクトル $|x\rangle$ と区別するため、$t$ と書きます）。
+
+$$
+\langle f,g\rangle=\int_{-1}^1f(t)\,g(t)\,dt
+$$
+
+実数値なので、複素共役は要りません。連続関数に限るのは、$\langle f,f\rangle=0$ が $f=0$ のときだけになるようにするためです（1点だけで $0$ でない関数は、積分が $0$ になります）。
+
+連続関数なら、$f\neq0$ のとき $\langle f,f\rangle>0$ であることを示します。内積の定義で $g=f$ とすると、積分の中身は $f(t)\,f(t)=f(t)^2$ です。
+
+$$
+\langle f,f\rangle=\int_{-1}^1f(t)^2\,dt
+$$
+
+$f(t)^2$ は、点 $t$ での $f$ の値を2乗した数で、$t$ ごとに1つ決まります。$\langle f,f\rangle$ は、その数を区間全体で積分した1つの数です。以下で導入する数は、各点の値 $f(t)^2$ を調べるためのもので、$\langle f,f\rangle$ そのものではありません。$\langle f,f\rangle$ は、最後に、それらの数を使って下から押さえます。
+
+$\mathbb C^n$ では、「グラム・シュミットの直交化」の項目で、零ベクトルでない $|y\rangle$（成分 $y_0,\dots,y_{n-1}$）のノルムの2乗を、成分の絶対値の2乗の和に書いて、正であることを示しました。
+
+$$
+\langle y|y\rangle=\sum_{k=0}^{n-1}|y_k|^2\qquad(\text{グラム・シュミットの直交化の項目の式：再掲})
+$$
+
+各項は $0$ 以上で、$y_k\neq0$ となる項が1つあれば、和は正です。関数では、ベクトル $|y\rangle$ にあたるのが関数 $f$ で、成分の番号 $k$ が点 $t$ に、各項 $|y_k|^2$ が $f(t)^2$ に、和が積分に代わります。ただし、1点には幅がないので、連続でない関数では、$f(t)\neq0$ となる点があっても、積分が正になるとは限りません。そのため、$f(t)^2$ がある正の数より大きくなる、幅のある区間が要ります。連続性は、$f(t)\neq0$ となる点のまわりに、そのような区間があることを示すのに使います。
+
+方針は、そのような区間を1つ見つけ、積分のうち、その区間の部分は正、残りの部分は $0$ 以上であることを使うことです。
+
+$f\neq0$ なので、$f(t_0)\neq0$ となる点 $t_0$ が区間 $[-1,1]$ にあります。$f(t_0)^2$ は正なので、その半分を $c$ とします。
+
+$$
+c=\frac{f(t_0)^2}2>0
+$$
+
+$f(t_0)^2$ より小さい正の数なら何でもよいのですが、半分にすると、下の $f(t_0)^2-c$ がちょうど $c$ になります。
+
+$f$ が連続なので、$f(t)^2$ も連続です。連続であることの定義（どんな正の数を与えても、$t_0$ との距離がある正の数より小さい $t$ では、$f(t)^2$ と $f(t_0)^2$ の差の絶対値が、与えた数より小さくなること）を、与える数を $c$ として使います。すると、ある正の数 $\delta$ があり、次の不等式が成り立ちます。
+
+$$
+\big|f(t)^2-f(t_0)^2\big|<c\qquad(|t-t_0|<\delta)
+$$
+
+差の絶対値が $c$ より小さいことは、差が $-c$ と $c$ の間にあることです。$f(t)^2$ が $f(t_0)^2$ より大きい場合も、小さい場合も含みます。
+
+$$
+-c<f(t)^2-f(t_0)^2<c\qquad(|t-t_0|<\delta)
+$$
+
+示したいのは $f(t)^2$ が $c$ より大きいことなので、$f(t)^2$ を下から押さえる左の不等式を使います。両辺に $f(t_0)^2$ を足し、$c$ の定義から $f(t_0)^2=2c$ を代入します。
+
+$$
+f(t)^2>f(t_0)^2-c=2c-c=c\qquad(|t-t_0|<\delta)
+$$
+
+この範囲の中から、区間 $[a,b]$ を、$a=\max(-1,\,t_0-\delta/2)$、$b=\min(1,\,t_0+\delta/2)$ ととります。$t_0$ を含み、$[-1,1]$ に収まり、$t_0$ が端の $\pm1$ でも、反対側（内側）には正の長さが残るので $a<b$ です。長さを $\ell=b-a>0$ とします。区間の点は $t_0$ との距離が $\delta/2$ 以下で、$\delta$ より小さいので、上の不等式が区間全体で成り立ちます。
+
+$$
+f(t)^2>c\qquad(a\le t\le b)
+$$
+
+積分を、区間 $[a,b]$ の部分と、その外の部分に分けます。
+
+$$
+\langle f,f\rangle=\int_{-1}^af(t)^2\,dt+\int_a^bf(t)^2\,dt+\int_b^1f(t)^2\,dt
+$$
+
+右辺の3つの積分を、左から第1項、第2項、第3項と呼びます（$a=-1$ なら第1項が、$b=1$ なら第3項が $0$ です）。
+
+第2項では、区間の各点で $f(t)^2$ が $c$ より大きいので、$f(t)^2$ を $c$ に置き換えた積分は、もとの積分を超えません。積分どうしの比較は、各点で一方が他方以上なら積分も以上、という性質で行うので、$\ge$ の形になります（正であることは、最後に $\ell c>0$ から出します）。$c$ の積分は、高さ $c$、幅 $\ell$ の長方形の面積です。
+
+$$
+\int_a^bf(t)^2\,dt\ge\int_a^bc\,dt=\ell c
+$$
+
+第1項と第3項では、$f(t)^2$ は実数の2乗なので、どの $t$ でも $0$ 以上です（$0$ になる点があってもかまいません）。$f(t)^2$ を $0$ に置き換えた積分は、もとの積分を超えないので、第1項と第3項は $0$ 以上です。
+
+$$
+\int_{-1}^af(t)^2\,dt\ge0,\qquad\int_b^1f(t)^2\,dt\ge0
+$$
+
+第1項から第3項の不等式を足すと、左辺の和は区間全体の積分 $\langle f,f\rangle$ です。正であることは、第2項の $\ell c$ から来ます。$\ell>0$ と $c>0$ なので、$\ell c>0$ です。
+
+$$
+\langle f,f\rangle\ge0+\ell c+0=\ell c>0
+$$
+
+これで、連続関数 $f\neq0$ について $\langle f,f\rangle>0$ が示せました。
+
+数値例で確かめます。$f(t)=t-0.2$、$t_0=0.8$ とします。$f(t_0)^2$ と $c$ は、次の値です。
+
+$$
+f(t_0)^2=(0.8-0.2)^2=0.36,\qquad c=\frac{0.36}2=0.18
+$$
+
+連続性から存在が分かる $\delta$ を、この例では具体的に $\delta=0.12$ ととれることを確かめます。$|t-0.8|<0.12$ なら $0.68<t<0.92$ で、$f(t)=t-0.2$ は $0.48$ と $0.72$ の間にあります。どちらも正なので、2乗しても大小は変わらず、$f(t)^2$ は次の範囲にあります。
+
+$$
+0.2304<f(t)^2<0.5184\qquad(|t-0.8|<0.12)
+$$
+
+$f(t_0)^2=0.36$ を引くと、差は次の範囲にあり、絶対値は $c=0.18$ より小さくなります。
+
+$$
+-0.1296<f(t)^2-0.36<0.1584\qquad(|t-0.8|<0.12)
+$$
+
+差は $-c=-0.18$ より大きいので、証明と同じく、左の不等式から $f(t)^2$ は $c$ より大きくなります。
+
+$$
+f(t)^2>f(t_0)^2-c=0.36-0.18=0.18=c\qquad(|t-0.8|<0.12)
+$$
+
+区間の端は、$\delta/2=0.06$ を使って、次のとおりです。$0.8\mp0.06$ はどちらも $[-1,1]$ の中なので、$\pm1$ では切られません。
+
+$$
+a=\max(-1,\,0.8-0.06)=0.74,\qquad b=\min(1,\,0.8+0.06)=0.86,\qquad\ell=0.12
+$$
+
+両側とも切られないので、$\ell$ は $\delta$ と等しくなります（切られると、$\ell<\delta$ です）。$[0.74,0.86]$ は $0.68<t<0.92$ に含まれるので、区間全体で $f(t)^2>0.18$ です。
+
+3つの積分を計算します。$(t-0.2)^2$ の原始関数は $\frac{(t-0.2)^3}3$ なので、各積分は、その上端と下端での値の差です。第1項は、次の値です。
+
+$$
+\int_{-1}^{0.74}(t-0.2)^2\,dt=\frac{0.54^3-(-1.2)^3}3=\frac{0.157464+1.728}3=0.628488
+$$
+
+第2項は、次の値で、$\ell c=0.12\times0.18=0.0216$ 以上です。
+
+$$
+\int_{0.74}^{0.86}(t-0.2)^2\,dt=\frac{0.66^3-0.54^3}3=\frac{0.287496-0.157464}3=0.043344
+$$
+
+第3項は、次の値で、$0$ 以上です。
+
+$$
+\int_{0.86}^{1}(t-0.2)^2\,dt=\frac{0.8^3-0.66^3}3=\frac{0.512-0.287496}3\approx0.074835
+$$
+
+第1項から第3項を足して、証明の最後の式 $\langle f,f\rangle\ge0+\ell c+0$ と並べます。
+
+$$
+\langle f,f\rangle\approx0.628488+0.043344+0.074835=0.746667\ge0+0.0216+0=0.0216>0
+$$
+
+![連続関数のノルムの2乗が正になる理由](figures/mp21_continuous_norm_positive.png)
+
+*上の数値例（$f(t)=t-0.2$、$t_0=0.8$、$\delta=0.12$）の図です。薄い青の面積が $\langle f,f\rangle\approx0.746667$ です。斜線の長方形（高さ $c=0.18$、幅 $\ell=0.12$）の面積 $\ell c=0.0216$ は、第2項（区間 $[a,b]$ で横軸と曲線の間の面積）$0.043344$ を超えません。区間の外（第1項と第3項）では $f(t)^2\ge0$ で、$t=0.2$ では $0$ になります。*
+
+この空間のベクトルは関数なので、ケットを付けずに書きます。この空間で、グラム・シュミットの直交化を行います。
+
+「グラム・シュミットの直交化」の項目では、$\mathbb C^n$ で、正規直交な組 $|u_1\rangle,\dots,|u_p\rangle$（$p\ge1$）とベクトル $|x\rangle$ から、次の $|y\rangle$ を作りました。
+
+$$
+|y\rangle:=|x\rangle-\sum_{i=1}^p\langle u_i|x\rangle\,|u_i\rangle\qquad(\text{グラム・シュミットの直交化の項目の式：再掲})
+$$
+
+$|y\rangle$ は、組のすべてのベクトルと直交します。$|y\rangle\neq0$ なら、$|y\rangle$ を規格化した次のベクトルを、組に加えます。
+
+$$
+|u_{p+1}\rangle:=\frac{|y\rangle}{\sqrt{\langle y|y\rangle}}\qquad(\text{同じ項目の式：再掲})
+$$
+
+$|y\rangle=0$ なら、何も加えません。この操作を、グラム・シュミットの直交化の1回の操作と呼びました。
+
+1回の操作について導いた結果は、2つです。1つ目は、操作のあとの組が正規直交であることです。操作のあとの組の本数を $p'$ と書くと（$|y\rangle\neq0$ なら $p'=p+1$、$|y\rangle=0$ なら $p'=p$）、次の式が成り立ちます（$\delta_{ji}$ はクロネッカーのデルタで、上の証明の $\delta$ とは別です）。
+
+$$
+\langle u_j|u_i\rangle=\delta_{ji}\qquad(i,j=1,\dots,p')
+$$
+
+2つ目は、$|x\rangle$ が操作のあとの組の線形結合になることです。同じ項目で、$|y\rangle\neq0$ のときと $|y\rangle=0$ のときに分けて、次の式を導きました。
+
+$$
+|x\rangle=\sum_{i=1}^p\langle u_i|x\rangle\,|u_i\rangle+\sqrt{\langle y|y\rangle}\,|u_{p+1}\rangle\qquad(|y\rangle\neq0)
+$$
+
+$$
+|x\rangle=\sum_{i=1}^p\langle u_i|x\rangle\,|u_i\rangle\qquad(|y\rangle=0)
+$$
+
+その導出で使った内積の性質は、次の3つです。1つ目は、2つ目のベクトルについて線形であることです。$\alpha,\beta$ は複素数で、$|\alpha\psi_1+\beta\psi_2\rangle$ は $\alpha|\psi_1\rangle+\beta|\psi_2\rangle$ のことです。
+
+$$
+\langle\phi|\alpha\psi_1+\beta\psi_2\rangle=\alpha\langle\phi|\psi_1\rangle+\beta\langle\phi|\psi_2\rangle
+$$
+
+2つ目は、2つのベクトルを入れ替えると複素共役になることです。
+
+$$
+\langle\psi|\phi\rangle=\langle\phi|\psi\rangle^\ast
+$$
+
+1つ目のベクトルの係数についても、この2つから分かります。1つ目の性質の式の両辺の複素共役をとります。
+
+$$
+\langle\phi|\alpha\psi_1+\beta\psi_2\rangle^\ast=\alpha^\ast\langle\phi|\psi_1\rangle^\ast+\beta^\ast\langle\phi|\psi_2\rangle^\ast
+$$
+
+2つ目の性質で、両辺の内積をすべて入れ替えると、1つ目のベクトルの係数は複素共役になります。
+
+$$
+\langle\alpha\psi_1+\beta\psi_2|\phi\rangle=\alpha^\ast\langle\psi_1|\phi\rangle+\beta^\ast\langle\psi_2|\phi\rangle
+$$
+
+3つ目は、零ベクトルでないベクトルのノルムの2乗が正であることです（$\mathbb C^n$ では、成分の式から確かめました）。
+
+$$
+\langle\phi|\phi\rangle>0\qquad(|\phi\rangle\neq0)
+$$
+
+実数値の関数の積分の内積では、1つ目と2つ目は、次の形で成り立ちます（$f,g,g_1,g_2$ は区間 $[-1,1]$ の実数値の連続関数で、$\alpha,\beta$ は実数です）。1つ目は、$f(t)$ を括弧の中に掛けてから、積分の線形性で分けます。
+
+$$
+\begin{aligned}
+\langle f,\alpha g_1+\beta g_2\rangle&=\int_{-1}^1f(t)\big(\alpha g_1(t)+\beta g_2(t)\big)\,dt=\int_{-1}^1\big(\alpha f(t)g_1(t)+\beta f(t)g_2(t)\big)\,dt\\
+&=\alpha\int_{-1}^1f(t)g_1(t)\,dt+\beta\int_{-1}^1f(t)g_2(t)\,dt=\alpha\langle f,g_1\rangle+\beta\langle f,g_2\rangle
+\end{aligned}
+$$
+
+2つ目は、各点で $f(t)g(t)=g(t)f(t)$ であることから出ます。
+
+$$
+\langle g,f\rangle=\int_{-1}^1g(t)f(t)\,dt=\int_{-1}^1f(t)g(t)\,dt=\langle f,g\rangle
+$$
+
+実数値なので、入れ替えても値は変わらず、複素共役は要りません。1つ目の関数の係数については、$\mathbb C^n$ と同じように、1つ目の性質の式の内積を、2つ目の性質ですべて入れ替えます。係数は複素共役にならず、そのまま出ます。
+
+$$
+\langle\alpha g_1+\beta g_2,f\rangle=\alpha\langle g_1,f\rangle+\beta\langle g_2,f\rangle
+$$
+
+3つ目は、上で示した、連続関数 $f\neq0$ なら $\langle f,f\rangle>0$ であることです。
+
+1回の操作では、内積のほかに、ベクトルの和とスカラー倍を使います。ここでは、スカラーは実数です。区間 $[-1,1]$ の実数値の連続関数の全体を、$C([-1,1];\mathbb R)$ と書きます。$C$ は、連続を表す英語 continuous の頭文字です。$[-1,1]$ は、変数 $t$ が動く範囲（定義域）で、$\mathbb R$ は、関数の値が入る集合です。関数の和とスカラー倍は、各点の値の和と、各点の値に $\alpha$ を掛けたもので定めます（$f,g\in C([-1,1];\mathbb R)$、$\alpha\in\mathbb R$ です）。
+
+$$
+(f+g)(t):=f(t)+g(t),\qquad(\alpha f)(t):=\alpha f(t)\qquad(-1\le t\le1)
+$$
+
+連続関数の和とスカラー倍は、連続関数です。零ベクトルにあたるのは、どの点でも値が $0$ の関数で、$0$ と書きます。ベクトルの和とスカラー倍には、次の8つの規則があります（$\mathbb C^n$ では、スカラーは複素数で、規則は成分ごとの複素数の計算から成り立ちます。ここでは、$f,g,h\in C([-1,1];\mathbb R)$、$\alpha,\beta\in\mathbb R$ です）。
+
+$$
+\begin{aligned}
+&f+g=g+f,\qquad(f+g)+h=f+(g+h),\qquad f+0=f,\qquad f+(-1)f=0,\\
+&\alpha(f+g)=\alpha f+\alpha g,\qquad(\alpha+\beta)f=\alpha f+\beta f,\qquad\alpha(\beta f)=(\alpha\beta)f,\qquad1f=f
+\end{aligned}
+$$
+
+各点 $t$ では、両辺の値はどれも実数の計算なので、実数の規則から、どの点でも両辺の値が等しくなります。たとえば、1つ目の分配法則は、次のとおりです。
+
+$$
+\big(\alpha(f+g)\big)(t)=\alpha\big(f(t)+g(t)\big)=\alpha f(t)+\alpha g(t)=(\alpha f+\alpha g)(t)
+$$
+
+和とスカラー倍ができて、この8つの規則が成り立つ集合を、ベクトル空間と呼び、その元をベクトルと呼びます。$C([-1,1];\mathbb R)$ は、スカラーが実数のベクトル空間で、1つ1つの関数が、そのベクトルです。成分を並べて書けなくても、ベクトルです。
+
+1回の操作の導出で使ったのは、この和とスカラー倍の規則と、内積の3つの性質だけです。操作で作る関数（$|y\rangle$ にあたる関数と、それを規格化した関数）も、連続関数の和とスカラー倍なので、$C([-1,1];\mathbb R)$ に入ります。したがって、1回の操作の2つの結果は、$C([-1,1];\mathbb R)$ でも成り立ちます。
+
+1回の操作の前提は、2つです。1つ目は、操作の前の組 $u_1,\dots,u_p$（関数なので、ケットを付けずに書きます）が1本以上（$p\ge1$）で、正規直交であること、つまり次の式が成り立つことです。
+
+$$
+\langle u_j,u_i\rangle=\delta_{ji}\qquad(i,j=1,\dots,p)
+$$
+
+2つ目は、$|x\rangle$ にあたる関数 $x$ が、$C([-1,1];\mathbb R)$ に入ることです。1回の操作の1つ目の結果から、操作のあとの組も、$p$ を $p'$ に代えて同じ式を満たします（$p'$ は操作のあとの組の本数で、$y\neq0$ なら $p'=p+1$、$y=0$ なら $p'=p$ です）。したがって $p'\ge p\ge1$ で、操作のあとの組を、そのまま次の回の操作の前の組にできます。次の回の $x$ も $C([-1,1];\mathbb R)$ から選べば、次の回の操作の前提を満たします。
+
+前提の2つ目のとおり、各回の $x$ は、$C([-1,1];\mathbb R)$ の関数なら、どれを選んでも操作できます。ただし、ここで作りたいのは、$y\neq0$ の回が限りなく続く例です。そこで、$y=0$ になるのがどんな $x$ のときかを調べます。
+
+$x$ が操作の前の組の線形結合 $x=\sum_{i=1}^pc_iu_i$（$c_i\in\mathbb R$）のときを考えます。$u_j$（$j=1,\dots,p$）との内積は、内積の1つ目の性質（2つ目の関数についての線形性）で和の各項に分かれ、前提の1つ目の式 $\langle u_j,u_i\rangle=\delta_{ji}$ で $i=j$ の項だけが残ります。
+
+$$
+\langle u_j,x\rangle=\sum_{i=1}^pc_i\langle u_j,u_i\rangle=\sum_{i=1}^pc_i\,\delta_{ji}=c_j
+$$
+
+これを $y$ の式に入れると、$y$ は $0$ になり、組に何も加わりません。
+
+$$
+y=x-\sum_{i=1}^p\langle u_i,x\rangle\,u_i=\sum_{i=1}^pc_iu_i-\sum_{i=1}^pc_iu_i=0
+$$
+
+逆に、$y=0$ なら、$y$ の式の右辺が $0$ なので、$x=\sum_{i=1}^p\langle u_i,x\rangle\,u_i$ で、$x$ は前の組の線形結合です。したがって、$y\neq0$ になるのは、$x$ が前の組の線形結合で書けないときです。そこで、各回の $x$ には、その回の前の組の線形結合で書けない関数を選びます。
+
+$|x\rangle$ にする関数には、$t$ のべきを、次数の低い順に使います。それらを順に $\chi_0,\chi_1,\chi_2,\dots$ と書きます。
+
+$$
+\chi_k(t)=t^k\qquad(k=0,1,2,\dots;\ -1\le t\le1)
+$$
+
+最初の3つは、次の関数です。
+
+$$
+\chi_0(t)=1,\qquad\chi_1(t)=t,\qquad\chi_2(t)=t^2
+$$
+
+$\chi_k$ は微分できるので連続で（微分可能なら連続であることは、[関数のノートの Part III §1](../01_基礎・ベクトル解析/functions_linear_maps_derivatives_integrals.md#p3-1) を参照）、どの $\chi_k$ も $C([-1,1];\mathbb R)$ に入り、前提の2つ目を満たします。
+
+![χ0、χ1、χ2 のグラフ](figures/mp22_power_functions.png)
+
+*$\chi_0,\chi_1,\chi_2$ のグラフです。どの関数も、区間の各点 $t$ に値を1つずつ対応させます。たとえば $t=0.5$（点線）での値は、$\chi_0(0.5)=1$、$\chi_1(0.5)=0.5$、$\chi_2(0.5)=0.25$ です。*
+
+1回の操作は、1本以上の正規直交な組から始めると決めました（操作の前の組の本数を $p$ と書くと、$p\ge1$）。最初の $\chi_0$ のときは、組がまだないので、1回の操作は使わず、$\chi_0$ を規格化して初めの組にします。$\chi_0$ のノルムの2乗は、次のとおりです。
+
+$$
+\langle\chi_0,\chi_0\rangle=\int_{-1}^11\cdot1\,dt=2
+$$
+
+$\chi_0$ を $\sqrt2$ で割って規格化した関数を、$e_0$ とします。
+
+$$
+e_0(t)=\frac{\chi_0(t)}{\sqrt2}=\frac1{\sqrt2}
+$$
+
+$e_0$ のノルムの2乗は、次のとおり $1$ です。
+
+$$
+\langle e_0,e_0\rangle=\int_{-1}^1\frac12\,dt=1
+$$
+
+したがって、$e_0$ の1本は正規直交な組で、1回の操作の前提（$p\ge1$）を満たします。
+
+そのあとは、$k=1,2,\dots$ の順に、組と $\chi_k$ で1回の操作を行います。$\chi_k$ の回の前の組が $e_0,\dots,e_{k-1}$ の $k$ 本のときを考えます（$e_0$ は上で規格化した関数で、$i\ge1$ の $e_i$ は、$\chi_i$ の回でその回の $y$ を規格化して加えた関数です）。$|y\rangle$ の定義は、次の式でした。
+
+$$
+|y\rangle:=|x\rangle-\sum_{i=1}^p\langle u_i|x\rangle\,|u_i\rangle\qquad(\text{グラム・シュミットの直交化の項目の式：再掲})
+$$
+
+$|y\rangle$ を $y$ に、$|x\rangle$ を $\chi_k$ に、$|u_i\rangle$ を $e_{i-1}$ に、$p$ を $k$ に、$\langle u_i|x\rangle$ を $\langle e_{i-1},\chi_k\rangle$ に置き換えます。
+
+$$
+y=\chi_k-\sum_{i=1}^{k}\langle e_{i-1},\chi_k\rangle\,e_{i-1}
+$$
+
+和の中の $i-1$ を、改めて添字 $i$ と書くと、$i$ は $0$ から $k-1$ まで動きます。
+
+$$
+y=\chi_k-\sum_{i=0}^{k-1}\langle e_i,\chi_k\rangle\,e_i
+$$
+
+この $y$ が $0$ でないことを、$k$ について順に示します。$\chi_k$ の回の前の組 $e_0,\dots,e_{k-1}$ が、どれも $k-1$ 次以下の多項式であるとします。$k=1$ では、組は $e_0$ だけで、$e_0$ は定数（$0$ 次の多項式）なので、成り立っています。
+
+和の部分を $r$ と書きます。
+
+$$
+r=\sum_{i=0}^{k-1}\langle e_i,\chi_k\rangle\,e_i
+$$
+
+$r$ は、$k-1$ 次以下の多項式のスカラー倍の和なので、$k-1$ 次以下の多項式です。したがって、$y$ は次の形の多項式です。
+
+$$
+y(t)=t^k-r(t)
+$$
+
+$y$ を $k$ 回微分します。$t^j$（$j\ge1$）を1回微分すると $j\,t^{j-1}$ になり、次数が1つ下がります。定数（$j=0$）は、1回の微分で $0$ になります。$t^k$ は、$k$ 回微分すると定数 $k!$ になります。$j\le k-1$ の $t^j$ は、$j$ 回の微分で定数になり、その次の微分で $0$ になるので、$k$ 回微分すると $0$ です。
+
+$$
+\frac{d^k}{dt^k}t^k=k(k-1)\cdots1=k!,\qquad\frac{d^k}{dt^k}t^j=0\quad(j=0,1,\dots,k-1)
+$$
+
+したがって、$r$ の $k$ 回微分は $0$ で、$y$ の $k$ 回微分は次のとおりです。
+
+$$
+\frac{d^k}{dt^k}y(t)=k!-0=k!
+$$
+
+もし $y=0$（区間のどの点でも値が $0$）なら、$-1<t<1$ のどの点でも、$y$ の $k$ 回微分も $0$ です。ところが、上の式では $k!\neq0$ なので、$y\neq0$ です。$y$ は多項式なので、$\chi_k$ と同じく $C([-1,1];\mathbb R)$ に入り、内積の3つ目の性質（零ベクトルでないベクトルのノルムの2乗は正）から、$\langle y,y\rangle>0$ です。
+
+$y$ を $\sqrt{\langle y,y\rangle}$ で割って規格化した関数を $e_k$ として、組に加えます。$y$ は $t^k$ の係数が $1$ の $k$ 次の多項式なので、$e_k$ も $k$ 次の多項式です。したがって、次の $\chi_{k+1}$ の回の前の組 $e_0,\dots,e_k$ は、どれも $k$ 次以下の多項式で、同じ議論ができます。こうして、どの回でも $y\neq0$ になり、組は限りなく伸びます。
+
+証明はここまでです。ここからは、具体的な値を当てはめて確かめます。$k=1,2$ の回を、上の証明と同じ手順（$r$ の係数、$y=t^k-r$、$k$ 回微分、$\langle y,y\rangle$、規格化）で計算し、$y$ が $0$ にならないことを実際の式で見ます。求めた $e_1$ は、このあとの関数を座標で書く例で使い、$e_1,e_2$ は、よく知られた多項式との比較で使います。$k=0$ の $e_0$ は、上で求めた $e_0(t)=1/\sqrt2$ です。
+
+**$k=1$ の回**：前の組は $e_0$ だけなので、$r$ は $i=0$ の項だけです。
+
+$$
+r=\langle e_0,\chi_1\rangle\,e_0
+$$
+
+係数は、$e_0$ と $\chi_1$ の内積です。$\chi_1(t)=t$ は奇関数なので、$-1$ から $1$ までの積分は $0$ です。
+
+$$
+\langle e_0,\chi_1\rangle=\frac1{\sqrt2}\int_{-1}^1t\,dt=0
+$$
+
+したがって $r=0$ で、$y(t)=t$ です。1回微分すると $1=1!$ で、上の証明のとおりです。ノルムの2乗は、次のとおりです。
+
+$$
+\langle y,y\rangle=\int_{-1}^1t^2\,dt=\Big[\frac{t^3}3\Big]_{-1}^1=\frac23
+$$
+
+$\sqrt{2/3}$ で割って規格化し、組に加えます。
+
+$$
+e_1(t)=\frac{t}{\sqrt{2/3}}=\sqrt{\frac32}\,t
+$$
+
+$e_1$ のノルムの2乗は、次のとおり $1$ です。
+
+$$
+\langle e_1,e_1\rangle=\frac32\int_{-1}^1t^2\,dt=\frac32\cdot\frac23=1
+$$
+
+**$k=2$ の回**：前の組は $e_0,e_1$ なので、$r$ は $i=0,1$ の2つの項の和です。
+
+$$
+r=\langle e_0,\chi_2\rangle\,e_0+\langle e_1,\chi_2\rangle\,e_1
+$$
+
+係数を1つずつ計算します。$e_0(t)\chi_2(t)=t^2/\sqrt2$ なので、1つ目の係数は次のとおりです。
+
+$$
+\langle e_0,\chi_2\rangle=\frac1{\sqrt2}\int_{-1}^1t^2\,dt=\frac1{\sqrt2}\cdot\frac23=\frac{\sqrt2}3
+$$
+
+$e_1(t)\chi_2(t)=\sqrt{3/2}\,t^3$ で、$t^3$ は奇関数なので、2つ目の係数は $0$ です。
+
+$$
+\langle e_1,\chi_2\rangle=\sqrt{\frac32}\int_{-1}^1t^3\,dt=0
+$$
+
+したがって、$r$ は定数で、$y$ は次のとおりです。
+
+$$
+r(t)=\frac{\sqrt2}3\cdot\frac1{\sqrt2}+0=\frac13,\qquad y(t)=t^2-\frac13
+$$
+
+2回微分すると $2=2!$ で、上の証明のとおりです。ノルムの2乗は、$y(t)^2$ を展開して、項ごとに積分します（$\int_{-1}^1t^4\,dt=\frac25$、$\int_{-1}^1t^2\,dt=\frac23$、$\int_{-1}^1dt=2$）。
+
+$$
+\langle y,y\rangle=\int_{-1}^1\Big(t^4-\frac23t^2+\frac19\Big)dt=\frac25-\frac23\cdot\frac23+\frac19\cdot2=\frac{18}{45}-\frac{20}{45}+\frac{10}{45}=\frac8{45}
+$$
+
+$\sqrt{8/45}$ で割って規格化し、組に加えます。$\sqrt{45/8}\cdot\frac13=\sqrt{\frac{45}{72}}=\sqrt{\frac58}$ なので、次のとおりです。
+
+$$
+e_2(t)=\sqrt{\frac{45}8}\Big(t^2-\frac13\Big)=\sqrt{\frac58}\,\big(3t^2-1\big)
+$$
+
+求めた $e_0,e_1$ を使って、関数をスカラーの組（座標）で書く例を見ます。基底を選ぶと、関数を座標で書けます。ここでは、1次以下の多項式、つまり $a+bt$（$a,b\in\mathbb R$）の形の関数だけを考えます。その全体を $V$ と書きます。$V$ の関数の和とスカラー倍も $V$ に入るので、$V$ は $C([-1,1];\mathbb R)$ の部分空間で、それ自体がベクトル空間です。$V$ の関数は、$\chi_0(t)=1$、$\chi_1(t)=t$ の線形結合です。たとえば、関数 $f(t)=3+4t$ は、次のように書けます。
+
+$$
+f=3\chi_0+4\chi_1
+$$
+
+$\chi_0,\chi_1$ を $V$ の基底としたときの $f$ の座標は、$(3,4)$ です。同じ $f$ を、正規直交な $e_0,e_1$ で書きます。上で求めた $e_0=\chi_0/\sqrt2$、$e_1=\sqrt{3/2}\,\chi_1$ から、$\chi_0=\sqrt2\,e_0$、$\chi_1=\sqrt{2/3}\,e_1$ なので、これを代入します。
+
+$$
+f=3\sqrt2\,e_0+4\sqrt{\tfrac23}\,e_1
+$$
+
+$e_0,e_1$ も $V$ の基底で、それを基底としたときの座標は、$(3\sqrt2,\,4\sqrt{2/3})$ です。正規直交な基底では、座標は内積で求まります。$f=c_0e_0+c_1e_1$（$c_0,c_1\in\mathbb R$）と $e_j$（$j=0,1$）の内積をとると、内積の1つ目の性質と、$\langle e_j,e_i\rangle=\delta_{ji}$ から、次のとおりです。
+
+$$
+\langle e_j,f\rangle=c_0\langle e_j,e_0\rangle+c_1\langle e_j,e_1\rangle=c_j
+$$
+
+実際に、内積は次のとおりで、上の座標と同じ値です。
+
+$$
+\langle e_0,f\rangle=\frac1{\sqrt2}\int_{-1}^1(3+4t)\,dt=\frac6{\sqrt2}=3\sqrt2,\qquad\langle e_1,f\rangle=\sqrt{\frac32}\int_{-1}^1(3t+4t^2)\,dt=\sqrt{\frac32}\cdot\frac83=4\sqrt{\frac23}
+$$
+
+基底を変えると、座標は変わりますが、$f$ そのもの（ベクトル）は同じです。$\mathbb C^n$ のベクトルの成分が、基底ごとに変わるのと同じです。
+
+$V$ の関数は、$e_0,e_1$ の2つの項の和で書けました。$C([-1,1];\mathbb R)$ の関数を、上で作った $e_0,e_1,e_2,\dots$ で同じように書こうとすると、有限個の和では足りません。理由は次のとおりです。
+
+まず、有限個の和で書ける関数は、多項式に限られます。$0$ 以上の整数 $N$ を1つ決めて（この項目の残りでは、$N$ を、和に使う $e_k$ の番号の上限として使います。ノートの初めの、候補の個数 $N$ とは別です）、$e_0,\dots,e_N$ の和 $c_0e_0+\dots+c_Ne_N$（$c_0,\dots,c_N\in\mathbb R$）を考えます。上で示したとおり $e_k$ は $k$ 次の多項式なので、この和は、$N$ 次以下の多項式のスカラー倍の和で、$N$ 次以下の多項式です。
+
+ところが、$C([-1,1];\mathbb R)$ には、多項式でない関数があります。たとえば $|t|$ は連続です（区間の2点 $t,t'$ について $\big||t'|-|t|\big|\le|t'-t|$ なので、$t'$ が $t$ に近づくと、$|t'|$ は $|t|$ に近づきます）。一方、$|t|$ は $t=0$ で微分できないので、多項式ではありません（多項式はどの点でも微分できます）。したがって、$|t|$ は、$N$ をいくつにとっても、$e_0,\dots,e_N$ の和では書けません。
+
+有限個で足りなければ、無限個の項の和を考えることになります。その準備として、項を $e_0,\dots,e_N$ までに限り、係数を内積で決めた和を作って、その性質を調べます。$f\in C([-1,1];\mathbb R)$ と、$0$ 以上の整数 $N$ に対して、グラム・シュミットの直交化の和 $r$（前の組の各 $e_i$ への成分の和）と同じ形の和を、$s_N$ と書きます。
+
+$$
+s_N=\sum_{k=0}^N\langle e_k,f\rangle\,e_k
+$$
+
+$f-s_N$ は、直交化の $y$（$\chi_k$ から $r$ を引いた残り）と同じく、$e_0,\dots,e_N$ のどれとも直交します。$e_j$（$j=0,\dots,N$）との内積をとると、内積の1つ目の性質と、正規直交であること $\langle e_j,e_k\rangle=\delta_{jk}$（$j=k$ なら $1$、$j\neq k$ なら $0$）から、次のとおりです。
+
+$$
+\langle e_j,f-s_N\rangle=\langle e_j,f\rangle-\sum_{k=0}^N\langle e_k,f\rangle\,\langle e_j,e_k\rangle=\langle e_j,f\rangle-\langle e_j,f\rangle=0
+$$
+
+つまり、$s_N$ は、$f$ から $e_0,\dots,e_N$ の向きの成分をすべて取り出した和です。$f$ が $V$ の関数なら、上の座標の例のとおり、$s_1=f$ です。
+
+この直交性と、$e_0,\dots,e_N$ が正規直交であることから、$f$ の分け方について、次のことが言えます。
+
+> $f$ を、$e_0,\dots,e_N$ の線形結合で書ける関数 $v$ と、$e_0,\dots,e_N$ のどれとも直交する（各 $e_j$ との内積が $0$ の）関数 $z$ の和 $f=v+z$ に分ける分け方は、ちょうど一通りあり、それは $v=s_N$、$z=f-s_N$ である。
+
+この分け方を、$f$ の**直交分解**と呼びます。
+
+まず、$v=s_N$、$z=f-s_N$ が条件を満たすことは、上で見ました。$s_N$ は $e_0,\dots,e_N$ の線形結合で、$f-s_N$ は $\langle e_j,f-s_N\rangle=0$（$j=0,\dots,N$）を満たします。和は $s_N+(f-s_N)=f$ です。
+
+次に、分け方がほかにないことを示します。条件を満たす分け方 $f=v+z$ が、どれでもよいので1つあったとします。$v$ は線形結合なので、$v=\sum_{k=0}^Nc_ke_k$（$c_k\in\mathbb R$）と書けます。$f=v+z$ の両辺と $e_j$（$j=0,\dots,N$）の内積をとります。内積の1つ目の性質（2つ目の関数について線形）で右辺を分け、$\langle e_j,e_k\rangle=\delta_{jk}$ と、$z$ の条件 $\langle e_j,z\rangle=0$ を使うと、次のとおりです。
+
+$$
+\langle e_j,f\rangle=\sum_{k=0}^Nc_k\,\langle e_j,e_k\rangle+\langle e_j,z\rangle=c_j+0=c_j
+$$
+
+これが $j=0,\dots,N$ のすべてで成り立つので、$v$ の係数は $c_j=\langle e_j,f\rangle$ に決まり、$v=s_N$ です。$z$ も $z=f-v=f-s_N$ に決まります。
+
+$f$ との内積を係数にした和 $s_N$ は、残りが $e_0,\dots,e_N$ のどれとも直交するように $f$ を分ける、ただ一つの選び方だということです。直交化で $\chi_k$ を、前の組の成分の和 $r$ と残りの $y$ に分けたのも、同じ直交分解です（上の主張で、$f$ を $\chi_k$ に、$N$ を $k-1$ に替えると、$v=r$、$z=y$ です）。ただし、直交化では残りの $y$ を新しい向きとして組に加えました。ここでは成分の和 $s_N$ のほうを、このあと、$f$ に近い和として調べます。
+
+$|t|$ のように、$f$ が $e_0,\dots,e_N$ の和でちょうど書けないときは、残りの $f-s_N$ は $0$ になりません。そのとき、$s_N$ が $f$ にどれだけ近いか、また、係数を別に選んだ和と比べて近いのかを調べます。そのために、2つの関数がどれだけ近いかを測る量を決めます。$C([-1,1];\mathbb R)$ の2つの関数について、差のノルムの2乗を、2つの関数の**離れ具合**と呼びます。$\mathbb C^n$ では、2つのベクトルの差のノルムの2乗は、成分の差の絶対値の2乗の和でした。この項目の内積は積分なので、離れ具合は、各点での値の差の2乗を、区間全体で積分したものになります。
+
+離れ具合は $0$ 以上の実数で、$0$ になるのは2つの関数が同じときだけです（差が零でない連続関数なら、内積の3つ目の性質から、そのノルムの2乗は正です）。離れ具合が小さいほど、2つの関数は近いと考えます。ここでの「近い」は、差の2乗の積分が小さいという意味です。幅の狭い突起のように、1点で値の差が大きくても、その幅が狭ければ、積分は小さくなります。
+
+比べる相手は、$e_0,\dots,e_N$ の線形結合で書ける関数です。そのような関数を $g$ と書きます。
+
+$$
+g=\sum_{k=0}^Nd_k\,e_k\qquad(d_k\in\mathbb R)
+$$
+
+$s_N=\sum_{k=0}^N\langle e_k,f\rangle\,e_k$ は、$g$ の係数 $d_k$ を $\langle e_k,f\rangle$ にしたものです。$f$ と $g$ の離れ具合は、次のとおりです。
+
+$$
+\langle f-g,f-g\rangle=\int_{-1}^1(f-g)^2\,dt
+$$
+
+$f-s_N$ の直交性から、$s_N$ について2つのこと（$f$ との離れ具合が $\langle f,f\rangle$ と係数 $\langle e_k,f\rangle$ から求まること、$e_0,\dots,e_N$ の線形結合のなかで $s_N$ が $f$ に最も近いこと）が分かります。そのために、まず $f-g$ を、$s_N$ との差で書き直します。直交分解 $f=s_N+(f-s_N)$ の両辺から $g$ を引きます。
+
+$$
+f-g=s_N+(f-s_N)-g
+$$
+
+右辺の項を並べ替えて、$f-s_N$ と $s_N-g$ の和にまとめます。
+
+$$
+f-g=(f-s_N)+(s_N-g)
+$$
+
+このあと、$f-g$ の2乗を、$s_N$ を引いた2つの関数 $f-s_N$ と $g-s_N$ の差の2乗として展開します。$f-s_N$ は $e_0,\dots,e_N$ と直交し、$g-s_N$ は $e_0,\dots,e_N$ の線形結合なので、展開の中央の項を直交性で消せるからです。そのために、2つ目の括弧から $-1$ をくくり出して、$s_N-g=-(g-s_N)$ と書きます。
+
+$$
+f-g=(f-s_N)-(g-s_N)
+$$
+
+右辺の2つの括弧は、$f$ と $g$ から、それぞれ $s_N$ を引いた関数です。これを、$\tilde f,\tilde g$ と書きます（チルダは、$s_N$ を引いた関数の印です。この2つの記号は、離れ具合 $\langle f-g,f-g\rangle$ が $\langle f-s_N,f-s_N\rangle$ と $\langle g-s_N,g-s_N\rangle$ の和に分かれることを導くまでの間だけ使います）。
+
+$$
+\tilde f=f-s_N,\qquad\tilde g=g-s_N
+$$
+
+この記号で書くと、$f-g$ は $\tilde f$ と $\tilde g$ の差です。
+
+$$
+f-g=\tilde f-\tilde g
+$$
+
+$\tilde f$ は、直交分解の残り $f-s_N$ なので、$e_0,\dots,e_N$ のどれとも直交します。$\tilde g$ は、$g$ と $s_N$ の式から、係数の差を係数にした $e_0,\dots,e_N$ の線形結合です（この2つのことを、あとで展開の中央の項を求めるときに使います）。
+
+$$
+\tilde g=\sum_{k=0}^Nd_k\,e_k-\sum_{k=0}^N\langle e_k,f\rangle\,e_k=\sum_{k=0}^N\big(d_k-\langle e_k,f\rangle\big)e_k
+$$
+
+$f-g=\tilde f-\tilde g$ を離れ具合の積分に入れ、積分の中の $(\tilde f-\tilde g)^2$ を展開します。
+
+$$
+\langle f-g,f-g\rangle=\int_{-1}^1\big(\tilde f-\tilde g\big)^2\,dt=\int_{-1}^1\big(\tilde f^2-2\tilde f\,\tilde g+\tilde g^2\big)\,dt
+$$
+
+積分を3つに分けると、3つの積分は、それぞれ内積で書けます。
+
+$$
+\langle f-g,f-g\rangle=\int_{-1}^1\tilde f^2\,dt-2\int_{-1}^1\tilde f\,\tilde g\,dt+\int_{-1}^1\tilde g^2\,dt=\langle\tilde f,\tilde f\rangle-2\langle\tilde f,\tilde g\rangle+\langle\tilde g,\tilde g\rangle
+$$
+
+中央の項の内積 $\langle\tilde f,\tilde g\rangle$ を求めます。$\tilde g$ の式を入れて、内積の1つ目の性質（2つ目の関数の和とスカラー倍に分けられる）で和に分けます。
+
+$$
+\langle\tilde f,\tilde g\rangle=\sum_{k=0}^N\big(d_k-\langle e_k,f\rangle\big)\langle\tilde f,e_k\rangle
+$$
+
+各項の内積を、2つ目の性質（入れ替えても値は同じ）で $\langle e_k,\tilde f\rangle=\langle e_k,f-s_N\rangle$ に替えます。これは $f-s_N$ の直交性から $0$ なので、和の各項が $0$ です。
+
+$$
+\langle\tilde f,\tilde g\rangle=\sum_{k=0}^N\big(d_k-\langle e_k,f\rangle\big)\langle e_k,f-s_N\rangle=0
+$$
+
+中央の項が $0$ なので、次の式が成り立ちます。
+
+$$
+\langle f-g,f-g\rangle=\langle\tilde f,\tilde f\rangle+\langle\tilde g,\tilde g\rangle
+$$
+
+$\tilde f,\tilde g$ をもとの式に戻すと、$f$ と $g$ の離れ具合は、$f$ と $s_N$ の離れ具合と、$g$ と $s_N$ の離れ具合の和に分かれます（$\tilde f,\tilde g$ を使うのは、ここまでです）。
+
+$$
+\langle f-g,f-g\rangle=\langle f-s_N,f-s_N\rangle+\langle g-s_N,g-s_N\rangle
+$$
+
+この式を使って、まず、$e_0,\dots,e_N$ の線形結合のなかで $s_N$ が $f$ に最も近いことを示します。右辺の第2項は、$g$ と $s_N$ の離れ具合です。離れ具合は $0$ 以上で、$0$ になるのは2つの関数が同じときだけなので、第2項は $0$ 以上で、$0$ になるのは $g=s_N$ のときだけです。したがって、次の不等式が成り立ち、等号は $g=s_N$ のときだけです。
+
+$$
+\langle f-g,f-g\rangle\ge\langle f-s_N,f-s_N\rangle
+$$
+
+$e_0,\dots,e_N$ の線形結合のなかで、$f$ に最も近いのは $s_N$ です。
+
+残るもう1つは、その最も近い $s_N$ と $f$ の離れ具合 $\langle f-s_N,f-s_N\rangle$ を、$\langle f,f\rangle$ と係数 $\langle e_k,f\rangle$ で書くことです。積分の中の $(f-s_N)^2$ を展開します。
+
+$$
+\langle f-s_N,f-s_N\rangle=\int_{-1}^1(f-s_N)^2\,dt=\int_{-1}^1\big(f^2-2f\,s_N+s_N^2\big)\,dt
+$$
+
+積分を3つに分けると、3つの積分は、それぞれ内積で書けます。
+
+$$
+\langle f-s_N,f-s_N\rangle=\int_{-1}^1f^2\,dt-2\int_{-1}^1f\,s_N\,dt+\int_{-1}^1s_N^2\,dt=\langle f,f\rangle-2\langle f,s_N\rangle+\langle s_N,s_N\rangle
+$$
+
+右辺の $\langle f,s_N\rangle$ と $\langle s_N,s_N\rangle$ を、係数で書きます。$\langle f,s_N\rangle$ は、$s_N=\sum_{k=0}^N\langle e_k,f\rangle\,e_k$ を入れて、内積の1つ目の性質（2つ目の関数の和とスカラー倍に分けられる）で和に分け、2つ目の性質（入れ替えても値は同じ）で各項の $\langle f,e_k\rangle$ を $\langle e_k,f\rangle$ に替えます。
+
+$$
+\langle f,s_N\rangle=\sum_{k=0}^N\langle e_k,f\rangle\,\langle f,e_k\rangle=\sum_{k=0}^N\langle e_k,f\rangle\,\langle e_k,f\rangle=\sum_{k=0}^N\langle e_k,f\rangle^2
+$$
+
+$\langle s_N,s_N\rangle$ の計算には、各 $e_k$（$k=0,\dots,N$）と $s_N$ の内積を使うので、先にそれを求めます。$f-s_N$ の直交性 $\langle e_k,f-s_N\rangle=0$ の左辺を、1つ目の性質で分けると、次の式になります。
+
+$$
+\langle e_k,f\rangle-\langle e_k,s_N\rangle=0
+$$
+
+移項すると、$e_k$ と $s_N$ の内積は、$e_k$ と $f$ の内積に等しくなります。
+
+$$
+\langle e_k,s_N\rangle=\langle e_k,f\rangle\qquad(k=0,\dots,N)
+$$
+
+$\langle s_N,s_N\rangle$ は、2つ目の $s_N$ を $\langle f,s_N\rangle$ と同じように和に分け、各項の $\langle s_N,e_k\rangle$ を、2つ目の性質で $\langle e_k,s_N\rangle$ に替えてから、いま求めた $\langle e_k,s_N\rangle=\langle e_k,f\rangle$ を入れます。
+
+$$
+\langle s_N,s_N\rangle=\sum_{k=0}^N\langle e_k,f\rangle\,\langle s_N,e_k\rangle=\sum_{k=0}^N\langle e_k,f\rangle\,\langle e_k,s_N\rangle=\sum_{k=0}^N\langle e_k,f\rangle^2
+$$
+
+この2つを入れます。
+
+$$
+\langle f-s_N,f-s_N\rangle=\langle f,f\rangle-2\sum_{k=0}^N\langle e_k,f\rangle^2+\sum_{k=0}^N\langle e_k,f\rangle^2=\langle f,f\rangle-\sum_{k=0}^N\langle e_k,f\rangle^2
+$$
+
+$f$ と $s_N$ の離れ具合は、$\langle f,f\rangle$ と係数から求まります。
+
+この式を求めたのは、$f$ と $s_N$ の離れ具合を、$(f-s_N)^2$ を積分せずに、$\langle f,f\rangle$ と係数 $\langle e_k,f\rangle$ だけで求めるためです。このあとの $|t|$ の例では、この式で離れ具合を計算します。また、この式から、次の2つのことが分かります。
+
+1つ目に、$N$ を1つ増やしても、離れ具合は増えません。$N$ を $N+1$ に替えた式では、右辺の和に $\langle e_{N+1},f\rangle^2$ の項が1つ加わります。残りの $\langle f,f\rangle-\sum_{k=0}^N\langle e_k,f\rangle^2$ は、$N$ のときの離れ具合なので、次のとおりです。
+
+$$
+\langle f-s_{N+1},f-s_{N+1}\rangle=\langle f-s_N,f-s_N\rangle-\langle e_{N+1},f\rangle^2\le\langle f-s_N,f-s_N\rangle
+$$
+
+最後の不等号は、引いた $\langle e_{N+1},f\rangle^2$ が $0$ 以上であることからです。
+
+2つ目に、係数の2乗の和は、$\langle f,f\rangle$ を超えません。$f$ と $s_N$ の離れ具合は、係数で次のように書けました。
+
+$$
+\langle f-s_N,f-s_N\rangle=\langle f,f\rangle-\sum_{k=0}^N\langle e_k,f\rangle^2
+$$
+
+左辺の離れ具合は $0$ 以上なので、右辺も $0$ 以上です。右辺の $\sum_{k=0}^N\langle e_k,f\rangle^2$ を移項すると、次の式になります（**ベッセルの不等式**と呼ばれます）。
+
+$$
+\sum_{k=0}^N\langle e_k,f\rangle^2\le\langle f,f\rangle
+$$
+
+このあと、$N$ を限りなく大きくしたときに、$s_N$ が $f$ に近づくか（離れ具合が $0$ に近づくか）を調べます。$f$ と $s_N$ の離れ具合は、係数で次のように書けました。
+
+$$
+\langle f-s_N,f-s_N\rangle=\langle f,f\rangle-\sum_{k=0}^N\langle e_k,f\rangle^2
+$$
+
+右辺は、$\langle f,f\rangle$ から係数の2乗の和 $\sum_{k=0}^N\langle e_k,f\rangle^2$ を引いたものです。したがって、$s_N$ が $f$ に近づくか（左辺が $0$ に近づくか）という問いは、係数の2乗の和が $\langle f,f\rangle$ に近づくか、という問いと同じです。
+
+$f(t)=|t|$ で、$k=0,1,2$ の係数を計算します。使う関数は、$e_0(t)=1/\sqrt2$、$e_1(t)=\sqrt{3/2}\,t$、$e_2(t)=\sqrt{5/8}\,(3t^2-1)$ です。$|t|$ は偶関数で、$e_1$ は奇関数なので、積 $|t|\,e_1(t)$ は奇関数で、$\langle e_1,f\rangle=0$ です。偶関数の $-1$ から $1$ までの積分は、$0$ から $1$ までの積分の2倍です。$0\le t\le1$ では $|t|=t$ なので、残りの2つの係数は次のとおりです。
+
+$$
+\langle e_0,f\rangle=\frac1{\sqrt2}\cdot2\int_0^1t\,dt=\frac1{\sqrt2},\qquad\langle e_2,f\rangle=\sqrt{\frac58}\cdot2\int_0^1(3t^3-t)\,dt=\sqrt{\frac58}\cdot2\Big(\frac34-\frac12\Big)=\frac12\sqrt{\frac58}
+$$
+
+$s_N$ は、$k=0$ から $N$ までの項をすべて足した和として、次のように定めました。
+
+$$
+s_N=\sum_{k=0}^N\langle e_k,f\rangle\,e_k
+$$
+
+$N=0,1,2$ では、和は次のとおりです。
+
+$$
+s_0=\langle e_0,f\rangle\,e_0,\qquad s_1=\langle e_0,f\rangle\,e_0+\langle e_1,f\rangle\,e_1,\qquad s_2=\langle e_0,f\rangle\,e_0+\langle e_1,f\rangle\,e_1+\langle e_2,f\rangle\,e_2
+$$
+
+$\langle e_1,f\rangle=0$ なので、$s_1$ と $s_2$ の $\langle e_1,f\rangle\,e_1$ の項は $0$ です。
+
+$$
+s_1=\langle e_0,f\rangle\,e_0=s_0,\qquad s_2=\langle e_0,f\rangle\,e_0+\langle e_2,f\rangle\,e_2
+$$
+
+$s_1$ は $s_0$ と同じ関数なので、以下では $s_0$ と $s_2$ を計算します。上で求めた係数 $\langle e_0,f\rangle$、$\langle e_2,f\rangle$ と、関数 $e_0(t)$、$e_2(t)$ を入れます。$s_2(t)$ では、続けて $\sqrt{5/8}$ どうしの積を $5/8$ にし、括弧を開いて定数項をまとめます。
+
+$$
+s_0(t)=\frac1{\sqrt2}\cdot\frac1{\sqrt2}=\frac12,\qquad s_2(t)=\frac12+\frac12\sqrt{\frac58}\cdot\sqrt{\frac58}\,\big(3t^2-1\big)=\frac12+\frac5{16}\big(3t^2-1\big)=\frac3{16}+\frac{15}{16}t^2
+$$
+
+離れ具合は、係数で書いた次の式で求めます。
+
+$$
+\langle f-s_N,f-s_N\rangle=\langle f,f\rangle-\sum_{k=0}^N\langle e_k,f\rangle^2
+$$
+
+この式に、$\langle f,f\rangle=\int_{-1}^1t^2\,dt=\frac23$ と、係数の2乗 $\langle e_0,f\rangle^2=\frac12$、$\langle e_1,f\rangle^2=0$、$\langle e_2,f\rangle^2=\frac14\cdot\frac58=\frac5{32}$ を代入します。$N=2$ では、和は $k=0,1,2$ の3項です。
+
+$$
+\langle f-s_0,f-s_0\rangle=\frac23-\frac12=\frac16,\qquad\langle f-s_2,f-s_2\rangle=\frac23-\Big(\frac12+0+\frac5{32}\Big)=\frac16-\frac5{32}=\frac{16}{96}-\frac{15}{96}=\frac1{96}
+$$
+
+$N=4,10$ の値は、$e_3,\dots,e_{10}$ も上と同じ直交化の手順で求めて、その係数を使うので、図を描くスクリプト（`figures/make_measurement_projection_figures.py` の `mp23`）で計算しました。
+
+| $N$ | $0$ | $2$ | $4$ | $10$ |
+|---|---|---|---|---|
+| $\langle f-s_N,f-s_N\rangle$ | $\frac16\approx0.167$ | $\frac1{96}\approx0.0104$ | $\frac1{384}\approx0.0026$ | $\frac{147}{524288}\approx0.00028$ |
+
+![|t| と、e_0,…,e_N の和 s_N](figures/mp23_abs_expansion.png)
+
+*$f(t)=|t|$（黒）と、$s_0=\frac12$（灰の破線）、$s_2=\frac3{16}+\frac{15}{16}t^2$（青）、$s_4$（橙）、$s_{10}$（緑）です。$N=0,2,4,10$ の順に、表の離れ具合（差の2乗の積分）は小さくなります。各点での差は、この順に小さくなるとは限りません（$t=1/4$ では、$s_4$ のほうが $s_2$ より $|t|$ から離れています）。$s_N$ は多項式なので、$t=0$ の折れ目は再現できず、$s_{10}(0)\approx0.056$ です。図を描くときに、$\langle e_0,f\rangle$、$\langle e_2,f\rangle$、$s_0$、$s_2$ と、表の値を確かめています。*
+
+この例で分かったことをまとめます。$f(t)=|t|$ では、表のとおり、離れ具合は $N=0,2,4,10$ の順に、$\frac16$ から $\frac{147}{524288}$ まで小さくなりました。これは、$N$ を1つ増やしても離れ具合は増えないこと（離れ具合を係数で書いた式から示しました）と合っています。同じ式で、離れ具合が小さくなることは、係数の2乗の和と $\langle f,f\rangle=\frac23$ との差が小さくなることです。
+
+ただし、計算したのは、有限個の $N$ での値だけです。$N$ を限りなく大きくしたときに、離れ具合が $0$ に近づくかどうかは、これらの値からは決まりません。この問いは、このあと調べます。
+
+$|t|$ の例はここまでです。次に、$e_0,\dots,e_N$ の線形結合のなかで、$f$ との離れ具合が最も小さいのは $s_N$ である、という結果を、データの当てはめの方法と比べます。
+
+**最小二乗法との比較：**
+
+$s_N$ が $f$ に最も近いことは、データの当てはめに使われる**最小二乗法**と同じ形をしています。最小二乗法のうち、線形結合で近似するもの（線形最小二乗法）は、有限個のデータの値を並べたベクトルを、あらかじめ選んだ何本かのベクトルの線形結合で近似する方法で、差の各成分の2乗の和が最小になるように係数を選びます。成分が実数のベクトルでは、差の各成分の2乗の和は差のノルムの2乗なので、この和は、離れ具合 $\int_{-1}^1(f-g)^2\,dt$ で、積分を成分についての和に替えたものです。
+
+$s_N$ が最も近いことと、$f$ と $s_N$ の離れ具合を係数で書く式の証明で使った操作は、どれも内積の3つの性質（2つ目の関数の和とスカラー倍に分けられること、入れ替えても値が同じこと、自分自身との内積が $0$ 以上で、$0$ になるのは零のときだけであること）で言い換えられます。2乗を展開して3つの積分に分ける段は、1つ目と2つ目の性質で $\langle f-g,f-g\rangle$ を3つの内積に分けることにあたります。成分の積の和で書いた内積も、同じ3つの性質を持つので、同じ証明が通ります。
+
+線形最小二乗法では、近似に使うベクトルは正規直交とは限りません。ここでは、組が正規直交な場合について、$f$ を $e_0,\dots,e_N$ の線形結合で近似することとの対応を書きます。最も近い $s_N$ は、$f$ を直交分解したときの、線形結合の部分です。
+
+| 線形最小二乗法 | $e_0,\dots,e_N$ による $f$ の近似 |
+|---|---|
+| データのベクトル | $f$ |
+| 近似に使う正規直交なベクトルの組 | $e_0,\dots,e_N$ |
+| 係数を自由に選んだ線形結合 | $g$ |
+| 2乗の和を最小にする線形結合（当てはめた値） | $s_N$ |
+| 最良の係数 | $\langle e_k,f\rangle$ |
+| 残差（データと当てはめた値の差） | $f-s_N$ |
+| 残差平方和（最小になった2乗の和） | $\langle f-s_N,f-s_N\rangle=\langle f,f\rangle-\sum_{k=0}^N\langle e_k,f\rangle^2$ |
+
+残差が組のどのベクトルとも直交するという条件から、係数を決める連立方程式を、最小二乗法の**正規方程式**と呼びます。直交分解が一通りであることを示したときに、この連立方程式にあたる計算をしています。線形結合 $v=\sum_{k=0}^Nc_ke_k$ と残り $z=f-v$ について、$f=v+z$ と $e_j$ の内積をとり、$z$ の条件 $\langle e_j,z\rangle=0$ を使った式で、$\langle e_j,e_k\rangle=\delta_{jk}$ を使う前の形は、次のとおりです。
+
+$$
+\langle e_j,f\rangle=\sum_{k=0}^Nc_k\,\langle e_j,e_k\rangle\qquad(j=0,\dots,N)
+$$
+
+組が正規直交なら、$\langle e_j,e_k\rangle=\delta_{jk}$ から、解は $c_j=\langle e_j,f\rangle$ で、表の最良の係数です。正規直交でない一次独立な組では、組のベクトルどうしの内積が $\delta_{jk}$ にならないので、この連立方程式を解いて係数を求めます。
+
+また、$f$ と $g$ の離れ具合は、残差平方和に $\langle g-s_N,g-s_N\rangle$ を足したものなので、$\langle g-s_N,g-s_N\rangle$ は、最良でない係数を選んだときに、2乗の和がどれだけ増えるかを表します。
+
+この $s_N$ のように、正規直交な組を選んで、係数を内積で決める展開は、[関数のノートの Part IX §7](../01_基礎・ベクトル解析/functions_linear_maps_derivatives_integrals.md#p9-7) のフーリエ級数と同じ操作です。フーリエ級数は、組を三角関数（区間 $[-\pi,\pi]$ で、$1,\cos t,\sin t,\cos2t,\sin2t,\dots$ を規格化したもの）にした展開です。テイラー展開も無限個の項の和ですが、係数は内積でなく、展開する点での微分の値で決まります。そのため、$t=0$ で微分できない $|t|$ は、$t=0$ のまわりのテイラー展開を持ちません。内積で係数を決める展開は、$|t|$ にも使えます。
+
+係数を決めて関数やデータを展開する方法は、ほかにも多くあります。主なものを、係数の決め方と組の作り方で並べると、次の図のようになります。各手法の性質と用途は、知られている事実として示し、ここでは導出しません。
+
+![係数の決め方で並べた、主な展開の見取り図](figures/mp25_expansion_map.png)
+
+*横は係数の決め方（A は展開する点での微分の値、B は正規直交な組との内積、C は連立方程式や最適化）、縦は組の作り方です。各箱の中段は組や区間などの特徴、下段は主な用途です。太枠は、このノートで扱ったものです。JPEG 2000 が使うウェーブレットは双直交で、係数を求める組と、関数を組み立てる組が別なので、B の正規直交な組の場合とは異なります。*
+
+B の列の展開は、正規直交な組を選び、係数を組との内積で決める点で、$s_N$ と同じ形です。$s_N$ が最も近いことと、離れ具合を係数で書く式は、内積の3つの性質だけから導きました。区間の内部で正の関数 $\rho(t)$ を重みにした積分 $\int f(t)g(t)\rho(t)\,dt$ も、扱う関数を、連続な実数値の関数のうち $\int f(t)^2\rho(t)\,dt$ が有限になるものに限れば、3つの性質を持ちます。そのため、実数値の関数では、内積をこれに替え、組をこの内積で正規直交にとれば、同じ証明が通ります。チェビシェフ展開は、区間 $[-1,1]$ と $\rho(t)=1/\sqrt{1-t^2}$ の場合です。複素数値の関数（離散フーリエ変換、球面調和関数など）では、内積で1つ目の関数を複素共役にし、離れ具合の式の係数の2乗は絶対値の2乗になります（ここでは証明しません）。
+
+主成分分析は、平均を引いたデータを、組との内積で係数を決めて展開する点は同じですが、そのうえで組そのものをデータから選びます。
+
+このノートの $e_0,e_1,\dots$ による展開に、話を戻します。$N$ を限りなく大きくしたとき、$s_N$ が $f$ に近づくかどうかは、直交化が終わらないこと（どの回も $y\neq0$）とは別の問題です。例として、入力を偶数次の $\chi_0,\chi_2,\chi_4,\dots$ だけにします。$\chi_0$ の回は、上と同じく $e_0(t)=1/\sqrt2$ です。$k\ge2$ の偶数 $k$ の回では、$y=t^k-r$ で、$r$ は前の組のスカラー倍の和です。上の証明と同じ議論で、各回に組に加わる関数は、入力と同じ次数の多項式なので、前の組は $k-2$ 次以下の多項式です。したがって、$y$ の $k$ 回微分は $k!$ で、どの回も $y\neq0$ になり、組は限りなく伸びます。
+
+ところが、この組の関数は、どれも偶数次の項だけの多項式で、偶関数です（偶関数の組から作る $r$ は偶関数で、$y=t^k-r$ も偶関数です）。そのため、奇関数の $\chi_1(t)=t$ との内積はどれも $0$ で、$\chi_1$ をこの組の何本目までで展開しても、和は $0$ です。$\chi_1$ との離れ具合は、展開に使う本数によらず次の値で、$0$ に近づきません。
+
+$$
+\langle\chi_1-0,\chi_1-0\rangle=\int_{-1}^1t^2\,dt=\frac23
+$$
+
+偶数次だけの組の例のように、組の本数が限りなく増えても、組から作る和がどの $f$ にも近づくとは限りません。そこで、どの $f$ にも近づくという条件を、式で定めます。$e_0,e_1,\dots$ に限らない、$C([-1,1];\mathbb R)$ の関数からなる正規直交な組 $\varphi_0,\varphi_1,\varphi_2,\dots$ を考えます。$f\in C([-1,1];\mathbb R)$ に対して、$s_N$ と同じように、組の最初の $N+1$ 本と $f$ との内積を係数にして足した和を、$p_N$ と書きます。
+
+$$
+p_N=\sum_{k=0}^N\langle\varphi_k,f\rangle\,\varphi_k
+$$
+
+$C([-1,1];\mathbb R)$ のどの関数 $f$ についても、次の式が成り立つとき、組 $\varphi_0,\varphi_1,\varphi_2,\dots$ は**完全**であるといいます。
+
+$$
+\lim_{N\to\infty}\langle f-p_N,f-p_N\rangle=0
+$$
+
+$\lim_{N\to\infty}$ は、$N$ を限りなく大きくしたときに近づく値を表します。離れ具合 $\langle f-p_N,f-p_N\rangle$ は $0$ 以上です。また、$s_N$ の離れ具合を係数で書いた計算で、$e_k$ を $\varphi_k$ に替えると（使ったのは、組が正規直交であることと内積の性質だけです）、次の式になります。
+
+$$
+\langle f-p_{N+1},f-p_{N+1}\rangle=\langle f-p_N,f-p_N\rangle-\langle\varphi_{N+1},f\rangle^2
+$$
+
+引く項は $0$ 以上なので、離れ具合は、$N$ を1つ増やしても増えません。そのため、完全性の式は、どの $f$ についても、どんな正の数 $\varepsilon$ に対しても、（$f$ と $\varepsilon$ ごとに選んでよい）ある $N$ で離れ具合が $\varepsilon$ より小さくなることと同じです（増えないので、一度 $\varepsilon$ より小さくなれば、それより大きい $N$ でも小さいままです）。組を $e_0,e_1,\dots$ にとると、$p_N$ は $s_N$ です。
+
+偶数次だけから作った組は、完全ではありません。$f=\chi_1$ では、組の関数との内積はどれも $0$ なので、どの $N$ でも $p_N=0$ です。そのため、離れ具合は $N$ によらず、上で求めた値です。
+
+$$
+\langle\chi_1-p_N,\chi_1-p_N\rangle=\langle\chi_1,\chi_1\rangle=\frac23
+$$
+
+$N$ によらない値なので、$N\to\infty$ でも $\frac23$ のままで、$0$ に近づきません。
+
+$\chi_0,\chi_1,\chi_2,\dots$ のすべてから作った組については、次のことが言えます。
+
+> $\chi_0,\chi_1,\chi_2,\dots$ のすべてから作った $e_0,e_1,e_2,\dots$ は、完全である。
+
+示す方針は、次のとおりです。$\varepsilon>0$ を与えて、$f$ との差がどの点でも $\varepsilon$ 以下の多項式 $w$ をとります。$w$ の次数が $D$ 以下となる $0$ 以上の整数 $D$ をとると、$N\ge D$ のすべての $N$ で、$w$ は $e_0,\dots,e_N$ の線形結合になるので（このことも、証明の中で確かめます）、$s_N$ が $f$ に最も近いことから、$\langle f-s_N,f-s_N\rangle\le\langle f-w,f-w\rangle\le2\varepsilon^2$ と抑えます。そのような $w$ があることは、次の**ワイエルシュトラスの近似定理**が保証します。先に、この定理を証明します。
+
+> $C([-1,1];\mathbb R)$ の関数 $f$ と $\varepsilon>0$ に対して、区間のすべての $t$ で $|f(t)-w(t)|\le\varepsilon$ となる多項式 $w$ がある。
+
+**この証明の中だけで使う記号**：次の記号は、「近似定理が示せたので」の段落で証明を終えるまでの意味です。$q$ と $M$ は、ノートの初めでは量子ビットの数と測定の演算子ですが、この証明の中では下の意味です。それぞれの式での定義は、使う場所で述べます。
+
+- $\tau$：$[0,1]$ の点（変数）。$\tilde f$：$[0,1]$ に移した関数。$\tilde w$：$[0,1]$ での近似多項式。
+- $J$：$[0,1]$ に含まれる閉区間。$J^-,J^+$：その左右の部分。$J_0,J_1,\dots$：区間の列。$\ell$：区間の幅。$\tau_*$：区間の列に共通な点。
+- $\nu$：$[0,1]$ を等分する個数（正の整数）。$M$：$|\tilde f|$ の上界（正の数）。
+- $q$：バーンスタイン多項式の次数（$2$ 以上の整数）。$b_{q,k}$：その重み。$B_q$：バーンスタイン多項式。
+
+**近似定理の証明の方針**：区間を $[0,1]$ に移し、関数の値を $q+1$ 個の点 $0,\frac1q,\frac2q,\dots,1$ で拾って、重みをつけて足した多項式（バーンスタイン多項式）を作ります。$q$ を大きくすると、この多項式が関数に近づくことを示します。その評価に、$[0,1]$ の上の連続関数の2つの性質（一様連続性と有界性）を使うので、先にそれらを示します。
+
+**区間を $[0,1]$ に移す**：$f\in C([-1,1];\mathbb R)$ に対して、$\tilde f(\tau)=f(2\tau-1)$（$0\le \tau\le1$）とおきます。$\tau$ が $0$ から $1$ まで動くと、$t=2\tau-1$ は $-1$ から $1$ まで動きます。$\tilde f$ は $[0,1]$ で連続です。$[0,1]$ の点 $\tau_0$ と、正の数を1つ与えます。$f$ の点 $2\tau_0-1$ での連続性から、その数に対する $\delta>0$ をとります。$|\tau-\tau_0|<\delta/2$ なら、$|(2\tau-1)-(2\tau_0-1)|=2|\tau-\tau_0|<\delta$ なので、$|\tilde f(\tau)-\tilde f(\tau_0)|=|f(2\tau-1)-f(2\tau_0-1)|$ は与えた数より小さくなるからです。
+
+与えた正の数を $\varepsilon'$ と書くと、上の段落で示したのは、$[0,1]$ の $\tau$ について、次のことです。
+
+$$
+|\tau-\tau_0|<\frac{\delta}{2}\ \Longrightarrow\ |\tilde f(\tau)-\tilde f(\tau_0)|<\varepsilon'
+$$
+
+$\varepsilon'$ はどんな正の数でもよく、そのたびに、この式が成り立つ正の数 $\frac{\delta}{2}$ がとれます。これは、$\tilde f$ が点 $\tau_0$ で連続であることの定義（$\langle f,f\rangle>0$ の証明で使った定義を、関数 $\tilde f$ と点 $\tau_0$ に当てはめたもの）です。$\tau_0$ は $[0,1]$ のどの点でもよいので、上の段落の初めに述べたとおり、$\tilde f$ は $[0,1]$ で連続です。
+
+$[0,1]$ のすべての $\tau$ で $|\tilde f(\tau)-\tilde w(\tau)|\le\varepsilon$ となる多項式 $\tilde w$ が見つかったとします。$w(t)=\tilde w\big(\frac{t+1}2\big)$ とおくと、$w$ は $t$ の多項式です。$[-1,1]$ の $t$ に対して $\tau=\frac{t+1}2$ とおくと、$\tau$ は $[0,1]$ に入り、$2\tau-1=t$ なので $f(t)=\tilde f(\tau)$、$w(t)=\tilde w(\tau)$ です。したがって、次のとおりです。
+
+$$
+|f(t)-w(t)|=|\tilde f(\tau)-\tilde w(\tau)|\le\varepsilon
+$$
+
+以下、$\tilde f$ についてこの $\tilde w$ を見つけます。
+
+**一様連続性**：$\tilde f$ が点 $\tau_0$ で連続であることの定義（上で、$\langle f,f\rangle>0$ の証明に使ったもの）は、どんな $\varepsilon'>0$ に対しても、ある $\delta>0$ があり、$|\tau-\tau_0|<\delta$ を満たす $[0,1]$ の $\tau$ では $|\tilde f(\tau)-\tilde f(\tau_0)|<\varepsilon'$ となることでした。これは点 $\tau_0$ ごとの性質で、$\delta$ は $\tau_0$ によって変わってよいものです。$[0,1]$ の上の連続関数 $\tilde f$ では、次のように、$\delta$ を点によらずにとれます。これを**一様連続性**といいます。
+
+> どんな $\varepsilon'>0$ に対しても、ある $\delta>0$ があり、$[0,1]$ の2点 $\tau,\tau'$ が $|\tau-\tau'|<\delta$ を満たせば、$|\tilde f(\tau)-\tilde f(\tau')|<\varepsilon'$ となる。
+
+これを、背理法で示します。ある $\varepsilon'>0$ に対して、どの $\delta>0$ をとっても、$|\tau-\tau'|<\delta$ かつ $|\tilde f(\tau)-\tilde f(\tau')|\ge\varepsilon'$ となる2点 $\tau,\tau'$ があるとします。$[0,1]$ に含まれる閉区間 $J$ が、どの $\delta>0$ に対しても、そのような2点を $J$ の中に持つとき、$J$ を**悪い区間**と呼びます。仮定から、$[0,1]$ は悪い区間です。
+
+悪い区間 $J=[\tau_1,\tau_2]$ の幅を $\ell=\tau_2-\tau_1$ とし、$J$ を、重なりのある2つの閉区間 $J^-=[\tau_1,\,\tau_1+\frac34\ell]$、$J^+=[\tau_1+\frac14\ell,\,\tau_2]$ に分けます。重なりを持たせるのは、距離が $\frac14\ell$ より小さい2点が、$J^-$ と $J^+$ に分かれて入ることがないようにするためです。
+
+![区間の分け方と、距離の近い2点が入る区間](figures/mp26_overlap_intervals.png)
+
+*上の段は、$J$ を $J^-$（青）と $J^+$（橙）に分けた様子で、緑の部分 $[\tau_1+\frac14\ell,\tau_1+\frac34\ell]$ が重なりです。中段と下段は、距離が $\frac14\ell$ より小さい2点 $\tau\le\tau'$ の例です。中段は $\tau'\le\tau_1+\frac34\ell$ の場合で、2点とも $J^-$ に入ります。下段は $\tau'>\tau_1+\frac34\ell$ の場合で、$\tau>\tau_1+\frac12\ell$ となり、2点とも $J^+$ に入ります。この2つの場合は、すぐ下の場合分けで使います。*
+
+$J^-,J^+$ の少なくとも一方は悪い区間であることを示します。両方とも悪い区間でないとして、矛盾を導きます。悪い区間の定義は、「どの $\delta>0$ に対しても、距離が $\delta$ より小さく、$\tilde f$ の値の差が $\varepsilon'$ 以上の2点を、区間の中に持つ」でした。$J^-$ が悪い区間でないことは、この否定で、「ある正の数に対しては、距離がその数より小さく、$\tilde f$ の値の差が $\varepsilon'$ 以上の2点を、$J^-$ の中に持たない」ということです。この正の数を $\delta^-$ と書きます（$J^-$ と、背理法の仮定で固定した $\varepsilon'$ に対してとった数で、肩の $-$ は $J^-$ の数であることを示す印です）。$J^+$ についても、同じく、悪い区間でないことから正の数がとれるので、それを $\delta^+$ と書きます。
+
+$J$ は悪い区間なので、$\tilde f$ の値の差が $\varepsilon'$ 以上の2点を持ちます。そのため、$J$ は1点だけの区間ではなく、幅 $\ell$ は正です。$\delta=\min(\delta^-,\delta^+,\frac14\ell)$ とおくと、$\delta>0$ です。悪い区間の定義をこの $\delta$ に使うと、$J$ の中に、$\tau\le \tau'$、$\tau'-\tau<\delta$、$|\tilde f(\tau)-\tilde f(\tau')|\ge\varepsilon'$ を満たす2点があります。
+
+- $\tau'\le \tau_1+\frac34\ell$ なら、$\tau_1\le \tau\le \tau'$ なので、2点はどちらも $J^-$ に入ります。$\tau'-\tau<\delta\le\delta^-$ なので、$\delta^-$ の性質に反します。
+- $\tau'>\tau_1+\frac34\ell$ なら、$\tau>\tau'-\frac14\ell>\tau_1+\frac12\ell$ なので、2点はどちらも $J^+$ に入ります。$\tau'-\tau<\delta\le\delta^+$ なので、$\delta^+$ の性質に反します。
+
+そこで、$J_0=[0,1]$ から始めて、$J_j$ の $J^-,J^+$ のうち悪い区間の方（両方とも悪い区間なら $J^-$）を $J_{j+1}$ とします。$J_{j+1}$ の幅は $J_j$ の幅の $\frac34$ なので、$J_j$ の幅は $\big(\frac34\big)^j$ です。ここで、実数の次の性質（**区間縮小法の原理**）を、証明せずに使います。これは、実数の連続性と呼ばれる、実数の基本的な性質から導かれます。
+
+> 空でない有界な閉区間の列 $J_0\supset J_1\supset J_2\supset\cdots$ には、すべての $J_j$ に入る点がある。
+
+この主張で使う記号と言葉を、順に述べます。$A\supset B$ は、$B$ が $A$ の部分集合であること（$B\subseteq A$、つまり $B$ の要素がすべて $A$ の要素でもあること）を表します。したがって、$J_0\supset J_1\supset J_2\supset\cdots$ は、どの $j$ でも $J_{j+1}$ が $J_j$ に含まれる列、つまり入れ子になった区間の列です。
+
+区間は、不等式を満たす実数 $t$ の全体として表します。書き方は、部分空間の例で使った $\{\,x\mid y\,\}$（$y$ を満たす $x$ の全体）です。実数 $a\le b$ に対して、両端の点を含む区間を**閉区間**といいます。実数 $a<b$ に対して、両端の点を含まない区間を**開区間**といいます。
+
+$$
+[a,b]=\{\,t\in\mathbb R\mid a\le t\le b\,\},\qquad (a,b)=\{\,t\in\mathbb R\mid a<t<b\,\}
+$$
+
+片側に限りなく伸びる区間もあります。$\infty$ は「限りなく大きい」ことを表す記号で、実数ではないので、区間には含まれません。そのため、$\infty$ の側は丸かっこで書きます。
+
+$$
+[a,\infty)=\{\,t\in\mathbb R\mid t\ge a\,\},\qquad (-\infty,b]=\{\,t\in\mathbb R\mid t\le b\,\}
+$$
+
+集合が**空でない**とは、少なくとも1つの要素を持つことです。要素を1つも持たない集合を、**空集合**といいます。閉区間 $[a,b]$ は、$a\le b$ なので $a$ を要素に持ち、空ではありません（$a=b$ なら、1点 $a$ だけの区間です）。開区間 $(a,b)$ は、$a<b$ なので、真ん中の点 $\frac{a+b}2$ を要素に持ち、空ではありません（$a<b$ の両辺に $a$ を足して $2$ で割ると $a<\frac{a+b}2$、$b$ を足して $2$ で割ると $\frac{a+b}2<b$ です）。
+
+実数の集合 $S$ が**有界**であるとは、ある実数 $R$ があり、$S$ のすべての要素 $t$ で $|t|\le R$ となることです。
+
+閉区間 $[a,b]$ について、$R=\max(|a|,|b|)$ とおきます。$R$ は $|a|$ と $|b|$ の大きい方なので、$|a|\le R$、$|b|\le R$ です。また、どの実数 $x$ でも $-|x|\le x\le |x|$ です。これらと $a\le t\le b$ から、$[a,b]$ の要素 $t$ について、次が成り立ちます。
+
+$$
+-R\le -|a|\le a\le t\le b\le |b|\le R
+$$
+
+$-R\le t\le R$ は $|t|\le R$ と同じことです。したがって、閉区間 $[a,b]$ は有界です。開区間 $(a,b)$ の要素 $t$ も $a\le t\le b$ を満たすので、同じ $R$ で $|t|\le R$ となり、開区間も有界です。
+
+片側に限りなく伸びる区間では、事情が違います。どんな実数 $R$ をとっても、$t=\max(a,R)+1$ とおくと、$t>a$ なので $t$ は $[a,\infty)$ の要素で、$|t|\ge t>R$ です。同じく、$t=\min(b,-R)-1$ とおくと、$t<b$ なので $t$ は $(-\infty,b]$ の要素で、$|t|\ge -t>R$ です。どちらの区間でも、すべての要素で $|t|\le R$ となる $R$ はないので、$[a,\infty)$ と $(-\infty,b]$ は有界ではありません。有界でない区間を、**非有界区間**といいます。
+
+区間の書き方をまとめると、次の表のとおりです（$a<b$ とします）。
+
+| 書き方 | 表す集合 | 端の点 | 有界か |
+|---|---|---|---|
+| $[a,b]$ | $\{\,t\in\mathbb R\mid a\le t\le b\,\}$ | 両端を含む（閉区間） | 有界 |
+| $(a,b)$ | $\{\,t\in\mathbb R\mid a<t<b\,\}$ | 両端を含まない（開区間） | 有界 |
+| $[a,b)$ | $\{\,t\in\mathbb R\mid a\le t<b\,\}$ | 左端だけ含む | 有界 |
+| $(a,b]$ | $\{\,t\in\mathbb R\mid a<t\le b\,\}$ | 右端だけ含む | 有界 |
+| $[a,\infty)$ | $\{\,t\in\mathbb R\mid t\ge a\,\}$ | 左端を含む | 有界でない |
+| $(a,\infty)$ | $\{\,t\in\mathbb R\mid t>a\,\}$ | 左端を含まない | 有界でない |
+| $(-\infty,b]$ | $\{\,t\in\mathbb R\mid t\le b\,\}$ | 右端を含む | 有界でない |
+| $(-\infty,b)$ | $\{\,t\in\mathbb R\mid t<b\,\}$ | 右端を含まない | 有界でない |
+| $(-\infty,\infty)$ | $\mathbb R$ | 端がない | 有界でない |
+
+閉区間を、上のとおり $a\le b$ の $[a,b]$ に限ると、空でないことも、有界であることも、自動的に成り立ちます。そのため、このノートの定義では、主張の「空でない」「有界な」は、新しい条件を加えていません。空集合や、$[a,\infty)$ のように端の点を含む非有界区間は、このノートの閉区間に、そもそも入らないからです。以上の言葉で言い直すと、主張は次のことを言っています。両端の点を含む有限の幅の区間が入れ子になっているとき、すべての区間に共通に入る点が、少なくとも1つある。
+
+列に空集合や非有界区間を入れたり、閉区間を開区間に替えたり、点を有理数に限ったりすると、列のすべてに共通に入る点がなくなることがあります。そのような例を、順に確かめます。
+
+**空集合を入れる**：空集合も列に入れることを許した、集合の列です。たとえば、$J_0=[0,1]$ とし、$J_1,J_2,\dots$ をすべて空集合とした列です。空集合は、どの集合の部分集合でもあるので、この列は入れ子です。列のすべてに入る点は、$J_1$ にも入るはずです。しかし、$J_1$ は空集合なので、入る点がありません。したがって、列のすべてに入る点はありません。
+
+**開区間に替える**：$j=0,1,2,\dots$ に対して、$j$ 番目の区間を開区間 $(0,\frac1{j+1})$ とした列です（分母を $j+1$ にしたのは、$j$ を $0$ から始めるためです）。
+
+$$
+(0,1)\supset\Big(0,\frac12\Big)\supset\Big(0,\frac13\Big)\supset\cdots
+$$
+
+$0<\frac1{j+1}$ なので、どの区間も空でなく有界です。左端はどれも $0$ で、右端は $\frac1{j+2}<\frac1{j+1}$ と小さくなるので、列は入れ子です。実数 $t$ が $j$ 番目の区間に入るのは、$0<t<\frac1{j+1}$ のときです。$t\le0$ なら、$t$ はどの区間にも入りません。$t>0$ なら、$j\ge\frac1t$ となる $j$ をとります（$j$ はいくらでも大きくとれます）。このとき $j+1>\frac1t$ で、両辺に正の数 $\frac{t}{j+1}$ を掛けると $t>\frac1{j+1}$ となるので、$t$ はこの区間に入りません。したがって、すべての区間に入る点はありません。
+
+**非有界区間に替える**：$j=0,1,2,\dots$ に対して、$j$ 番目の区間を $[j,\infty)$ とした列です。
+
+$$
+[0,\infty)\supset[1,\infty)\supset[2,\infty)\supset\cdots
+$$
+
+どの区間も左端の点 $j$ を含むので、空ではありません。$t\ge j+1$ なら $t\ge j$ なので、列は入れ子です。実数 $t$ が $j$ 番目の区間に入るのは、$t\ge j$ のときです。$j>t$ となる $j$ をとると、$t$ はこの区間に入りません。したがって、すべての区間に入る点はありません。
+
+最後に、点を有理数に限った例です。$\sqrt2=1.41421\ldots$ から、閉区間の列を作ります。$j$ 番目（$j=0,1,2,\dots$）の区間は、$\sqrt2$ を小数第 $j$ 位までで（$j=0$ では整数部分まで）切り捨てた数を左端とし、それに $10^{-j}$ を足した数を右端とします。
+
+$$
+[1,2]\supset[1.4,\,1.5]\supset[1.41,\,1.42]\supset\cdots
+$$
+
+どの区間も $\sqrt2$ を含みます。左端は、$\sqrt2$ を切り捨てた数なので $\sqrt2$ 以下です。切り捨てた部分は $10^{-j}$ より小さいので、右端は $\sqrt2$ より大きくなります。また、$j$ 番目の区間の左端を $l$、$\sqrt2$ の小数第 $j+1$ 位の数字を $d$（$0\le d\le9$）とすると、$j+1$ 番目の区間は $[\,l+d\cdot10^{-(j+1)},\ l+(d+1)\cdot10^{-(j+1)}\,]$ です。$(d+1)\cdot10^{-(j+1)}\le10^{-j}$ なので、これは $j$ 番目の区間 $[\,l,\ l+10^{-j}\,]$ に含まれ、列は入れ子です。区間が $\sqrt2$ を含むことは、両端の2乗が $2$ をはさむことでも確かめられます。たとえば、$j=2$ の区間 $[1.41,\,1.42]$ では、次のとおりです。
+
+$$
+1.41^2=1.9881<2<2.0164=1.42^2
+$$
+
+$j$ 番目の区間の幅は $10^{-j}$ で、$0$ に近づくので、すべての区間に入る実数は $\sqrt2$ だけです（2点がすべての区間に入るとすると、幅がその2点の距離より小さい区間に、2点は同時には入れません）。点を有理数（分数で書ける数）に限ると、$\sqrt2$ は有理数でない（知られている事実です）ので、すべての区間に入る点はありません。これは、区間縮小法の原理の前置きで述べた「実数の連続性」が必要になる一例です。
+
+悪い区間から作った $J_0,J_1,\dots$ が、主張の条件を満たすことを確かめます。$J_0=[0,1]$ です。$J_j=[\tau_1,\tau_2]$（$\tau_1\le\tau_2$）とし、幅を $\ell=\tau_2-\tau_1\ge0$ とします。$J_j$ から作る2つの区間は、次のとおりでした。
+
+$$
+J^-=\Big[\tau_1,\ \tau_1+\frac34\ell\Big],\qquad J^+=\Big[\tau_1+\frac14\ell,\ \tau_2\Big]
+$$
+
+$\ell\ge0$ と $\tau_2=\tau_1+\ell$ から、両端の点について、次の不等式が成り立ちます。
+
+$$
+\tau_1\le\tau_1+\frac14\ell\le\tau_1+\frac34\ell\le\tau_1+\ell=\tau_2
+$$
+
+この不等式から、$J^-$ と $J^+$ は、どちらも左端が右端以下の閉区間で、両端が $\tau_1$ と $\tau_2$ の間にあるので、$J_j$ に含まれます。$J_{j+1}$ は、$J_j$ の $J^-$ か $J^+$ なので、どの $J_j$ も空でない閉区間で、$J_{j+1}\subseteq J_j$ です。どの $J_j$ も $[0,1]$ に含まれるので、$R=1$ として有界です。区間縮小法の原理から、すべての $J_j$ に入る点があります。
+
+その点を $\tau_*$ とします。$\tilde f$ は $\tau_*$ で連続なので、与える数を $\varepsilon'/2$ とすると、ある $\eta>0$ があり、$|\tau-\tau_*|<\eta$ を満たす $[0,1]$ の $\tau$ では $|\tilde f(\tau)-\tilde f(\tau_*)|<\varepsilon'/2$ です。$\big(\frac34\big)^j$ は、$j$ を大きくすると $0$ に近づくので、$\big(\frac34\big)^j<\eta$ となる $j$ がとれます。$J_j$ は $\tau_*$ を含み、幅が $\eta$ より小さいので、$J_j$ のどの点 $\tau$ も $|\tau-\tau_*|<\eta$ を満たし、$|\tilde f(\tau)-\tilde f(\tau_*)|<\varepsilon'/2$ となります。
+
+この $J_j$ の2点 $\tau,\tau'$ を、任意にとります。$\tilde f(\tau)-\tilde f(\tau')$ は、$\tilde f(\tau_*)$ を引いて足すと、2つの差の和に書けます。
+
+$$
+\tilde f(\tau)-\tilde f(\tau')=\big(\tilde f(\tau)-\tilde f(\tau_*)\big)+\big(\tilde f(\tau_*)-\tilde f(\tau')\big)
+$$
+
+右辺の2つの差に、三角不等式（実数 $x,y$ について $|x+y|\le|x|+|y|$）を使うと、次のとおりです。
+
+$$
+|\tilde f(\tau)-\tilde f(\tau')|\le|\tilde f(\tau)-\tilde f(\tau_*)|+|\tilde f(\tau_*)-\tilde f(\tau')|
+$$
+
+右辺の2つ目の項は、絶対値の中の差の順を入れ替えても変わらないので、$|\tilde f(\tau')-\tilde f(\tau_*)|$ です。$J_j$ は $\tau_*$ を含み、幅が $\eta$ より小さいので、$J_j$ のどの点でも、$\tilde f$ の値と $\tilde f(\tau_*)$ の差の絶対値は $\varepsilon'/2$ より小さいのでした。$\tau$ と $\tau'$ はどちらも $J_j$ の点なので、この事実を $\tau$ と $\tau'$ のそれぞれに使うと、右辺の2つの項について、次の2つの不等式が成り立ちます。
+
+$$
+|\tilde f(\tau)-\tilde f(\tau_*)|<\frac{\varepsilon'}2,\qquad|\tilde f(\tau')-\tilde f(\tau_*)|<\frac{\varepsilon'}2
+$$
+
+三角不等式で得た不等式の右辺の2つの項に、この2つの不等式を使うと、次のとおりです。
+
+$$
+|\tilde f(\tau)-\tilde f(\tau')|<\frac{\varepsilon'}2+\frac{\varepsilon'}2=\varepsilon'
+$$
+
+一方、$J_0=[0,1]$ は悪い区間で、$J_{j+1}$ は $J_j$ の $J^-,J^+$ のうち悪い区間の方なので、どの $j$ でも $J_j$ は悪い区間です。悪い区間の定義を、どれか1つの $\delta>0$ に使うと、$J_j$ は、$\tilde f$ の値の差が $\varepsilon'$ 以上の2点を持ちます。ところが、$|\tilde f(\tau)-\tilde f(\tau')|<\varepsilon'$ は、$J_j$ から任意にとった2点 $\tau,\tau'$ について示したので、$J_j$ のどの2点も、値の差は $\varepsilon'$ より小さく、矛盾です。
+
+背理法の仮定は、「ある $\varepsilon'>0$ に対して、どの $\delta>0$ をとっても、距離が $\delta$ より小さく、$\tilde f$ の値の差が $\varepsilon'$ 以上の、$[0,1]$ の2点がある」でした。この仮定から $J_0=[0,1]$ が悪い区間であることを導き、そこから矛盾が出たので、仮定は成り立ちません。仮定は一様連続性の主張の否定なので、一様連続性が成り立ちます。
+
+**有界性**：一様連続性で $\varepsilon'=1$ とした $\delta$ をとり、$\frac1\nu<\delta$ となる正の整数 $\nu$ をとります。$\nu$ 個の小区間 $\big[\frac i\nu,\frac{i+1}\nu\big]$（$i=0,1,\dots,\nu-1$）は $[0,1]$ を覆うので、$[0,1]$ の各 $\tau$ に対して、$\frac i\nu\le \tau\le\frac{i+1}\nu$ となる整数 $i$ があります（$\tau=1$ では $i=\nu-1$）。
+
+ここで使った「覆う」は、次の意味です。1つ以上の集合が1つの集合を**覆う**とは、覆われる側の集合のどの要素も、覆う側の集合の少なくとも1つに属することです。要素が集合に属すること（$\in$）は要素と集合の関係、集合が別の集合の部分集合であること（$\subseteq$）は2つの集合の関係ですが、覆うことは、1つの集合と、1つ以上の集合の関係で、覆われる側の集合は、覆う側の集合のどれか1つの部分集合である必要はありません。直前の段落の「$[0,1]$ の各 $\tau$ に対して、$\frac i\nu\le \tau\le\frac{i+1}\nu$ となる整数 $i$ があります」は、この定義を、覆われる側の $[0,1]$ と、覆う側の $\nu$ 個の小区間に当てはめたものです。
+
+$[0,1]$ の $\tau$ と、$\frac i\nu\le\tau\le\frac{i+1}\nu$ となる整数 $i$ をとります。各辺から $\frac i\nu$ を引くと $0\le\tau-\frac i\nu\le\frac1\nu$ で、$\tau-\frac i\nu$ は $0$ 以上なので、その絶対値は $\tau-\frac i\nu$ 自身です。したがって、$\big|\tau-\frac i\nu\big|\le\frac1\nu$ です。さらに、$\nu$ は $\frac1\nu<\delta$ となるように選んだので、次のとおりです。
+
+$$
+\Big|\tau-\frac i\nu\Big|<\delta
+$$
+
+$\delta$ は一様連続性で $\varepsilon'=1$ としたものなので、$\tilde f$ の値の差は $1$ より小さくなります。
+
+$$
+\Big|\tilde f(\tau)-\tilde f\Big(\frac i\nu\Big)\Big|<1
+$$
+
+この不等式を使って、$|\tilde f(\tau)|$ を、$\tau$ によらない数で抑えます。$\tilde f(\tau)$ から $\tilde f\big(\frac i\nu\big)$ を引いて足すと、2つの項の和に書けます。
+
+$$
+\tilde f(\tau)=\tilde f\Big(\frac i\nu\Big)+\Big(\tilde f(\tau)-\tilde f\Big(\frac i\nu\Big)\Big)
+$$
+
+右辺に三角不等式を使うと、次のとおりです。
+
+$$
+|\tilde f(\tau)|\le\Big|\tilde f\Big(\frac i\nu\Big)\Big|+\Big|\tilde f(\tau)-\tilde f\Big(\frac i\nu\Big)\Big|
+$$
+
+右辺の2つ目の項に、$\big|\tilde f(\tau)-\tilde f\big(\frac i\nu\big)\big|<1$ を使います。
+
+$$
+|\tilde f(\tau)|<\Big|\tilde f\Big(\frac i\nu\Big)\Big|+1
+$$
+
+右辺の $\big|\tilde f\big(\frac i\nu\big)\big|$ は、$\tau$ によって $i$ が変わるので、$\tau$ によって変わります。ただし、$i$ は $0,1,\dots,\nu-1$ のどれかなので、$\big|\tilde f\big(\frac i\nu\big)\big|$ は、$\nu$ 個の値 $\big|\tilde f\big(\frac k\nu\big)\big|$（$k=0,1,\dots,\nu-1$）の最大値以下です。$k$ は最大値をとる値を並べるための添字で、$\tau$ に応じてとった $i$ とは別の文字です。この最大値に $1$ を足した数を、$M$ とします。
+
+$$
+M=\max_{0\le k\le\nu-1}\Big|\tilde f\Big(\frac k\nu\Big)\Big|+1
+$$
+
+$M$ は $\tau$ によらない数で、$\big|\tilde f\big(\frac i\nu\big)\big|+1\le M$ です。これを $|\tilde f(\tau)|<\big|\tilde f\big(\frac i\nu\big)\big|+1$ の右辺に使うと、$[0,1]$ のすべての $\tau$ で、次のとおりです。
+
+$$
+|\tilde f(\tau)|<M
+$$
+
+関数 $\tilde f$ の値の集合 $\{\,\tilde f(\tau)\mid\tau\in[0,1]\,\}$ が有界であるとき、$\tilde f$ は $[0,1]$ で**有界**であるといいます。$\tilde f$ の値は実数なので、この集合は実数の集合です。実数の集合が有界であるとは、ある実数 $R$ があり、集合のすべての要素 $t$ で $|t|\le R$ となることでした。直前の式 $|\tilde f(\tau)|<M$ から、値の集合のすべての要素 $t$ で $|t|\le M$ なので、$R=M$ として、値の集合は有界です。したがって、$\tilde f$ は $[0,1]$ で有界です。この $M$ は、あとの差の評価で、$[0,1]$ の2点での $\tilde f$ の値の差を抑えるのに使います。
+
+**バーンスタイン多項式**：一様連続性と有界性が示せたので、目標の多項式 $\tilde w$（近似定理の $\varepsilon>0$ と、$[0,1]$ に移した関数 $\tilde f$ に対して、$[0,1]$ のすべての $\tau$ で $|\tilde f(\tau)-\tilde w(\tau)|\le\varepsilon$ となる多項式）を作ります。そのために、$2$ 以上の整数 $q$ をとり、$\tilde f$ の値を $q+1$ 個の点 $\frac kq$（$k=0,1,\dots,q$）で拾って、それぞれに $\tau$ の多項式の重みをつけて足します。
+
+重みには、次の3つを求めます。$0$ 以上であること、$k$ について足すと $1$ になること、$q$ を大きくするほど、$\frac kq$ が $\tau$ に近い $k$ に重みが集中することです。初めの2つから、足したものは、拾った値の重みつきの平均になります。3つ目から、その平均では $\tau$ に近い点での値が主になり、それらの値は、一様連続性から $\tilde f(\tau)$ に近くなります。$\tau$ から遠い点での値は、有界性で得た $M$ について $|\tilde f|<M$ を満たし、遠い点の重みの和を小さくできれば、平均への寄与を小さくできます。
+
+この3つを満たす候補として、$\big(\tau+(1-\tau)\big)^q$ を展開したときの各項を使います。展開には、二項定理を使います。二項定理は、2つの数 $u,v$ と $0$ 以上の整数 $r$ について、$(u+v)^r$ を次のとおり展開する公式です（知られている公式で、ここでは証明しません）。$\binom rk=\frac{r!}{k!\,(r-k)!}$ は二項係数です。
+
+$$
+(u+v)^r=\sum_{k=0}^r\binom rk u^kv^{r-k}
+$$
+
+右辺の $k=0$ の項には $u^0$、$k=r$ の項には $v^0$ が出ます。$u=0$ や $v=0$ のときも、この式が成り立つように、$u^0=1$、$v^0=1$ と約束します（$0^0=1$ と読みます）。
+
+$u=\tau$、$v=1-\tau$ を代入します。
+
+$$
+\big(\tau+(1-\tau)\big)^r=\sum_{k=0}^r\binom rk\tau^k(1-\tau)^{r-k}
+$$
+
+左辺のかっこの中は $\tau+(1-\tau)=1$ なので、左辺は $1$ の $r$ 乗で、$1$ です。これを左辺に使い、左辺と右辺を入れ替えて書きます。
+
+$$
+\sum_{k=0}^r\binom rk\tau^k(1-\tau)^{r-k}=1\tag{A-66}
+$$
+
+(A-66) は、$0$ 以上のどの整数 $r$ でも成り立ちます。この項目では $r=q$ として使い、あとの「3つの和」では $r=q-1$、$r=q-2$ としても使うので、指数を $q$ と決めずに $r$ のまま示しました。
+
+(A-66) で $r=q$ とします。
+
+$$
+\sum_{k=0}^q\binom qk\tau^k(1-\tau)^{q-k}=1
+$$
+
+左辺の和の $k$ ごとの項（$k=0,1,\dots,q$）を、$b_{q,k}(\tau)$ と書きます。
+
+$$
+b_{q,k}(\tau)=\binom qk \tau^k(1-\tau)^{q-k}
+$$
+
+$r=q$ とした式の左辺の各項を $b_{q,k}(\tau)$ で書くと、$b_{q,k}(\tau)$ を $k$ について足したものは $1$ で、重みに求めた2つ目を満たします。
+
+$$
+\sum_{k=0}^q b_{q,k}(\tau)=1\tag{A-67}
+$$
+
+$0\le \tau\le1$ では、$\tau\ge0$、$1-\tau\ge0$ なので、それらの累乗 $\tau^k$、$(1-\tau)^{q-k}$ も $0$ 以上です。二項係数 $\binom qk=\frac{q!}{k!\,(q-k)!}$ は、正の数である階乗どうしの割り算なので、正です。$b_{q,k}(\tau)$ は、この3つの積なので、$0$ 以上で、重みに求めた1つ目を満たします。
+
+$$
+b_{q,k}(\tau)\ge0\qquad(0\le\tau\le1)
+$$
+
+$\tilde f\big(\frac kq\big)$ に重み $b_{q,k}(\tau)$ をかけて、$k$ について足したものを $B_q(\tau)$ と書きます。
+
+$$
+B_q(\tau)=\sum_{k=0}^q\tilde f\Big(\frac kq\Big)\,b_{q,k}(\tau)
+$$
+
+$B_q$ を、$\tilde f$ の**バーンスタイン多項式**といいます。目標の $\tilde w$ は多項式なので、$B_q$ が多項式であることを確かめます。$b_{q,k}(\tau)$ は、$k$ 次の多項式 $\tau^k$ と $q-k$ 次の多項式 $(1-\tau)^{q-k}$ の積の、$\binom qk$ によるスカラー倍なので、$k+(q-k)=q$ 次の多項式です。$B_q(\tau)$ は、それらの $\tilde f\big(\frac kq\big)$ によるスカラー倍の和なので、$q$ 次以下の多項式です（足すときに $\tau^q$ の項が打ち消し合うことがあるので、「以下」です）。
+
+この $B_q$ を、目標の $\tilde w$ の候補とします。重み $b_{q,k}(\tau)$ は、求めた3つのうち、1つ目（$0$ 以上であること）と2つ目（$k$ について足すと $1$ になること）を満たすので、$B_q(\tau)$ は、拾った値 $\tilde f\big(\frac kq\big)$ の重みつきの平均です。残るのは、この平均が $\tilde f(\tau)$ に近いこと、つまり、$\tau$ によらない1つの $q$ を大きくとれば、$[0,1]$ のすべての $\tau$ で次の式が成り立つことを示すことです。
+
+$$
+|\tilde f(\tau)-B_q(\tau)|\le\varepsilon
+$$
+
+これが示せれば、$\tilde w=B_q$ とでき、近似定理が示せます。これを、次の「3つの和」と、そのあとの差の評価で示します。示すには、重みに求めた3つ目（$q$ を大きくするほど重みが集中すること）を使います。$q$ をどれだけ大きくとればよいかも、差の評価で決めます。
+
+**3つの和**：あとの差の評価では、$\frac kq$ が $\tau$ から遠い $k$ の重み $b_{q,k}(\tau)$ の和が小さいことを使います。そのために、$\frac kq$ が $\tau$ のまわりにどれだけ散らばるかを求めます。準備として、$b_{q,k}$ について、バーンスタイン多項式の項目で示した (A-67) のほかに、次の2つの式が成り立ちます。
+
+$$
+\sum_{k=0}^q k\,b_{q,k}(\tau)=q\tau\tag{A-68}
+$$
+
+$$
+\sum_{k=0}^q k(k-1)\,b_{q,k}(\tau)=q(q-1)\tau^2\tag{A-69}
+$$
+
+(A-68) を示します。$k=0$ の項は $0\cdot b_{q,0}(\tau)=0$ なので、和を $k\ge1$ の項に限り、$b_{q,k}(\tau)$ を定義の式で書きます。
+
+$$
+\sum_{k=0}^q k\,b_{q,k}(\tau)=\sum_{k=1}^q k\binom qk\tau^k(1-\tau)^{q-k}
+$$
+
+$k\ge1$ では、$k\binom qk$ を、次の順に変形します。二項係数の定義を代入し、$k!=k\cdot(k-1)!$ を使って分子と分母の $k$ を約分し、$q!=q\cdot(q-1)!$ と書きます。分母の $(q-k)!$ は $\big((q-1)-(k-1)\big)!$ と同じなので、最後の分数は $q\binom{q-1}{k-1}$ です。
+
+$$
+k\binom qk=\frac{k\cdot q!}{k!\,(q-k)!}=\frac{q\cdot(q-1)!}{(k-1)!\,(q-k)!}=q\binom{q-1}{k-1}
+$$
+
+これを和に代入し、$k$ によらない $q$ を和の外に出します。
+
+$$
+\sum_{k=1}^q k\binom qk\tau^k(1-\tau)^{q-k}=q\sum_{k=1}^q\binom{q-1}{k-1}\tau^k(1-\tau)^{q-k}
+$$
+
+$j=k-1$ と添字を付け替えます。$k$ が $1$ から $q$ まで動くとき、$j$ は $0$ から $q-1$ まで動きます。$\tau^k=\tau\cdot\tau^j$、$q-k=(q-1)-j$ で、$\tau$ は $j$ によらないので、和の外に出します。
+
+$$
+q\sum_{k=1}^q\binom{q-1}{k-1}\tau^k(1-\tau)^{q-k}=q\tau\sum_{j=0}^{q-1}\binom{q-1}j\tau^j(1-\tau)^{(q-1)-j}
+$$
+
+右辺の和は、(A-66) で $r=q-1$ とし、添字の文字を $k$ から $j$ に替えたものの左辺なので、$1$ です（$q\ge2$ なので、$r=q-1\ge0$ です）。
+
+$$
+q\tau\sum_{j=0}^{q-1}\binom{q-1}j\tau^j(1-\tau)^{(q-1)-j}=q\tau
+$$
+
+4つの式をつなぐと、(A-68) が成り立ちます。
+
+(A-69) を示します。$k=0,1$ の項は $k(k-1)=0$ なので、和を $k\ge2$ の項に限り、$b_{q,k}(\tau)$ を定義の式で書きます。
+
+$$
+\sum_{k=0}^q k(k-1)\,b_{q,k}(\tau)=\sum_{k=2}^q k(k-1)\binom qk\tau^k(1-\tau)^{q-k}
+$$
+
+$k\ge2$ では、(A-68) を示したときと同じ順に変形します。二項係数の定義を代入し、$k!=k(k-1)\cdot(k-2)!$ を使って $k(k-1)$ を約分し、$q!=q(q-1)\cdot(q-2)!$ と書きます。分母の $(q-k)!$ は $\big((q-2)-(k-2)\big)!$ と同じなので、最後の分数は $q(q-1)\binom{q-2}{k-2}$ です。
+
+$$
+k(k-1)\binom qk=\frac{k(k-1)\cdot q!}{k!\,(q-k)!}=\frac{q(q-1)\cdot(q-2)!}{(k-2)!\,(q-k)!}=q(q-1)\binom{q-2}{k-2}
+$$
+
+これを和に代入し、$k$ によらない $q(q-1)$ を和の外に出します。
+
+$$
+\sum_{k=2}^q k(k-1)\binom qk\tau^k(1-\tau)^{q-k}=q(q-1)\sum_{k=2}^q\binom{q-2}{k-2}\tau^k(1-\tau)^{q-k}
+$$
+
+$j=k-2$ と添字を付け替えます。$k$ が $2$ から $q$ まで動くとき、$j$ は $0$ から $q-2$ まで動きます。$\tau^k=\tau^2\cdot\tau^j$、$q-k=(q-2)-j$ で、$\tau^2$ は $j$ によらないので、和の外に出します。
+
+$$
+q(q-1)\sum_{k=2}^q\binom{q-2}{k-2}\tau^k(1-\tau)^{q-k}=q(q-1)\tau^2\sum_{j=0}^{q-2}\binom{q-2}j\tau^j(1-\tau)^{(q-2)-j}
+$$
+
+右辺の和は、(A-66) で $r=q-2$ とし、添字の文字を $k$ から $j$ に替えたものの左辺なので、$1$ です（$q\ge2$ なので、$r=q-2\ge0$ です）。
+
+$$
+q(q-1)\tau^2\sum_{j=0}^{q-2}\binom{q-2}j\tau^j(1-\tau)^{(q-2)-j}=q(q-1)\tau^2
+$$
+
+4つの式をつなぐと、(A-69) が成り立ちます。
+
+(A-67)〜(A-69) から、$k$ が $q\tau$ のまわりにどれだけ散らばるかが分かります。まず、$(k-q\tau)^2$ を展開します。
+
+$$
+(k-q\tau)^2=k^2-2q\tau\,k+q^2\tau^2
+$$
+
+(A-67)〜(A-69) の形に合わせるため、$k^2=k(k-1)+k$ と書き直します。
+
+$$
+(k-q\tau)^2=k(k-1)+k-2q\tau\,k+q^2\tau^2
+$$
+
+両辺に $b_{q,k}(\tau)$ を掛けて、$k=0$ から $q$ まで足します。
+
+$$
+\sum_{k=0}^q(k-q\tau)^2\,b_{q,k}(\tau)=\sum_{k=0}^q\big(k(k-1)+k-2q\tau\,k+q^2\tau^2\big)\,b_{q,k}(\tau)
+$$
+
+右辺を4つの和に分け、$k$ によらない $q\tau$ と $q^2\tau^2$ を和の外に出します。
+
+$$
+\sum_{k=0}^q(k-q\tau)^2\,b_{q,k}(\tau)=\sum_{k=0}^qk(k-1)\,b_{q,k}(\tau)+\sum_{k=0}^qk\,b_{q,k}(\tau)-2q\tau\sum_{k=0}^qk\,b_{q,k}(\tau)+q^2\tau^2\sum_{k=0}^qb_{q,k}(\tau)
+$$
+
+右辺の4つの和のうち、$k(k-1)$ を掛けた和に (A-69)、$k$ を掛けた2つの和に (A-68)、何も掛けない和に (A-67) を代入します。
+
+$$
+\sum_{k=0}^q(k-q\tau)^2\,b_{q,k}(\tau)=q(q-1)\tau^2+q\tau-2q\tau\cdot q\tau+q^2\tau^2\cdot1
+$$
+
+右辺のかっこと積を展開します。
+
+$$
+\sum_{k=0}^q(k-q\tau)^2\,b_{q,k}(\tau)=q^2\tau^2-q\tau^2+q\tau-2q^2\tau^2+q^2\tau^2
+$$
+
+$q^2\tau^2$ を含む項は、$q^2\tau^2-2q^2\tau^2+q^2\tau^2=0$ と打ち消し合います。
+
+$$
+\sum_{k=0}^q(k-q\tau)^2\,b_{q,k}(\tau)=q\tau-q\tau^2
+$$
+
+右辺を $q\tau$ でくくります。
+
+$$
+\sum_{k=0}^q(k-q\tau)^2\,b_{q,k}(\tau)=q\tau(1-\tau)
+$$
+
+左辺の $(k-q\tau)^2$ を $q^2\big(\frac kq-\tau\big)^2$ と書き、$k$ によらない $q^2$ を和の外に出します。
+
+$$
+q^2\sum_{k=0}^q\Big(\frac kq-\tau\Big)^2\,b_{q,k}(\tau)=q\tau(1-\tau)
+$$
+
+両辺を $q^2$ で割ります。
+
+$$
+\sum_{k=0}^q\Big(\frac kq-\tau\Big)^2\,b_{q,k}(\tau)=\frac{\tau(1-\tau)}q
+$$
+
+右辺の $\tau(1-\tau)$ を、平方完成します。
+
+$$
+\tau(1-\tau)=\frac14-\Big(\tau-\frac12\Big)^2
+$$
+
+$\big(\tau-\frac12\big)^2\ge0$ なので、右辺は $\frac14$ 以下です。
+
+$$
+\tau(1-\tau)\le\frac14
+$$
+
+これを、$\frac{\tau(1-\tau)}q$ の分子に使います（$q>0$）。
+
+$$
+\sum_{k=0}^q\Big(\frac kq-\tau\Big)^2\,b_{q,k}(\tau)\le\frac1{4q}\tag{A-70}
+$$
+
+(A-70) が言っていることを、まとめます。重み $b_{q,k}(\tau)$ は $0$ 以上で、(A-67) から、$k$ について足すと $1$ です。そのため、(A-70) の左辺は、拾う点 $\frac kq$ と $\tau$ の距離の2乗 $\big(\frac kq-\tau\big)^2$ の、重みつきの平均です。この項目の初めで「$\frac kq$ が $\tau$ のまわりにどれだけ散らばるかを求めます」と述べた散らばりは、この平均です。(A-70) は、散らばりが $\frac1{4q}$ 以下であることを言っています。
+
+左辺の各項は $0$ 以上なので、左辺は、その一部の項だけを足した和より小さくなりません。$\tau$ からの距離が大きい $\frac kq$ ほど、項の中の $\big(\frac kq-\tau\big)^2$ は大きいので、距離の大きい $\frac kq$ にのる重みの和が大きいと、それらの項を足した和だけで、左辺が大きくなります。そのため、左辺が $\frac1{4q}$ 以下であることを言う (A-70) は、$\tau$ から離れた $\frac kq$ にのる重みの和を、上から抑えるのに使えます。差の評価で、離れているとみなす距離を正の数に決め、その距離以上離れた $\frac kq$ にのる重みの和を (A-70) から抑えて、重みに求めた3つ目（$q$ を大きくするほど重みが集中すること）を確かめます。
+
+**差の評価**：バーンスタイン多項式の項目で残した主張、つまり、$\tau$ によらない1つの $q$ で、$[0,1]$ のすべての $\tau$ について $|\tilde f(\tau)-B_q(\tau)|\le\varepsilon$ となることを示します。
+
+方針は次のとおりです。$\tilde f(\tau)-B_q(\tau)$ を $k$ ごとの項の和に書き直し、その絶対値を、$\frac kq$ が $\tau$ に近い $k$ の項の和と、遠い $k$ の項の和で上から抑えます。どちらの和も $\frac\varepsilon2$ 以下にして、合わせて $\varepsilon$ 以下にします。近い項の和は、一様連続性で抑えます。遠い項の和は、有界性の $M$ と (A-70) で抑え、$q$ を大きくとって $\frac\varepsilon2$ 以下にします。一様連続性の $\delta$ は点によらずにとれ、$M$ と (A-70) の右辺 $\frac1{4q}$ も $\tau$ を含まないので、$q$ は $\tau$ によらずに選べます。
+
+$\varepsilon>0$ を与えます。一様連続性で $\varepsilon'=\varepsilon/2$ とした $\delta$ と、有界性の $M$ をとります。$[0,1]$ の $\tau$ を1つ固定します。(A-67)（$\sum_{k=0}^qb_{q,k}(\tau)=1$）の両辺に $\tilde f(\tau)$ を掛け、$k$ によらない $\tilde f(\tau)$ を和の中に入れると、$\tilde f(\tau)=\sum_{k=0}^q\tilde f(\tau)\,b_{q,k}(\tau)$ です。これから、$B_q(\tau)$ の定義の式を引きます。
+
+$$
+\tilde f(\tau)-B_q(\tau)=\sum_{k=0}^q\tilde f(\tau)\,b_{q,k}(\tau)-\sum_{k=0}^q\tilde f\Big(\frac kq\Big)\,b_{q,k}(\tau)
+$$
+
+2つの和を、同じ $k$ の項どうしでまとめます。
+
+$$
+\tilde f(\tau)-B_q(\tau)=\sum_{k=0}^q\Big(\tilde f(\tau)-\tilde f\Big(\frac kq\Big)\Big)\,b_{q,k}(\tau)
+$$
+
+両辺の絶対値をとります。右辺には、三角不等式 $|x+y|\le|x|+|y|$ を、和の項に1つずつくり返し使うと、和の絶対値は、各項の絶対値の和以下です。
+
+$$
+|\tilde f(\tau)-B_q(\tau)|\le\sum_{k=0}^q\Big|\Big(\tilde f(\tau)-\tilde f\Big(\frac kq\Big)\Big)\,b_{q,k}(\tau)\Big|
+$$
+
+$b_{q,k}(\tau)\ge0$ なので、各項の絶対値は、差の絶対値と $b_{q,k}(\tau)$ の積です。
+
+$$
+|\tilde f(\tau)-B_q(\tau)|\le\sum_{k=0}^q\Big|\tilde f(\tau)-\tilde f\Big(\frac kq\Big)\Big|\,b_{q,k}(\tau)
+$$
+
+右辺の和を、$\frac kq$ が $\tau$ に近い項（$\big|\frac kq-\tau\big|<\delta$）と、遠い項（$\big|\frac kq-\tau\big|\ge\delta$）に分けます。近い項だけの和と、遠い項だけの和は、和の記号の下に、$k$ の範囲 $0\le k\le q$ と、それぞれの条件を書いて表します。
+
+$$
+|\tilde f(\tau)-B_q(\tau)|\le\sum_{\substack{0\le k\le q\\|k/q-\tau|<\delta}}\Big|\tilde f(\tau)-\tilde f\Big(\frac kq\Big)\Big|\,b_{q,k}(\tau)+\sum_{\substack{0\le k\le q\\|k/q-\tau|\ge\delta}}\Big|\tilde f(\tau)-\tilde f\Big(\frac kq\Big)\Big|\,b_{q,k}(\tau)
+$$
+
+近い項では $\big|\frac kq-\tau\big|<\delta$ なので、$\delta$ を一様連続性で $\varepsilon'=\frac\varepsilon2$ としてとったことから、$\big|\tilde f(\tau)-\tilde f\big(\frac kq\big)\big|<\frac\varepsilon2$ です。$b_{q,k}(\tau)\ge0$ なので、近い項の和で、各項の差を $\frac\varepsilon2$ に置き換えても、小さくなりません。
+
+$$
+\sum_{\substack{0\le k\le q\\|k/q-\tau|<\delta}}\Big|\tilde f(\tau)-\tilde f\Big(\frac kq\Big)\Big|\,b_{q,k}(\tau)\le\sum_{\substack{0\le k\le q\\|k/q-\tau|<\delta}}\frac\varepsilon2\,b_{q,k}(\tau)
+$$
+
+$\frac\varepsilon2$ は $k$ によらないので、和の外に出します。
+
+$$
+\sum_{\substack{0\le k\le q\\|k/q-\tau|<\delta}}\frac\varepsilon2\,b_{q,k}(\tau)=\frac\varepsilon2\sum_{\substack{0\le k\le q\\|k/q-\tau|<\delta}}b_{q,k}(\tau)
+$$
+
+右辺の和は、(A-67) の左辺の和（値は $1$）から、遠い項の $b_{q,k}(\tau)$（どれも $0$ 以上）を除いたものなので、$1$ 以下です。
+
+$$
+\frac\varepsilon2\sum_{\substack{0\le k\le q\\|k/q-\tau|<\delta}}b_{q,k}(\tau)\le\frac\varepsilon2
+$$
+
+3つの式をつなぐと、近い項の和は $\frac\varepsilon2$ 以下です。
+
+遠い項では、$\tilde f$ の値の差を、有界性で抑えます。$\tilde f(\tau)-\tilde f\big(\frac kq\big)$ を $\tilde f(\tau)+\big(-\tilde f\big(\frac kq\big)\big)$ とみて、三角不等式を使います。
+
+$$
+\Big|\tilde f(\tau)-\tilde f\Big(\frac kq\Big)\Big|\le|\tilde f(\tau)|+\Big|-\tilde f\Big(\frac kq\Big)\Big|
+$$
+
+符号を変えても絶対値は変わらないので、右辺の2つ目の項は $\big|\tilde f\big(\frac kq\big)\big|$ です。
+
+$$
+|\tilde f(\tau)|+\Big|-\tilde f\Big(\frac kq\Big)\Big|=|\tilde f(\tau)|+\Big|\tilde f\Big(\frac kq\Big)\Big|
+$$
+
+$\tau$ と $\frac kq$ はどちらも $[0,1]$ の点なので、有界性から $|\tilde f(\tau)|<M$、$\big|\tilde f\big(\frac kq\big)\big|<M$ です。これを右辺に使います。
+
+$$
+|\tilde f(\tau)|+\Big|\tilde f\Big(\frac kq\Big)\Big|<M+M
+$$
+
+$M+M=2M$ なので、3つの式をつなぐと、遠い項では $\big|\tilde f(\tau)-\tilde f\big(\frac kq\big)\big|<2M$ です。
+
+次に、遠い項の $b_{q,k}(\tau)$ の和を、(A-70) で抑えます。遠い項では $\big|\frac kq-\tau\big|\ge\delta$ で、両辺は $0$ 以上なので、2乗しても大小は変わりません。
+
+$$
+\Big(\frac kq-\tau\Big)^2\ge\delta^2
+$$
+
+両辺を正の数 $\delta^2$ で割ります。
+
+$$
+\frac{(k/q-\tau)^2}{\delta^2}\ge1
+$$
+
+両辺に $b_{q,k}(\tau)\ge0$ を掛けます。
+
+$$
+b_{q,k}(\tau)\le\frac{(k/q-\tau)^2}{\delta^2}\,b_{q,k}(\tau)
+$$
+
+この不等式を、遠い項について足します。
+
+$$
+\sum_{\substack{0\le k\le q\\|k/q-\tau|\ge\delta}}b_{q,k}(\tau)\le\sum_{\substack{0\le k\le q\\|k/q-\tau|\ge\delta}}\frac{(k/q-\tau)^2}{\delta^2}\,b_{q,k}(\tau)
+$$
+
+右辺の各項は $0$ 以上なので、近い項の分も足して、和を $k=0$ から $q$ までに広げても、小さくなりません。
+
+$$
+\sum_{\substack{0\le k\le q\\|k/q-\tau|\ge\delta}}\frac{(k/q-\tau)^2}{\delta^2}\,b_{q,k}(\tau)\le\sum_{k=0}^q\frac{(k/q-\tau)^2}{\delta^2}\,b_{q,k}(\tau)
+$$
+
+$\frac1{\delta^2}$ は $k$ によらないので、和の外に出します。
+
+$$
+\sum_{k=0}^q\frac{(k/q-\tau)^2}{\delta^2}\,b_{q,k}(\tau)=\frac1{\delta^2}\sum_{k=0}^q\Big(\frac kq-\tau\Big)^2b_{q,k}(\tau)
+$$
+
+右辺の和に、(A-70) を使います。
+
+$$
+\frac1{\delta^2}\sum_{k=0}^q\Big(\frac kq-\tau\Big)^2b_{q,k}(\tau)\le\frac1{4q\delta^2}
+$$
+
+最後の4つの式をつなぐと、遠い項の $b_{q,k}(\tau)$ の和は $\frac1{4q\delta^2}$ 以下です。$\delta$ は $\varepsilon$ からとったもので、$q$ によりません。そのため、$q$ を大きくするほど、上界の $\frac1{4q\delta^2}$ は $0$ に近づき、$\frac kq$ が $\tau$ から $\delta$ 以上離れた $k$ の重みの和は、小さく抑えられます。これが、重みに求めた3つ目（$q$ を大きくするほど重みが集中すること）を、式で確かめたものです。
+
+遠い項の和で、各項の差を $2M$ に置き換えると、$b_{q,k}(\tau)\ge0$ なので、小さくなりません。
+
+$$
+\sum_{\substack{0\le k\le q\\|k/q-\tau|\ge\delta}}\Big|\tilde f(\tau)-\tilde f\Big(\frac kq\Big)\Big|\,b_{q,k}(\tau)\le\sum_{\substack{0\le k\le q\\|k/q-\tau|\ge\delta}}2M\,b_{q,k}(\tau)
+$$
+
+$2M$ は $k$ によらないので、和の外に出します。
+
+$$
+\sum_{\substack{0\le k\le q\\|k/q-\tau|\ge\delta}}2M\,b_{q,k}(\tau)=2M\sum_{\substack{0\le k\le q\\|k/q-\tau|\ge\delta}}b_{q,k}(\tau)
+$$
+
+右辺の和に、遠い項の $b_{q,k}(\tau)$ の和の評価を使います。
+
+$$
+2M\sum_{\substack{0\le k\le q\\|k/q-\tau|\ge\delta}}b_{q,k}(\tau)\le2M\cdot\frac1{4q\delta^2}
+$$
+
+右辺を約分します。
+
+$$
+2M\cdot\frac1{4q\delta^2}=\frac M{2q\delta^2}
+$$
+
+4つの式をつなぐと、遠い項の和は $\frac M{2q\delta^2}$ 以下です。
+
+$q\ge\frac M{\varepsilon\delta^2}$ となる $q$（$2$ 以上）をとります。この不等式の両辺に正の数 $\frac\varepsilon{2q}$ を掛けると、次のとおりです。
+
+$$
+\frac\varepsilon2\ge\frac M{2q\delta^2}
+$$
+
+したがって、遠い項の和は $\frac\varepsilon2$ 以下です。近い項と遠い項に分けた式の右辺に、近い項の和の評価 $\frac\varepsilon2$ と、遠い項の和の評価 $\frac\varepsilon2$ を使います。
+
+$$
+|\tilde f(\tau)-B_q(\tau)|\le\frac\varepsilon2+\frac\varepsilon2
+$$
+
+右辺は $\frac\varepsilon2+\frac\varepsilon2=\varepsilon$ なので、$|\tilde f(\tau)-B_q(\tau)|\le\varepsilon$ です。$q$ は $\tau$ によらずに選んだので、これは $[0,1]$ のすべての $\tau$ で成り立ちます。$\tilde w=B_q$ とすれば、近似定理が示せました。
+
+**例（$f(t)=|t|$、$q=2$）**：証明の手順に、値をはめます。$\tilde f(\tau)=f(2\tau-1)=|2\tau-1|$ で、$\tilde f(0)=1$、$\tilde f\big(\frac12\big)=0$、$\tilde f(1)=1$ です。$b_{2,0}(\tau)=(1-\tau)^2$、$b_{2,1}(\tau)=2\tau(1-\tau)$、$b_{2,2}(\tau)=\tau^2$ なので、バーンスタイン多項式は次のとおりです。
+
+$$
+B_2(\tau)=1\cdot(1-\tau)^2+0\cdot2\tau(1-\tau)+1\cdot \tau^2=(1-\tau)^2+\tau^2
+$$
+
+$\tau=\frac{t+1}2$ とおくと $1-\tau=\frac{1-t}2$ なので、$w(t)=B_2\big(\frac{t+1}2\big)$ は次のとおりです。
+
+$$
+w(t)=\frac{(1-t)^2+(1+t)^2}4=\frac{2+2t^2}4=\frac{1+t^2}2
+$$
+
+$t^2=|t|^2$ なので、$|t|$ との差は $w(t)-|t|=\frac{1-2|t|+|t|^2}2=\frac{(1-|t|)^2}2$ で、$0$ 以上 $\frac12$ 以下です。最大は $t=0$ での $\frac12$ です。$q$ を増やすと、差の最大（計算した $q$ では、図に使った格子点で見るかぎり、どれも $t=0$ でとります）は、$q=8$ で $\frac{35}{128}\approx0.273$、$q=32$ で約 $0.140$、$q=128$ で約 $0.070$ と小さくなります（図を描くスクリプトで計算しました）。
+
+![|t| と、バーンスタイン多項式から作った w](figures/mp24_bernstein_abs.png)
+
+*$f(t)=|t|$（黒）と、バーンスタイン多項式 $B_q$ から作った $w(t)=B_q\big(\frac{t+1}2\big)$ です（$q=2$ は灰、$8$ は青、$32$ は橙、$128$ は緑）。$q=2$ の $w$ は $\frac{1+t^2}2$ です。図を描くときに、$q=2$ の $w$、(A-67)〜(A-69)、(A-70)、差が $0$ 以上で最大が $t=0$ にあること（図に使った $2001$ 個の格子点で）、差の最大の値を確かめています。*
+
+**近似定理の証明のまとめ**：近似定理は、$C([-1,1];\mathbb R)$ の関数 $f$ と $\varepsilon>0$ に対して、区間のすべての $t$ で $|f(t)-w(t)|\le\varepsilon$ となる多項式 $w$ がある、という主張でした。その証明は、次の順に進めました。
+
+1. 「区間を $[0,1]$ に移す」の項目で、$\tilde f(\tau)=f(2\tau-1)$ について、$[0,1]$ のすべての $\tau$ で $|\tilde f(\tau)-\tilde w(\tau)|\le\varepsilon$ となる多項式 $\tilde w$ を見つければよいことを示しました（$w(t)=\tilde w\big(\frac{t+1}2\big)$ とおけば、$w$ が求める多項式です）。
+2. 「一様連続性」と「有界性」の項目で、$[0,1]$ の上の連続関数 $\tilde f$ について、一様連続性（$\delta$ を点によらずにとれること）と、有界性（すべての $\tau$ で $|\tilde f(\tau)|<M$ となる正の数 $M$ があること）を示しました。
+3. 「バーンスタイン多項式」の項目で、$\tilde f$ の値を $q+1$ 個の点 $\frac kq$ で拾い、重み $b_{q,k}(\tau)$ をつけて足したバーンスタイン多項式 $B_q$ を作りました。各重みは $q$ 次の多項式なので、$B_q$ は $q$ 次以下の多項式です。重みは $0$ 以上で、足すと $1$ になる（(A-67)）ので、$B_q(\tau)$ は拾った値の重みつきの平均です。
+4. 「3つの和」の項目で、(A-67)〜(A-69) を組み合わせて、$\frac kq$ と $\tau$ の距離の2乗の重みつきの平均（$\frac kq$ の $\tau$ のまわりの散らばり）が $\frac1{4q}$ 以下であること（(A-70)）を導きました。
+5. 「差の評価」の項目で、一様連続性で $\varepsilon'=\frac\varepsilon2$ としてとった $\delta$ について、$\big|\frac kq-\tau\big|<\delta$ の近い項の和を一様連続性で、それ以外の遠い項の和を有界性と (A-70) で、どちらも $\frac\varepsilon2$ 以下に抑えました。$\tau$ によらない $q$（$q\ge\frac M{\varepsilon\delta^2}$ となる $2$ 以上の整数）で、すべての $\tau$ について $|\tilde f(\tau)-B_q(\tau)|\le\varepsilon$ となるので、$\tilde w=B_q$ とできました。
+
+近似定理が示せたので、完全性の証明に戻ります。示すのは、$\chi_0,\chi_1,\chi_2,\dots$ のすべてから作った組 $e_0,e_1,e_2,\dots$ が完全であること、つまり、$C([-1,1];\mathbb R)$ のどの関数 $f$ についても、$f$ と $s_N$ の離れ具合が、$N\to\infty$ で $0$ に近づくことです。
+
+$$
+\lim_{N\to\infty}\langle f-s_N,f-s_N\rangle=0
+$$
+
+近似定理の多項式 $w$ は、$s_N$ と比べる相手に使います。$w$ が $N$ 次以下なら $e_0,\dots,e_N$ の線形結合になることを確かめ、近似定理の前に示した、$e_0,\dots,e_N$ の線形結合のなかで $s_N$ が $f$ に最も近いことから、$f$ と $s_N$ の離れ具合を、$f$ と $w$ の離れ具合で上から抑えます。$f$ と $w$ の離れ具合は、$f$ と $w$ の差がどの点でも $\varepsilon$ 以下であることから抑えます。
+
+$f\in C([-1,1];\mathbb R)$ と $\varepsilon>0$ を与えて、近似定理の多項式 $w$ をとります。$w$ の次数が $D$ 以下となる、$0$ 以上の整数 $D$ をとります。
+
+$w$ が $e_0,\dots,e_D$ の線形結合であることを確かめます。$\chi_0$ は、$e_0=\chi_0/\sqrt2$ から $\chi_0=\sqrt2\,e_0$ です。$k\ge1$ の $\chi_k$ の回では、$y=\chi_k-r$、$r=\sum_{i=0}^{k-1}\langle e_i,\chi_k\rangle\,e_i$ で、$e_k=y/\sqrt{\langle y,y\rangle}$ から $y=\sqrt{\langle y,y\rangle}\,e_k$ です。$y=\chi_k-r$ を移項すると、次の式になります。
+
+$$
+\chi_k=y+r=\sqrt{\langle y,y\rangle}\,e_k+\sum_{i=0}^{k-1}\langle e_i,\chi_k\rangle\,e_i
+$$
+
+したがって、$k=0$ も含めて、各 $\chi_k$ は $e_0,\dots,e_k$ の線形結合です。$D$ 次以下の多項式 $w$ は、$\chi_k(t)=t^k$ を使って $w=\sum_{k=0}^D a_k\chi_k$（$a_k\in\mathbb R$）と書けるので、$e_0,\dots,e_D$ の線形結合です。$N\ge D$ なら、$w$ は $e_0,\dots,e_N$ の線形結合でもあります。$e_0,\dots,e_N$ の線形結合のなかで $s_N$ が $f$ に最も近いことを、$g=w$ で使います。さらに、離れ具合を積分で書き、近似定理の $|f(t)-w(t)|\le\varepsilon$ の両辺を2乗した $\big(f(t)-w(t)\big)^2\le\varepsilon^2$（区間のすべての $t$ で）を使うと、$N\ge D$ で次のとおりです。
+
+$$
+\langle f-s_N,f-s_N\rangle\le\langle f-w,f-w\rangle=\int_{-1}^1(f-w)^2\,dt\le\int_{-1}^1\varepsilon^2\,dt=2\varepsilon^2
+$$
+
+目標の正の数をどんなに小さく与えても、$2\varepsilon^2$ がそれより小さくなるように $\varepsilon$ をとって、上のように $w$ と $D$ を選べば、$N\ge D$ のすべての $N$ で、$\langle f-s_N,f-s_N\rangle$ は目標より小さくなります。したがって、$\langle f-s_N,f-s_N\rangle$ は $N\to\infty$ で $0$ に近づき、組 $e_0,e_1,e_2,\dots$ は完全です。
+
+一方、積分の内積から決まる長さ $\sqrt{\langle f,f\rangle}$ で測ると、連続関数の列が、不連続な関数に近づくことがあります。たとえば、正の整数 $j$ に対して、$f_j(t)$ を、$t\le-\frac1j$ で $-1$、$|t|<\frac1j$ で $jt$、$t\ge\frac1j$ で $1$ とします。$f_j$ は連続です。$t<0$ で $-1$、$t=0$ で $0$、$t>0$ で $1$ をとる不連続な関数を $\operatorname{sgn}$ と書きます。$\operatorname{sgn}$ は $C([-1,1];\mathbb R)$ に入らないので、内積の記号は使わずに、差の2乗の積分を直接計算します。差は $|t|<\frac1j$ の外では $0$ で、$t$ と $-t$ で値の符号だけが変わるので、次のとおりです。
+
+$$
+\int_{-1}^1\big(f_j(t)-\operatorname{sgn}(t)\big)^2\,dt=2\int_0^{1/j}(1-jt)^2\,dt=\frac2{3j}
+$$
+
+これは $j\to\infty$ で $0$ に近づきます。連続関数の列の近づく先が、$C([-1,1];\mathbb R)$ の外にあるということです。これは、無限個の和の収束先が外に出る例にもなります。連続関数を項とする和 $f_1+(f_2-f_1)+(f_3-f_2)+\cdots$ は、項を $j$ 個まで足すと、途中の項が打ち消し合って、次のとおり $f_j$ になります。
+
+$$
+f_1+\sum_{i=1}^{j-1}\big(f_{i+1}-f_i\big)=f_j
+$$
+
+したがって、この和は、上の計算のとおり $\operatorname{sgn}$ に近づきます。そのため、収束先も含むように空間を広げた $L^2([-1,1];\mathbb R)$ を使います。これは、2乗の積分が有限な実数値の関数の空間で、差の2乗の積分が $0$ になる関数どうしは同じとみなします（[関数のノートの Part IX §8](../01_基礎・ベクトル解析/functions_linear_maps_derivatives_integrals.md#p9-8)）。以下、$L^2$ と書きます。
+
+直交化と展開で、要る条件を分けておきます。直交化が続く条件は、各回で $y\neq0$ になることだけです。各回の $y$ は有限個の和で作るので、収束も完全性も要りません。完全性が要るのは、空間のどの関数も、作った組の無限個の和に（積分の内積から決まる長さで近づく意味で）展開したいときです。さらに、和の極限を、不連続な関数になる場合も含めて、いつも空間の要素として扱うには、収束先を含む空間（$L^2$）が要ります。
+
+完全性を、係数の言葉で書き直します。$C([-1,1];\mathbb R)$ の関数 $f$ と $s_N$ の離れ具合は、係数で次のように書けました。
+
+$$
+\langle f-s_N,f-s_N\rangle=\langle f,f\rangle-\sum_{k=0}^N\langle e_k,f\rangle^2
+$$
+
+組 $e_0,e_1,e_2,\dots$ は完全なので、左辺は $N\to\infty$ で $0$ に近づきます。したがって、右辺の係数の2乗の和は $\langle f,f\rangle$ に近づき、無限個の和として次の式が成り立ちます。これを**パーセバルの等式**と呼びます。
+
+$$
+\sum_{k=0}^\infty\langle e_k,f\rangle^2=\langle f,f\rangle
+$$
+
+「正規直交基底と、展開の係数」の項目では、$\mathbb C^n$ の部分空間のベクトルを正規直交基底で展開すると、ノルムの2乗は、係数の絶対値の2乗の和になりました。パーセバルの等式は、その無限次元版です。有限次元で、組が基底として空間を張っていたことにあたる条件が、無限次元では、組が完全であることです。完全でない組では、等式が成り立たない関数があります。偶数次の $\chi_0,\chi_2,\chi_4,\dots$ だけから作った組では、$\chi_1$ を規格化した $\sqrt{3/2}\,\chi_1$（ノルムの2乗が $1$）でも、組との内積はどれも $0$ なので、係数の2乗の和は $0$ で、ノルムの2乗 $1$ に届きません。
+
+このことは、[Part IV §2](#p4-2) のボルン則と関係します。ボルン則では、計算基底で測ったときに、ある結果が出る確率は、状態をその基底で展開した係数の絶対値の2乗です。その確率の和が $1$ になることは、[付録 A-2](#A-2) で、射影演算子の和が恒等演算子になること (A-3) と、状態が規格化されていることから示しました。有限次元では、正規直交基底は空間全体を張るので、係数の絶対値の2乗の和は、いつも状態のノルムの2乗 $1$ に等しくなります。
+
+正規直交な組の要素を1つずつ測定の結果に対応させ、その組が無限個の要素を持つ場合は、組が完全でなければ、係数の絶対値の2乗の和が $1$ に届かない状態があります（上の $\sqrt{3/2}\,\chi_1$ では $0$ です）。その状態では、組の要素に対応させた結果だけでは、確率の和が $1$ にならず、測定の結果を尽くしていません。どの規格化された状態についても、組の要素に対応させた結果の確率の和が $1$ になるには、組が完全で、パーセバルの等式が成り立つことが要ります。
+
+付録 A-2 の題の「完全性」（射影演算子の和が恒等演算子になること）は、組の要素への射影演算子でいえば、組の完全性にあたることが知られています。なお、この項目で示したのは、連続な実数値の関数についてのパーセバルの等式です。量子の状態に使う複素数値の関数や、$L^2$ の関数でも、内積を $\int_{-1}^1f^\ast g\,dt$ にして、同じ結果が成り立つことが知られています（ここでは証明しません）。
+
+話をグラム・シュミットの直交化に戻します。得られる $e_0,e_1,e_2,\dots$ を、ルジャンドル多項式と呼ばれる多項式と比べます。
+
+ルジャンドル多項式 $P_k$（$k=0,1,2,\dots$）は、次の公式（ロドリゲスの公式）で定まる $k$ 次の多項式です。
+
+$$
+P_k(t)=\frac1{2^k\,k!}\,\frac{d^k}{dt^k}\big(t^2-1\big)^k
+$$
+
+たとえば $k=2$ では、$(t^2-1)^2=t^4-2t^2+1$ を2回微分して $12t^2-4$ になり、$2^2\cdot2!=8$ で割ります。
+
+$$
+P_2(t)=\frac{12t^2-4}8=\frac{3t^2-1}2
+$$
+
+$P_k$ は、次の微分方程式（ルジャンドルの微分方程式）の解です。
+
+$$
+(1-t^2)\,P_k''(t)-2t\,P_k'(t)+k(k+1)\,P_k(t)=0
+$$
+
+[水素原子のノート](../05_量子力学/hydrogen_atom_legendre_laguerre.md)では、波動関数の角度 $\theta$ の方程式を $x=\cos\theta$ と置いて（その $x$ が、ここでの $t$ です）磁気量子数 $m$ が $0$ の場合にこの形に直し（水素原子のノートの方程式は、$m$ を含む、より一般の形です）、Part II で、そこからロドリゲスの公式を導いています。ここでは、導出は省きます。
+
+ルジャンドル多項式 $P_k$ の最初の3つは、次のとおりです。
+
+$$
+P_0(t)=1,\qquad P_1(t)=t,\qquad P_2(t)=\frac{3t^2-1}2
+$$
+
+上で求めた $e_0,e_1,e_2$ を、$P_0,P_1,P_2$ と比べます。$P_k$ に $\sqrt{\frac{2k+1}2}$（$k=0,1,2$ では $\sqrt{\frac12},\sqrt{\frac32},\sqrt{\frac52}$）を掛けると、次のとおり $e_k$ と一致します（$e_2$ の計算は、[関数のノートの Part IX §7](../01_基礎・ベクトル解析/functions_linear_maps_derivatives_integrals.md#p9-7) にもあります）。
+
+$$
+e_0=\sqrt{\frac12}\,P_0=\frac1{\sqrt2},\qquad e_1=\sqrt{\frac32}\,P_1=\sqrt{\frac32}\,t,\qquad e_2=\sqrt{\frac52}\,P_2=\sqrt{\frac52}\cdot\frac{3t^2-1}2=\sqrt{\frac58}\,\big(3t^2-1\big)
+$$
+
+$k\ge3$ でも、$e_k$ は $P_k$ に $\sqrt{\frac{2k+1}2}$ を掛けたものであることが知られています（ここでは導きません）。
+
+<!-- 出典（ルジャンドル多項式）：P_0=1, P_1=t, P_2=(3t^2-1)/2、直交性 ∫_{-1}^1 P_j P_k dt = 2/(2k+1)・δ_jk（したがって √((2k+1)/2) P_k が正規直交）、1, t, t^2, ... を直交化すると √((2k+1)/2) P_k になること：Wikipedia "Legendre polynomials"。k≤3 の一致は Claude が SymPy で確かめた（2026-11-23。関数のノートの出典コメントと同じ）。 -->
+
+この項目の例をまとめると、$C([-1,1];\mathbb R)$ で、$t$ のべき $\chi_0,\chi_1,\chi_2,\dots$ に順にグラム・シュミットの直交化を行うと、どの回でも $y\neq0$ になり、正規直交な組 $e_0,e_1,e_2,\dots$ は限りなく伸びます。$\mathbb C^n$ では、組は $n$ 本で止まりました（$n$ 本で $\mathbb C^n$ を張ると、どの $|x\rangle$ も組の線形結合になり、$|y\rangle=0$ になるからです）。
+
+**計算機での誤差（グラム・シュミットの直交化）**：この項目は、性質 (a)・(b) の導出には使いません。実験やシミュレーションで、グラム・シュミットの直交化を計算機で行うときに起きることを示します。
+
+ここまでの導出では、数を正確に計算しました。計算機では、実数を、有限の桁の2進数（浮動小数点数）に丸めて計算します。丸めがあると、2つのことが起きます。1つは、$|y\rangle=0$ になるはずの回で、計算した $|y\rangle$ が $0$ にならないことです。もう1つは、計算した組のベクトルどうしが、直交からずれることです。
+
+この項目では、まず丸めの大きさを示し、2つのことを順に数値例で示します。そのあと、直交からのずれを抑える方法として、修正グラム・シュミット法とハウスホルダー法の概要を示します。修正グラム・シュミット法と区別するとき、ここまでの方法（係数を、元の $|x\rangle$ との内積で計算する方法）を、古典グラム・シュミット法と呼びます（量子に対する古典の意味ではありません）。
+
+Python の float（倍精度の浮動小数点数）では、計算の結果を、最も近い浮動小数点数に丸めます。数 $a$ を丸めた値を、$\mathrm{fl}(a)$ と書きます。丸めの誤差 $|\mathrm{fl}(a)-a|$ を $|a|$ で割った値は、次の $\eta$ 以下です（極端に大きい数・小さい数を除きます）。$\eta$ を、単位丸め誤差と呼びます。
+
+$$
+\eta=2^{-53}\approx1.1\times10^{-16}
+$$
+
+$1$ のすぐ上の浮動小数点数は $1+2\eta$ です。$1$ と $1+2\eta$ の間の数は、近い方に丸められるので、真ん中の $1+\eta$ より小さい数は $1$ に丸められます。
+
+<!-- 出典（浮動小数点の丸め）：IEEE 754（倍精度は仮数 53 ビット、基本演算と平方根の結果は正確な値を丸めたもの）。Higham, Accuracy and Stability of Numerical Algorithms, 2nd ed. (SIAM, 2002), 第2章の浮動小数点演算の標準モデル（fl(x op y)=(x op y)(1+δ), |δ|≤u、倍精度で u=2^-53。正規化数の範囲（およそ 2.2e-308〜1.8e308）でのみ成り立つ）。節番号は未確認。NumPy 2.5.3 の numpy.finfo(float).eps は 2^-52=2η（1 と、その次の浮動小数点数の差）で、Claude が 2026-11-23 に確かめた。 -->
+
+**$|y\rangle=0$ の判定**：数値例の2回目を、倍精度で計算します。$|u_1\rangle=\frac1{\sqrt2}(1,1)^T$ と、1回目に計算した $|u_2\rangle$ を使い、$|x\rangle=|1\rangle$ として、$|y\rangle$ の定義のとおり、係数を $|x\rangle$ との内積で求めます。NumPy で求めた $|y\rangle$ は、次のとおりです。
+
+$$
+|y\rangle\approx\big(1.1\times10^{-16},\ 3.3\times10^{-16}\big)^T
+$$
+
+正確な計算では、$|y\rangle=0$ でした。計算した $|y\rangle$ の成分は $0$ でないので、$|y\rangle\neq0$ の場合として規格化すると、丸め誤差だけで向きが決まったベクトルを、組に加えてしまいます。
+
+そこで、正の数 $\tau$ を決めておき、$|y\rangle$ のノルムが $|x\rangle$ のノルムの $\tau$ 倍以下なら、$|y\rangle=0$ とみなします。
+
+$$
+\sqrt{\langle y|y\rangle}\le\tau\sqrt{\langle x|x\rangle}
+$$
+
+右辺に $|x\rangle$ のノルムを掛けるのは、判定が $|x\rangle$ の大きさによらないようにするためです。$|x\rangle$ を正の数 $\lambda$ 倍すると、内積 $\langle u_i|x\rangle$ も $\lambda$ 倍になるので、$|y\rangle$ の定義の各項が $\lambda$ 倍になり、$|y\rangle$ も $\lambda$ 倍になります。したがって、両辺がどちらも $\lambda$ 倍になり、判定は変わりません。
+
+数値例の2回目では、比 $\sqrt{\langle y|y\rangle}/\sqrt{\langle x|x\rangle}$ は約 $3.5\times10^{-16}$ で、$\eta$ の約3倍です。引き算や掛け算のたびに、相対的に $\eta$ 程度の丸め誤差が入り、それが積み重なるからです。
+
+そのため、$\tau$ は $\eta$ より十分大きくとります。たとえば $\tau=10^{-10}$ なら、この $|y\rangle$ は $0$ とみなされます。
+
+ただし、この判定は、$\tau$ を許容誤差とした数値的な判定で、正確な一次独立の判定ではありません。たとえば $|u_1\rangle=(1,0)^T$、$|x\rangle=(1,\varepsilon)^T$（$\varepsilon>0$）では、正確な $|y\rangle$ は $(0,\varepsilon)^T\neq0$ で、$|x\rangle$ は $|u_1\rangle$ の線形結合ではありません。このときの比は、次のとおりです。
+
+$$
+\frac{\sqrt{\langle y|y\rangle}}{\sqrt{\langle x|x\rangle}}=\frac{\varepsilon}{\sqrt{1+\varepsilon^2}}
+$$
+
+この比が $\tau$ 以下なら、$|y\rangle=0$ と判定されます。$|x\rangle$ を $|u_1\rangle$ と独立なベクトルとして扱いたいなら、$\tau$ をこの比より小さくとる必要があります。
+
+**直交からのずれ**：$\mathbb C^4$（$n=4$）の次の3本のベクトルを、古典グラム・シュミット法で直交化します。$\varepsilon=10^{-8}$ とします。3本とも、最初の成分が $1$ で、ほかの成分は $0$ か $\varepsilon$ なので、互いに近い向きを向いています。
+
+$$
+|\xi_1\rangle=(1,\varepsilon,0,0)^T,\qquad|\xi_2\rangle=(1,0,\varepsilon,0)^T,\qquad|\xi_3\rangle=(1,0,0,\varepsilon)^T
+$$
+
+<!-- 出典（3本のベクトル）：この形の行列（列が (1,ε,0,0), (1,0,ε,0), (1,0,0,ε)）は、ロイヒリ（Läuchli, 1961）の行列として知られ、Björck, Numerical Methods for Least Squares Problems (SIAM, 1996) などで古典と修正グラム・シュミットの比較に使われる（二次資料による。原論文と Björck の該当箇所は未確認）。下の計算は、Claude が NumPy で同じ値になることを確かめた（2026-11-23）。 -->
+
+$|\xi_1\rangle$ を規格化した1本を初めの組とし、計算基底ではなく、$|\xi_2\rangle$、$|\xi_3\rangle$ を順に $|x\rangle$ にします。
+
+規格化では、$\langle\xi_1|\xi_1\rangle=1+\varepsilon^2$ を計算します（$\varepsilon^2$ を求めるときの丸めは、下で述べるとおり無視します）。$\varepsilon^2=10^{-16}$ は $\eta\approx1.1\times10^{-16}$ より小さく、$1+\varepsilon^2$ は真ん中の $1+\eta$ より小さいので、$1$ に丸められます。
+
+$$
+\mathrm{fl}(1+\varepsilon^2)=1
+$$
+
+規格化では $\sqrt1=1$ で割るので、計算した $|u_1\rangle$ は、$|\xi_1\rangle$ のままです。
+
+$$
+|u_1\rangle=(1,\varepsilon,0,0)^T
+$$
+
+ここから先は、この丸めだけを考え、ほかの計算の丸め（相対的に $\eta$ 程度）は無視します。そのうえで、計算機に記憶されたベクトルについて、内積を正確に計算します。この丸めだけを残しても、下で見る直交からのずれは説明できます。NumPy で、すべての丸めを入れて求めた値も、下の値と一致します（$0$ でない値は相対的に $\eta$ 程度の差で、$0$ の値は $\eta$ 程度の大きさの差で）。
+
+記憶された $|u_1\rangle$ のノルムの2乗は、正確には $1$ ではありません（倍精度で求めたこの値は、$1$ に丸められます）。
+
+$$
+\langle u_1|u_1\rangle=1+\varepsilon^2
+$$
+
+規格化からのずれ $\varepsilon^2$ は $10^{-16}$ で、丸め誤差の大きさです。
+
+1回目は、$|\xi_2\rangle$ を $|x\rangle$ にします。係数は $\langle u_1|\xi_2\rangle=1\cdot1+\varepsilon\cdot0=1$ です。
+
+$$
+|y\rangle=|\xi_2\rangle-1\cdot|u_1\rangle=(0,-\varepsilon,\varepsilon,0)^T
+$$
+
+$\langle y|y\rangle$ は成分の2乗の和で、$\kappa$ はその正の平方根の逆数です。
+
+$$
+\langle y|y\rangle=\varepsilon^2+\varepsilon^2=2\varepsilon^2,\qquad\kappa=\frac1{\sqrt{2\varepsilon^2}}=\frac1{\sqrt2\,\varepsilon}
+$$
+
+$|y\rangle$ に $\kappa$ を掛けて、$|u_2\rangle$ とします。
+
+$$
+|u_2\rangle=\kappa|y\rangle=\frac1{\sqrt2}(0,-1,1,0)^T
+$$
+
+$|u_1\rangle$ と $|u_2\rangle$ が直交しているかを、$|y\rangle$ が組のベクトルと直交することを示した式で調べます。
+
+$$
+\langle u_j|y\rangle=\langle u_j|x\rangle-\sum_{i=1}^p\langle u_i|x\rangle\,\langle u_j|u_i\rangle\qquad(\text{グラム・シュミットの直交化の項目の式：再掲})
+$$
+
+そこでは、$\langle u_j|u_i\rangle=\delta_{ji}$ を使い、和を $i=j$ の項だけにして、$0$ を導きました。記憶された $|u_1\rangle$ では $\langle u_1|u_1\rangle=1+\varepsilon^2$ なので、$j=1$、$p=1$、$|x\rangle=|\xi_2\rangle$ とすると、$0$ になりません。
+
+$$
+\langle u_1|y\rangle=1-1\cdot(1+\varepsilon^2)=-\varepsilon^2
+$$
+
+$|u_2\rangle=\kappa|y\rangle$ なので、内積の線形性で $\kappa$ を外に出します。
+
+$$
+\langle u_1|u_2\rangle=\kappa\langle u_1|y\rangle=\frac1{\sqrt2\,\varepsilon}\cdot\big(-\varepsilon^2\big)=-\frac{\varepsilon}{\sqrt2}
+$$
+
+成分から直接計算しても、同じ値です。
+
+$$
+\langle u_1|u_2\rangle=\frac1{\sqrt2}\big(1\cdot0+\varepsilon\cdot(-1)+0\cdot1+0\cdot0\big)=-\frac{\varepsilon}{\sqrt2}
+$$
+
+成分は実数なので、$\langle u_2|u_1\rangle$ も同じ値です。$10^{-16}$ のずれ $\varepsilon^2$ が、規格化で $\kappa$ 倍され、約 $7\times10^{-9}$ のずれになりました。
+
+2回目は、$|\xi_3\rangle$ を $|x\rangle$ にします。係数は、$|\xi_3\rangle$ との内積です。
+
+$$
+\langle u_1|\xi_3\rangle=1\cdot1+\varepsilon\cdot0+0\cdot0+0\cdot\varepsilon=1,\qquad\langle u_2|\xi_3\rangle=\frac1{\sqrt2}\big(0\cdot1+(-1)\cdot0+1\cdot0+0\cdot\varepsilon\big)=0
+$$
+
+この係数で、$|y\rangle$ を作ります。
+
+$$
+|y\rangle=|\xi_3\rangle-1\cdot|u_1\rangle-0\cdot|u_2\rangle=(0,-\varepsilon,0,\varepsilon)^T
+$$
+
+1回目と同じく、$\langle y|y\rangle=2\varepsilon^2$ で、$\kappa=\frac1{\sqrt2\,\varepsilon}$ です。
+
+$$
+|u_3\rangle=\kappa|y\rangle=\frac1{\sqrt2}(0,-1,0,1)^T
+$$
+
+再掲した式で、$j=2$、$p=2$、$|x\rangle=|\xi_3\rangle$ とします。$\langle u_2|u_2\rangle=\frac12(1+1)=1$ ですが、$\langle u_2|u_1\rangle=-\frac{\varepsilon}{\sqrt2}$ なので、$i=1$ の項が残ります。
+
+$$
+\langle u_2|y\rangle=0-1\cdot\Big(-\frac{\varepsilon}{\sqrt2}\Big)-0\cdot1=\frac{\varepsilon}{\sqrt2}
+$$
+
+$\kappa$ を外に出して、値を入れます。
+
+$$
+\langle u_2|u_3\rangle=\kappa\langle u_2|y\rangle=\frac1{\sqrt2\,\varepsilon}\cdot\frac{\varepsilon}{\sqrt2}=\frac12
+$$
+
+成分から直接計算しても、同じ値です。
+
+$$
+\langle u_2|u_3\rangle=\frac12\big(0\cdot0+(-1)\cdot(-1)+1\cdot0+0\cdot1\big)=\frac12
+$$
+
+$|u_2\rangle$ と $|u_3\rangle$ は、直交していません。約 $7\times10^{-9}$ のずれが、2回目の規格化で $\frac12$ に拡大されました。
+
+拡大が起きるのは、$\kappa$ が $|y\rangle$ のノルムの逆数だからです。ある回の $|x\rangle$ が、その回の操作の前の組の線形結合に近いと、$|y\rangle$ のノルムが $|x\rangle$ のノルムに比べて小さくなり、$\kappa$ が大きくなります。その回で、組の直交からの小さなずれが、大きく拡大されます。
+
+この項目では、直交化するベクトルのどれかについて、そのベクトルを $|x\rangle$ にした回の比 $\sqrt{\langle y|y\rangle}/\sqrt{\langle x|x\rangle}$ が、正確に直交化したときに小さいことを、ベクトルの組が一次従属に近いと言います。
+
+上の例で、正確に直交化したときの比は、1回目が約 $1.4\times10^{-8}$、2回目が約 $1.2\times10^{-8}$ です（SymPy で計算）。1回目の比は $\sqrt2\,\varepsilon$ に近く、上で求めた $\langle y|y\rangle=2\varepsilon^2$ の平方根と、ほぼ同じです。2回目の比は、下の修正グラム・シュミット法で確かめます。
+
+**修正グラム・シュミット法**：係数を、元の $|x\rangle$ との内積ではなく、それまでの項を引いたあとのベクトルとの内積で計算する方法です。$|x^{(0)}\rangle:=|x\rangle$ とし、$i=1,\dots,p$ の順に、次のように定めます。
+
+$$
+|x^{(i)}\rangle:=|x^{(i-1)}\rangle-\langle u_i|x^{(i-1)}\rangle\,|u_i\rangle\qquad(i=1,\dots,p)
+$$
+
+最後の $|x^{(p)}\rangle$ を $|y\rangle$ にします。組が正確に正規直交なら、この $|y\rangle$ は、古典グラム・シュミット法の $|y\rangle$ と同じです。これを示します。
+
+たとえば $|x^{(2)}\rangle$ は、定義で $i=2$ とし、右辺の $|x^{(1)}\rangle$ に $i=1$ の定義を入れると、次のとおりです。
+
+$$
+|x^{(2)}\rangle=|x\rangle-\langle u_1|x^{(0)}\rangle\,|u_1\rangle-\langle u_2|x^{(1)}\rangle\,|u_2\rangle
+$$
+
+同じように、定義を $i=1$ から $i=l$ まで順に代入すると、$|x^{(l)}\rangle$ は、$|x\rangle$ から、$k=1,\dots,l$ の項を引いたベクトルです（$l=0$ のときは、和は空で $|x\rangle$ です）。
+
+$$
+|x^{(l)}\rangle=|x\rangle-\sum_{k=1}^{l}\langle u_k|x^{(k-1)}\rangle\,|u_k\rangle\qquad(l=0,\dots,p)
+$$
+
+$i$ を $1,\dots,p$ のどれか1つに決め、$l=i-1$ とした式に、$\langle u_i|$ を両辺に左から掛けます。和の $k$ は $i$ より小さいので、正規直交性から $\langle u_i|u_k\rangle=0$ で、和の項はすべて消えます。
+
+$$
+\langle u_i|x^{(i-1)}\rangle=\langle u_i|x\rangle\qquad(i=1,\dots,p)
+$$
+
+$l=p$ とした式の係数に、これを入れます。
+
+$$
+|x^{(p)}\rangle=|x\rangle-\sum_{k=1}^{p}\langle u_k|x\rangle\,|u_k\rangle
+$$
+
+右辺は、グラム・シュミットの直交化の項目の $|y\rangle$ の定義の右辺と同じです。組が丸めで正規直交からずれているときは、和の項が消えず、係数が古典グラム・シュミット法と変わります。
+
+上の例で、これを確かめます。1回目は、組が $|u_1\rangle$ の1本（$p=1$）なので、修正の定義でも $|y\rangle=|x^{(1)}\rangle=|\xi_2\rangle-\langle u_1|\xi_2\rangle|u_1\rangle$ で、古典と同じ $|u_2\rangle$ になります。違いが出るのは2回目です。
+
+$$
+|x^{(1)}\rangle=|\xi_3\rangle-\langle u_1|\xi_3\rangle\,|u_1\rangle=(1,0,0,\varepsilon)^T-(1,\varepsilon,0,0)^T=(0,-\varepsilon,0,\varepsilon)^T
+$$
+
+次の係数は、$|x^{(1)}\rangle$ との内積です。$|x^{(1)}\rangle$ の定義の両辺に $\langle u_2|$ を左から掛け、内積の線形性で項に分けます。
+
+$$
+\langle u_2|x^{(1)}\rangle=\langle u_2|\xi_3\rangle-\langle u_1|\xi_3\rangle\,\langle u_2|u_1\rangle=0-1\cdot\Big(-\frac{\varepsilon}{\sqrt2}\Big)=\frac{\varepsilon}{\sqrt2}
+$$
+
+古典グラム・シュミット法の係数 $\langle u_2|\xi_3\rangle=0$ と違い、上で $\langle u_2|y\rangle$ に残った項と同じ $\frac{\varepsilon}{\sqrt2}$ です。$|y\rangle=|x^{(2)}\rangle$ の定義の両辺に $\langle u_2|$ を左から掛け、$\langle u_2|u_2\rangle=1$ を使うと、この項が打ち消されます。
+
+$$
+\langle u_2|y\rangle=\langle u_2|x^{(1)}\rangle-\langle u_2|x^{(1)}\rangle\,\langle u_2|u_2\rangle=0
+$$
+
+成分で確かめます。係数 $\frac{\varepsilon}{\sqrt2}$ と $|u_2\rangle=\frac1{\sqrt2}(0,-1,1,0)^T$ の積は、$\frac{\varepsilon}{2}(0,-1,1,0)^T$ です。$|x^{(1)}\rangle$ から成分ごとに引きます。
+
+$$
+|y\rangle=|x^{(2)}\rangle=(0,-\varepsilon,0,\varepsilon)^T-\frac{\varepsilon}{2}(0,-1,1,0)^T=\frac{\varepsilon}{2}(0,-1,-1,2)^T
+$$
+
+ノルムの2乗と $\kappa$ は、次のとおりです。
+
+$$
+\langle y|y\rangle=\frac{\varepsilon^2}{4}(1+1+4)=\frac{3\varepsilon^2}{2},\qquad\kappa=\frac1{\sqrt{3\varepsilon^2/2}}=\sqrt{\frac23}\,\frac1{\varepsilon}
+$$
+
+$\sqrt{\langle y|y\rangle}=\sqrt{3/2}\,\varepsilon\approx1.2\times10^{-8}$ で、上で述べた2回目の比と、ほぼ同じです。$\kappa\cdot\frac{\varepsilon}{2}=\frac1{\sqrt6}$ なので、$|u_3\rangle$ は次のとおりです。
+
+$$
+|u_3\rangle=\kappa|y\rangle=\frac1{\sqrt6}(0,-1,-1,2)^T
+$$
+
+$|u_2\rangle$ との内積は、$0$ です。
+
+$$
+\langle u_2|u_3\rangle=\frac1{\sqrt{12}}\big(0\cdot0+(-1)\cdot(-1)+1\cdot(-1)+0\cdot2\big)=0
+$$
+
+倍精度で求めたこの内積は、$0$ ではなく、$\eta$ の程度（約 $10^{-16}$）です。この例では、修正グラム・シュミット法で、$\langle u_2|u_1\rangle$ のずれが $\langle u_2|u_3\rangle$ に入りませんでした。
+
+$|u_1\rangle$ との内積は、$0$ になりません。$\langle u_1|$ を $|x^{(1)}\rangle$ と $|x^{(2)}\rangle$ の定義の両辺に左から掛け、$\langle u_1|\xi_3\rangle=1$、$\langle u_1|u_1\rangle=1+\varepsilon^2$、$\langle u_1|u_2\rangle=-\frac{\varepsilon}{\sqrt2}$、$\langle u_2|x^{(1)}\rangle=\frac{\varepsilon}{\sqrt2}$ を入れます。
+
+$$
+\langle u_1|x^{(1)}\rangle=1-1\cdot(1+\varepsilon^2)=-\varepsilon^2,\qquad\langle u_1|x^{(2)}\rangle=-\varepsilon^2-\frac{\varepsilon}{\sqrt2}\cdot\Big(-\frac{\varepsilon}{\sqrt2}\Big)=-\frac{\varepsilon^2}{2}
+$$
+
+$|u_3\rangle=\kappa|x^{(2)}\rangle$ なので、$\kappa=\sqrt{\frac23}\,\frac1{\varepsilon}$ を掛けます。
+
+$$
+\langle u_1|u_3\rangle=\sqrt{\frac23}\,\frac1{\varepsilon}\cdot\Big(-\frac{\varepsilon^2}{2}\Big)=-\frac{\varepsilon}{\sqrt6}
+$$
+
+$\langle u_1|u_1\rangle$ の $\varepsilon^2$ のずれが、この回の $\kappa$ で拡大され、$\langle u_1|u_2\rangle$ と同じ程度のずれになっています。
+
+この例では修正グラム・シュミット法がよく効きましたが、いつもそうなるわけではありません。修正グラム・シュミット法でも直交からのずれは残り、一次従属に近い組ほど大きくなることが知られています（下の表）。
+
+**ハウスホルダー法**：内積を係数にした線形結合を引いて直交するベクトルを作る代わりに、ユニタリ行列を掛けることをくり返して、正規直交基底を作る方法です。ここでは、使う行列と、組み立て方の概要を示します。
+
+$\langle h|h\rangle=1$ の $|h\rangle\in\mathbb C^n$ について、次の行列 $W$ を考えます。$I$ は $n\times n$ の単位行列です。
+
+$$
+W:=I-2|h\rangle\langle h|
+$$
+
+$(|h\rangle\langle h|)^\dagger=|h\rangle\langle h|$ なので、$W^\dagger=W$ です。$W^\dagger W$ を展開し、$\langle h|h\rangle=1$ を使います。
+
+$$
+W^\dagger W=\big(I-2|h\rangle\langle h|\big)\big(I-2|h\rangle\langle h|\big)=I-4|h\rangle\langle h|+4|h\rangle\langle h|h\rangle\langle h|=I
+$$
+
+したがって、$W$ はユニタリです。$W^\dagger=W$ なので、$W^2=W^\dagger W=I$ です。$W$ を、ハウスホルダー変換と呼びます。
+
+$W$ が $|x\rangle\neq0$ を $|0\rangle$ の複素数倍に写すような $|h\rangle$ を作ります。$|x\rangle$ の最初の成分を $x_0=|x_0|e^{i\varphi}$ と書きます（$x_0=0$ なら $\varphi=0$ とします）。$\alpha$ を、次の数とします。
+
+$$
+\alpha:=-e^{i\varphi}\sqrt{\langle x|x\rangle}
+$$
+
+$|\tilde h\rangle:=|x\rangle-\alpha|0\rangle$ とします。$\langle0|x\rangle=x_0$、$\langle0|0\rangle=1$ です。$\alpha$ の複素共役と $x_0$ の積は、$e^{-i\varphi}e^{i\varphi}=1$ から、$0$ 以下の実数です。
+
+$$
+\alpha^\ast x_0=-\sqrt{\langle x|x\rangle}\,|x_0|
+$$
+
+$\langle\tilde h|=\langle x|-\alpha^\ast\langle0|$ を使い、内積の線形性で $\langle\tilde h|x\rangle$ と $\langle\tilde h|\tilde h\rangle$ を項に分けます。$\alpha x_0^\ast$ は $\alpha^\ast x_0$ の複素共役で、同じ実数です。$|\alpha|^2=\langle x|x\rangle$ も使います。
+
+$$
+\langle\tilde h|x\rangle=\langle x|x\rangle-\alpha^\ast x_0=\langle x|x\rangle+\sqrt{\langle x|x\rangle}\,|x_0|
+$$
+
+$$
+\langle\tilde h|\tilde h\rangle=\langle x|x\rangle-\alpha x_0^\ast-\alpha^\ast x_0+|\alpha|^2=2\Big(\langle x|x\rangle+\sqrt{\langle x|x\rangle}\,|x_0|\Big)
+$$
+
+$\langle x|x\rangle>0$ なので $\langle\tilde h|\tilde h\rangle>0$ で、$|\tilde h\rangle\neq0$ です。$|h\rangle:=|\tilde h\rangle/\sqrt{\langle\tilde h|\tilde h\rangle}$ とします。上の2つの式から $2\langle\tilde h|x\rangle/\langle\tilde h|\tilde h\rangle=1$ なので、$W|x\rangle$ は次のとおりです。
+
+$$
+W|x\rangle=|x\rangle-2|h\rangle\langle h|x\rangle=|x\rangle-\frac{2\langle\tilde h|x\rangle}{\langle\tilde h|\tilde h\rangle}|\tilde h\rangle=|x\rangle-|\tilde h\rangle=\alpha|0\rangle
+$$
+
+$\sqrt{\langle x|x\rangle}$ に $-e^{i\varphi}$ を掛けて $\alpha$ としたのは、$\langle\tilde h|\tilde h\rangle$ を、$0$ 以上の2つの数の和にするためです。$+e^{i\varphi}$ を掛けると、$\langle\tilde h|\tilde h\rangle=2\big(\langle x|x\rangle-\sqrt{\langle x|x\rangle}\,|x_0|\big)$ になり、$|x\rangle$ が $|0\rangle$ の複素数倍に近いとき、近い数どうしの引き算になります。「直交からのずれ」の例で、小さい $\sqrt{\langle y|y\rangle}$ で割って誤差が拡大されたのと同じように、$|h\rangle$ を求める割り算で、丸め誤差が拡大されます。
+
+正規直交基底は、次のように組み立てます。直交化するベクトルの本数を $s$（$1\le s\le n$）とし、$|\xi_1\rangle,\dots,|\xi_s\rangle$ を列に並べた $n\times s$ 行列を $A$ とします。まず、$A$ の第1列を $|0\rangle$ の複素数倍に写す $W_1$ を、$A$ に掛けます。
+
+$k$ 回目（$k=2,\dots,s$）は、$W_{k-1}\cdots W_1A$ の第 $k$ 列の、$k$ 番目から下の $n-k+1$ 個の成分（$|k-1\rangle,\dots,|n-1\rangle$ の成分）を、$n-k+1$ 成分のベクトルとして上の作り方に入れます。上の作り方の $|0\rangle$ は、ここでは $\mathbb C^{n-k+1}$ の計算基底の最初のベクトルです。得た $|h\rangle$ の先頭に $0$ を $k-1$ 個付けたもので、$W_k$ を作ります。
+
+この $|h\rangle$ の最初の $k-1$ 個の成分は $0$ なので、$W_k=I-2|h\rangle\langle h|$ は、どのベクトルの最初の $k-1$ 個の成分も変えません。第 $k$ 列は、$|0\rangle,\dots,|k-1\rangle$ の成分だけになります。第1〜第 $k-1$ 列は、それまでの回で $|0\rangle,\dots,|k-2\rangle$ の成分だけになっていて、$|h\rangle$ と直交するので、$W_k$ で変わりません。
+
+1回目も含めて、写す成分がすべて $0$ の回は、上の作り方が使えない（$|x\rangle\neq0$ が要る）ので、$W_k=I$ とします。
+
+$s$ 回くり返すと、$W_s\cdots W_1A$ は、上三角行列（対角より下の成分が $0$）になります。この上三角行列を $R$ と書きます。
+
+$$
+W_s\cdots W_1A=R
+$$
+
+両辺に左から $W_1W_2\cdots W_s$ を掛けます。左辺では、中央の $W_sW_s$ から順に $W_k^2=I$ を使うと、$W_1\cdots W_sW_s\cdots W_1=I$ なので、$A$ になります。
+
+$$
+A=QR,\qquad Q:=W_1W_2\cdots W_s
+$$
+
+$Q$ がユニタリであることを確かめます。$W_k^\dagger=W_k$ なので $Q^\dagger=W_s\cdots W_1$ で、同じように中央から順に $W_k^2=I$ を使います。
+
+$$
+Q^\dagger Q=W_s\cdots W_2W_1W_1W_2\cdots W_s=I
+$$
+
+$Q^\dagger Q$ の $(i,j)$ 成分は、$Q$ の第 $i$ 列と第 $j$ 列の内積なので、$Q$ の $n$ 本の列は正規直交です。性質 (a) で、この組に加える本数は $n-n=0$ なので、$Q$ の列は、すでに $\mathbb C^n$ の正規直交基底です。
+
+$Q$ の第 $i$ 列を $|e_i\rangle$（$i=1,\dots,n$）と書きます。$A=QR$ の第 $k$ 列（$k=1,\dots,s$）を比べ、$R$ が上三角で $i>k$ の $R_{ik}$ が $0$ であることを使います。
+
+$$
+|\xi_k\rangle=\sum_{i=1}^{k}R_{ik}\,|e_i\rangle\qquad(k=1,\dots,s)
+$$
+
+$|\xi_k\rangle$ は、$|e_1\rangle,\dots,|e_k\rangle$ の線形結合です。$|\xi_1\rangle,\dots,|\xi_s\rangle$ が一次独立なら、$|e_1\rangle,\dots,|e_s\rangle$ は、それらが張る空間の正規直交基底で、$Q$ の残りの $n-s$ 列は、それを $\mathbb C^n$ に広げるベクトル（性質 (a) で加えるベクトル）に当たります。
+
+計算機で求めた $Q$ の直交からのずれは、ベクトルの組が一次従属に近くても、$\eta$ の定数倍（定数は $n$ と $s$ による）にとどまることが、誤差解析で示されています。
+
+<!-- 出典（ハウスホルダー法）：Householder, "Unitary triangularization of a nonsymmetric matrix", J. ACM 5 (1958) 339–342。直交性のずれが単位丸め誤差の定数倍にとどまること：Higham, Accuracy and Stability of Numerical Algorithms, 2nd ed. (2002) の QR 分解の章（章・定理番号は未確認）。α の位相を x_0 と逆にとる理由は、Golub & Van Loan, Matrix Computations などの標準的な説明（該当箇所は未確認）。NumPy の numpy.linalg.qr は LAPACK の dgeqrf/zgeqrf（ハウスホルダー法）と dorgqr/zungqr を使う（NumPy 2.x の説明文）。複素数の場合の W|x>=α|0> は、Claude が NumPy で確かめた（2026-11-23）。 -->
+
+**3つの方法の比較**：$s\times s$ のヒルベルト行列 $A_{jk}=\frac1{j+k-1}$（$j,k=1,\dots,s$）の列 $|\xi_1\rangle,\dots,|\xi_s\rangle$ を、3つの方法で直交化します（$n=s$ です）。どの方法でも、求めた $s$ 本のベクトル（ハウスホルダー法では $Q$ の列 $|e_1\rangle,\dots,|e_s\rangle$）を、この表では $|u_1\rangle,\dots,|u_s\rangle$ と書きます。
+
+表の「ずれ」の列は、求めたベクトルどうしの内積 $\langle u_i|u_j\rangle$ と $\delta_{ij}$ の差の絶対値の最大 $\max_{i,j=1,\dots,s}\big|\langle u_i|u_j\rangle-\delta_{ij}\big|$ で、$0$ に近いほど正規直交です。
+
+「比の最小値」の列は、正確に直交化したときの比 $\sqrt{\langle y|y\rangle}/\sqrt{\langle x|x\rangle}$ を、$|\xi_1\rangle$ を規格化した1本を初めの組とし、$|\xi_2\rangle,\dots,|\xi_s\rangle$ を $|x\rangle$ にした回について比べた最小値で、小さいほど一次従属に近い組です。ハウスホルダーは、NumPy の `numpy.linalg.qr` で計算しました。
+
+| $s$ | 比の最小値 | ずれ（古典） | ずれ（修正） | ずれ（ハウスホルダー） |
+|---|---|---|---|---|
+| 6 | $1.3\times10^{-6}$ | $2.0\times10^{-4}$ | $1.8\times10^{-10}$ | $3.3\times10^{-16}$ |
+| 8 | $3.1\times10^{-9}$ | $1.0$ | $4.4\times10^{-7}$ | $4.4\times10^{-16}$ |
+| 10 | $6.8\times10^{-12}$ | $1.0$ | $1.8\times10^{-4}$ | $4.4\times10^{-16}$ |
+| 12 | $1.5\times10^{-14}$ | $1.0$ | $2.2\times10^{-1}$ | $4.4\times10^{-16}$ |
+
+ずれを計算したコードは、次のとおりです（NumPy 2.5.3。コードの添字は $0$ から数えるので、`A[j, k]` が $A_{j+1,k+1}$ です）。
+
+コードの `gram_schmidt` は、組が空のときも同じループで回しますが、そのときは $|y\rangle=|x\rangle$ を規格化するだけで、$|\xi_1\rangle$ を規格化して初めの組にすることと同じです。比の最小値は、SymPy で、比の2乗を有理数のまま正確に計算し、平方根をとりました。
+
+```python
+import numpy as np
+
+def gram_schmidt(X, modified=False):
+    """X の列を順に直交化する。modified=True で修正グラム・シュミット法"""
+    U = []
+    for x in X.T:
+        y = x.copy()
+        for u in U:
+            c = np.vdot(u, y if modified else x)  # 内積 <u|y> または <u|x>
+            y = y - c * u
+        U.append(y / np.linalg.norm(y))
+    return np.array(U).T
+
+for s in [6, 8, 10, 12]:
+    A = np.array([[1 / (j + k + 1) for k in range(s)] for j in range(s)])
+    for name, Q in [("古典", gram_schmidt(A)),
+                    ("修正", gram_schmidt(A, modified=True)),
+                    ("ハウスホルダー", np.linalg.qr(A)[0])]:
+        print(s, name, f"{np.abs(Q.conj().T @ Q - np.eye(s)).max():.1e}")
+```
+
+比の最小値は、$s$ が大きいほど小さく、組は一次従属に近くなります。古典では、比の最小値が $3.1\times10^{-9}$ の $s=8$ で、すでに直交性が失われています。修正では、ずれは古典より小さいものの、比の最小値が小さくなるにつれて大きくなります。ハウスホルダーでは、どの $s$ でも $\eta$ の数倍にとどまります。
+
+<!-- 出典（比較）：古典のずれは条件数（一次従属への近さの尺度）の2乗に、修正は1乗に比例する程度であることが知られている：Björck, BIT 7 (1967) 1–21；Giraud, Langou, Rozložník, van den Eshof, Numer. Math. 101 (2005) 87–100（古典を2回くり返すと、ずれが単位丸め誤差の程度になることも示している）。ヒルベルト行列の条件数は NumPy で s=6,8,10,12 のとき 1.5e7, 1.5e10, 1.6e13, 1.8e16（Claude が 2026-11-23 に計算）。ヒルベルト行列での同様の比較：Moler, "Apologies to Gram-Schmidt", MathWorks Blogs (2016-10-27)。表の値は Claude が上のコードと SymPy（グラム行列式の比から |R_kk| を求め、列のノルムで割った）で計算（2026-11-23）。 -->
+
+このリポジトリの計算で正規直交基底が要るときは、ベクトルがまとめて与えられるなら、自分でグラム・シュミットの直交化を書かず、`numpy.linalg.qr` を使います。
+
+正規直交な組 $|u_1\rangle,\dots,|u_p\rangle$ を列に並べた行列を $A$ とし、`mode="complete"` を付けて使うと、$n\times n$ の $Q$ が返り、その列は（丸め誤差の程度を除いて）$\mathbb C^n$ の正規直交基底です。ただし、$Q$ の第1〜第 $p$ 列は、元の $|u_i\rangle$ そのものとは限りません（NumPy 2.5.3 で、入力 $(0,1)^T$ に対して、第1列は $(0,-1)^T$ でした）。
+
+正確な計算では、$Q$ の第1〜第 $p$ 列は、元の $|u_i\rangle$ に絶対値 $1$ の数を掛けたものです。これを、$k$ についての帰納法で示します。使うのは、$Q$ がユニタリで、$R$ が上三角であることの2つだけです（`numpy.linalg.qr` の $Q$ と $R$ も、この2つを満たします）。
+
+$A=QR$ の第 $k$ 列は、上の式で $s=p$、$|\xi_k\rangle=|u_k\rangle$ としたものです。また、$A=QR$ の両辺に $Q^\dagger$ を左から掛け、$Q^\dagger Q=I$ を使うと $Q^\dagger A=R$ なので、$R_{ik}=\langle e_i|u_k\rangle$ です。
+
+$k=1$ では、$|u_1\rangle=R_{11}|e_1\rangle$ です。右辺のノルムの2乗は $\big(R_{11}^\ast\langle e_1|\big)\big(R_{11}|e_1\rangle\big)=|R_{11}|^2$ で、左辺のノルムは $1$ なので、$|R_{11}|=1$ です。
+
+$k-1$ 本目まで、$|u_i\rangle=R_{ii}|e_i\rangle$、$|R_{ii}|=1$ が成り立つとします。$i<k$ では、$|e_i\rangle=|u_i\rangle/R_{ii}$ を $R_{ik}=\langle e_i|u_k\rangle$ に入れると、$\langle u_i|u_k\rangle=0$ から $R_{ik}=0$ です。したがって、和は $i=k$ の項だけで $|u_k\rangle=R_{kk}|e_k\rangle$ になり、ノルムを比べて $|R_{kk}|=1$ です。$k=1,\dots,p$ について、次の式が成り立ちます。
+
+$$
+|e_k\rangle=\frac{1}{R_{kk}}\,|u_k\rangle,\qquad|R_{kk}|=1\qquad(k=1,\dots,p)
+$$
+
+正確な計算では、$Q$ の第1〜第 $p$ 列を $|u_1\rangle,\dots,|u_p\rangle$ に置き換えても、残りの列との内積は、絶対値 $1$ の数が掛かるだけで $0$ のままです。
+
+計算機では、返る $Q$ と $R$ は、$Q^\dagger Q=I$ と $|e_k\rangle=|u_k\rangle/R_{kk}$ を、丸め誤差の程度でしか満たしません。また、元の組自体が丸めで正規直交からずれていれば（「直交からのずれ」の例の $|u_1\rangle,|u_2\rangle$ のように）、置き換えると、そのずれも基底に入ります。
+
+そこで、元の組をそのまま含む基底が要るときは、$Q$ の第1〜第 $p$ 列を $|u_1\rangle,\dots,|u_p\rangle$ に置き換えたあとの行列の第 $i$ 列を $|\tilde e_i\rangle$（$i=1,\dots,n$。$i\le p$ では $|u_i\rangle$、$i>p$ では $|e_i\rangle$）と書き、$n$ 本のすべてで、正規直交性を確かめます。
+
+$$
+\max_{i,j=1,\dots,n}\big|\langle\tilde e_i|\tilde e_j\rangle-\delta_{ij}\big|
+$$
+
+この値が、計算の目的で許せる大きさ以下であることを確かめてから使います。
+
+また、入力のベクトルが一次従属かもしれず、`numpy.linalg.qr` を使わずに、自分で1回の操作をくり返すとき（たとえば、ベクトルを1本ずつ受け取って組に加えるとき）は、$|y\rangle=0$ の判定に、上のノルムの比としきい値 $\tau$ を使います。
+
+**像**：$n'$ を正の整数とし、$\mathbb C^{n'}$ のベクトルを $\mathbb C^n$ のベクトルに写す写像 $L$ を考えます。$L$ が、任意の $|v\rangle,|w\rangle\in\mathbb C^{n'}$ と $a,b\in\mathbb C$ について次の式を満たすとき、$L$ を**線形写像**と呼びます。
+
+$$
+L\big(a|v\rangle+b|w\rangle\big)=aL|v\rangle+bL|w\rangle
+$$
+
+線形写像 $L$ で、$\mathbb C^{n'}$ のすべてのベクトルを写したベクトルの全体を、$L$ の**像**と呼び、$\operatorname{im}L$ と書きます（im は、英語で像を意味する image の略です）。
+
+$$
+\operatorname{im}L:=\big\{L|v\rangle\ \big|\ |v\rangle\in\mathbb C^{n'}\big\}
+$$
+
+要素は $L|v\rangle$、条件は $|v\rangle\in\mathbb C^{n'}$ です。要素は $\mathbb C^n$ のベクトルなので、像は $\mathbb C^n$ の部分集合です。
+
+像は、部分空間です。条件 (1) と条件 (2) を確かめます。
+
+条件 (1)：線形性の式で $a=b=0$ とします。左辺の $0|v\rangle+0|w\rangle$ は $\mathbb C^{n'}$ の零ベクトルで、右辺は $\mathbb C^n$ の零ベクトルです。
+
+$$
+L\,0=L\big(0|v\rangle+0|w\rangle\big)=0\,L|v\rangle+0\,L|w\rangle=0
+$$
+
+$\mathbb C^n$ の零ベクトルは、$\mathbb C^{n'}$ の零ベクトルを写したベクトルなので、像に属します。
+
+条件 (2)：像の任意の2つのベクトルは、ある $|v\rangle,|w\rangle\in\mathbb C^{n'}$ を写した $L|v\rangle$、$L|w\rangle$ です。その線形結合は、線形性の式を右辺から左辺に読むと、$\mathbb C^{n'}$ のベクトル $a|v\rangle+b|w\rangle$ を写したベクトルなので、像に属します。
+
+$$
+aL|v\rangle+bL|w\rangle=L\big(a|v\rangle+b|w\rangle\big)\in\operatorname{im}L
+$$
+
+したがって、像は部分空間です。像が部分空間であることは、第2で、$V$ の像を部分空間として扱うときに使います。
+
+**直交補空間**：部分空間 $S\subseteq\mathbb C^n$ のすべてのベクトルと直交するベクトルの全体を、$S$ の**直交補空間**と呼び、$S^\perp$ と書きます。
+
+$$
+S^\perp:=\big\{|w\rangle\ \big|\ |w\rangle\in\mathbb C^n\land\forall|s\rangle\ \big(|s\rangle\in S\Longrightarrow\langle s|w\rangle=0\big)\big\}
+$$
+
+要素は $|w\rangle$、条件は「$|w\rangle\in\mathbb C^n$」と「$S$ のすべての $|s\rangle$ について $\langle s|w\rangle=0$」の両方が成り立つことです。条件の前半から、$S^\perp$ は $\mathbb C^n$ の部分集合です。
+
+$S^\perp$ は、部分空間です。条件 (1) と条件 (2) を確かめます。
+
+条件 (1)：零ベクトルは、$S$ のどの $|s\rangle$ とも内積が $\langle s|0\rangle=0$ なので、$S^\perp$ に属します。
+
+条件 (2)：$|w\rangle,|w'\rangle\in S^\perp$ と $a,b\in\mathbb C$ を取ります。$S$ の任意の $|s\rangle$ との内積を、内積のケットについての線形性で分けると、$\langle s|w\rangle=\langle s|w'\rangle=0$ から $0$ です。
+
+$$
+\langle s|\big(a|w\rangle+b|w'\rangle\big)=a\langle s|w\rangle+b\langle s|w'\rangle=0
+$$
+
+したがって、$a|w\rangle+b|w'\rangle$ も $S^\perp$ に属し、$S^\perp$ は部分空間です。次の項目で、性質 (b) の「加えたベクトル」が、この $S^\perp$ の正規直交基底であることを示します。
+
+**直交補空間の正規直交基底と次元**：$S$ の正規直交基底 $|u_1\rangle,\dots,|u_p\rangle$ を、性質 (a) で、$\mathbb C^n$ の正規直交基底 $|u_1\rangle,\dots,|u_n\rangle$ に広げます。このとき、加えた $|u_{p+1}\rangle,\dots,|u_n\rangle$ が $S^\perp$ の正規直交基底であること（性質 (b)）を示します。加えたベクトルどうしが正規直交であることは、広げた組が正規直交なので、成り立っています。残るのは、加えたベクトルが張る空間が $S^\perp$ に等しいことです。張る空間が等しいことの定義から、次の2つを示します。
+
+(i) 加えたベクトルと、その線形結合は、すべて $S^\perp$ に属します。まず、加えた $|u_i\rangle$（$i=p+1,\dots,n$）を1つ取ります。$|u_i\rangle$ は $\mathbb C^n$ のベクトルです。$|u_1\rangle,\dots,|u_p\rangle$ が張る空間は $S$ に等しいので、$S$ の任意のベクトルは、係数 $c_1,\dots,c_p$ を使って $|s\rangle=\sum_{j=1}^pc_j|u_j\rangle$ と書けます。ブラ $\langle s|=\sum_jc_j^\ast\langle u_j|$ を使い、広げた組の正規直交性から $\langle u_j|u_i\rangle=0$（$j\le p<i$）なので、次のとおりです。
+
+$$
+\langle s|u_i\rangle=\sum_{j=1}^pc_j^\ast\,\langle u_j|u_i\rangle=0\qquad(i=p+1,\dots,n)
+$$
+
+したがって、$|u_i\rangle\in S^\perp$ です。$S^\perp$ は部分空間なので、条件 (2) をくり返し使うと、加えたベクトルの線形結合も $S^\perp$ に属します。
+
+(ii) $S^\perp$ のすべてのベクトルは、加えたベクトルの線形結合で書けます。$|w\rangle\in S^\perp$ を取ります。広げた組 $|u_1\rangle,\dots,|u_n\rangle$ が張る空間は $\mathbb C^n$ に等しいので、$|w\rangle=\sum_{i=1}^nc_i|u_i\rangle$ と書けます。$k$ を $1,\dots,n$ のどれか1つに決めて $\langle u_k|$ を両辺に左から掛けると、内積の線形性で和の各項に分かれ、正規直交性から $i=k$ の項だけが残り、$c_k=\langle u_k|w\rangle$ です。この式は $k=1,\dots,n$ のどれでも成り立つので、$k$ を $i$ に付け替えた $c_i=\langle u_i|w\rangle$ を、展開に代入します。
+
+$$
+|w\rangle=\sum_{i=1}^n\langle u_i|w\rangle\,|u_i\rangle
+$$
+
+$i\le p$ の $|u_i\rangle$ は $S$ に属するので、$S^\perp$ の定義から $\langle u_i|w\rangle=0$ で、その項は消えます。
+
+$$
+|w\rangle=\sum_{i=p+1}^n\langle u_i|w\rangle\,|u_i\rangle
+$$
+
+右辺は、加えたベクトルの線形結合です。
+
+(i) と (ii) から、$|u_{p+1}\rangle,\dots,|u_n\rangle$ が張る空間は $S^\perp$ に等しく、組は正規直交なので、$S^\perp$ の正規直交基底です。本数は $n-p$ なので、$S^\perp$ の次元は $n-p$ です。グラム・シュミットの数値例では、$S=\operatorname{span}\{|u_1\rangle\}$（次元 $1$）の直交補空間の正規直交基底は、加えた $|u_2\rangle=\frac1{\sqrt2}(1,-1)^T$ の1本で、次元は $2-1=1$ です。これで、性質 (b) を示しました。第1〜第3で使う概念と、性質 (a)・(b) が、これでそろいました。
+
+ここから、第1〜第3を順に示します。目標は、すべての $|v\rangle\in\mathcal H$ で次の式を満たすユニタリ演算子 $U$ を作ることです。
+
+$$
+U\big(|v\rangle\otimes|0_E\rangle\big)=V|v\rangle\qquad(\text{A-65：再掲})
+$$
+
+$V$ の定義 (A-63) と、$V$ が内積を保つこと (A-64) を、再掲します。
+
+$$
+V|v\rangle:=\sum_{m,\alpha}\big(K_{m\alpha}|v\rangle\big)\otimes|m\alpha\rangle_E\qquad(\text{A-63：再掲})
+$$
+
+$$
+\langle Vv|Vw\rangle=\langle v|w\rangle\qquad(\text{A-64：再掲})
+$$
+
+- $\mathcal H=\mathbb C^d$：系の空間。$|k\rangle$（$k=0,\dots,d-1$）は、その計算基底です。
+- $\mathcal H_E=\mathbb C^r$：環境の空間。$|0_E\rangle$ は規格化された環境の状態、$\{|m\alpha\rangle_E\}$ は正規直交基底です。
+
+手順は、次の3段です。第1に、$|k\rangle\otimes|0_E\rangle$ の組と、その行き先 $V|k\rangle$ の組が、どちらも正規直交な $d$ 個のベクトルであることを示します。第2に、2つの組を、それぞれ $\mathbb C^{dr}$ の正規直交基底に広げます。第3に、広げた2つの基底のベクトルを1つずつ対応させて $U$ を作り、$U$ がユニタリで (A-65) を満たすことを確かめます。
+
+使う式として、テンソル積どうしの内積の式 (IV-2) と、付録A-1 節の事実1（スカラーと和を、テンソル積の外に出せること）を、再掲します。
+
+$$
+\big(\langle a|\langle b|\big)\big(|c\rangle|d\rangle\big)=\langle a|c\rangle\,\langle b|d\rangle\qquad(\text{IV-2：再掲})
+$$
+
+$$
+(c|u\rangle)\otimes|v\rangle=c\,\big(|u\rangle\otimes|v\rangle\big)=|u\rangle\otimes(c|v\rangle),\qquad(|u_1\rangle+|u_2\rangle)\otimes|v\rangle=|u_1\rangle\otimes|v\rangle+|u_2\rangle\otimes|v\rangle\qquad(\text{事実1：再掲})
+$$
+
+第1に、$|v\rangle\otimes|0_E\rangle$（$|v\rangle\in\mathcal H$）の全体を $\mathcal H\otimes|0_E\rangle$ と書き、これが $\mathcal H\otimes\mathcal H_E=\mathbb C^{dr}$ の部分空間であることを確かめます。要素はどれも $\mathbb C^{dr}$ のベクトルなので、$\mathcal H\otimes|0_E\rangle$ は $\mathbb C^{dr}$ の部分集合です。
+
+条件 (1)：$\mathcal H$ の零ベクトルは、$\mathcal H$ の任意のベクトル $|v\rangle$ を $0$ 倍した $0|v\rangle$ です。事実1 の前半で $c=0$ とすると、$\big(0|v\rangle\big)\otimes|0_E\rangle=0\,\big(|v\rangle\otimes|0_E\rangle\big)$ は $\mathbb C^{dr}$ の零ベクトルです。したがって、$\mathbb C^{dr}$ の零ベクトルは、$\mathcal H$ の零ベクトルと $|0_E\rangle$ のテンソル積で、$\mathcal H\otimes|0_E\rangle$ に属します。
+
+条件 (2)：2つの要素の線形結合で、事実1 の前半でスカラーをテンソル積の内側に入れ、後半で和をまとめます。
+
+$$
+a\big(|v\rangle\otimes|0_E\rangle\big)+b\big(|w\rangle\otimes|0_E\rangle\big)=\big(a|v\rangle\big)\otimes|0_E\rangle+\big(b|w\rangle\big)\otimes|0_E\rangle=\big(a|v\rangle+b|w\rangle\big)\otimes|0_E\rangle
+$$
+
+右辺は、$\mathcal H$ のベクトル $a|v\rangle+b|w\rangle$ と $|0_E\rangle$ のテンソル積なので、$\mathcal H\otimes|0_E\rangle$ に属します。したがって、$\mathcal H\otimes|0_E\rangle$ は部分空間です。
+
+次に、$d$ 個のベクトル $|k\rangle\otimes|0_E\rangle$ が、$\mathcal H\otimes|0_E\rangle$ の正規直交基底であることを示します。正規直交性は、(IV-2) と、$|0_E\rangle$ が規格化されていること（$\langle0_E|0_E\rangle=1$）から出ます。
+
+$$
+\big(\langle k|\langle0_E|\big)\big(|k'\rangle|0_E\rangle\big)=\langle k|k'\rangle\,\langle0_E|0_E\rangle=\delta_{kk'}
+$$
+
+$|k\rangle\otimes|0_E\rangle$ の組が張る空間が $\mathcal H\otimes|0_E\rangle$ に等しいことを示します。要素 $|v\rangle\otimes|0_E\rangle$ に $|v\rangle=\sum_kv_k|k\rangle$ を入れ、事実1 の後半で和を、前半でスカラーを外に出すと、$|k\rangle\otimes|0_E\rangle$ の線形結合です。
+
+$$
+|v\rangle\otimes|0_E\rangle=\sum_{k=0}^{d-1}v_k\,|k\rangle\otimes|0_E\rangle
+$$
+
+逆に、$|k\rangle\otimes|0_E\rangle$ の線形結合は、この式を右辺から左辺に読むと、$\mathcal H$ のベクトル $\sum_kv_k|k\rangle$ と $|0_E\rangle$ のテンソル積なので、$\mathcal H\otimes|0_E\rangle$ に属します。したがって、$\{|k\rangle\otimes|0_E\rangle\}_{k=0}^{d-1}$ は $\mathcal H\otimes|0_E\rangle$ の正規直交基底で、次元は $d$ です。
+
+最後に、行き先の $V|k\rangle$（$k=0,\dots,d-1$）も正規直交であることを示します。(A-64) で $|v\rangle=|k\rangle$、$|w\rangle=|k'\rangle$ とし、計算基底の正規直交性を使います。
+
+$$
+\langle Vk|Vk'\rangle=\langle k|k'\rangle=\delta_{kk'}
+$$
+
+これで、第1（$|k\rangle\otimes|0_E\rangle$ の組と $V|k\rangle$ の組が、どちらも正規直交な $d$ 個のベクトルであること）を示しました。
+
+第2に、2つの組を、それぞれ $\mathbb C^{dr}$ の正規直交基底に広げます。$|k\rangle\otimes|0_E\rangle$ の組は、第1のとおり、部分空間 $\mathcal H\otimes|0_E\rangle$ の正規直交基底です。$V|k\rangle$ の組も、ある部分空間の正規直交基底であることを示します。その部分空間は、$V$ の像 $\operatorname{im}V$ です。
+
+$V$ は線形写像です。(A-63) の右辺の各項で、$K_{m\alpha}|v\rangle$ は $|v\rangle$ について線形で、事実1 から、$|m\alpha\rangle_E$ とのテンソル積も、スカラー倍と和を保つからです。線形写像の像は部分空間なので（「像」の項目で、$L=V$、$n'=d$、$n=dr$）、$\operatorname{im}V$ は $\mathbb C^{dr}$ の部分空間です。
+
+$V|k\rangle$ の組が張る空間が $\operatorname{im}V$ に等しいことを示します。$\operatorname{im}V$ のベクトル $V|v\rangle$ に $|v\rangle=\sum_kv_k|k\rangle$ を入れ、$V$ の線形性を使うと、$V|k\rangle$ の線形結合です。
+
+$$
+V|v\rangle=\sum_{k=0}^{d-1}v_k\,V|k\rangle
+$$
+
+逆に、$V|k\rangle$ の線形結合は、この式を右辺から左辺に読むと、$\mathcal H$ のベクトル $\sum_kv_k|k\rangle$ を $V$ で写したベクトルなので、$\operatorname{im}V$ に属します。$V|k\rangle$ は、第1のとおり正規直交なので、$\{V|k\rangle\}_{k=0}^{d-1}$ は $\operatorname{im}V$ の正規直交基底で、次元は $d$ です。
+
+$\mathcal H\otimes|0_E\rangle$ と $\operatorname{im}V$ は、どちらも $\mathbb C^{dr}$ の次元 $d$ の部分空間です。性質 (a) で、それぞれの正規直交基底に、ベクトルを $dr-d$ 個ずつ加えて、$\mathbb C^{dr}$ の正規直交基底に広げます。$|k\rangle\otimes|0_E\rangle$ の組に加えたベクトルを $|a_1\rangle,\dots,|a_{dr-d}\rangle$、$V|k\rangle$ の組に加えたベクトルを $|b_1\rangle,\dots,|b_{dr-d}\rangle$ と書きます。性質 (b) から、$|a_j\rangle$ は $\mathcal H\otimes|0_E\rangle$ の直交補空間の、$|b_j\rangle$ は $\operatorname{im}V$ の直交補空間の、正規直交基底です。
+
+これで、第2（2つの組を、それぞれ $\mathbb C^{dr}$ の正規直交基底に広げること）を示しました。広げた基底は、$|k\rangle\otimes|0_E\rangle$ と $|a_j\rangle$ を合わせた組と、$V|k\rangle$ と $|b_j\rangle$ を合わせた組です。
+
+第3に、広げた2つの正規直交基底のベクトルを1つずつ対応させて、$U$ を作ります。$|k\rangle\otimes|0_E\rangle$ を $V|k\rangle$ に、$|a_j\rangle$ を $|b_j\rangle$ に移す行列を、ケットとブラの積の和で定めます。この作り方を、誤差のある $Z$ 測定に当てはめた数値例は、このあとの「例での確かめ」で計算します。
+
+$$
+U:=\sum_{k=0}^{d-1}\big(V|k\rangle\big)\big(\langle k|\otimes\langle0_E|\big)+\sum_{j=1}^{dr-d}|b_j\rangle\langle a_j|
+$$
+
+$U$ が、決めたとおりに移すことを確かめます。$k'$ を $0,\dots,d-1$ のどれか1つに決め、$|k'\rangle\otimes|0_E\rangle$ に $U$ を掛けます。$U$ の定義の和の添字 $k$ と区別するために、プライムを付けています。$U$ を掛けると、第1項の和では、第1で示した正規直交性から、内積は $\delta_{kk'}$ です。第2項の和では、$|a_j\rangle$ と $|k'\rangle\otimes|0_E\rangle$ は、広げた正規直交基底の別々のベクトルなので、内積は $0$ です。
+
+$$
+U\big(|k'\rangle\otimes|0_E\rangle\big)=\sum_{k=0}^{d-1}V|k\rangle\,\big(\langle k|\langle0_E|\big)\big(|k'\rangle|0_E\rangle\big)+\sum_{j=1}^{dr-d}|b_j\rangle\,\langle a_j|\big(|k'\rangle|0_E\rangle\big)=V|k'\rangle
+$$
+
+同じように、$j'$ を $1,\dots,dr-d$ のどれか1つに決め、$|a_{j'}\rangle$ に $U$ を掛けると、第1項の和の内積は、別々の基底ベクトルどうしなので $0$ で、第2項の和は、$\langle a_j|a_{j'}\rangle=\delta_{jj'}$ から $j=j'$ の項だけが残ります。
+
+$$
+U|a_{j'}\rangle=\sum_{k=0}^{d-1}V|k\rangle\,\big(\langle k|\langle0_E|\big)|a_{j'}\rangle+\sum_{j=1}^{dr-d}|b_j\rangle\,\langle a_j|a_{j'}\rangle=|b_{j'}\rangle
+$$
+
+$U$ がユニタリであることを示します。広げた2つの基底に、番号を $i=1,\dots,dr$ とそろえて付け、$|k\rangle\otimes|0_E\rangle$ と $|a_j\rangle$ の組を $\{|f_i\rangle\}$、$V|k\rangle$ と $|b_j\rangle$ の組を $\{|g_i\rangle\}$ と書きます。上の2つの式から、$U|f_i\rangle=|g_i\rangle$ です。ブラ $\langle Uf_i|$ は、(P1) から $\langle f_i|U^\dagger$ です。
+
+$$
+(ST)^\dagger=T^\dagger S^\dagger\qquad(\text{P1：再掲})
+$$
+
+$i,l\in\{1,\dots,dr\}$ について、$\{|g_i\rangle\}$ は正規直交なので、次の式です（$j$ は $|a_j\rangle$ の番号に使っているので、ここでは $l$ を使います）。
+
+$$
+\langle f_i|U^\dagger U|f_l\rangle=\langle Uf_i|Uf_l\rangle=\langle g_i|g_l\rangle=\delta_{il}
+$$
+
+$U^\dagger U|f_l\rangle$ を、正規直交基底 $\{|f_i\rangle\}$ の完全性関係で展開します。一般の正規直交基底の完全性関係 (A-55) を、再掲します。
+
+$$
+\sum_i|e_i\rangle\langle e_i|=I_n\qquad(\text{A-55：再掲})
+$$
+
+(A-55) の $\{|e_i\rangle\}$ を $\{|f_i\rangle\}$ に、$n$ を $dr$ に置き換えた $\sum_i|f_i\rangle\langle f_i|=I_{dr}$ を、$U^\dagger U|f_l\rangle$ の左に掛けます。
+
+$$
+U^\dagger U|f_l\rangle=\sum_{i=1}^{dr}|f_i\rangle\langle f_i|U^\dagger U|f_l\rangle=\sum_{i=1}^{dr}|f_i\rangle\,\delta_{il}=|f_l\rangle
+$$
+
+$\{|f_i\rangle\}$ が張る空間は $\mathbb C^{dr}$ に等しいので、任意の $|z\rangle\in\mathbb C^{dr}$ は $|z\rangle=\sum_lz_l|f_l\rangle$ と書け、線形性から $U^\dagger U|z\rangle=\sum_lz_l|f_l\rangle=|z\rangle$ です。$|z\rangle$ に計算基底の各ベクトルを入れると、$U^\dagger U$ の各列は $I_{dr}$ の同じ列と等しいので、$U^\dagger U=I_{dr}$ で、$U$ はユニタリです。
+
+(A-65) を確かめます。$|v\rangle=\sum_kv_k|k\rangle$ を入れ、事実1 で和とスカラーをテンソル積の外に出し、$U$ の線形性を使います。そのあと、$U\big(|k\rangle\otimes|0_E\rangle\big)=V|k\rangle$ と $V$ の線形性を使います。
+
+$$
+U\big(|v\rangle\otimes|0_E\rangle\big)=\sum_{k=0}^{d-1}v_k\,U\big(|k\rangle\otimes|0_E\rangle\big)=\sum_{k=0}^{d-1}v_k\,V|k\rangle=V|v\rangle
+$$
+
+これで、第3（$U$ を作り、$U$ がユニタリで (A-65) を満たすこと）を示しました。
+
+残りは、この $U$ から、$K_{m\alpha}$ が (A-46) の形で作れることです。写像 (A-47) を、再掲します。
+
+$$
+I\otimes|0_E\rangle:\ |v\rangle\mapsto|v\rangle\otimes|0_E\rangle,\qquad I\otimes\langle m\alpha|_E:\ |v\rangle\otimes|e\rangle\mapsto\langle m\alpha|e\rangle\,|v\rangle\qquad(\text{A-47：再掲})
+$$
+
+結果の組 $(m,\alpha)$ を1つ決め、(A-65) の右辺 $V|v\rangle$ に、$I\otimes\langle m\alpha|_E$ を作用させます。(A-63) の和の添字は、決めた $(m,\alpha)$ と区別して $(m',\alpha')$ と書き直し、和の各項に作用させて、(A-47) の $I\otimes\langle m\alpha|_E$ の写像を使います。
+
+$$
+\big(I\otimes\langle m\alpha|_E\big)V|v\rangle=\sum_{m',\alpha'}\big(I\otimes\langle m\alpha|_E\big)\Big(\big(K_{m'\alpha'}|v\rangle\big)\otimes|m'\alpha'\rangle_E\Big)=\sum_{m',\alpha'}\langle m\alpha|m'\alpha'\rangle_E\,K_{m'\alpha'}|v\rangle
+$$
+
+環境の基底は正規直交（$\langle m\alpha|m'\alpha'\rangle_E=\delta_{mm'}\delta_{\alpha\alpha'}$）なので、$(m',\alpha')=(m,\alpha)$ の項だけが残ります。
+
+$$
+\big(I\otimes\langle m\alpha|_E\big)V|v\rangle=K_{m\alpha}|v\rangle
+$$
+
+(A-65) の左辺 $U\big(|v\rangle\otimes|0_E\rangle\big)$ にも、$I\otimes\langle m\alpha|_E$ を作用させます。(A-47) の前半から $|v\rangle\otimes|0_E\rangle=\big(I\otimes|0_E\rangle\big)|v\rangle$ と書け、(A-65) から、右辺の結果と等しくなります。
 
 $$
 \big(I\otimes\langle m\alpha|_E\big)\,U\,\big(I\otimes|0_E\rangle\big)|v\rangle=K_{m\alpha}|v\rangle
 $$
 
-すべての $|v\rangle\in\mathcal H$ で成り立つので、行列として等しく、$K_{m\alpha}$ は、選んだ環境と $U$ から、$K_{m\alpha}$ の定義の形で作れます。
+両辺は、$d\times d$ の行列を $|v\rangle$ に掛けた形で、すべての $|v\rangle\in\mathcal H$ で等しいです。$|v\rangle$ に計算基底 $|k\rangle$ を入れると、両辺の行列の第 $k+1$ 列が等しいので、行列として等しくなります。
 
 $$
 K_{m\alpha}=\big(I\otimes\langle m\alpha|_E\big)\,U\,\big(I\otimes|0_E\rangle\big)
 $$
 
-これで、5（組 $\{K_{m\alpha}\}$ が完全性の条件を満たすことと、逆に、完全性の条件を満たす任意の組が、ある環境と $U$ から作れること）が示せました。
+右辺は (A-46) の形なので、$K_{m\alpha}$ は、選んだ環境と $U$ から、(A-46) の形で作れます。これで、主張 5（組 $\{K_{m\alpha}\}$ が完全性の条件 (A-52) を満たすことと、逆に、完全性の条件を満たす任意の組が、ある環境と $U$ から作れること）が示せました。
 
-*(E6) アンサンブル*：状態が $\rho=\sum_jp_j|\psi_j\rangle\langle\psi_j|$ のときを考えます。各 $|\psi_j\rangle$ に主張 2・3 を使うと（$|\Phi\rangle$ を $|\psi_j\rangle$ に置き換えます）、結果 $m$ の確率 $P_j(m)$ と、結果 $m$ のときの規格化前の系の状態 $N_j(m)$ は、次のとおりです。
+*(E6) アンサンブル*：状態が $\rho=\sum_jp_j|\psi_j\rangle\langle\psi_j|$ のときを考えます。主張 2・3 の (A-49)・(A-50) を、再掲します。
+
+$$
+P(m)=\sum_\alpha\big\|K_{m\alpha}\Phi\big\|^2\qquad(\text{A-49：再掲})
+$$
+
+$$
+\rho_m=\frac{\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger}{P(m)}\qquad(\text{A-50：再掲})
+$$
+
+各 $|\psi_j\rangle$ について、(A-49) の $|\Phi\rangle$ を $|\psi_j\rangle$ に、(A-50) の $\rho=|\Phi\rangle\langle\Phi|$ を $|\psi_j\rangle\langle\psi_j|$ に置き換え、結果 $m$ の確率を $P_j(m)$、結果 $m$ のあとの状態の分子（規格化前の系の状態）を $N_j(m)$ と書きます。結果 $m$ のあとの状態は $N_j(m)/P_j(m)$ です（$P_j(m)>0$ のとき）。
 
 $$
 P_j(m)=\sum_\alpha\big\|K_{m\alpha}\psi_j\big\|^2,\qquad N_j(m)=\sum_\alpha K_{m\alpha}|\psi_j\rangle\langle\psi_j|K_{m\alpha}^\dagger
 $$
 
-(E4) と同じく、(A-41) から各 $\alpha$ で $\operatorname{tr}\big(K_{m\alpha}|\psi_j\rangle\langle\psi_j|K_{m\alpha}^\dagger\big)=\|K_{m\alpha}\psi_j\|^2$ なので、$\alpha$ で足すと、$N_j(m)$ のトレースは $P_j(m)$ です。
-
-$$
-\operatorname{tr}N_j(m)=P_j(m)
-$$
-
-全確率の法則から、結果 $m$ の確率は、$P_j(m)$ の重み $p_j$ による平均です。
+前提の全確率の法則（結果 $m$ の確率は、各 $|\psi_j\rangle$ で結果 $m$ が出る確率の、重み $p_j$ による平均）から、結果 $m$ の確率は次の式です。
 
 $$
 P(m)=\sum_jp_jP_j(m)
 $$
 
-$N_j(m)$ を重み $p_j$ で足した行列を作ります。$N_j(m)$ を代入し、行列の積の分配法則で、$\sum_j$ を $K_{m\alpha}$ と $K_{m\alpha}^\dagger$ の間に入れます。
+$P(m)$ をトレースで書きます。付録A-5-1 の (A-42) を、再掲します。
+
+$$
+\operatorname{tr}\big(K_m\rho K_m^\dagger\big)=\sum_jp_j\,\|K_m\psi_j\|^2\qquad(\text{A-42：再掲})
+$$
+
+(A-42) の導出（付録A-5-1 の (T3)）は、$K_m$ が (A-6) を満たすことを使わないので、$K_m$ を $K_{m\alpha}$ に置き換えても成り立ちます。
+
+$$
+\operatorname{tr}\big(K_{m\alpha}\rho K_{m\alpha}^\dagger\big)=\sum_jp_j\,\|K_{m\alpha}\psi_j\|^2
+$$
+
+$\alpha$ で足します。左辺は、トレースの線形性（付録A-5-1）で、和をトレースの中に入れます。右辺は、$j$ と $\alpha$ の和の順序を入れ替えると、$\alpha$ の和が $P_j(m)$ になり、全確率の法則の式の右辺と同じです。
+
+$$
+\operatorname{tr}\Big(\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger\Big)=\sum_jp_j\sum_\alpha\|K_{m\alpha}\psi_j\|^2=\sum_jp_jP_j(m)=P(m)
+$$
+
+測定後の状態の分子を求めるために、$N_j(m)$ を重み $p_j$ で足した行列を作ります。$N_j(m)$ を代入し、行列の積の分配法則で、$\sum_j$ を $K_{m\alpha}$ と $K_{m\alpha}^\dagger$ の間に入れます。
 
 $$
 \sum_jp_jN_j(m)=\sum_\alpha K_{m\alpha}\Big(\sum_jp_j|\psi_j\rangle\langle\psi_j|\Big)K_{m\alpha}^\dagger=\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger
 $$
 
-$P(m)$ を、$\operatorname{tr}N_j(m)=P_j(m)$ とトレースの線形性で、同じ和のトレースに書き直します。
-
-$$
-P(m)=\sum_jp_j\operatorname{tr}N_j(m)=\operatorname{tr}\Big(\sum_jp_jN_j(m)\Big)=\operatorname{tr}\Big(\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger\Big)
-$$
-
-測定後の状態を求めます。$P(m)>0$ とします。$P_j(m)=0$ の $j$ では、$|\psi_j\rangle$ の測定後の状態 $N_j(m)/P_j(m)$ が定まらないので、重みづけから除きます。状態が $|\psi_j\rangle$ だった条件付き確率は $p_jP_j(m)/P(m)$ で、$|\psi_j\rangle$ の測定後の状態は $N_j(m)/P_j(m)$（主張 3）です。条件付き確率で重みづけて足すと、$P_j(m)$ が約分されます。
+測定後の状態を求めます。$P(m)>0$ とします。$P_j(m)=0$ の $j$ では、$|\psi_j\rangle$ の測定後の状態 $N_j(m)/P_j(m)$ が定まらないので、重みづけから除きます。前提の条件付き確率（$p_j$ と「$|\psi_j\rangle$ で結果 $m$ が出る確率」の積を、結果 $m$ の確率で割ったもの）から、結果 $m$ が出たという条件のもとで状態が $|\psi_j\rangle$ だった確率は $p_jP_j(m)/P(m)$ で、$|\psi_j\rangle$ の測定後の状態は $N_j(m)/P_j(m)$（(A-50)）です。条件付き確率で重みづけて足すと、$P_j(m)$ が約分されます。
 
 $$
 \sum_{j:\,P_j(m)>0}\frac{p_jP_j(m)}{P(m)}\cdot\frac{N_j(m)}{P_j(m)}=\frac{1}{P(m)}\sum_{j:\,P_j(m)>0}p_jN_j(m)
 $$
 
-$P_j(m)=0$ の $j$ では、$P_j(m)=\sum_\alpha\|K_{m\alpha}\psi_j\|^2=0$ から各 $\alpha$ で $K_{m\alpha}|\psi_j\rangle=0$ で、$N_j(m)=0$ です。$P_j(m)=0$ の項を和に加えても変わらないので、和はすべての $j$ の和 $\sum_jp_jN_j(m)=\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger$ に等しく、測定後の状態 $\rho_m$ は、$\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger$ を $P(m)$ で割ったものです。確率と合わせ、主張 4 の $E_m$ を並べます。
+$P_j(m)=0$ の $j$ では、$P_j(m)=\sum_\alpha\|K_{m\alpha}\psi_j\|^2=0$ です。$0$ 以上の数の和が $0$ なので、各 $\alpha$ で $\|K_{m\alpha}\psi_j\|^2=0$、つまり $K_{m\alpha}|\psi_j\rangle=0$ で、$N_j(m)=0$ です。$P_j(m)=0$ の項を和に加えても変わらないので、和はすべての $j$ の和 $\sum_jp_jN_j(m)=\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger$ に等しく、測定後の状態 $\rho_m$ は、$\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger$ を $P(m)$ で割ったものです。確率と合わせ、主張 4 の $E_m$ を並べます。主張 4 の (A-51) を、再掲します。
+
+$$
+E_m:=\sum_\alpha K_{m\alpha}^\dagger K_{m\alpha},\qquad P(m)=\langle\Phi|E_m|\Phi\rangle\qquad(\text{A-51：再掲})
+$$
+
+確率、測定後の状態、$E_m$ を並べると、次のとおりです。
 
 $$
 P(m)=\operatorname{tr}\Big(\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger\Big),\qquad\rho_m=\frac{\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger}{P(m)},\qquad E_m=\sum_\alpha K_{m\alpha}^\dagger K_{m\alpha}
 $$
 
-これで、6（アンサンブルでの確率と測定後の状態が (A-45) になること）が示せました。
+これで、主張 6（アンサンブルでの確率と測定後の状態が (A-53) になること）が示せました。
 
-各 $m$ に $\alpha$ が1つの場合（$K_m:=K_{m\alpha}$）は、完全性の条件は (A-6)（$\sum_mK_m^\dagger K_m=I$）で、(A-45) は、1つの測定演算子 $K_m$ による測定を、密度行列で書いたものです。
+(A-53) が、これまでの測定の式を含むことを確かめます。測定演算子の完全性の条件 (A-6) を、再掲します。
+
+$$
+\sum_mK_m^\dagger K_m=I\qquad(\text{A-6：再掲})
+$$
+
+各 $m$ に $\alpha$ が1つの場合（$K_m:=K_{m\alpha}$）は、完全性の条件は (A-6) で、(A-53) は、1つの測定演算子 $K_m$ による測定を、密度行列で書いたものです。
 
 $$
 P(m)=\operatorname{tr}\big(K_m\rho K_m^\dagger\big),\qquad\rho_m=\frac{K_m\rho K_m^\dagger}{P(m)}
 $$
 
-測定前の状態が純粋状態 $\rho=|\Phi\rangle\langle\Phi|$ のときは、(A-40) から $P(m)=\operatorname{tr}(K_m\rho K_m^\dagger)=\|K_m\Phi\|^2$、(A-27) から $K_m\rho K_m^\dagger=P(m)\,|\Phi_m\rangle\langle\Phi_m|$ なので $\rho_m=|\Phi_m\rangle\langle\Phi_m|$ で、(A-7) に戻ります。
+付録A-5-1 の (A-40)・(A-27) と、(A-7) を、再掲します。
 
-**補足（ナイマルクの拡張定理）**：設定の形の測定（系に環境を付けて $U$ を掛け、環境を射影測定する）は、系の側からは、完全性の条件を満たす演算子の組による測定に見えます（主張 5 の前半）。逆向きも成り立ちます。$E_m$ の2つの性質を満たす任意の組 $\{E_m\}$（POVM）から A-5-2 の $G_m$ が作れて、$G_m$ は $G_m^\dagger G_m=E_m$ と (A-6) を満たします。主張 5 の後半（各 $m$ に経路が1つ）から、$G_m$ は、ある環境と $U$ から作れます。作った測定の $E_m$ は、主張 4 から $G_m^\dagger G_m$ で、元の $E_m$ と同じです。
+$$
+\operatorname{tr}\big(K_m\rho K_m^\dagger\big)=\langle\Phi|K_m^\dagger K_m|\Phi\rangle=P(m)\qquad(\text{A-40：再掲})
+$$
 
-したがって、任意の POVM は、設定の形の測定で実現できます。系を広げた空間の射影測定で POVM を実現できるという主張は、ナイマルクの拡張定理と呼ばれます。
+$$
+K_m\rho K_m^\dagger=\sqrt{P(m)}\,|\Phi_m\rangle\;\sqrt{P(m)}\,\langle\Phi_m|=P(m)\,|\Phi_m\rangle\langle\Phi_m|\qquad(\text{A-27：再掲})
+$$
 
-[ノイズのノート](../05_量子力学/noise_modeling_through_mri.md)の T1 の緩和などの量子チャネル（状態 $\rho$ を $\sum_mK_m\rho K_m^\dagger$ に写す変換）も、同じ形の $K_m$ の組で書けます。
+$$
+P(m)=\|K_m\Phi\|^2=\langle\Phi|K_m^\dagger K_m|\Phi\rangle,\qquad|\Phi_m\rangle=\frac{K_m|\Phi\rangle}{\sqrt{P(m)}}\qquad(\text{A-7：再掲})
+$$
 
-**数値例での確かめ**：(E5) の逆向きの作り方を、誤差のある $Z$ 測定の $K_0=G_0$、$K_1=G_1$（$0\le\epsilon\le1$、$d=2$）に当てはめて環境と $U$ を作り、$K_{m\alpha}$ の定義から $K_0,K_1$ に戻ることを確かめます。完全性の条件は、誤差のある $Z$ 測定の冒頭で確かめた $G_0^\dagger G_0+G_1^\dagger G_1=I$ です。各 $m$ に経路は1つなので、$\alpha$ を略します。(E5) では、環境の次元 $r$ は組 $(m,\alpha)$ の個数なので $r=2$ で、基底は $|m\rangle_E$（$m=0,1$）です。初期状態 $|0_E\rangle$ は規格化されていればどれでもよいので、基底ベクトル $|0\rangle_E$ を選びます（結果 $m=0$ の基底ベクトルと同じベクトルですが、役割は別です）。
+測定前の状態が純粋状態 $\rho=|\Phi\rangle\langle\Phi|$ のときは、(A-40) から $P(m)=\operatorname{tr}(K_m\rho K_m^\dagger)=\|K_m\Phi\|^2$ で、(A-7) の確率と一致します。測定後の状態は、(A-27) の $K_m\rho K_m^\dagger=P(m)\,|\Phi_m\rangle\langle\Phi_m|$ を入れると、(A-7) の $|\Phi_m\rangle$ の密度行列になり、(A-7) に戻ります。
 
-$K_0,K_1$ は対角行列なので、$K_0|0\rangle=\sqrt{1-\epsilon}\,|0\rangle$、$K_1|0\rangle=\sqrt\epsilon\,|0\rangle$、$K_0|1\rangle=\sqrt\epsilon\,|1\rangle$、$K_1|1\rangle=\sqrt{1-\epsilon}\,|1\rangle$ です。(E5) の $V|x\rangle=\sum_m\big(K_m|x\rangle\big)\otimes|m\rangle_E$ に入れます。
+$$
+\rho_m=\frac{K_m\rho K_m^\dagger}{P(m)}=\frac{P(m)\,|\Phi_m\rangle\langle\Phi_m|}{P(m)}=|\Phi_m\rangle\langle\Phi_m|
+$$
+
+**補足（ナイマルクの拡張定理）**：系に環境を付けて $U$ を掛け、環境を射影測定する手順は、系の演算子だけで書くと、完全性の条件を満たす演算子の組 $\{K_{m\alpha}\}$ による測定です（主張 5 の前半）。逆向きも成り立ちます。エルミートで固有値が $0$ 以上であることと、和が単位行列であることの2つを満たす任意の組 $\{E_m\}$（POVM）から、A-5-2 の $G_m$（$E_m$ のスペクトル分解の固有値を、その平方根に替えた行列）が作れて、$G_m$ は $G_m^\dagger G_m=E_m$ と (A-6) を満たします。主張 5 の後半（各 $m$ に経路が1つ）から、$G_m$ は、ある環境と $U$ から作れます。作った測定の $E_m$ は、主張 4 から $G_m^\dagger G_m$ で、元の $E_m$ と同じです。
+
+したがって、任意の POVM は、系に環境を付けて $U$ を掛け、環境を射影測定する手順で実現できます。系を広げた空間の射影測定で POVM を実現できるという主張は、ナイマルクの拡張定理と呼ばれます。
+
+**補足（量子チャネルとトレースの保存）**：[ノイズのノート](../05_量子力学/noise_modeling_through_mri.md)の T1 の緩和などの量子チャネルは、状態 $\rho$ を $\sum_mK_m\rho K_m^\dagger$ に写す変換です。$\rho\mapsto\sum_mK_m\rho K_m^\dagger$ の形の変換が、どの密度行列 $\rho$ でもトレースを保つことと、完全性の条件 (A-6) $\sum_mK_m^\dagger K_m=I$ は同値です。2つの向きを示します。付録A-5-1 の (A-43) を、再掲します。
+
+$$
+\operatorname{tr}\big(K_m\rho K_m^\dagger\big)=\operatorname{tr}\big(\rho K_m^\dagger K_m\big)=\operatorname{tr}\big(K_m^\dagger K_m\,\rho\big)\qquad(\text{A-43：再掲})
+$$
+
+トレースの線形性（付録A-5-1）で和を外に出し、各項に (A-43) の左端と右端の等号を使い、和をトレースの中に戻します（(A-43) の導出 (T4) も、(A-6) を使いません）。
+
+$$
+\operatorname{tr}\Big(\sum_mK_m\rho K_m^\dagger\Big)=\sum_m\operatorname{tr}\big(K_m^\dagger K_m\rho\big)=\operatorname{tr}\Big(\Big(\sum_mK_m^\dagger K_m\Big)\rho\Big)
+$$
+
+完全性の条件が成り立てば、$\operatorname{tr}\big(\sum_mK_m\rho K_m^\dagger\big)=\operatorname{tr}\big(\big(\sum_mK_m^\dagger K_m\big)\rho\big)$ の右辺は $\operatorname{tr}(I\rho)=\operatorname{tr}\rho$ で、トレースを保ちます。
+
+逆に、どの密度行列 $\rho$ でもトレースを保つとします。$M:=\sum_mK_m^\dagger K_m$ とおくと、同じ式の左辺は $\operatorname{tr}\rho=\operatorname{tr}(I\rho)$、右辺は $\operatorname{tr}(M\rho)$ なので、どの密度行列でも次の式です。
+
+$$
+\operatorname{tr}(M\rho)=\operatorname{tr}(I\rho)
+$$
+
+任意のエルミート行列 $A$ は、スペクトル分解（A-5-2）で次のように書けます。$\lambda_l$ は実数の固有値、$|e_l\rangle$ は規格化された固有ベクトルです。
+
+$$
+A=\sum_l\lambda_l|e_l\rangle\langle e_l|
+$$
+
+各 $|e_l\rangle\langle e_l|$ は純粋状態の密度行列なので、$\operatorname{tr}(M|e_l\rangle\langle e_l|)=\operatorname{tr}(I|e_l\rangle\langle e_l|)$ です。トレースの線形性（付録A-5-1）で、$\lambda_l$ を掛けて足します。
+
+$$
+\operatorname{tr}(MA)=\sum_l\lambda_l\operatorname{tr}\big(M|e_l\rangle\langle e_l|\big)=\sum_l\lambda_l\operatorname{tr}\big(I|e_l\rangle\langle e_l|\big)=\operatorname{tr}(IA)
+$$
+
+すべてのエルミート行列 $A$ で $\operatorname{tr}(MA)=\operatorname{tr}(IA)$ が成り立ちます。(A-20) を、再掲します。
+
+$$
+\Big[\ \operatorname{tr}(XA)=\operatorname{tr}(YA)\ \ (\forall A=A^\dagger\in\mathbb C^{d\times d})\ \Big]\ \Longrightarrow\ X=Y\qquad(\text{A-20：再掲})
+$$
+
+(A-20) で $X=M$、$Y=I$ とすると $M=I$ で、完全性の条件が成り立ちます。
+
+**例での確かめ**：(E5) の逆向きの作り方を、誤差のある $Z$ 測定の $K_0=G_0$、$K_1=G_1$（$0\le\epsilon\le1$、$d=2$）に当てはめて環境と $U$ を作り、(A-46) から $K_0,K_1$ に戻ることを確かめます。$G_0,G_1$ は、次の対角行列です。
+
+$$
+G_0=\begin{pmatrix}\sqrt{1-\epsilon}&0\\0&\sqrt\epsilon\end{pmatrix},\qquad G_1=\begin{pmatrix}\sqrt\epsilon&0\\0&\sqrt{1-\epsilon}\end{pmatrix}
+$$
+
+完全性の条件を確かめます。$G_0,G_1$ は実数の対角行列なので、$G_m^\dagger G_m$ は、対角成分を2乗した行列です。
+
+$$
+G_0^\dagger G_0+G_1^\dagger G_1=\begin{pmatrix}1-\epsilon&0\\0&\epsilon\end{pmatrix}+\begin{pmatrix}\epsilon&0\\0&1-\epsilon\end{pmatrix}=I
+$$
+
+各 $m$ に経路は1つなので、$\alpha$ を略します。(E5) では、環境の次元 $r$ は組 $(m,\alpha)$ の個数なので $r=2$ で、基底は $|m\rangle_E$（$m=0,1$）です。環境を用意するときの状態 $|0_E\rangle$ は、規格化されていればどれでもよいので、基底ベクトル $|0\rangle_E$ を選びます（結果 $m=0$ の基底ベクトルと同じベクトルですが、役割は別です）。
+
+$V$ の定義 (A-63) を、再掲します。
+
+$$
+V|v\rangle:=\sum_{m,\alpha}\big(K_{m\alpha}|v\rangle\big)\otimes|m\alpha\rangle_E\qquad(\text{A-63：再掲})
+$$
+
+$K_0,K_1$ は対角行列なので、$K_0|0\rangle=\sqrt{1-\epsilon}\,|0\rangle$、$K_1|0\rangle=\sqrt\epsilon\,|0\rangle$、$K_0|1\rangle=\sqrt\epsilon\,|1\rangle$、$K_1|1\rangle=\sqrt{1-\epsilon}\,|1\rangle$ です。(A-63) で $\alpha$ を略した $V|x\rangle=\sum_m\big(K_m|x\rangle\big)\otimes|m\rangle_E$（$x=0,1$）に入れます。
 
 $$
 V|0\rangle=\sqrt{1-\epsilon}\,|0\rangle|0\rangle_E+\sqrt\epsilon\,|0\rangle|1\rangle_E,\qquad V|1\rangle=\sqrt\epsilon\,|1\rangle|0\rangle_E+\sqrt{1-\epsilon}\,|1\rangle|1\rangle_E
 $$
 
-(E5) の目標の式 $U(|x\rangle\otimes|0\rangle_E)=V|x\rangle$ から、$U(|x\rangle\otimes|0\rangle_E)$ は $V|x\rangle$ です。残りの $U(|x\rangle\otimes|1\rangle_E)$ には、(E5) の第3段のとおり、$V|0\rangle,V|1\rangle$ のどちらとも直交し、互いに直交する、ノルムが $1$ のベクトルを選びます。
+(E5) の目標の式 (A-65) を、再掲します。
 
-$|x\rangle\otimes|1\rangle_E$（$x=0,1$）は、環境の部分の $\langle0|1\rangle_E=0$ から、$|0\rangle\otimes|0\rangle_E$、$|1\rangle\otimes|0\rangle_E$ のどちらとも直交し、個数は $dr-d=2$ なので、(E5) の第3段の1つ目の直交補空間（$\mathcal H\otimes|0_E\rangle$ の直交補空間）の正規直交基底です。
+$$
+U\big(|v\rangle\otimes|0_E\rangle\big)=V|v\rangle\qquad(\text{A-65：再掲})
+$$
 
-$U(|x\rangle\otimes|1\rangle_E)$ を、計算を簡単にするため、系の部分が $|x\rangle$ で係数が実数のベクトル $p\,|x\rangle|0\rangle_E+q\,|x\rangle|1\rangle_E$ から探します。系の部分が $|x\rangle$ のベクトルは、$\langle x|1-x\rangle=0$ から、$V|1-x\rangle$ と必ず直交します。
+(A-65) の $|0_E\rangle$ を $|0\rangle_E$ にすると、$U(|x\rangle\otimes|0\rangle_E)=V|x\rangle$（$x=0,1$）です。これは、(E5) の第3で、$|k\rangle\otimes|0_E\rangle$ を $V|k\rangle$ に移したことにあたります。
+
+残りの基底ベクトル $|x\rangle\otimes|1\rangle_E$（$x=0,1$）は、環境の部分の $\langle0|1\rangle_E=0$ から、$|0\rangle\otimes|0\rangle_E$、$|1\rangle\otimes|0\rangle_E$ のどちらとも直交し、個数は $dr-d=2$ です。したがって、(E5) の第2で $|k\rangle\otimes|0_E\rangle$ の組に加えたベクトル $|a_j\rangle$ にあたります。その行き先 $U(|x\rangle\otimes|1\rangle_E)$ には、(E5) の第2で $V|k\rangle$ の組に加えたベクトル $|b_j\rangle$ にあたるもの、つまり、$V|0\rangle,V|1\rangle$ のどちらとも直交し、互いに直交する、ノルムが $1$ のベクトルを選びます。
+
+$U(|x\rangle\otimes|1\rangle_E)$ を、計算を簡単にするため、系の部分が $|x\rangle$ で係数が実数のベクトル $\mu\,|x\rangle|0\rangle_E+\nu\,|x\rangle|1\rangle_E$ から探します。系の部分が $|x\rangle$ のベクトルは、$\langle x|1-x\rangle=0$ から、$V|1-x\rangle$ と必ず直交します。
 
 $V|x\rangle$ の係数の組を $(a,b)$ と書きます（$x=0$ で $(\sqrt{1-\epsilon},\sqrt\epsilon)$、$x=1$ で $(\sqrt\epsilon,\sqrt{1-\epsilon})$）。残る条件は、$V|x\rangle$ との直交と、ノルムが $1$ であることの2つです。
 
 $$
-ap+bq=0,\qquad p^2+q^2=1
+a\mu+b\nu=0,\qquad\mu^2+\nu^2=1
 $$
 
-$a^2+b^2=1$ なので、$(p,q)=(-b,a)$ は2つの条件を満たします（$(b,-a)$ も満たし、どちらを選んでも $U$ はユニタリです）。$(p,q)=(-b,a)$ を選びます。
+$x=0,1$ のどちらでも $a^2+b^2=(1-\epsilon)+\epsilon=1$ です。$(\mu,\nu)=(-b,a)$ を2つの条件に入れると、どちらも満たします。
+
+$$
+a\cdot(-b)+b\cdot a=0,\qquad(-b)^2+a^2=a^2+b^2=1
+$$
+
+$(\mu,\nu)=(b,-a)$ も2つの条件を満たし、どちらを選んでも $U$ はユニタリです。$(\mu,\nu)=(-b,a)$ を選びます。
 
 $$
 \begin{aligned}
@@ -5565,9 +9497,31 @@ U(|1\rangle\otimes|0\rangle_E)&=\sqrt\epsilon\,|1\rangle|0\rangle_E+\sqrt{1-\eps
 \end{aligned}
 $$
 
-4つの像が正規直交であることを確かめます。どの像も、係数の絶対値の2乗の和は $(1-\epsilon)+\epsilon=1$ です。系の部分が同じ $|x\rangle$ の2つの像は、係数の組 $(a,b)$ と $(-b,a)$ の内積が $a\cdot(-b)+b\cdot a=0$ なので直交します。系の部分が $|0\rangle$ の像と $|1\rangle$ の像は、テンソル積どうしの内積に $\langle0|1\rangle=0$ が掛かるので直交します。正規直交基底 $|x\rangle\otimes|m\rangle_E$ を正規直交なベクトルに移すので、(E5) の第3段と同じ計算で $U^\dagger U=I$ です。
+4つの像が正規直交であることを確かめます。どの像も、係数の絶対値の2乗の和は $(1-\epsilon)+\epsilon=1$ です。系の部分が同じ $|x\rangle$ の2つの像は、係数の組 $(a,b)$ と $(-b,a)$ の内積が $a\cdot(-b)+b\cdot a=0$ なので直交します。系の部分が $|0\rangle$ の像と $|1\rangle$ の像は、テンソル積どうしの内積に $\langle0|1\rangle=0$ が掛かるので直交します。正規直交基底 $|x\rangle\otimes|m\rangle_E$ を正規直交なベクトルに移す行列は、(E5) の第3で示したとおりユニタリなので、$U^\dagger U=I$ です。
 
-$\alpha$ を略した定義は $K_m|x\rangle=\big(I\otimes\langle m|_E\big)\,U\big(|x\rangle\otimes|0\rangle_E\big)$ です。$U(|x\rangle\otimes|0\rangle_E)$（$x=0,1$）の式から、$|m\rangle_E$ の係数を取り出します。
+$K_m$ に戻ることを確かめます。$K_{m\alpha}$ の定義 (A-46) と、写像 (A-47) を、再掲します。
+
+$$
+K_{m\alpha}:=\big(I\otimes\langle m\alpha|_E\big)\,U\,\big(I\otimes|0_E\rangle\big)\qquad(\text{A-46：再掲})
+$$
+
+$$
+I\otimes|0_E\rangle:\ |v\rangle\mapsto|v\rangle\otimes|0_E\rangle,\qquad I\otimes\langle m\alpha|_E:\ |v\rangle\otimes|e\rangle\mapsto\langle m\alpha|e\rangle\,|v\rangle\qquad(\text{A-47：再掲})
+$$
+
+(A-46) で $\alpha$ を略し、$|0_E\rangle$ を $|0\rangle_E$ にして、$|x\rangle$ に作用させると、次の式です。
+
+$$
+K_m|x\rangle=\big(I\otimes\langle m|_E\big)\,U\big(|x\rangle\otimes|0\rangle_E\big)
+$$
+
+右辺の $U(|x\rangle\otimes|0\rangle_E)$ は、$V|x\rangle=a\,|x\rangle|0\rangle_E+b\,|x\rangle|1\rangle_E$ です。$I\otimes\langle m|_E$ を作用させ、(A-47) の写像を使います。
+
+$$
+\big(I\otimes\langle m|_E\big)\big(a\,|x\rangle|0\rangle_E+b\,|x\rangle|1\rangle_E\big)=a\langle m|0\rangle_E\,|x\rangle+b\langle m|1\rangle_E\,|x\rangle
+$$
+
+$m=0$ なら $a|x\rangle$、$m=1$ なら $b|x\rangle$ です。$x=0$ の $(a,b)=(\sqrt{1-\epsilon},\sqrt\epsilon)$ と、$x=1$ の $(a,b)=(\sqrt\epsilon,\sqrt{1-\epsilon})$ を入れます。
 
 $$
 \begin{aligned}
@@ -5582,15 +9536,27 @@ $$
 K_0=\begin{pmatrix}\sqrt{1-\epsilon}&0\\0&\sqrt\epsilon\end{pmatrix},\qquad K_1=\begin{pmatrix}\sqrt\epsilon&0\\0&\sqrt{1-\epsilon}\end{pmatrix}
 $$
 
-**読み出し誤差との違い**：誤差のある $Z$ 測定と、「射影測定をして、結果のラベルを確率 $\epsilon$ で取り違える」読み出し誤差を比べます。2つの模型の $E_0$、確率、測定後の状態を求めて比べ、$E_0$ と確率が同じでも、測定後の状態が違う例を示します。状態を $|+\rangle=\frac1{\sqrt2}(|0\rangle+|1\rangle)$、$\rho=|+\rangle\langle+|$、$\epsilon=0.1$ とし、結果 $0$ が出たときを比べます。
+**読み出し誤差との違い**：誤差のある $Z$ 測定と、射影測定のあと確率 $\epsilon$ で結果の取り違えが起きる誤差（読み出し誤差）を比べます。2つの模型の $E_0$、確率、測定後の状態を求めて比べ、$E_0$ と確率が同じでも、測定後の状態が違う例を示します。状態を $|+\rangle=\frac1{\sqrt2}(|0\rangle+|1\rangle)$、$\rho=|+\rangle\langle+|$、$\epsilon=0.1$ とし、結果 $0$ が出たときを比べます。
 
-*誤差のある $Z$ 測定*：$K_0=\mathrm{diag}(\sqrt{1-\epsilon},\sqrt\epsilon)$、$E_0=K_0^\dagger K_0=\mathrm{diag}(1-\epsilon,\ \epsilon)$ です。$\epsilon=0.1$ を入れ、$K_0|+\rangle$ と、(A-7) の確率 $P(0)=\|K_0|+\rangle\|^2$ を求めます。
+*誤差のある $Z$ 測定*：$K_0=\mathrm{diag}(\sqrt{1-\epsilon},\sqrt\epsilon)$、$E_0=K_0^\dagger K_0=\mathrm{diag}(1-\epsilon,\ \epsilon)$ です。測定演算子による測定の規則 (A-7) を、再掲します。
+
+$$
+P(m)=\|K_m\Phi\|^2=\langle\Phi|K_m^\dagger K_m|\Phi\rangle,\qquad|\Phi_m\rangle=\frac{K_m|\Phi\rangle}{\sqrt{P(m)}}\qquad(\text{A-7：再掲})
+$$
+
+$\epsilon=0.1$ を入れ、$K_0|+\rangle$ と、(A-7) の確率 $P(0)=\|K_0|+\rangle\|^2$ を求めます。
 
 $$
 K_0|+\rangle=\begin{pmatrix}\sqrt{0.9}&0\\0&\sqrt{0.1}\end{pmatrix}\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}=\frac{1}{\sqrt2}\begin{pmatrix}\sqrt{0.9}\\\sqrt{0.1}\end{pmatrix},\qquad P(0)=\frac12(0.9+0.1)=\frac12
 $$
 
-(A-7) から、測定後の状態は $|\Phi_0\rangle=K_0|+\rangle/\sqrt{P(0)}=(\sqrt{0.9},\sqrt{0.1})^T$ です。密度行列の非対角成分は $\sqrt{0.9}\sqrt{0.1}=\sqrt{0.09}=0.3$ です。
+(A-7) から、測定後の状態は、$K_0|+\rangle$ を $\sqrt{P(0)}=\frac1{\sqrt2}$ で割ったものです。
+
+$$
+|\Phi_0\rangle=\frac{K_0|+\rangle}{\sqrt{P(0)}}=\sqrt2\cdot\frac{1}{\sqrt2}\begin{pmatrix}\sqrt{0.9}\\\sqrt{0.1}\end{pmatrix}=\begin{pmatrix}\sqrt{0.9}\\\sqrt{0.1}\end{pmatrix}
+$$
+
+測定後の状態の密度行列を求めます。非対角成分は $\sqrt{0.9}\sqrt{0.1}=\sqrt{0.09}=0.3$ です。
 
 $$
 |\Phi_0\rangle\langle\Phi_0|=\begin{pmatrix}0.9&\sqrt{0.9}\sqrt{0.1}\\\sqrt{0.9}\sqrt{0.1}&0.1\end{pmatrix}=\begin{pmatrix}0.9&0.3\\0.3&0.1\end{pmatrix}
@@ -5598,14 +9564,20 @@ $$
 
 測定後の状態は純粋状態で、非対角成分 $\sqrt{\epsilon(1-\epsilon)}=0.3$ が残ります。
 
-*ラベル取り違えの模型*：$Z$ 基底の射影演算子を $Q_0:=|0\rangle\langle0|$、$Q_1:=|1\rangle\langle1|$ と書きます。まず $Z$ 基底の射影測定で本当の結果 $x$ が確率的に決まり、状態は $|x\rangle\langle x|$ になります。本当の結果 $x$ は、確率 $1-\epsilon$ で $x$、確率 $\epsilon$ で $1-x$ と報告されます。報告が $m$ になる経路は、2つあります。
+*読み出し誤差の模型*：$Z$ 基底の射影演算子を $Q_0:=|0\rangle\langle0|$、$Q_1:=|1\rangle\langle1|$ と書きます。まず $Z$ 基底の射影測定で、$0$ か $1$ の値 $x$ が確率的に決まり、状態は $|x\rangle\langle x|$ になります。$x$ を「射影測定の結果」と呼びます。射影測定のあと、確率 $1-\epsilon$ では取り違えが起きず、確率 $\epsilon$ では取り違えが起きます。最後に得られる値（取り違えが起きなければ $x$、起きれば $1-x$）を「結果 $m$」と呼びます。結果 $m$ に至る経路は、2つあります。
 
-- $\alpha=1$：本当の結果が $m$（取り違えなし、確率 $1-\epsilon$）。
-- $\alpha=2$：本当の結果が $1-m$（取り違えあり、確率 $\epsilon$）。
+- $\alpha=1$：射影測定の結果が $m$（取り違えなし、確率 $1-\epsilon$）。
+- $\alpha=2$：射影測定の結果が $1-m$（取り違えあり、確率 $\epsilon$）。
 
-経路ごとの演算子 $K_{m\alpha}$ を求めます。添字に数を入れるときは、コンマで区切って書きます（$K_{0,1}$ は $m=0$、$\alpha=1$）。経路では、射影測定で本当の結果 $x$ が出て、状態は $Q_x|\Phi\rangle$ の向きになり、報告は状態を変えません。経路 $(m,\alpha)$ の本当の結果を $x$ として、$K_{m\alpha}$ を $Q_x$ の数倍 $K_{m\alpha}=c_{m\alpha}Q_x$ とおき、数 $c_{m\alpha}$ を経路の確率から決めます。
+経路ごとの演算子 $K_{m\alpha}$ を求めます。添字に数を入れるときは、コンマで区切って書きます（$K_{0,1}$ は $m=0$、$\alpha=1$）。どちらの経路でも、射影測定の結果 $x$ が出た時点で、状態は $Q_x|\Phi\rangle$ の向きになります。読み出し誤差の模型では、取り違えが起きても起きなくても、状態は $Q_x|\Phi\rangle$ の向きのままで、違うのは結果 $m$ だけだと仮定します。経路 $(m,\alpha)$ の射影測定の結果を $x$ として、$K_{m\alpha}$ を $Q_x$ の数倍 $K_{m\alpha}=c_{m\alpha}Q_x$ とおき、数 $c_{m\alpha}$ を経路の確率から決めます。
 
-主張 2 の和の各項 $\|K_{m\alpha}\Phi\|^2$ が、経路 $(m,\alpha)$ をたどる確率です。経路 $(0,1)$ では $\|c_{0,1}Q_0\Phi\|^2=|c_{0,1}|^2\|Q_0\Phi\|^2$ で、$\|Q_0\Phi\|^2$ は、ボルン則から、本当の結果が $0$ になる確率です。経路の確率は、本当の結果が $0$ になる確率に、取り違えない確率 $1-\epsilon$ を掛けたものなので、すべての測定前の状態 $|\Phi\rangle$ で、次の式が要ります。
+主張 2 の (A-49) を、再掲します。
+
+$$
+P(m)=\sum_\alpha\big\|K_{m\alpha}\Phi\big\|^2\qquad(\text{A-49：再掲})
+$$
+
+(A-49) の和の各項 $\|K_{m\alpha}\Phi\|^2$ が、経路 $(m,\alpha)$ をたどる確率です。経路 $(0,1)$ では $\|c_{0,1}Q_0\Phi\|^2=|c_{0,1}|^2\|Q_0\Phi\|^2$ で、$\|Q_0\Phi\|^2$ は、ボルン則から、射影測定の結果が $0$ になる確率です。経路の確率は、射影測定の結果が $0$ になる確率に、取り違えが起きない確率 $1-\epsilon$ を掛けたものなので、すべての測定前の状態 $|\Phi\rangle$ で、次の式が要ります。
 
 $$
 |c_{0,1}|^2\,\|Q_0\Phi\|^2=(1-\epsilon)\,\|Q_0\Phi\|^2
@@ -5613,49 +9585,123 @@ $$
 
 $c_{0,1}$ は $|\Phi\rangle$ によらない数なので、$\|Q_0\Phi\|^2>0$ の $|\Phi\rangle$ を1つ選べば決まります。$\|Q_0\Phi\|^2=1$ となる $|\Phi\rangle=|0\rangle$ を選ぶと、$|c_{0,1}|^2=1-\epsilon$ です。
 
-$|c_{0,1}|^2=1-\epsilon$ なら、$\|Q_0\Phi\|^2=0$ の $|\Phi\rangle$ も含めて、すべての $|\Phi\rangle$ で式の両辺が等しくなります。$c_{0,1}$ の位相は、$K_{0,1}\rho K_{0,1}^\dagger$ と $\|K_{0,1}\Phi\|^2$ では $c_{0,1}c_{0,1}^\ast=|c_{0,1}|^2$ として消えるので、正の実数 $c_{0,1}=\sqrt{1-\epsilon}$ を選びます。
+$|c_{0,1}|^2=1-\epsilon$ なら、$\|Q_0\Phi\|^2=0$ の $|\Phi\rangle$ も含めて、すべての $|\Phi\rangle$ で式の両辺が等しくなります。$c_{0,1}$ の位相は、$K_{0,1}\rho K_{0,1}^\dagger$ と $\|K_{0,1}\Phi\|^2$ では $c_{0,1}c_{0,1}^\ast=|c_{0,1}|^2$ として消えるので、$0$ 以上の実数 $c_{0,1}=\sqrt{1-\epsilon}$ を選びます。
 
-経路 $(0,2)$ は本当の結果が $1$ なので $K_{0,2}=c_{0,2}Q_1$ で、$|c_{0,2}|^2\|Q_1\Phi\|^2=\epsilon\|Q_1\Phi\|^2$ に $|\Phi\rangle=|1\rangle$（$\|Q_1\Phi\|^2=1$）を入れて、$|c_{0,2}|^2=\epsilon$ です。経路 $(1,1)$（本当の結果 $1$、取り違えなし）は $|\Phi\rangle=|1\rangle$ で $|c_{1,1}|^2=1-\epsilon$、経路 $(1,2)$（本当の結果 $0$、取り違えあり）は $|\Phi\rangle=|0\rangle$ で $|c_{1,2}|^2=\epsilon$ です。どれも正の実数を選びます。4つの経路の演算子は、次のとおりです。
+経路 $(0,2)$ は、射影測定の結果が $1$ で取り違えが起きる経路なので、$K_{0,2}=c_{0,2}Q_1$ です。経路の確率は、射影測定の結果が $1$ になる確率に、取り違えが起きる確率 $\epsilon$ を掛けたものです。
 
 $$
-K_{0,1}=\sqrt{1-\epsilon}\,Q_0,\qquad K_{0,2}=\sqrt\epsilon\,Q_1,\qquad K_{1,1}=\sqrt{1-\epsilon}\,Q_1,\qquad K_{1,2}=\sqrt\epsilon\,Q_0
+|c_{0,2}|^2\,\|Q_1\Phi\|^2=\epsilon\,\|Q_1\Phi\|^2
 $$
 
-(A-45) を使うために、組が完全性の条件を満たすことを確かめます。満たせば、主張 5 の後半から、ある環境と $U$ で作れます。$Q_x^\dagger=Q_x$、$Q_x^2=Q_x$ なので $Q_x^\dagger Q_x=Q_x$ で、$Q_0+Q_1=I$ です。
+$\|Q_1\Phi\|^2=1$ となる $|\Phi\rangle=|1\rangle$ を選ぶと、$|c_{0,2}|^2=\epsilon$ です。
+
+経路 $(1,1)$ は、射影測定の結果が $1$ で取り違えが起きない経路なので、$K_{1,1}=c_{1,1}Q_1$ です。経路の確率は、射影測定の結果が $1$ になる確率に、$1-\epsilon$ を掛けたものです。
+
+$$
+|c_{1,1}|^2\,\|Q_1\Phi\|^2=(1-\epsilon)\,\|Q_1\Phi\|^2
+$$
+
+$|\Phi\rangle=|1\rangle$ を選ぶと、$|c_{1,1}|^2=1-\epsilon$ です。
+
+経路 $(1,2)$ は、射影測定の結果が $0$ で取り違えが起きる経路なので、$K_{1,2}=c_{1,2}Q_0$ です。経路の確率は、射影測定の結果が $0$ になる確率に、$\epsilon$ を掛けたものです。
+
+$$
+|c_{1,2}|^2\,\|Q_0\Phi\|^2=\epsilon\,\|Q_0\Phi\|^2
+$$
+
+$\|Q_0\Phi\|^2=1$ となる $|\Phi\rangle=|0\rangle$ を選ぶと、$|c_{1,2}|^2=\epsilon$ です。
+
+経路 $(0,1)$ と同じく、3つの経路でも、決めた $|c_{m\alpha}|^2$ ですべての $|\Phi\rangle$ で両辺が等しくなり、位相は消えるので、どれも $0$ 以上の実数を選びます。4つの経路の演算子は、次のとおりです。
+
+$$
+K_{0,1}=\sqrt{1-\epsilon}\,Q_0,\qquad K_{0,2}=\sqrt\epsilon\,Q_1,\qquad K_{1,1}=\sqrt{1-\epsilon}\,Q_1,\qquad K_{1,2}=\sqrt\epsilon\,Q_0\tag{A-71}
+$$
+
+結果 $0$ の確率と測定後の状態は、主張 6 の (A-53) で求めます。(A-53) を使うには、組が完全性の条件を満たすことが要ります。満たせば、主張 5 の後半から、ある環境と $U$ で作れます。$Q_x^\dagger=Q_x$、$Q_x^2=Q_x$ なので $Q_x^\dagger Q_x=Q_x$ で、$Q_0+Q_1=I$ です。
 
 $$
 \sum_{m,\alpha}K_{m\alpha}^\dagger K_{m\alpha}=(1-\epsilon)Q_0+\epsilon Q_1+(1-\epsilon)Q_1+\epsilon Q_0=Q_0+Q_1=I
 $$
 
-結果 $0$ の $E_0$ を、主張 4 の $E_m=\sum_\alpha K_{m\alpha}^\dagger K_{m\alpha}$ で求めると、誤差のある $Z$ 測定の $E_0$ と同じです。
+主張 4 の (A-51) を、再掲します。
 
 $$
-E_0=K_{0,1}^\dagger K_{0,1}+K_{0,2}^\dagger K_{0,2}=(1-\epsilon)Q_0+\epsilon Q_1=\mathrm{diag}(1-\epsilon,\ \epsilon)
+E_m:=\sum_\alpha K_{m\alpha}^\dagger K_{m\alpha},\qquad P(m)=\langle\Phi|E_m|\Phi\rangle\qquad(\text{A-51：再掲})
 $$
 
-確率も $P(0)=\langle+|E_0|+\rangle=\frac12(1-\epsilon)+\frac12\epsilon=\frac12$ で同じです。測定後の状態は、(A-45) の $\rho_0=\sum_\alpha K_{0\alpha}\rho K_{0\alpha}^\dagger/P(0)$ で求めます。$K_{0,1}$、$K_{0,2}$ を入れると、$Q_x^\dagger=Q_x$ から、分子は $(1-\epsilon)Q_0\rho Q_0+\epsilon Q_1\rho Q_1$ です。$Q_0|+\rangle=\frac1{\sqrt2}|0\rangle$、$Q_1|+\rangle=\frac1{\sqrt2}|1\rangle$ なので、$Q_0\rho Q_0=\frac12Q_0$、$Q_1\rho Q_1=\frac12Q_1$ です。$\epsilon=0.1$ を入れます。
+結果 $0$ の $E_0$ を、(A-51) で求めると、誤差のある $Z$ 測定の $E_0$ と同じです。
+
+$$
+E_0=K_{0,1}^\dagger K_{0,1}+K_{0,2}^\dagger K_{0,2}=(1-\epsilon)Q_0+\epsilon Q_1=\mathrm{diag}(1-\epsilon,\ \epsilon)\tag{A-72}
+$$
+
+$E_0$ が同じなので、(A-51) の確率 $P(0)=\langle+|E_0|+\rangle$ も、誤差のある $Z$ 測定と同じです。
+
+$$
+P(0)=\langle+|E_0|+\rangle=\frac12(1-\epsilon)+\frac12\epsilon=\frac12
+$$
+
+測定後の状態を求めます。主張 6 の (A-53) と、読み出し誤差の模型の演算子 (A-71) を、再掲します。
+
+$$
+P(m)=\operatorname{tr}\Big(\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger\Big),\qquad\rho_m=\frac{\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger}{P(m)}\qquad(\text{A-53：再掲})
+$$
+
+$$
+K_{0,1}=\sqrt{1-\epsilon}\,Q_0,\qquad K_{0,2}=\sqrt\epsilon\,Q_1,\qquad K_{1,1}=\sqrt{1-\epsilon}\,Q_1,\qquad K_{1,2}=\sqrt\epsilon\,Q_0\qquad(\text{A-71：再掲})
+$$
+
+(A-53) の $\rho_0$ の分子に、(A-71) の $K_{0,1}$、$K_{0,2}$ を入れます。$Q_x^\dagger=Q_x$ なので、次の式です。
+
+$$
+\sum_\alpha K_{0\alpha}\rho K_{0\alpha}^\dagger=(1-\epsilon)\,Q_0\rho Q_0+\epsilon\,Q_1\rho Q_1
+$$
+
+$\rho=|+\rangle\langle+|$ と $Q_0|+\rangle=\frac1{\sqrt2}|0\rangle$、$Q_1|+\rangle=\frac1{\sqrt2}|1\rangle$ から、$Q_0\rho Q_0=Q_0|+\rangle\langle+|Q_0=\frac12|0\rangle\langle0|=\frac12Q_0$、$Q_1\rho Q_1=Q_1|+\rangle\langle+|Q_1=\frac12|1\rangle\langle1|=\frac12Q_1$ です。$\epsilon=0.1$ を入れます。
 
 $$
 \sum_\alpha K_{0\alpha}\rho K_{0\alpha}^\dagger=0.9\cdot\frac12Q_0+0.1\cdot\frac12Q_1=\frac12\mathrm{diag}(0.9,\ 0.1)
 $$
 
-トレースは $\frac12(0.9+0.1)=\frac12=P(0)$ で、$P(0)$ で割ると $\rho_0=\mathrm{diag}(0.9,\ 0.1)$ です。非対角成分は $0$ で、階数 $2$ の混合状態です。
+分子のトレースは $\frac12(0.9+0.1)=\frac12=P(0)$ です。分子を $P(0)$ で割ります。
+
+$$
+\rho_0=\frac{\frac12\mathrm{diag}(0.9,\ 0.1)}{\frac12}=\mathrm{diag}(0.9,\ 0.1)\tag{A-73}
+$$
+
+非対角成分は $0$ で、階数 $2$ の混合状態です。
 
 状態 $|+\rangle$、$\epsilon=0.1$ では、2つの模型は、$E_0$ と確率が同じで、測定後の状態が違います。A-5-2 の $W_mK_m$ の例（$K_m$ を $W_mK_m$ に置き換えても $E_m$ は同じ）と違い、結果 $0$ に演算子が2つある例です。
 
 ![同じ E_0・同じ確率で、結果 0 のあとの状態が違う](figures/mp17_readout_vs_unsharp.png)
 
-*測定前の状態 $|+\rangle$、$\epsilon=0.1$ で、結果 $0$ が出たときです。左：2つの模型に共通の $E_0=\mathrm{diag}(0.9,\ 0.1)$ で、確率は $P(0)=\langle+|E_0|+\rangle=0.5$ です。中：誤差のある $Z$ 測定の結果 $0$ のあとの状態 $|\Phi_0\rangle\langle\Phi_0|$ で、非対角成分 $0.3$（赤）が残る純粋状態です。右：ラベル取り違えの模型の $\rho_0=\mathrm{diag}(0.9,\ 0.1)$ で、非対角成分が $0$ の混合状態です（右の $\rho_0$ が左の $E_0$ と同じ数になるのは、測定前の状態 $|+\rangle$ の対角成分がどちらも $\frac12$ だからです）。図を描くときに、$E_0$、確率、2つの密度行列と階数を、本文の式で確かめています。*
+*測定前の状態 $|+\rangle$、$\epsilon=0.1$ で、結果 $0$ が出たときです。左：2つの模型に共通の $E_0=\mathrm{diag}(0.9,\ 0.1)$ で、確率は $P(0)=\langle+|E_0|+\rangle=0.5$ です。中：誤差のある $Z$ 測定の結果 $0$ のあとの状態 $|\Phi_0\rangle\langle\Phi_0|$ で、非対角成分 $0.3$（赤）が残る純粋状態です。右：読み出し誤差の模型の $\rho_0=\mathrm{diag}(0.9,\ 0.1)$ で、非対角成分が $0$ の混合状態です（右の $\rho_0$ が左の $E_0$ と同じ数になるのは、測定前の状態 $|+\rangle$ の対角成分がどちらも $\frac12$ だからです）。図を描くときに、$E_0$、確率、2つの密度行列と階数を、本文の式で確かめています。*
 
-ラベル取り違えの模型は、結果 $0$ に1つの測定演算子を割り当てる形では書けません。1つの測定演算子 $L_0$ で書けるとすると、(A-7) から、測定後の状態は純粋状態 $L_0|+\rangle/\sqrt{P(0)}$ で、密度行列の階数は $1$ です（零でない $|\psi\rangle$ の $|\psi\rangle\langle\psi|$ は、各列が $|\psi\rangle$ の数倍なので、階数が $1$ です）。ラベル取り違えの模型の $\rho_0$ の階数は $2$ なので、1つの $L_0$ では書けません。
+(A-7) と、付録A-5-1 の (A-32) を、再掲します。
 
-**補足（(A-6) の足す順序）**：(A-6) は、各 $K_m^\dagger K_m$ を作ってから足す条件で、$\sum_mK_m^\dagger$ と $\sum_mK_m$ の積とは違います。積を展開すると、$m\neq m'$ の交差項 $K_m^\dagger K_{m'}$ が入ります。
+$$
+P(m)=\|K_m\Phi\|^2=\langle\Phi|K_m^\dagger K_m|\Phi\rangle,\qquad|\Phi_m\rangle=\frac{K_m|\Phi\rangle}{\sqrt{P(m)}}\qquad(\text{A-7：再掲})
+$$
+
+$$
+\operatorname{rank}\big(|\psi\rangle\langle\psi|\big)=1\qquad(|\psi\rangle\neq0)\qquad(\text{A-32：再掲})
+$$
+
+$0<\epsilon<1$ の読み出し誤差の模型は、結果 $0$ に測定演算子が1つだけ対応する形では書けません。1つの測定演算子 $L_0$ で書けるとすると、(A-7) から、測定後の状態は純粋状態 $L_0|+\rangle/\sqrt{P(0)}$ で、密度行列の階数は $1$ です（(A-32) から）。状態 $|+\rangle$ での読み出し誤差の模型の $\rho_0$ は、分子 $\frac12\mathrm{diag}(1-\epsilon,\ \epsilon)$ を $P(0)=\frac12$ で割った $\mathrm{diag}(1-\epsilon,\ \epsilon)$ です。$0<\epsilon<1$ では対角成分がどちらも正なので、階数は $2$ で、1つの $L_0$ では書けません。
+
+**補足（(A-6) の足す順序）**：(A-6) を、再掲します。
+
+$$
+\sum_mK_m^\dagger K_m=I\qquad(\text{A-6：再掲})
+$$
+
+(A-6) は、各 $K_m^\dagger K_m$ を作ってから足す条件で、$\sum_mK_m^\dagger$ と $\sum_mK_m$ の積とは違います。積を展開すると、$m\neq m'$ の交差項 $K_m^\dagger K_{m'}$ が入ります。
 
 $$
 \Big(\sum_mK_m^\dagger\Big)\Big(\sum_mK_m\Big)=\sum_{m,m'}K_m^\dagger K_{m'}
 $$
 
-たとえば、ビット反転（$\sigma_x$ を掛ける）の測定演算子 $K_0=\sqrt{1-p}\,I$、$K_1=\sqrt p\,\sigma_x$（$0\le p\le1$）を考えます。$\sigma_x$ はパウリ行列で、$\sigma_x^\dagger=\sigma_x$、$\sigma_x^2=I$ です。$K_0^\dagger=K_0$、$K_1^\dagger=K_1$ なので、(A-6) が成り立ちます。
+交差項が零にならない例として、ビット反転（$\sigma_x$ を掛ける）の測定演算子 $K_0=\sqrt{1-p}\,I$、$K_1=\sqrt p\,\sigma_x$（$0\le p\le1$）を考えます。$\sigma_x$ はパウリ行列で、$\sigma_x^\dagger=\sigma_x$、$\sigma_x^2=I$ です。$K_0^\dagger=K_0$、$K_1^\dagger=K_1$ なので、(A-6) が成り立ちます。
 
 $$
 K_0^\dagger K_0+K_1^\dagger K_1=(1-p)I+p\sigma_x^2=(1-p)I+pI=I
@@ -5683,220 +9729,430 @@ $$
 
 <!-- part-toc:end -->
 
-本編では入力レジスタだけを測りました。ここでは、**結果レジスタ**を測ったとき入力レジスタに何が残るか、そして $|\Psi\rangle$ がどれだけエンタングルしているかを、係数行列で調べます。
+本編で測ったのは、入力レジスタだけです。付録Bでは、**結果レジスタ**を測ったとき入力レジスタに何が残るかと、$|\Psi\rangle$ がどれだけエンタングルしているかを、状態の係数を並べた行列（係数行列）で調べます。
 
-**記法と次元の宣言**（付録A-1 節・A-2 節と同じ流儀）：入力レジスタの空間を $\mathcal H_A=\mathbb C^m$、結果レジスタの空間を $\mathcal H_B=\mathbb C^n$ とし、計算基底を $|x\rangle$（$x=0,\dots,m-1$）、$|y\rangle$（$y=0,\dots,n-1$）とします。状態は
+**記法と次元の宣言**（付録A-1 節・A-2 節と同じ流儀）：入力レジスタの空間を $\mathcal H_A=\mathbb C^m$、結果レジスタの空間を $\mathcal H_B=\mathbb C^n$ とし、計算基底を $|x\rangle$（$x=0,\dots,m-1$）、$|y\rangle$（$y=0,\dots,n-1$）とします。状態は、次の式で書きます。
 
 $$
 |\Phi\rangle=\sum_{x=0}^{m-1}\sum_{y=0}^{n-1}c_{x,y}\,|x\rangle\otimes|y\rangle\in\mathcal H_A\otimes\mathcal H_B,\qquad\langle\Phi|\Phi\rangle=1
 $$
 
-です。この付録で使う対象の大きさは次のとおりです（次元の文字 $m,n$ と、基底の添字 $x,y$（A-1 節の $k,l$ にあたる）は、A-1 節・A-2 節と同じです）。
+付録Bで使う対象の大きさは、次のとおりです。次元の文字 $m,n$ と基底の添字 $x,y$ は、A-1 節・A-2 節と同じです（$x,y$ は A-1 節の $k,l$ にあたります）。
 
 | 対象 | 属する空間・写像 | 次元・大きさ |
 |---|---|---|
 | $\lvert\Phi\rangle$ | $\mathcal H_A\otimes\mathcal H_B$ | $mn$ |
 | 係数行列 $C=(c_{x,y})$ | 行が入力 $x$、列が結果 $y$ | $m\times n$ |
 | $P_x=\lvert x\rangle\langle x\rvert$、$M_x=P_x\otimes I_n$ | 入力を測る | $m\times m$、$mn\times mn$ |
-| $P_y=\lvert y\rangle\langle y\rvert$、$M'_y=I_m\otimes P_y$ | 結果を測る | $n\times n$、$mn\times mn$ |
+| $P'_y=\lvert y\rangle\langle y\rvert$、$M'_y=I_m\otimes P'_y$ | 結果を測る | $n\times n$、$mn\times mn$ |
+
+入力の射影演算子 $P_x$ と区別するため、結果レジスタの射影演算子には、$M'_y$ と同じくプライムを付けて $P'_y$ と書きます（$P_0$ と書くと、入力の $|0\rangle\langle0|\in\mathbb C^{m\times m}$ か結果の $|0\rangle\langle0|\in\mathbb C^{n\times n}$ か、区別できないからです）。
 
 <a id="B-1"></a>
 
 ## B-1. 係数行列
 
-状態 $|\Phi\rangle=\sum_{x,y}c_{x,y}|x\rangle|y\rangle$（Part IV §1）の係数を、入力 $x$ を行、結果 $y$ を列とする $m\times n$ の行列 $C=(c_{x,y})$ に並べます。本編の状態 $|\Psi\rangle=\sum_x\alpha_x|x\rangle|f(x)\rangle$（$f$ は入力 $x$ から結果 $y$ を作る関数）では
+状態 $|\Phi\rangle=\sum_{x,y}c_{x,y}|x\rangle|y\rangle$（Part IV §1）の係数を、入力 $x$ を行、結果 $y$ を列とする $m\times n$ の行列に並べたものを、**係数行列** $C=(c_{x,y})$ と呼びます。
+
+本編の、$U_f$ を掛けたあとの状態（Part VII）は、候補 $x_i$ についての和 $\sum_i\alpha_i|x_i\rangle|f(x_i)\rangle$ です。付録Bでは、和を入力レジスタのすべての基底 $x=0,\dots,m-1$ に広げます。候補 $x=x_i$ の振幅を $\alpha_x:=\alpha_i$ と書き、候補でない入力 $x$ では $\alpha_x:=0$、$f(x):=0$ と決めます（振幅が $0$ の項は状態に寄与しないので、$f(x)$ をどの値に決めても状態は変わりません）。すると、状態は次の式です。
+
+$$
+|\Psi\rangle=\sum_x\alpha_x\,|x\rangle|f(x)\rangle,\qquad\sum_x|\alpha_x|^2=1
+$$
+
+$|\Psi\rangle$ の入力 $x$ の項 $\alpha_x|x\rangle|f(x)\rangle$ は、基底 $|x\rangle|y\rangle$ のうち $y=f(x)$ のもの1つだけを、係数 $\alpha_x$ で含みます。したがって、係数行列の第 $x$ 行は、第 $f(x)$ 列の成分が $\alpha_x$ で、ほかの成分は $0$ です。
 
 $$
 c_{x,y}=\alpha_x\,\delta_{y,f(x)}
 $$
 
-で、$f$ が定義されている入力（本編の「候補」）で、かつ振幅 $\alpha_x\ne0$ の入力に対応する各行には、零でない成分がちょうど1つあります（$f$ が定義されていない入力や、$\alpha_x=0$ の入力の行は、成分がすべて $0$ の行です。以下の例は、すべての基底が候補の場合）。Part VIII の例（$m=4$、$n=2$、$\alpha_x=\tfrac12$、$f(x)=1\Leftrightarrow x=11$）では
+$\alpha_x\ne0$ の行には零でない成分がちょうど1つあり、$\alpha_x=0$ の行は成分がすべて $0$ です。
+
+Part VIII の例（$m=4$、$n=2$、$\alpha_x=\tfrac12$、$f(x)=1\Leftrightarrow x=11$）で、行を $x=00,01,10,11$（$x=0,1,2,3$ にあたる）、列を $y=0,1$ の順に並べます。第 $00$ 行は $f(00)=0$ なので、第0列が $\tfrac12$、第1列が $0$ です。第 $01$ 行と第 $10$ 行も、$f(01)=f(10)=0$ なので、第0列が $\tfrac12$、第1列が $0$ です。第 $11$ 行は $f(11)=1$ なので、第0列が $0$、第1列が $\tfrac12$ です。
 
 $$
 C=\frac12\begin{pmatrix}1&0\\1&0\\1&0\\0&1\end{pmatrix}
 $$
 
-です（行が $00,01,10,11$（$x=0,1,2,3$ にあたる）、列が $y=0,1$）。
+規格化の条件 $\langle\Phi|\Phi\rangle=1$ を、係数で書きます。ブラは係数を複素共役にした $\langle\Phi|=\sum_{x,y}c_{x,y}^\ast\langle x|\langle y|$ で、ケットの側の和の添字を $x',y'$ と書きます。(IV-2) $(\langle a|\langle b|)(|c\rangle|d\rangle)=\langle a|c\rangle\langle b|d\rangle$ で、各項の内積を2つの内積の積にします。
 
-- 規格化：$\sum_{x,y}|c_{x,y}|^2=1$。
-- 入力の確率（Part IV §3 の (IV-1)）：$P(x)=\sum_y|c_{x,y}|^2$、つまり**第 $x$ 行の成分の絶対値の2乗の和**。
-- 結果の確率：$P(y)=\sum_x|c_{x,y}|^2$、つまり**第 $y$ 列の成分の絶対値の2乗の和**（B-2 節）。
+$$
+\langle\Phi|\Phi\rangle=\sum_{x,y}\sum_{x',y'}c_{x,y}^\ast\,c_{x',y'}\,\langle x|x'\rangle\langle y|y'\rangle
+$$
+
+正規直交性 $\langle x|x'\rangle=\delta_{xx'}$、$\langle y|y'\rangle=\delta_{yy'}$ から、$x'=x$ かつ $y'=y$ の項だけが残ります。左辺は、規格化から $1$ です。
+
+$$
+\sum_{x,y}|c_{x,y}|^2=1
+$$
+
+係数行列のすべての成分の絶対値の2乗を足すと、$1$ です。入力の確率 (IV-1) $P(x)=\sum_y|c_{x,y}|^2$ は、**係数行列の第 $x$ 行の成分の絶対値の2乗の和**です。
 
 <a id="B-2"></a>
 
 ## B-2. 結果レジスタを測る
 
-結果レジスタが $y$ になる測定演算子を
+結果レジスタが $y$ になる測定演算子を、次のように定めます。
 
 $$
-M'_y:=I_m\otimes P_y\in\mathbb C^{mn\times mn},\qquad P_y:=|y\rangle\langle y|\in\mathbb C^{n\times n}
+M'_y:=I_m\otimes P'_y\in\mathbb C^{mn\times mn},\qquad P'_y:=|y\rangle\langle y|\in\mathbb C^{n\times n}
 $$
 
-とします。A-2 節の $M_x$ と同じ計算（入力・結果の役割を入れ替えたもの）で、$M'_yM'_{y'}=\delta_{yy'}M'_y$、$\sum_yM'_y=I_{mn}$、$M'^\dagger_y=M'_y$ が成り立ちます。(A-1) は、$(A\otimes B)(A'\otimes B')=AA'\otimes BB'$ という式でした。また、$P_yP_{y'}=\delta_{yy'}P_y$、$\sum_yP_y=I_n$ が成り立ちます。たとえば最初の式は、(A-1) から
+入力の測定演算子 $M_x$ の3つの性質、$M_xM_{x'}=\delta_{xx'}M_x$（(A-2)）、$\sum_xM_x=I_{mn}$（(A-3)）、$M_x^\dagger=M_x$（Part IV §7 の補足）が、$M'_y$ でも成り立つことを、入力と結果の役割を入れ替えて確かめます。
+
+1つ目は、$M'_yM'_{y'}=\delta_{yy'}M'_y$ です。混合積の公式 (A-1) $(A\otimes B)(A'\otimes B')=AA'\otimes BB'$ を、$A=A'=I_m$、$B=P'_y$、$B'=P'_{y'}$ として使います。
 
 $$
-M'_yM'_{y'}=(I_m\otimes P_y)(I_m\otimes P_{y'})=I_m\otimes P_yP_{y'}=\delta_{yy'}\,I_m\otimes P_y=\delta_{yy'}M'_y
+M'_yM'_{y'}=(I_m\otimes P'_y)(I_m\otimes P'_{y'})=I_mI_m\otimes P'_yP'_{y'}=I_m\otimes P'_yP'_{y'}
 $$
 
-です。$\sum_yM'_y=I_m\otimes\sum_yP_y=I_m\otimes I_n=I_{mn}$ で、$M'^\dagger_y=(I_m\otimes P_y)^\dagger=I_m\otimes P_y=M'_y$（補題3、$I_m^\dagger=I_m$、$P_y^\dagger=P_y$）です。
-
-(III-1) は、$(A\otimes B)(|u\rangle\otimes|v\rangle)=A|u\rangle\otimes B|v\rangle$ という式でした。Part III §3 と同じ計算で、(III-1) と線形性から、基底 $|x\rangle|y'\rangle$ に作用させると
+$P'_yP'_{y'}$ は、A-2 節の $P_xP_{x'}$ と同じく、正規直交性 $\langle y|y'\rangle=\delta_{yy'}$ から次のようになります（$\delta_{yy'}\neq0$ なら $y=y'$）。
 
 $$
-M'_y\big(|x\rangle|y'\rangle\big)=|x\rangle\otimes|y\rangle\langle y|y'\rangle=\delta_{y,y'}\,|x\rangle|y\rangle
+P'_yP'_{y'}=|y\rangle\langle y|y'\rangle\langle y'|=\delta_{yy'}\,|y\rangle\langle y'|=\delta_{yy'}P'_y
 $$
 
-なので、
+行列のテンソル積の成分は2つの行列の成分の積なので（Part III §2-d）、数 $\delta_{yy'}$ はテンソル積の外に出せます。したがって、$M'_yM'_{y'}=\delta_{yy'}\,I_m\otimes P'_y=\delta_{yy'}M'_y$ です。
+
+2つ目は、$\sum_yM'_y=I_{mn}$ です。まず、完全性関係 $\sum_yP'_y=I_n$ を確かめます。任意の $|w\rangle=\sum_{y'}w_{y'}|y'\rangle\in\mathbb C^n$ に左辺を作用させると、正規直交性から $\langle y|w\rangle=w_y$ なので、$|w\rangle$ に戻ります。
 
 $$
-M'_y|\Phi\rangle=\sum_{x}c_{x,y}\,|x\rangle|y\rangle=\Big(\sum_xc_{x,y}|x\rangle\Big)\otimes|y\rangle\tag{B-1}
+\sum_yP'_y|w\rangle=\sum_y|y\rangle\langle y|w\rangle=\sum_yw_y|y\rangle=|w\rangle
 $$
 
-です。射影測定で結果 $y$ が出る確率は、Part IV §2 のボルン則と付録A-3 から、$\|M'_y\Phi\|^2$、つまり (B-1) の右辺のノルムの2乗です。Part IV §5 の内積の式 $(\langle a|\langle b|)(|c\rangle|d\rangle)=\langle a|c\rangle\langle b|d\rangle$ を使い、左側のブラでは係数が複素共役になる（$\langle v|=\sum_xc_{x,y}^\ast\langle x|$）ことに注意すると
+すべての $|w\rangle$ を変えないので、$\sum_yP'_y=I_n$ です。これと、補題2（和に対する線形性、$I_m\otimes I_n=I_{mn}$）を使います。
 
 $$
-P(y)=\|M'_y\Phi\|^2=\Big\|\Big(\sum_xc_{x,y}|x\rangle\Big)\otimes|y\rangle\Big\|^2=\sum_{x,x'}c_{x,y}^\ast\,c_{x',y}\,\langle x|x'\rangle\,\langle y|y\rangle=\sum_x|c_{x,y}|^2
+\sum_yM'_y=I_m\otimes\sum_yP'_y=I_m\otimes I_n=I_{mn}
 $$
 
-です（$\langle x|x'\rangle=\delta_{xx'}$、$\langle y|y\rangle=1$）。測定後の状態は、付録A-3 の規則 $M'_y|\Phi\rangle/\sqrt{P(y)}$ から
+3つ目は、$M'^\dagger_y=M'_y$ です。補題3 $(A\otimes B)^\dagger=A^\dagger\otimes B^\dagger$ と、$I_m^\dagger=I_m$、$P'^\dagger_y=P'_y$（Part II の $P_{x^\ast}^\dagger=P_{x^\ast}$ と同じ）を使います。
 
 $$
-|\Phi_y\rangle=\frac{1}{\sqrt{P(y)}}\Big(\sum_xc_{x,y}|x\rangle\Big)\otimes|y\rangle\tag{B-2}
+M'^\dagger_y=(I_m\otimes P'_y)^\dagger=I_m^\dagger\otimes P'^\dagger_y=I_m\otimes P'_y=M'_y
 $$
 
-と、**積状態**になります（$P(y)>0$ の $y$ についてです。$P(y)=0$ の結果は起こりません）。$|\Psi\rangle$ では $c_{x,y}=\alpha_x\delta_{y,f(x)}$ なので、（$y$ は、$f(x)=y$ かつ $\alpha_x\neq0$ となる $x$ があるもの、つまり $P(y)>0$ のものとして）
+次に、$M'_y$ を $|\Phi\rangle$ に作用させます。手順は Part IV §4 で $P_x\otimes I$ を作用させたときと同じで、射影を掛けるレジスタが、結果レジスタに変わります。まず、基底 $|x\rangle|y'\rangle$ に作用させます。(III-1) $(A\otimes B)(|u\rangle\otimes|v\rangle)=A|u\rangle\otimes B|v\rangle$ と、正規直交性から出る $P'_y|y'\rangle=|y\rangle\langle y|y'\rangle=\delta_{y,y'}|y\rangle$ を使います。
 
 $$
-P(y)=\sum_{x:\,f(x)=y}|\alpha_x|^2,\qquad|\Psi_y\rangle=\frac{1}{\sqrt{P(y)}}\Big(\sum_{x:\,f(x)=y}\alpha_x|x\rangle\Big)\otimes|y\rangle\tag{B-3}
+M'_y\big(|x\rangle|y'\rangle\big)=I_m|x\rangle\otimes P'_y|y'\rangle=|x\rangle\otimes\delta_{y,y'}|y\rangle=\delta_{y,y'}\,|x\rangle|y\rangle
 $$
 
-です。**結果 $y$ を測ると、入力レジスタは、$f(x)=y$ を満たす $x$（$y$ の逆像）だけの重ね合わせに絞り込まれます。**
-
-**例（Part VIII）**：逆像を $f^{-1}(y):=\{x\mid f(x)=y\}$ と書きます。係数行列は $C=\frac12\begin{pmatrix}1&0\\1&0\\1&0\\0&1\end{pmatrix}$ （B-1 節）で、第 $y$ 列の成分の2乗の和が $P(y)$ です。第0列は $\frac12(1,1,1,0)^T$、第1列は $\frac12(0,0,0,1)^T$ です。$\alpha_x=\tfrac12$ で、逆像は $f^{-1}(0)=\{00,01,10\}$、$f^{-1}(1)=\{11\}$ なので
+Part III §4 の線形性で、$|\Phi\rangle$ の和の各項に作用させます。$|\Phi\rangle$ の和の、結果の基底の文字を $y'$ と書くと、次の式です。
 
 $$
-P(0)=3\cdot\tfrac14=\tfrac34,\quad|\Psi_0\rangle=\frac{|00\rangle+|01\rangle+|10\rangle}{\sqrt3}\otimes|0\rangle;\qquad P(1)=\tfrac14,\quad|\Psi_1\rangle=|11\rangle|1\rangle
+M'_y|\Phi\rangle=\sum_{x,y'}c_{x,y'}\,\delta_{y,y'}\,|x\rangle|y\rangle
 $$
 
-です（$\frac12(|00\rangle+|01\rangle+|10\rangle)\big/\sqrt{3/4}=(|00\rangle+|01\rangle+|10\rangle)/\sqrt3$）。確率の和は $\tfrac34+\tfrac14=1$ です。
-
-**入力と結果の両方を測る**：付録A-1 の (A-1) から、
+$\delta_{y,y'}$ は $y'=y$ のときだけ $1$ なので、$y'$ についての和は $y'=y$ の項だけが残ります。残った項はどれも右の因子が $|y\rangle$ なので、双線形性（Part III §2-c）で $|y\rangle$ をくくり出します。
 
 $$
-M_xM'_y=(P_x\otimes I_n)(I_m\otimes P_y)=P_xI_m\otimes I_nP_y=P_x\otimes P_y,\qquad M'_yM_x=(I_m\otimes P_y)(P_x\otimes I_n)=I_mP_x\otimes P_yI_n=P_x\otimes P_y
+M'_y|\Phi\rangle=\sum_xc_{x,y}\,|x\rangle|y\rangle=\Big(\sum_xc_{x,y}|x\rangle\Big)\otimes|y\rangle\tag{B-1}
 $$
 
-なので、順序を入れ替えても同じです。(B-1) の $M'_y|\Phi\rangle$ に $M_x$ を作用させます。$P_x|x'\rangle=\delta_{xx'}|x\rangle$ なので、$P_x\sum_{x'}c_{x',y}|x'\rangle=c_{x,y}|x\rangle$ です。したがって
+結果が $y$ になるのは、入力レジスタの値 $x$ が何であっても $(x,y)$ が出た場合です。異なる $(x,y)$ は同時には起こらないので、Part IV §3 と同じく、ボルン則（Part IV §2）の確率 $|c_{x,y}|^2$ を $x$ について足すと、結果 $y$ の確率です。
 
 $$
-M_xM'_y|\Phi\rangle=c_{x,y}\,|x\rangle\otimes|y\rangle,\qquad P(x,y)=\|M_xM'_y\Phi\|^2=|c_{x,y}|^2
+P(y)=\sum_x|c_{x,y}|^2
 $$
 
-で、入力が $x$ かつ結果が $y$ となる同時確率は、$M_xM'_y=P_x\otimes P_y$ が $|x\rangle|y\rangle$ への射影なので、ボルン則（Part IV §2：基底 $|x\rangle|y\rangle$ が得られる確率は、成分の絶対値の2乗）そのものです。
+つまり、$P(y)$ は**係数行列の第 $y$ 列の成分の絶対値の2乗の和**です。
+
+$P(y)$ が (B-1) のベクトルのノルムの2乗に等しいことを、Part IV §6 と同じ計算で確かめます。(B-1) のベクトルのブラは、係数を複素共役にした $\sum_xc_{x,y}^\ast\langle x|\langle y|$ です。2つの和を、別々の文字 $x,x'$ で書きます。
+
+$$
+\|M'_y\Phi\|^2=\sum_x\sum_{x'}c_{x,y}^\ast\,c_{x',y}\,\big(\langle x|\langle y|\big)\big(|x'\rangle|y\rangle\big)
+$$
+
+(IV-2) と正規直交性から $\big(\langle x|\langle y|\big)\big(|x'\rangle|y\rangle\big)=\langle x|x'\rangle\langle y|y\rangle=\delta_{x,x'}\cdot1$ なので、$x'$ についての和は $x'=x$ の項だけが残ります。
+
+$$
+\|M'_y\Phi\|^2=\sum_xc_{x,y}^\ast c_{x,y}=\sum_x|c_{x,y}|^2=P(y)
+$$
+
+測定後の状態を決めます。射影仮説 (A-5) $|\Phi_x\rangle=M_x|\Phi\rangle/\sqrt{P(x)}$ は、入力レジスタの射影演算子 $M_x$ について仮定したものです。結果レジスタの射影測定 $M'_y$ にも、同じ規則を仮定し、$M_x$ を $M'_y$ に置き換えます（$P(y)>0$ の $y$ についてです。$P(y)=0$ の結果は起こりません）。(B-1) を代入すると、次の式です。
+
+$$
+|\Phi_y\rangle:=\frac{M'_y|\Phi\rangle}{\sqrt{P(y)}}=\frac{1}{\sqrt{P(y)}}\Big(\sum_xc_{x,y}|x\rangle\Big)\otimes|y\rangle\tag{B-2}
+$$
+
+右辺は、入力レジスタのベクトル $\frac{1}{\sqrt{P(y)}}\sum_xc_{x,y}|x\rangle$ と、結果レジスタの $|y\rangle$ のテンソル積です。したがって、測定後の状態は**積状態**です。
+
+$|\Psi\rangle$ では、B-1 節の $c_{x,y}=\alpha_x\delta_{y,f(x)}$ を代入します。$\delta_{y,f(x)}$ が $1$ になるのは $f(x)=y$ の入力 $x$ だけなので、(B-1) の和には $f(x)=y$ の入力だけが残ります。
+
+$$
+\sum_xc_{x,y}|x\rangle=\sum_x\alpha_x\,\delta_{y,f(x)}|x\rangle=\sum_{x:\,f(x)=y}\alpha_x|x\rangle
+$$
+
+$f(x)=y$ を満たす入力 $x$ の集合を、$y$ の**逆像**と呼び、$f^{-1}(y):=\{x\mid f(x)=y\}$ と書きます。$P(y)$ の和も、$\delta_{y,f(x)}$ が $0$ か $1$ なので $|\alpha_x\delta_{y,f(x)}|^2=|\alpha_x|^2\delta_{y,f(x)}$ となり、逆像 $f^{-1}(y)$ の入力についての和になります。$P(y)>0$ の $y$（逆像に $\alpha_x\ne0$ の入力があるもの）について、$P(y)$ と (B-2) は次の式になります。
+
+$$
+P(y)=\sum_{x\in f^{-1}(y)}|\alpha_x|^2,\qquad|\Psi_y\rangle=\frac{1}{\sqrt{P(y)}}\Big(\sum_{x\in f^{-1}(y)}\alpha_x|x\rangle\Big)\otimes|y\rangle\tag{B-3}
+$$
+
+**結果 $y$ を測ると、入力レジスタは、逆像 $f^{-1}(y)$ の入力だけの重ね合わせに絞り込まれます。**
+
+**例（Part VIII）**：係数行列は、B-1 節の $C=\frac12\begin{pmatrix}1&0\\1&0\\1&0\\0&1\end{pmatrix}$ です。第0列 $\frac12(1,1,1,0)^T$ の成分の絶対値の2乗を足すと、結果 $0$ の確率です。
+
+$$
+P(0)=\tfrac14+\tfrac14+\tfrac14+0=\tfrac34
+$$
+
+逆像は $f^{-1}(0)=\{00,01,10\}$ で、$\alpha_x=\tfrac12$ なので、(B-3) から、結果 $0$ のときの測定後の状態は次の式です（$\tfrac12\big/\sqrt{3/4}=\tfrac12\cdot\tfrac2{\sqrt3}=\tfrac1{\sqrt3}$）。
+
+$$
+|\Psi_0\rangle=\frac{1}{\sqrt{3/4}}\cdot\frac12\big(|00\rangle+|01\rangle+|10\rangle\big)\otimes|0\rangle=\frac{|00\rangle+|01\rangle+|10\rangle}{\sqrt3}\otimes|0\rangle
+$$
+
+第1列 $\frac12(0,0,0,1)^T$ からは、$P(1)=\tfrac14$ です。逆像は $f^{-1}(1)=\{11\}$ なので、結果 $1$ のときの測定後の状態は次の式です（$\tfrac12\big/\sqrt{1/4}=1$）。
+
+$$
+|\Psi_1\rangle=\frac{1}{\sqrt{1/4}}\cdot\frac12|11\rangle\otimes|1\rangle=|11\rangle|1\rangle
+$$
+
+確率の和は $\tfrac34+\tfrac14=1$ です。
+
+**入力と結果の両方を測る**：入力レジスタの測定 $M_x=P_x\otimes I_n$ と、結果レジスタの測定 $M'_y$ の積を、2つの順序で計算します。(A-1) を $A=P_x$、$B=I_n$、$A'=I_m$、$B'=P'_y$ として使うと、次の式です。
+
+$$
+M_xM'_y=(P_x\otimes I_n)(I_m\otimes P'_y)=P_xI_m\otimes I_nP'_y=P_x\otimes P'_y
+$$
+
+逆の順序では、(A-1) を $A=I_m$、$B=P'_y$、$A'=P_x$、$B'=I_n$ として使います。
+
+$$
+M'_yM_x=(I_m\otimes P'_y)(P_x\otimes I_n)=I_mP_x\otimes P'_yI_n=P_x\otimes P'_y
+$$
+
+どちらの順序で測っても、状態に掛かる演算子は同じ $P_x\otimes P'_y$ です。
+
+(B-1) の $M'_y|\Phi\rangle$ に $M_x$ を作用させます。(B-1) の和の文字を $x'$ と書きます。(III-1) から、$M_x=P_x\otimes I_n$ は入力レジスタのベクトルに $P_x$ を掛けます。$P_x|x'\rangle=\delta_{xx'}|x\rangle$ なので、$x'$ についての和は $x'=x$ の項だけが残ります。
+
+$$
+M_xM'_y|\Phi\rangle=\Big(P_x\sum_{x'}c_{x',y}|x'\rangle\Big)\otimes I_n|y\rangle=c_{x,y}\,|x\rangle|y\rangle
+$$
+
+ノルムの2乗は、(IV-2) から $\big(\langle x|\langle y|\big)\big(|x\rangle|y\rangle\big)=\langle x|x\rangle\langle y|y\rangle=1$ なので、次の式です。
+
+$$
+\|M_xM'_y\Phi\|^2=|c_{x,y}|^2\,\big(\langle x|\langle y|\big)\big(|x\rangle|y\rangle\big)=|c_{x,y}|^2
+$$
+
+このノルムの2乗が、続けて測ったときの確率になることを確かめます。結果レジスタを先に測って $y$ が出る確率は $P(y)$ で（$P(y)>0$ とします）、そのあとの状態は (B-2) の $|\Phi_y\rangle=M'_y|\Phi\rangle/\sqrt{P(y)}$ です。この状態で入力レジスタを測って $x$ が出る確率は、Part IV §7 の $P(x)=\|M_x\Phi\|^2$ の $|\Phi\rangle$ を $|\Phi_y\rangle$ に置き換えたものです。
+
+$$
+\|M_x\Phi_y\|^2=\frac{\|M_xM'_y\Phi\|^2}{P(y)}=\frac{|c_{x,y}|^2}{P(y)}
+$$
+
+2つの確率を掛けると、$y$ が出て、続けて $x$ が出る確率です。
+
+$$
+P(y)\cdot\frac{|c_{x,y}|^2}{P(y)}=|c_{x,y}|^2
+$$
+
+入力レジスタを先に測っても、$P(x)>0$ なら、$M_xM'_y=M'_yM_x$ なので、同じ計算で $|c_{x,y}|^2$ です。$P(y)=0$ や $P(x)=0$ のときは、その結果は起こらず、$P(y)=\sum_x|c_{x,y}|^2=0$ や $P(x)=\sum_y|c_{x,y}|^2=0$ から $c_{x,y}=0$ なので、確率 $0$ と $|c_{x,y}|^2$ は一致します。この値は、ボルン則（Part IV §2）で全体を計算基底で測って $(x,y)$ が得られる確率と同じです。入力と結果を両方測って $x$ と $y$ が出る確率（同時確率）は、どちらの順序で測っても $|c_{x,y}|^2$ です。
 
 <a id="B-3"></a>
 
 ## B-3. 積状態の判定：係数行列の階数
 
+階数は、一次独立な列の最大本数です。Part III §2-g-1 のとおり、$|u\rangle\otimes|v\rangle$ の形（積状態）に書けない純粋状態を、エンタングルしている、といいます。
+
 **主張**：$|\Phi\rangle$ が入力レジスタの状態と結果レジスタの状態のテンソル積 $|u\rangle\otimes|v\rangle$ の形に書けることと、係数行列 $C$ の階数が $1$ であることは同値です。
 
-**証明**：階数は、一次独立な列の最大本数です。積状態でないとき、エンタングルしている、といいます。
-
-まず、積の形なら階数が $1$ であることを示します。$|u\rangle=\sum_xu_x|x\rangle$、$|v\rangle=\sum_yv_y|y\rangle$ なら、次のとおりです（Part III §2-c）。
+**証明**：まず、積の形なら階数が $1$ であることを示します。$|\Phi\rangle=|u\rangle\otimes|v\rangle$、$|u\rangle=\sum_xu_x|x\rangle$、$|v\rangle=\sum_yv_y|y\rangle$ とすると、Part III §2-c から次の式です。
 
 $$|u\rangle\otimes|v\rangle=\sum_{x,y}u_xv_y|x\rangle|y\rangle$$
 
-なので、$c_{x,y}=u_xv_y$、つまり $C=uv^T$（列ベクトル $u$ と行ベクトル $v^T$ の積）で、階数は $1$ です。
+係数を比べると $c_{x,y}=u_xv_y$ なので、$C$ の第 $y$ 列は、列ベクトル $u=(u_0,\dots,u_{m-1})^T$ の $v_y$ 倍です。
 
-逆に、階数 $1$ の行列は、零でない列が1本あり、それを $u$ とすると、すべての列が $u$ の定数倍 $v_yu$ なので、$c_{x,y}=u_xv_y$、つまり $C=uv^T$ の形に書けます（零行列は規格化に反するので除く）。したがって、次のとおりです。
+$$(c_{0,y},\dots,c_{m-1,y})^T=v_y\,(u_0,\dots,u_{m-1})^T$$
+
+(IV-2) から $\langle\Phi|\Phi\rangle=\langle u|u\rangle\langle v|v\rangle=1$ なので、$u$ も $v$ も零ベクトルではなく、$v_y\ne0$ の列が少なくとも1本あります。零でない列はどれも $u$ の定数倍なので、どの2本も一次従属です。したがって、一次独立な列の最大本数は $1$ で、階数は $1$ です。
+
+逆に、階数が $1$ なら積の形であることを示します。規格化 $\sum_{x,y}|c_{x,y}|^2=1$（B-1 節）から $C$ は零行列でないので、零でない列があります。零でない列を1本選び、成分を $u=(u_0,\dots,u_{m-1})^T$ とします。階数が $1$ なので、ほかのどの列も $u$ と一次従属で、$u\ne0$ なので $u$ の定数倍です。第 $y$ 列を $v_yu$ と書きます（選んだ列では $v_y=1$、零の列では $v_y=0$）。
+
+$$c_{x,y}=u_xv_y$$
+
+$|u\rangle:=\sum_xu_x|x\rangle$、$|v\rangle:=\sum_yv_y|y\rangle$ とおき、Part III §2-c の式を右辺から左辺へ使うと、次の式です。
 
 $$|\Phi\rangle=\sum_{x,y}u_xv_y|x\rangle|y\rangle=|u\rangle\otimes|v\rangle$$
 
-$\square$
+(IV-2) から $\langle u|u\rangle\langle v|v\rangle=\langle\Phi|\Phi\rangle=1$ なので、$|u\rangle$ を $\|u\|$ で割り、$|v\rangle$ に $\|u\|$ を掛けると、どちらも規格化された状態になり、積は変わりません。$\square$
 
-$m=n=2$ では、$C=\begin{pmatrix}c_{00}&c_{01}\\c_{10}&c_{11}\end{pmatrix}$ の階数が $1$ であることは、$c_{00}c_{11}-c_{01}c_{10}=0$（$\det C=0$）と同値です。$2\times2$ では、2つの列が一次従属であることと $\det C=0$ が同値で、規格化から $C\neq0$ なので、このとき階数は $1$ です。Part III §2-f-5 の $|\Phi^+\rangle=\frac1{\sqrt2}(|00\rangle+|11\rangle)$ は、$C=\frac1{\sqrt2}I_2$ で $\det C=\frac12\neq0$ なので、積状態ではありません。
+$m=n=2$ では、$C=\begin{pmatrix}c_{00}&c_{01}\\c_{10}&c_{11}\end{pmatrix}$ の階数が $1$ であることは、$c_{00}c_{11}-c_{01}c_{10}=0$（$\det C=0$）と同値です。$2\times2$ 行列では、2つの列が一次従属であることと $\det C=0$ が同値で、規格化から $C\neq0$ なので、$\det C=0$ なら階数は $1$ です。Part III §2-f-5 の $|\Phi^+\rangle=\frac1{\sqrt2}(|00\rangle+|11\rangle)$ は、$C=\frac1{\sqrt2}I_2$ で $\det C=\frac12\neq0$ なので、積状態ではありません。
 
-**$|\Psi\rangle$ の場合**（振幅 $\alpha_x$ がすべて $0$ でないとき。下の例は均等な重ね合わせ）：
+**$|\Psi\rangle$ の場合**（振幅 $\alpha_x$ がすべて $0$ でないとき。表の例は均等な重ね合わせ）：
 
 | 関数 | 係数行列 | 階数 | 状態 |
 |---|---|---|---|
 | 定数 $f(x)=0$ | 第0列だけが零でない | $1$ | 積状態：$\big(\sum_x\alpha_x\lvert x\rangle\big)\otimes\lvert0\rangle$ |
 | Part VIII の例 | 列が2つとも使われる | $2$ | エンタングルしている |
-| 1対1（$f(x)=x$、$m\ge2$） | 各行・各列に1つずつ | $m$ | エンタングルしている。$m=1$ なら階数 $1$ で積状態 |
+| 1対1（$f(x)=x$、$n\ge m\ge2$） | 各行と、使われる各列に1つずつ | $m$ | エンタングルしている |
 
-一般に、すべての $\alpha_x$ が $0$ でないとき、$C$ の各行には零でない成分がちょうど1つあります。したがって、零でない列は、互いに別の行に成分を持ちます。零でない列 $y$ のベクトルを $\mathbf c_y$ として、$\sum_ya_y\mathbf c_y=0$ とします。列 $y$ だけが成分を持つ行 $x$ では、$a_y\alpha_x=0$ で、$\alpha_x\neq0$ より $a_y=0$ です。よって、一次独立です。つまり、**階数は $f$ が取る値の個数**で、$f$ が定数でない限り、階数は $2$ 以上（積状態でない）です。
+表の階数は、一般に次のように決まります。B-1 節から、$\alpha_x\ne0$ の行 $x$ は第 $f(x)$ 列だけに零でない成分 $\alpha_x$ を持ち、$\alpha_x=0$ の行は成分がすべて $0$ です。したがって、零でない列は、振幅が零でない入力の上で $f$ が取る値 $y$ の列です。零でない列 $y$ の列ベクトルを $\mathbf c_y$ とし、零でない列の一次結合が零ベクトルになるとします。
 
-**シュミット分解**：$C\in\mathbb C^{m\times n}$ の特異値分解を
-
-$$
-C=USV^\dagger,\qquad U\in\mathbb C^{m\times m},\quad V\in\mathbb C^{n\times n}\ (\text{ユニタリ}),\qquad S\in\mathbb R^{m\times n}\ (\text{対角成分が特異値 }s_1\ge s_2\ge\cdots\ge0)
-$$
-
-とします。特異値分解は、任意の複素行列に存在することが知られている線形代数の定理です（ここでは証明せず、引用します）。$s_k\ge0$ を**特異値**と呼びます（$k=1,\dots,\min(m,n)$）。ここでの目標は、$|\Phi\rangle$ を $\sum_ks_k|u_k\rangle\otimes|v_k\rangle$ の形（シュミット分解）に書くことです。$S$ の非対角成分は $0$ なので、行列の積の成分は
+一次結合の係数は、振幅 $\alpha_x$ と見分けやすいように $t_y$ と書きます。
 
 $$
-c_{x,y}=(USV^\dagger)_{xy}=\sum_{k,k'}U_{xk}\,S_{kk'}\,(V^\dagger)_{k'y}=\sum_kU_{xk}\,s_k\,V_{yk}^\ast
+\sum_yt_y\mathbf c_y=0
 $$
 
-です。これを $|\Phi\rangle=\sum_{x,y}c_{x,y}|x\rangle|y\rangle$ に代入し、和の順序を入れ替え、$\sum_x\sum_yU_{xk}V_{yk}^\ast|x\rangle|y\rangle=\big(\sum_xU_{xk}|x\rangle\big)\otimes\big(\sum_yV_{yk}^\ast|y\rangle\big)$（テンソル積の双線形性）を使うと
+列 $y$ には、$f(x)=y$ かつ $\alpha_x\ne0$ の行 $x$ があります。行 $x$ の零でない成分は第 $y$ 列の $\alpha_x$ だけなので、左辺の第 $x$ 成分は $t_y\alpha_x$ です。$t_y\alpha_x=0$ と $\alpha_x\ne0$ から $t_y=0$ で、すべての係数が $0$ なので、零でない列は一次独立です。
+
+つまり、**階数は、振幅が零でない入力の上で $f$ が取る値の個数**です。積状態（階数 $1$）になるのは、振幅が零でない入力の上で、$f$ が1つの値しか取らないときだけです。
+
+**シュミット分解**：目標は、$|\Phi\rangle$ を、正規直交な入力レジスタのベクトル $|u_k\rangle$、正規直交な結果レジスタのベクトル $|v_k\rangle$、$0$ 以上の数 $s_k$ を使って、$\sum_ks_k|u_k\rangle\otimes|v_k\rangle$ の形に書くことです（シュミット分解）。道具は、係数行列 $C\in\mathbb C^{m\times n}$ の特異値分解です。
+
+特異値分解は、任意の複素行列 $C$ が、ユニタリ行列 $U\in\mathbb C^{m\times m}$、$V\in\mathbb C^{n\times n}$ と、実数の行列 $S\in\mathbb R^{m\times n}$ で、次の形に書けるという線形代数の定理です（付録Bでは証明せず、引用します）。$S$ の成分は、$k=1,\dots,\min(m,n)$ で $S_{kk}=s_k$（$s_1\ge s_2\ge\cdots\ge0$）、ほかは $0$ です。
+
+$$
+C=USV^\dagger
+$$
+
+$s_k\ge0$ を**特異値**と呼びます。$U$ の行は入力 $x$ で、列は $k=1,\dots,m$ で数えます。$V$ の行は結果 $y$ で、列は $k=1,\dots,n$ で数えます。
+
+行列の積の定義から、$C=USV^\dagger$ の $(x,y)$ 成分は次の式です。
+
+$$
+c_{x,y}=\sum_{k=1}^{m}\sum_{k'=1}^{n}U_{xk}\,S_{kk'}\,(V^\dagger)_{k'y}
+$$
+
+$S_{kk'}$ は $k=k'\le\min(m,n)$ のときだけ $s_k$ で、ほかは $0$ なので、$k'$ についての和は $k'=k$ の項だけが残ります。また、随伴は転置して複素共役を取ったものなので、$(V^\dagger)_{ky}=V_{yk}^\ast$ です。
+
+$$
+c_{x,y}=\sum_{k=1}^{\min(m,n)}U_{xk}\,s_k\,V_{yk}^\ast
+$$
+
+$U$ の第 $k$ 列を成分とする入力レジスタのベクトルと、$V$ の第 $k$ 列の複素共役を成分とする結果レジスタのベクトルを、次のように書きます（$k=1,\dots,\min(m,n)$）。
+
+$$
+|u_k\rangle:=\sum_xU_{xk}|x\rangle,\qquad|v_k\rangle:=\sum_yV_{yk}^\ast|y\rangle
+$$
+
+$c_{x,y}$ を $|\Phi\rangle=\sum_{x,y}c_{x,y}|x\rangle|y\rangle$ に代入し、$k$ についての和を外に出します（和の順序の入れ替え）。
+
+$$
+|\Phi\rangle=\sum_ks_k\sum_{x,y}U_{xk}V_{yk}^\ast\,|x\rangle|y\rangle
+$$
+
+内側の和に、Part III §2-c の式 $\big(\sum_xa_x|x\rangle\big)\otimes\big(\sum_yb_y|y\rangle\big)=\sum_{x,y}a_xb_y|x\rangle|y\rangle$ を、$a_x=U_{xk}$、$b_y=V_{yk}^\ast$ として右辺から左辺へ使います。
 
 $$
 |\Phi\rangle=\sum_ks_k\Big(\sum_xU_{xk}|x\rangle\Big)\otimes\Big(\sum_yV_{yk}^\ast|y\rangle\Big)=\sum_ks_k\,|u_k\rangle\otimes|v_k\rangle\tag{B-4}
 $$
 
-です。$U,V$ はユニタリで、列が正規直交なので、$|u_k\rangle=\sum_xU_{xk}|x\rangle$、$|v_k\rangle=\sum_yV_{yk}^\ast|y\rangle$ も正規直交です：
+$U$ はユニタリで $U^\dagger U=I_m$ なので、$|u_k\rangle$ は正規直交です。ブラ $\langle u_k|$ の成分は、複素共役 $U_{xk}^\ast$ です。
 
 $$
-\langle u_k|u_{k'}\rangle=\sum_xU_{xk}^\ast\,U_{xk'}=(U^\dagger U)_{kk'}=\delta_{kk'},\qquad\langle v_k|v_{k'}\rangle=\sum_yV_{yk}\,V_{yk'}^\ast=(V^\dagger V)_{k'k}=\delta_{kk'}
+\langle u_k|u_{k'}\rangle=\sum_xU_{xk}^\ast\,U_{xk'}=(U^\dagger U)_{kk'}=\delta_{kk'}
+$$
+
+$|v_k\rangle$ の成分は $V_{yk}^\ast$ なので、ブラ $\langle v_k|$ の成分は、複素共役を2回取った $V_{yk}$ です。$(V^\dagger V)_{k'k}=\sum_y(V^\dagger)_{k'y}V_{yk}=\sum_yV_{yk'}^\ast V_{yk}$ と $V^\dagger V=I_n$ から、$|v_k\rangle$ も正規直交です。
+
+$$
+\langle v_k|v_{k'}\rangle=\sum_yV_{yk}\,V_{yk'}^\ast=(V^\dagger V)_{k'k}=\delta_{kk'}
 $$
 
 特異値と $C$ の関係を、3つ確かめます。
 
-*(1) $s_k^2$ は $C^\dagger C$ の固有値*：$(USV^\dagger)^\dagger=VS^\dagger U^\dagger$ で、$S$ は実行列なので $S^\dagger=S^T$、$U^\dagger U=I$ から
+*(1) $s_k^2$ は $C^\dagger C$ の固有値*：積の随伴は、順序を逆にした各因子の随伴（$(XY)^\dagger=Y^\dagger X^\dagger$）なので、$C^\dagger=(USV^\dagger)^\dagger=VS^\dagger U^\dagger$ です。$S$ は実行列なので、$S^\dagger=S^T$ です。
 
 $$
-C^\dagger C=VS^T\,U^\dagger U\,SV^\dagger=V\big(S^TS\big)V^\dagger
+C^\dagger C=\big(VS^TU^\dagger\big)\big(USV^\dagger\big)
 $$
 
-です。$S^TS$ は対角行列で、対角成分は $s_k^2$ です。$V$ はユニタリなので、これは $C^\dagger C$ の対角化です。$C^\dagger C\,\mathbf v_k=s_k^2\mathbf v_k$（$\mathbf v_k$ は $V$ の第 $k$ 列）なので、固有値は $s_k^2$ です。
+$U$ はユニタリなので、中央の $U^\dagger U$ は $I_m$ になって消えます。
 
-*(2) $\sum_ks_k^2=1$*：$\operatorname{tr}(C^\dagger C)=\sum_y(C^\dagger C)_{yy}=\sum_{x,y}c_{x,y}^\ast c_{x,y}=\sum_{x,y}|c_{x,y}|^2=1$（規格化）で、一方 (1) とトレースの巡回性から $\operatorname{tr}(C^\dagger C)=\operatorname{tr}\big(V(S^TS)V^\dagger\big)=\operatorname{tr}(S^TS)=\sum_ks_k^2$ です。
+$$
+C^\dagger C=V\big(S^TS\big)V^\dagger
+$$
 
-*(3) 階数*：$U,V$ は可逆（ユニタリ）です。可逆行列を掛けても階数は変わらないので、$C=USV^\dagger$ の階数は $S$ の階数に等しいです。対角行列の階数は、零でない対角成分の個数なので、それは**零でない特異値の個数**です。したがって、B-3 の主張（階数 $1$ ⇔ 積状態）から、**階数 $1$ のときだけ積状態**です。
+$S^TS$ は $n\times n$ の対角行列で、対角成分は、$k\le\min(m,n)$ で $s_k^2$、ほかは $0$ です。第 $k$ 成分だけが $1$ の列ベクトルを $\mathbf e_k$ とします。$V^\dagger V=I_n$ から $V^\dagger(V\mathbf e_k)=\mathbf e_k$ なので、$V$ の第 $k$ 列 $V\mathbf e_k$ に $C^\dagger C$ を作用させると、次の式です。
 
-**エンタングルメントエントロピー**：(2) から $p_k:=s_k^2\ge0$、$\sum_kp_k=1$ なので、$p_k$ は確率分布とみなせます。$H_{\mathrm{ent}}:=-\sum_kp_k\log_2p_k$（$p_k=0$ の項は $0\log_20:=0$ とします）を、エンタングルメントの大きさの指標とします（積状態で $0$）。特異値の記号 $S$ と区別するため、ここでは $H_{\mathrm{ent}}$ と書きます。
+$$
+C^\dagger C\,(V\mathbf e_k)=V\big(S^TS\big)\mathbf e_k=(S^TS)_{kk}\,V\mathbf e_k
+$$
+
+したがって、$V$ の第 $k$ 列は $C^\dagger C$ の固有ベクトルで、固有値は $s_k^2$（$k\le\min(m,n)$）です。
+
+*(2) $\sum_ks_k^2=1$*：$C^\dagger C$ のトレース（対角成分の和）を、2通りに計算します。1通り目は、成分からです。$(C^\dagger)_{yx}=c_{x,y}^\ast$ なので、対角成分は $(C^\dagger C)_{yy}=\sum_xc_{x,y}^\ast c_{x,y}$ で、B-1 節の規格化から次の式です。
+
+$$
+\operatorname{tr}(C^\dagger C)=\sum_y\sum_xc_{x,y}^\ast c_{x,y}=\sum_{x,y}|c_{x,y}|^2=1
+$$
+
+2通り目は、(1) の $C^\dagger C=V(S^TS)V^\dagger$ からです。トレースの巡回性 (A-16) $\operatorname{tr}(XY)=\operatorname{tr}(YX)$ を、$X=V$、$Y=S^TSV^\dagger$ として使い、$V^\dagger V=I_n$ で消します。
+
+$$
+\operatorname{tr}(C^\dagger C)=\operatorname{tr}\big(S^TSV^\dagger V\big)=\operatorname{tr}(S^TS)=\sum_ks_k^2
+$$
+
+2つを比べて、$\sum_ks_k^2=1$ です。
+
+*(3) 階数は、零でない特異値の個数*：$C=USV^\dagger$ に右から $V$ を掛けると、$V^\dagger V=I_n$ から $CV=US$ です。$k\le\min(m,n)$ では、$S$ の第 $k$ 列は $S_{kk}=s_k$ 以外の成分が $0$ なので、$US$ の $(x,k)$ 成分は次の式です。
+
+$$
+(US)_{xk}=\sum_jU_{xj}S_{jk}=U_{xk}\,s_k
+$$
+
+$k>\min(m,n)$ では、$S$ の第 $k$ 列がすべて $0$ なので、$US$ の第 $k$ 列も $0$ です。$k\le\min(m,n)$ では、$US$ の第 $k$ 列は $|u_k\rangle$ の成分の $s_k$ 倍です。$s_k>0$ の列が一次独立であることを示します。$\sum_ka_ks_k|u_k\rangle=0$ とし、$\langle u_j|$ との内積を取ると、正規直交性から $a_js_j=0$ で、$s_j>0$ から $a_j=0$ です。したがって、$US$ の階数は、零でない特異値の個数です。
+
+次に、$C$ と $CV$ の階数が等しいことを示します。$CV$ の各列は $C$ の列の一次結合で、$C=(CV)V^\dagger$ の各列は $CV$ の列の一次結合です。したがって、$C$ の列の一次結合の全体と、$CV$ の列の一次結合の全体は、同じ空間です。一次独立な列の最大本数は、列の一次結合の全体の次元に等しいので（線形代数の定理として、ここでは証明せず引用します）、$C$ と $CV=US$ の階数は等しいです。
+
+まとめると、$C$ の階数は、零でない特異値の個数です。B-3 の主張と合わせると、$|\Phi\rangle$ が積状態であることと、零でない特異値がちょうど1つであることは同値です。零でない特異値が $s_1$ だけなら、(2) から $s_1^2=1$ で、(B-4) は $|\Phi\rangle=|u_1\rangle\otimes|v_1\rangle$ です。
+
+**エンタングルメントエントロピー**：階数は、積状態かどうかを判定する整数です。特異値の大きさの違いまで表す量を作ります。(2) から、$p_k:=s_k^2$ は $p_k\ge0$、$\sum_kp_k=1$ を満たすので、確率分布とみなせます。$p_k$ の偏りを表す量として、次のエントロピーを使います（$p_k=0$ の項は $0\log_20:=0$ とします。特異値の行列 $S$ と区別するため、$H_{\mathrm{ent}}$ と書きます）。
+
+$$
+H_{\mathrm{ent}}:=-\sum_kp_k\log_2p_k
+$$
+
+$0<p_k<1$ の項は $-p_k\log_2p_k>0$ です。したがって、$H_{\mathrm{ent}}=0$ となるのは、$p_k$ の1つが $1$ で残りが $0$ のとき、つまり零でない特異値が1つだけのとき（(3) から積状態）に限ります。零でない $p_k$ の個数を $r$（(3) から階数）とします。$r$ 個の $p_k$ がすべて $\frac1r$ なら、次の値です。
+
+$$
+H_{\mathrm{ent}}=-r\cdot\frac1r\log_2\frac1r=\log_2r
+$$
+
+Part VIII の例で、$C$ から $p_k$ と $H_{\mathrm{ent}}$ を求めます。$C$ は実数なので $C^\dagger=C^T$ で、$C^TC$ の $(y,y')$ 成分は、第 $y$ 列と第 $y'$ 列の対応する成分の積の和 $\sum_xc_{x,y}c_{x,y'}$ です。第0列同士は $\frac14(1+1+1)=\frac34$、第1列同士は $\frac14$、第0列と第1列は、どの行でも片方が $0$ なので $0$ です。
+
+$$
+C^\dagger C=C^TC=\frac14\begin{pmatrix}3&0\\0&1\end{pmatrix}
+$$
+
+対角行列の固有値は対角成分なので、(1) から $p_k=s_k^2=(\tfrac34,\tfrac14)$ です。エントロピーは、次の値です。
+
+$$
+H_{\mathrm{ent}}=-\tfrac34\log_2\tfrac34-\tfrac14\log_2\tfrac14\approx0.311+0.5=0.811\ \text{bit}
+$$
+
+対角成分 $(C^\dagger C)_{yy}=\sum_x|c_{x,y}|^2$ は、どの状態でも、結果レジスタの確率 $P(y)$（B-2 節）です。Part VIII の例では $C^\dagger C$ が対角なので、固有値 $p_k$ が $P(y)=(\tfrac34,\tfrac14)$ と一致します。$C^\dagger C$ が対角でない状態では、固有値と $P(y)$ は一般に一致しません。たとえば積状態 $|+\rangle\otimes|+\rangle$ では $C=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$ で、$C^\dagger C=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$ の固有値は $(1,0)$、$P(y)=(\tfrac12,\tfrac12)$ です。
+
+定数関数 $f(x)=0$ では、零でない列は第0列だけです。$C^\dagger C$ は、$(0,0)$ 成分 $\sum_x|\alpha_x|^2=1$ だけが零でない対角行列なので、$p_k=(1)$、$H_{\mathrm{ent}}=0$ です。1対1の $f(x)=x$ では、$C$ の第 $x$ 行は第 $x$ 列だけに $\alpha_x$ を持つので、$C^\dagger C$ は、対角成分が $|\alpha_x|^2$ の対角行列です。$p_k$ は $|\alpha_x|^2$ を大きい順に並べたもので、$m=4$ の均等な重ね合わせなら $p_k=(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$、$H_{\mathrm{ent}}=\log_24=2$ bit です。
 
 | 関数 | $p_k$ | $H_{\mathrm{ent}}$ |
 |---|---|---|
 | 定数 | $(1)$ | $0$ bit |
-| Part VIII の例 | $(\tfrac34,\tfrac14)$ | $-\tfrac34\log_2\tfrac34-\tfrac14\log_2\tfrac14\approx0.311+0.5=0.811$ bit |
+| Part VIII の例 | $(\tfrac34,\tfrac14)$ | $0.811$ bit |
 | 1対1（$m=4$、均等） | $(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$ | $\log_24=2$ bit |
-
-確かめたいことは、階数が大きくても、エントロピーは小さくなりうること、つまり、階数は積状態かどうかの判定であって、エンタングルメントの**量**を表すわけではないことです。上の $p_k$（$C$ の特異値の2乗）とエントロピー $H_{\mathrm{ent}}$ で、階数とエントロピーを、次の4つの例で比べます。
-
-| 例 | $p_k$（特異値の2乗） | 階数 | エントロピー |
-|---|---|---|---|
-| 1対1、$\alpha=(\sqrt{0.9},\sqrt{0.1},0,0)$ | $(0.9,\ 0.1)$ | $2$ | 約 $0.469$ bit |
-| 1対1、$\alpha=(\sqrt{0.4},\sqrt{0.3},\sqrt{0.2},\sqrt{0.1})$ | $(0.4,\ 0.3,\ 0.2,\ 0.1)$ | $4$ | 約 $1.846$ bit（$\log_24=2$ bit より小さい） |
-| $C=\mathrm{diag}\big(\sqrt{0.999},\sqrt{0.0005},\sqrt{0.0005}\big)$ | $(0.999,\ 0.0005,\ 0.0005)$ | $3$ | 約 $0.012$ bit |
-| $C=\frac1{\sqrt2}I_2$（ベル状態） | $(0.5,\ 0.5)$ | $2$ | $1$ bit |
-
-- **1行目と2行目**：1対1の関数では、階数は**振幅が零でない入力の個数**で決まります。1行目は、振幅が零でない入力が $00$ と $01$ の2つなので階数 $2$、2行目は、すべて $0$ でないので階数 $4$ のままです。どちらも、振幅が偏っている分、エントロピーが、$r$ 個の $p_k$ がすべて等しいときの値 $\log_2r$（階数 $r$）より小さくなります。
-- **3行目と4行目**（この2行は、$|\Psi\rangle$ ではない一般の状態の例です）：階数が大きくても、シュミット確率が偏っていればエントロピーは小さくなります。3行目は階数 $3$ ですが、4行目の階数 $2$ より、エントロピーが小さいです。
-
-
-
-Part VIII の例の $p_k=(\tfrac34,\tfrac14)$ は、次の行列の固有値です。
-
-$$C^\dagger C=C^TC=\tfrac14\begin{pmatrix}3&0\\0&1\end{pmatrix}$$
-
-$C$ は実数なので $C^\dagger=C^T$ です。$C^TC$ の $(y,y')$ 成分は $\sum_xc_{x,y}c_{x,y'}$ なので、第0列同士は $\frac14(1+1+1)=\frac34$、第1列同士は $\frac14$、第0列と第1列は、どの行でも片方が $0$ なので $0$ です。特異値は $s_k=\sqrt{p_k}$ です。
-
-この例では $C^TC$ が対角なので、その対角成分が、結果レジスタの確率 $P(y)=(\tfrac34,\tfrac14)$（B-2 節）と一致しています（図 B-1）。一般に $(C^\dagger C)_{yy}=P(y)$ ですが、固有値が $P(y)$ に一致するのは、この例のように $C^\dagger C$ が対角のときです。
 
 ![係数行列と階数](figures/mp05_coefficient_matrices.png)
 
 *図 B-1。係数行列 $C=(c_{x,y})$（行が入力、列が結果）。定数関数（階数 $1$、エントロピー $0$）、Part VIII の例（階数 $2$、$0.811$ bit）、1対1（階数 $4$、$2$ bit）。図を描くときに、階数とエントロピーを式で確かめています。*
+
+階数とエントロピーを、次の4つの例で比べます。$p_k$ は $C^\dagger C$ の固有値（$C$ の特異値の2乗）です。
+
+| 例 | $p_k$（特異値の2乗） | 階数 | エントロピー |
+|---|---|---|---|
+| 1対1、$\alpha=(\sqrt{0.9},\sqrt{0.1},0,0)$ | $(0.9,\ 0.1)$ | $2$ | 約 $0.469$ bit |
+| 1対1、$\alpha=(\sqrt{0.4},\sqrt{0.3},\sqrt{0.2},\sqrt{0.1})$ | $(0.4,\ 0.3,\ 0.2,\ 0.1)$ | $4$ | 約 $1.846$ bit |
+| $C=\mathrm{diag}\big(\sqrt{0.999},\sqrt{0.0005},\sqrt{0.0005}\big)$ | $(0.999,\ 0.0005,\ 0.0005)$ | $3$ | 約 $0.012$ bit |
+| $C=\frac1{\sqrt2}I_2$（ベル状態） | $(0.5,\ 0.5)$ | $2$ | $1$ bit |
+
+- **1行目と2行目**（1対1の関数）：$p_k$ は、零でない振幅の $|\alpha_x|^2$ です。1行目は、振幅が零でない入力が $00$ と $01$ の2つなので階数 $2$、2行目は、すべて $0$ でないので階数 $4$ です。$r$ 個の $p_k$ がすべて $\frac1r$ のときの値 $\log_2r$ は、$r=2$ で $1$ bit、$r=4$ で $2$ bit です。どちらの行も $p_k$ が偏っていて、エントロピーは $\log_2r$ より小さいです。
+- **3行目と4行目**：3行目は階数 $3$ ですが、$p_k$ が $0.999$ に偏っているので、エントロピーは約 $0.012$ bit で、階数 $2$ の4行目の $1$ bit より小さいです。
+
+階数が大きくても、エントロピーは小さくなりえます。階数は積状態かどうかの判定で、エンタングルメントの**量**は、$p_k$ の偏り（エントロピー）が表します。
 
 **関数を計算することは、入力と結果をエンタングルさせる**：$U_f$ を均等な重ね合わせに作用させると、$f$ が定数でない限り、入力レジスタと結果レジスタは積状態でなくなります。本編 Part VII の「$U_f$ は振幅を変えない」ことと矛盾しません。入力レジスタを**単独で**測る確率は $|\alpha_x|^2$ のままですが、結果レジスタの情報が入力レジスタと相関を持つので、結果レジスタを測ると、入力レジスタの状態が (B-3) のように変わります。入力レジスタだけを見るための記述（部分トレースと密度行列。$CC^\dagger$ の $(x,x)$ 成分は、$\sum_y|c_{x,y}|^2=P(x)$ です）は、別のノート（[部分トレースと縮約密度行列](partial_trace_reduced_density_matrix.md)）で扱います。
 
@@ -5918,29 +10174,29 @@ $C$ は実数なので $C^\dagger=C^T$ です。$C^TC$ の $(y,y')$ 成分は $\
 
 ## C-1. Qiskit の並び順
 
-**記法と次元の宣言**：量子ビットの個数を $L$ とします。$L$ 量子ビットの系の状態空間は $\mathcal H=\mathbb C^{2^L}$（$2^L$ 次元）で、計算基底は $2^L$ 個の $|b_1b_2\cdots b_L\rangle$（$b_j\in\{0,1\}$）です。Qiskit の番号 $i$ の量子ビットを $q_i$ と呼び、その値（$0$ または $1$）も $q_i$ と書きます。ここでは、同じ基底ベクトルを2つの流儀で書き表します。
+**記法と次元の宣言**：量子ビットの個数を $L$ とします。$L$ 量子ビットの系の状態空間は $\mathcal H=\mathbb C^{2^L}$（$2^L$ 次元）で、計算基底は $2^L$ 個の $|b_1b_2\cdots b_L\rangle$（$b_j\in\{0,1\}$）です。Qiskit の番号 $i$ の量子ビットを $q_i$ と呼び、基底ベクトルでの $q_i$ の値（$0$ または $1$）を $\beta_i$ と書きます。付録Cでは、同じ基底ベクトルを2つの流儀で書き表します。
 
 | | 教科書（本編） | Qiskit |
 |---|---|---|
 | 量子ビットの呼び方 | 第 $1,2,\dots,L$ | 番号 $0,1,\dots,L-1$（$q_0,q_1,\dots$） |
-| 基底ベクトルのラベル | $\lvert b_1b_2\cdots b_L\rangle$（**左が第1**） | $\lvert q_{L-1}\cdots q_1q_0\rangle$（**右端が $q_0$**） |
-| 列ベクトルの添字（0から数える） | $\sum_{j=1}^{L}b_j\,2^{\,L-j}$（第1が最上位の桁） | $\sum_{i=0}^{L-1}q_i\,2^{\,i}$（$q_0$ が最下位の桁） |
+| 基底ベクトルのラベル | $\lvert b_1b_2\cdots b_L\rangle$（**左が第1**） | $\lvert\beta_{L-1}\cdots\beta_1\beta_0\rangle$（**右端が $q_0$ の値**） |
+| 列ベクトルの添字（0から数える） | $\sum_{j=1}^{L}b_j\,2^{\,L-j}$（第1が最上位の桁） | $\sum_{i=0}^{L-1}\beta_i\,2^{\,i}$（$q_0$ の値が最下位の桁） |
 
 どちらも、ラベルを2進数と読んだ値が、列ベクトルの添字（上から何番目か、0から数える）です。違いは、**どの量子ビットが2進数の最上位の桁か**だけです。教科書の $\otimes$ は、$|u\rangle\otimes|v\rangle\otimes|w\rangle$ の成分で $u$ が最上位の添字になる並べ方です（Part III §2-c）。
 
-**対応を導く**：同じ基底ベクトルについて、教科書の第 $j$ 量子ビットの値 $b_j$ が、Qiskit の番号 $i$ の量子ビットの値 $q_i$ にあたるとします。添字が一致する条件は
+**対応を導く**：方針は、2つの添字の式で、重みが同じ桁どうしを対応させることです。同じ基底ベクトルについて、教科書の第 $j$ 量子ビットの値 $b_j$ が、Qiskit の $q_i$ の値 $\beta_i$ にあたるとします。添字が一致する条件は、次の式です。
 
 $$
-\sum_{j=1}^{L}b_j\,2^{\,L-j}=\sum_{i=0}^{L-1}q_i\,2^{\,i}
+\sum_{j=1}^{L}b_j\,2^{\,L-j}=\sum_{i=0}^{L-1}\beta_i\,2^{\,i}
 $$
 
-です。左辺の第 $j$ 項の重みは $2^{L-j}$、右辺の第 $i$ 項の重みは $2^i$ なので、**重みが等しい項どうし**、つまり $i=L-j$ を対応させると、$b_j=q_{L-j}$ のとき両辺が一致します。2進展開は一意なので、すべての基底ベクトルで添字が一致するには、各桁の値が等しいことが必要で、これが唯一の対応です。したがって
+左辺の第 $j$ 項の重みは $2^{L-j}$、右辺の第 $i$ 項の重みは $2^i$ です。重みが等しい項どうし、つまり $i=L-j$ を対応させると、$b_j=\beta_{L-j}$ のとき両辺が一致します。2進展開は一意なので、すべての基底ベクトルで添字が一致するには、各桁の値が等しいことが必要です。したがって、対応は次の1通りだけです。
 
 $$
-\text{第 }j\ \leftrightarrow\ q_{L-j}\qquad(\text{第1}\leftrightarrow q_{L-1},\ \text{第2}\leftrightarrow q_{L-2},\ \dots,\ \text{第 }L\leftrightarrow q_0)
+b_j=\beta_{L-j}\qquad(j=1,\dots,L)
 $$
 
-で、**番号の大きい方から順に**対応します。3量子ビット（$L=3$）なら、第1 $\leftrightarrow q_2$、第2 $\leftrightarrow q_1$、第3 $\leftrightarrow q_0$ で、添字は $4\cdot\text{第1}+2\cdot\text{第2}+\text{第3}=4q_2+2q_1+q_0$ です。
+量子ビットでは、教科書の第 $j$ が、Qiskit の $q_{L-j}$ に対応します。第1 は $q_{L-1}$、第2 は $q_{L-2}$、…、第 $L$ は $q_0$ で、**番号の大きい方から順に**対応します。3量子ビット（$L=3$）なら、第1 $\leftrightarrow q_2$、第2 $\leftrightarrow q_1$、第3 $\leftrightarrow q_0$ で、添字は $4b_1+2b_2+b_3=4\beta_2+2\beta_1+\beta_0$ です。
 
 ![教科書とQiskitの並び順](figures/mp06_qiskit_order.png)
 
@@ -5948,42 +10204,50 @@ $$
 
 **確かめた例**：
 
-**例1：1つの量子ビットに $X$ を掛ける**（$L=2$、第1 $\leftrightarrow q_1$、第2 $\leftrightarrow q_0$）。確かめたいのは、教科書の第 $j$ と Qiskit の $q_{L-j}$ の対応です。(III-1) は、$(A\otimes B)(|u\rangle\otimes|v\rangle)=A|u\rangle\otimes B|v\rangle$ という式でした。
+**例1：1つの量子ビットに $X$ を掛ける**（$L=2$、第1 $\leftrightarrow q_1$、第2 $\leftrightarrow q_0$）。教科書の第 $j$ と Qiskit の $q_{L-j}$ の対応を、$|00\rangle$ に $X$ を掛けて確かめます。使うのは、$X|0\rangle=|1\rangle$、$I_2|0\rangle=|0\rangle$ です。
 
-- Qiskit で量子ビット $q_0$ に $X$ を掛けると、$|00\rangle$（添字 $0$）が $q_0=1$ になるので $|01\rangle$（添字 $2\cdot0+1=1$）です。状態ベクトルは、添字 $1$（上から2番目）の成分だけが $1$ の $(0,1,0,0)^T$、ラベルは `'01'`（$q_1=0$、$q_0=1$）です。
-- 教科書の「第1量子ビットに $X$」は $X\otimes I_2$ で、(III-1) から
+- Qiskit で $q_0$ に $X$ を掛けると（`x(0)`）、$|00\rangle$（添字 $0$）の $\beta_0$ が $1$ になるので、ラベルは `'01'`（$\beta_1=0$、$\beta_0=1$）、添字は $2\cdot0+1=1$ です。状態ベクトルは、添字 $1$（上から2番目）の成分だけが $1$ の $(0,1,0,0)^T$ です。
+- Qiskit で $q_1$ に $X$ を掛けると（`x(1)`）、ラベルは `'10'`（$\beta_1=1$、$\beta_0=0$）、添字は $2\cdot1+0=2$ で、状態ベクトルは $(0,0,1,0)^T$ です。
+
+教科書の「第2量子ビットに $X$」は $I_2\otimes X$ です。(III-1) $(A\otimes B)(|u\rangle\otimes|v\rangle)=A|u\rangle\otimes B|v\rangle$ を、$A=I_2$、$B=X$ として使います。
+
+$$
+(I_2\otimes X)\big(|0\rangle\otimes|0\rangle\big)=I_2|0\rangle\otimes X|0\rangle=|0\rangle\otimes|1\rangle=|01\rangle
+$$
+
+ラベル $01$ の添字は $2\cdot0+1=1$ なので、列ベクトルは $(0,1,0,0)^T$ で、Qiskit の `x(0)` と同じです。教科書の「第1量子ビットに $X$」は $X\otimes I_2$ で、(III-1) を $A=X$、$B=I_2$ として使います。
 
 $$
 (X\otimes I_2)\big(|0\rangle\otimes|0\rangle\big)=X|0\rangle\otimes I_2|0\rangle=|1\rangle\otimes|0\rangle=|10\rangle
 $$
 
-です。ラベル $10$ の添字は $2\cdot1+0=2$ なので、列ベクトルは $(0,0,1,0)^T$ です。第1 $\leftrightarrow q_1$ なので、これは Qiskit では $q_1$ に $X$ を掛けたもの（`x(1)`）にあたります。まとめると、教科書の $I_2\otimes X$（第2に $X$）は Qiskit の `x(0)`（$(0,1,0,0)^T$）、$X\otimes I_2$（第1に $X$）は `x(1)`（$(0,0,1,0)^T$）です。
+ラベル $10$ の添字は $2\cdot1+0=2$ なので、列ベクトルは $(0,0,1,0)^T$ で、Qiskit の `x(1)` と同じです。第2 $\leftrightarrow q_0$、第1 $\leftrightarrow q_1$ の対応のとおりです。
 
-**例2：CNOT の行列**。教科書の CNOT（制御が左＝第1、標的が第2）は $|a\rangle|b\rangle\mapsto|a\rangle|b\oplus a\rangle$（$\oplus$ は mod 2 の足し算）です。基底ベクトルの行き先は
+**例2：CNOT の行列**。教科書の CNOT（制御が左＝第1、標的が第2）は $|a\rangle|b\rangle\mapsto|a\rangle|b\oplus a\rangle$（$\oplus$ は mod 2 の足し算）です。基底ベクトルの行き先は、次のとおりです。
 
 $$
 |00\rangle\mapsto|00\rangle,\quad|01\rangle\mapsto|01\rangle,\quad|10\rangle\mapsto|11\rangle,\quad|11\rangle\mapsto|10\rangle
 $$
 
-で、行列の第 $j$ 列は、添字 $j$ の基底ベクトルの行き先の列ベクトルです。第 $0,1,2,3$ 列がこの行き先なので
+行列の第 $k$ 列は、添字 $k$ の基底ベクトルの行き先の列ベクトルです（量子ビットの番号の $j$ と区別して、列の番号は $k$ と書きます）。第 $0,1,2,3$ 列に、$|00\rangle,|01\rangle,|10\rangle,|11\rangle$ の行き先を並べると、次の行列です。
 
 $$
 \mathrm{CNOT}=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}
 $$
 
-です。Qiskit の `cx(1, 0)`（制御 $q_1$、標的 $q_0$）は、ラベル $|q_1q_0\rangle$ で $|q_1,q_0\rangle\mapsto|q_1,q_0\oplus q_1\rangle$ なので、ラベルの行き先が上と同じで、**同じ行列**になります（第1 $\leftrightarrow q_1$、第2 $\leftrightarrow q_0$ のため）。一方、`cx(0, 1)`（制御 $q_0$、標的 $q_1$）は $|q_1,q_0\rangle\mapsto|q_1\oplus q_0,q_0\rangle$ で、行き先が
+Qiskit の `cx(1, 0)`（制御 $q_1$、標的 $q_0$）は、ラベル $|\beta_1\beta_0\rangle$ で $|\beta_1,\beta_0\rangle\mapsto|\beta_1,\beta_0\oplus\beta_1\rangle$ です。ラベルの行き先が教科書の CNOT と同じなので、**同じ行列**になります（第1 $\leftrightarrow q_1$、第2 $\leftrightarrow q_0$ のため）。一方、`cx(0, 1)`（制御 $q_0$、標的 $q_1$）は $|\beta_1,\beta_0\rangle\mapsto|\beta_1\oplus\beta_0,\beta_0\rangle$ で、行き先は次のとおりです。
 
 $$
 |00\rangle\mapsto|00\rangle,\quad|01\rangle\mapsto|11\rangle,\quad|10\rangle\mapsto|10\rangle,\quad|11\rangle\mapsto|01\rangle
 $$
 
-なので、行列は
+第 $0,1,2,3$ 列に行き先を並べると、次の行列です。
 
 $$
 \begin{pmatrix}1&0&0&0\\0&0&0&1\\0&0&1&0\\0&1&0&0\end{pmatrix}
 $$
 
-となり、**別の行列**です。Qiskit の `Operator` で調べても、このとおりでした。
+教科書の CNOT とは、**別の行列**です。Qiskit の `Operator` で求めても、`cx(1, 0)` は教科書の CNOT と同じ行列、`cx(0, 1)` は違う行列になります（付録D）。
 
 **例3：Part VIII の回路**。入力レジスタを $q_2,q_1$、結果レジスタを $q_0$ として作ります：
 
@@ -5993,21 +10257,49 @@ qc.h(2); qc.h(1)      # 入力レジスタを均等な重ね合わせに
 qc.ccx(2, 1, 0)       # f(x)=1 ⇔ x=11：入力がどちらも 1 のとき、結果レジスタを反転
 ```
 
-状態を順に追います。初期状態は $|000\rangle$ で、$q_2,q_1$ に $H$ を掛けると
+状態を順に追います。初期状態は $|000\rangle$ です（ラベルは $|\beta_2\beta_1\beta_0\rangle$）。アダマールゲート $H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ の第0列から、$H|0\rangle=\frac1{\sqrt2}(|0\rangle+|1\rangle)$ です。$q_2$ と $q_1$ に $H$ を掛けると、(III-1) から、ラベルの左の2つの $|0\rangle$ が、それぞれ $\frac1{\sqrt2}(|0\rangle+|1\rangle)$ になります。
 
 $$
-\tfrac12\big(|00\rangle+|01\rangle+|10\rangle+|11\rangle\big)\otimes|0\rangle=\tfrac12\big(|000\rangle+|010\rangle+|100\rangle+|110\rangle\big)
+\tfrac1{\sqrt2}\big(|0\rangle+|1\rangle\big)\otimes\tfrac1{\sqrt2}\big(|0\rangle+|1\rangle\big)\otimes|0\rangle
 $$
 
-です（ラベルは $|q_2q_1q_0\rangle$）。次に、`ccx(2, 1, 0)` は $q_2=q_1=1$ のときだけ $q_0$ を反転するので、$|110\rangle\mapsto|111\rangle$ で、ほかの3つは変わらず
+双線形性（Part III §2-c）で展開し、係数 $\frac1{\sqrt2}\cdot\frac1{\sqrt2}=\frac12$ をまとめます。
+
+$$
+\tfrac12\big(|000\rangle+|010\rangle+|100\rangle+|110\rangle\big)
+$$
+
+次に、`ccx(2, 1, 0)` は $\beta_2=\beta_1=1$ のときだけ $q_0$ の値を反転するので、$|110\rangle\mapsto|111\rangle$ で、ほかの3つは変わりません。
 
 $$
 \tfrac12\big(|000\rangle+|010\rangle+|100\rangle+|111\rangle\big)
 $$
 
-です。添字は $4q_2+2q_1+q_0$ で、$|000\rangle,|010\rangle,|100\rangle,|111\rangle$ がそれぞれ $0,2,4,7$（0から数える）なので、状態ベクトルは $\tfrac12(1,0,1,0,1,0,0,1)^T$ です。Part VIII の状態は $|\Psi\rangle=\frac12(|000\rangle+|010\rangle+|100\rangle+|111\rangle)$ で、これと**完全に一致**します（教科書の第1を番号の大きい量子ビットに対応させたため）。
+添字は $4\beta_2+2\beta_1+\beta_0$ で、$|000\rangle,|010\rangle,|100\rangle,|111\rangle$ がそれぞれ $0,2,4,7$（0から数える）なので、状態ベクトルは $\tfrac12(1,0,1,0,1,0,0,1)^T$ です。Part VIII の状態 $|\Psi\rangle=\frac12(|000\rangle+|010\rangle+|100\rangle+|111\rangle)$ と**完全に一致**します（教科書の第1を、番号の大きい量子ビットに対応させたため）。
 
-入力レジスタ $(q_2,q_1)$ の確率は、`Statevector.probabilities([2, 1])` で $(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$ です（この例は一様なので、リストの順序によらず同じです。一般には、リストの先頭の量子ビットが、結果の添字の最下位の桁になります）。$q_0$ の値について足し合わせると、たとえば $(q_2,q_1)=(1,1)$ の確率は、添字 $6,7$ の成分の2乗の和 $0+\tfrac14=\tfrac14$ です。$M_{11}=P_{11}\otimes I_2$ は、$8\times8$ の対角行列 $\operatorname{diag}(0,0,0,0,0,0,1,1)$ です。これを、この状態ベクトルに行列として作用させても、$\tfrac12|111\rangle$ になります（Part VIII §4）。
+状態ベクトルの成分を、添字の順に $\psi_0,\dots,\psi_7$ と書きます。入力レジスタ $(q_2,q_1)$ の値が $\beta_2\beta_1$ になる確率は、$q_0$ の値 $\beta_0=0,1$ について足し合わせた、添字 $4\beta_2+2\beta_1$ と $4\beta_2+2\beta_1+1$ の成分の絶対値の2乗の和です。
+
+$$
+P(00)=|\psi_0|^2+|\psi_1|^2=\tfrac14,\quad P(01)=|\psi_2|^2+|\psi_3|^2=\tfrac14,\quad P(10)=|\psi_4|^2+|\psi_5|^2=\tfrac14,\quad P(11)=|\psi_6|^2+|\psi_7|^2=0+\tfrac14=\tfrac14
+$$
+
+Qiskit の `Statevector.probabilities([2, 1])` も、同じ4つの確率を返します。出力の並び順は、リストの先頭の量子ビットが、出力の添字の最下位の桁になる順です。出力の添字は、`[2, 1]` では $\beta_2+2\beta_1$、`[1, 2]` では $\beta_1+2\beta_2$ です。
+
+Part VIII の状態では4つの確率がすべて $\tfrac14$ なので、どちらの順でも $(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$ です。
+
+並び順の違いは、$q_2$ だけが $1$ の状態 $|100\rangle$（$\beta_2=1$、$\beta_1=0$）で見えます。`[2, 1]` では添字 $\beta_2+2\beta_1=1$ の位置が $1$ になり、`[1, 2]` では添字 $\beta_1+2\beta_2=2$ の位置が $1$ になります。
+
+$$
+\texttt{probabilities([2, 1])}=(0,1,0,0),\qquad\texttt{probabilities([1, 2])}=(0,0,1,0)
+$$
+
+$M_{11}=P_{11}\otimes I_2$ は、$\beta_2=\beta_1=1$ の添字 $6,7$ の対角成分だけが $1$ の、$8\times8$ の対角行列 $\operatorname{diag}(0,0,0,0,0,0,1,1)$ です。対角行列をベクトルに掛けると、各成分に対応する対角成分が掛かります。
+
+$$
+M_{11}\cdot\tfrac12(1,0,1,0,1,0,0,1)^T=\tfrac12(0,0,0,0,0,0,0,1)^T=\tfrac12|111\rangle
+$$
+
+Part VIII §4 で求めた $M_{11}|\Psi\rangle=\tfrac12|111\rangle$ と同じです。
 
 Qiskit のコードと教科書の式を突き合わせるときは、最初に、**量子ビットの番号とラベルの並び順の対応**を決めてください。
 
@@ -6021,35 +10313,35 @@ Qiskit のコードと教科書の式を突き合わせるときは、最初に�
 
 | ノートの箇所 | 確かめたこと | テスト |
 |---|---|---|
-| Part III §2-e | $(A\otimes B)(u\otimes v)=Au\otimes Bv$（(III-1)）。$(a,b)\otimes(c,d)=(ac,ad,bc,bd)$、$\lvert0\rangle\otimes\lvert0\rangle=(1,0,0,0)^T$ | `test_mixed_product_rule_3_1`、`test_kron_components_and_labels` |
 | Part II | $P^2=P$、$P^\dagger=P$、正解以外を零にする | `test_projector_properties` |
+| Part III §2-e | $(A\otimes B)(u\otimes v)=Au\otimes Bv$（(III-1)）。$(a,b)\otimes(c,d)=(ac,ad,bc,bd)$、$\lvert0\rangle\otimes\lvert0\rangle=(1,0,0,0)^T$ | `test_mixed_product_rule_3_1`、`test_kron_components_and_labels` |
 | Part III §2-f | $(A\otimes I_n)(I_m\otimes B)=A\otimes B=(I_m\otimes B)(A\otimes I_n)$、$X\otimes I\ne I\otimes X$、$A\otimes I_m$ の次元 | `test_identity_commutes_with_other_register_operator` |
 | Part III §2-f-5 | $\lvert\Phi^+\rangle$ は積状態でない。積状態の条件 $w_{00}w_{11}=w_{01}w_{10}$ | `test_entangled_state_is_not_product` |
 | Part III §2-g-2 | CNOT は $B_1\otimes B_2$ に書けない（再配置行列の階数 $2$） | `test_cnot_is_not_a_tensor_product` |
-| 付録A-1 | $(A\otimes B)(A'\otimes B')=AA'\otimes BB'$（(A-1)）、$\mathrm{CNOT}^2=I$ | `test_mixed_product_of_tensor_products_and_cnot_squared` |
 | Part IV | $P(x)=\sum_y\lvert c_{x,y}\rvert^2=\lVert(P_x\otimes I)\Phi\rVert^2=\langle\Phi\vert P_x\otimes I\vert\Phi\rangle$、$(P\otimes I)^\dagger(P\otimes I)=P\otimes I$ | `test_born_rule_and_projector_agree_for_random_states` |
 | Part IV §5 | $(\langle a\lvert\langle b\rvert)(\lvert c\rangle\lvert d\rangle)=\langle a\vert c\rangle\langle b\vert d\rangle$ | `test_inner_product_of_tensor_products_4_2` |
 | Part V、VI | $M_{x}\lvert\Psi\rangle=\frac1{\sqrt N}\lvert x\rangle\lvert f(x)\rangle$、$P(x)=\frac1N$（3つの $(n_{\mathrm{in}},n_{\mathrm{out}})$） | `test_uniform_superposition_gives_one_over_N` |
 | Part VII | $P(x^\ast)=\lvert\alpha_{x^\ast}\rvert^2$ | `test_general_amplitudes_give_alpha_squared` |
 | Part VIII | $\lvert\Psi\rangle$ の成分、$M_{11}$ の対角、$M_{11}\lvert\Psi\rangle=\frac12\lvert111\rangle$、確率 $\frac14$ | `test_example_8` |
 | Part VIII §2〜§6 | 基底の番号 $4a+2b+c+1$、4つの項の列ベクトル（1・3・5・8番目）、$M_x$ の対角と成分ごとの積、入力ごとのペアの確率 | `test_part8_column_vector_walkthrough` |
-| 付録A-2 | $M_xM_{x'}=\delta M_x$、$\sum M_x=I$、$\sum P(x)=1$ | `test_projective_measurement_is_complete` |
-| 付録A-3、A-4 | 測定後の状態の規格化、再現性、Part VIII の測定後の状態 | `test_post_measurement_state_and_repeatability`、`test_post_measurement_of_example_is_a_product_state` |
-| 付録A-5 | $\sum K^\dagger K=I$、$P(0)=(1-\epsilon)\cos^2+\epsilon\sin^2$、$\epsilon=0$ で射影測定、$K_0$ は射影でない | `test_general_measurement_kraus_completeness` |
-| 付録A-5 | $\sum K^\dagger K=I$ だが $(\sum K^\dagger)(\sum K)=I+2\sqrt{p(1-p)}\sigma_x$。振幅減衰の $K_1^\dagger K_1=\gamma\lvert1\rangle\langle1\rvert$ | `test_sum_of_kraus_then_product_is_not_identity` |
-| 付録A-5 | 誤差のある $Z$ 測定 $K_0$ と、ラベル取り違えの読み出し誤差は、確率が同じで測定後の状態が違う（非対角成分 $\sqrt{\epsilon(1-\epsilon)}$ と $0$） | `test_unsharp_measurement_differs_from_readout_error_after_the_measurement` |
-| Part III §2-e、Part IV §5、付録A-1 の補題6・7、付録B-3 | (III-1) と (IV-2) の数値例（複素ベクトル）、補題6（固有値の符号の積）・補題7（$\det=288$）の例、CNOT が積状態のままになる入力とベル状態になる入力、$s_k^2$ が $C^\dagger C$ の固有値であること・$\sum s_k^2=1$・階数 $=$ 零でない特異値の個数、零ベクトルの外積の階数 $0$、エントロピーの表の数値 | `test_numeric_examples_added_to_the_main_note` |
-| 付録B-3 | 階数はエンタングルメントの量でない（偏った振幅の1対1は階数2・約 $0.469$ bit。階数3でも $p=(0.999,\ldots)$ は階数2の $p=(0.5,0.5)$ よりエントロピーが小さい） | `test_rank_is_not_a_measure_of_entanglement` |
-| 付録A-5 | ラベル取り違えの読み出し誤差は、結果 $0$ に2つの演算子が要る（条件付き状態 $\mathrm{diag}(1-\epsilon,\epsilon)$ は階数 $2$、$E_0=(1-\epsilon)Q_0+\epsilon Q_1$） | `test_readout_error_needs_several_operators_per_outcome` |
-| 付録B-3 | 1対1では階数 $=$ 振幅が零でない入力の個数（$\alpha=(\sqrt{0.4},\ldots)$ は階数 $4$ でエントロピーは $2$ bit 未満）。入力が $\lvert0\rangle$ だけなら、非定数の $f$ でも積状態 | `test_injective_function_rank_counts_nonzero_amplitudes` |
-| 付録A-5 | $K_m=\langle m_E\vert U\vert0_E\rangle$ から $\sum K^\dagger K=I$ | `test_stinespring_form_of_kraus` |
-| 付録A-5-1 | $\operatorname{tr}(\lvert a\rangle\langle b\rvert)=\langle b\vert a\rangle$、$\operatorname{tr}(K_m\rho K_m^\dagger)=\lVert K_m\Phi\rVert^2$（純粋状態）、アンサンブルでは確率の平均、$\operatorname{tr}(K\rho K^\dagger)=\operatorname{tr}(K^\dagger K\rho)$（巡回性）、$\sum_m\operatorname{tr}(K_m\rho K_m^\dagger)=1$ | `test_trace_of_kraus_form_is_the_outcome_probability` |
-| 付録B-2 | 結果レジスタを測ったときの確率と状態、逆像の重ね合わせ | `test_result_register_collapse_for_example`、`test_result_register_collapse_is_uniform_on_preimage` |
-| 付録B-3 | 係数行列の階数（定数 $1$、例 $2$、1対1 $4$）、階数 $1$ ⇔ 積状態、特異値とエントロピー | `test_rank_of_coefficient_matrix_decides_product_form`、`test_schmidt_numbers_of_example_and_entropy` |
-| 付録B | $CC^\dagger$ の対角成分が $P(x)$ | `test_reduced_state_diagonal_is_input_probability` |
+| 付録A-1 | $(A\otimes B)(A'\otimes B')=AA'\otimes BB'$（(A-1)）、$\mathrm{CNOT}^2=I$ | `test_mixed_product_of_tensor_products_and_cnot_squared` |
 | 付録A-1 | トレース、転置、共役転置、固有値、行列式、ユニタリ性 | `test_tensor_product_invariants` |
 | 付録A-1 | 大きさの違う組での混合積、$\Pi(A\otimes I_n)\Pi^{-1}=I_n\otimes A$、$\det(A\otimes I_n)=(\det A)^n$、$A\otimes B$ の対角化、3個の固有ベクトルのテンソル積 | `test_swap_permutation_turns_a_kron_i_into_i_kron_a` |
-| 付録B-2、B-3 | $M'_y$ の直交・完全性、$M_xM'_y=P_x\otimes P_y=M'_yM_x$、$M_xM'_y\Phi=c_{x,y}\lvert x\rangle\lvert y\rangle$、特異値分解の成分式とシュミット基底の正規直交性 | `test_result_projectors_and_schmidt_expansion_components` |
+| Part III §2-e、Part IV §5、付録A-1 の補題6・7、付録B-3 | (III-1) と (IV-2) の数値例（複素ベクトル）、補題6（固有値の符号の積）・補題7（$\det=288$）の例、CNOT が積状態のままになる入力とベル状態になる入力、$s_k^2$ が $C^\dagger C$ の固有値であること・$\sum s_k^2=1$・階数 $=$ 零でない特異値の個数、零ベクトルの外積の階数 $0$、エントロピーの表の数値 | `test_numeric_examples_added_to_the_main_note` |
+| 付録A-2 | $M_xM_{x'}=\delta_{xx'}M_x$、$\sum M_x=I$、$\sum P(x)=1$ | `test_projective_measurement_is_complete` |
+| 付録A-3、A-4 | 測定後の状態の規格化、再現性、Part VIII の測定後の状態 | `test_post_measurement_state_and_repeatability`、`test_post_measurement_of_example_is_a_product_state` |
+| 付録A-5 | $\sum K^\dagger K=I$、$P(0)=(1-\epsilon)\cos^2(\theta/2)+\epsilon\sin^2(\theta/2)$、$\epsilon=0$ で射影測定、$0<\epsilon<1$ では $K_0$ は射影でない | `test_general_measurement_kraus_completeness` |
+| 付録A-5-1 | $\operatorname{tr}(\lvert a\rangle\langle b\rvert)=\langle b\vert a\rangle$、$\operatorname{tr}(K_m\rho K_m^\dagger)=\lVert K_m\Phi\rVert^2$（純粋状態）、アンサンブルでは確率の平均、$\operatorname{tr}(K\rho K^\dagger)=\operatorname{tr}(K^\dagger K\rho)$（巡回性）、$\sum_m\operatorname{tr}(K_m\rho K_m^\dagger)=1$ | `test_trace_of_kraus_form_is_the_outcome_probability` |
+| 付録A-5-3 | $K_{m\alpha}=(I\otimes\langle m\alpha\rvert_E)\,U\,(I\otimes\lvert0_E\rangle)$ から $\sum K^\dagger K=I$（環境の基底が結果 $m$ だけの場合） | `test_stinespring_form_of_kraus` |
+| 付録A-5 | 誤差のある $Z$ 測定 $K_0$ と、読み出し誤差の模型は、確率が同じで測定後の状態が違う（非対角成分 $\sqrt{\epsilon(1-\epsilon)}$ と $0$） | `test_unsharp_measurement_differs_from_readout_error_after_the_measurement` |
+| 付録A-5 | 読み出し誤差の模型は、$\epsilon=0.1$ で、結果 $0$ に2つの演算子が要る（状態 $\lvert+\rangle$ での結果 $0$ のあとの状態 $\rho_0=\mathrm{diag}(1-\epsilon,\epsilon)$ は階数 $2$、$E_0=(1-\epsilon)Q_0+\epsilon Q_1$） | `test_readout_error_needs_several_operators_per_outcome` |
+| 付録A-5 | $\sum K^\dagger K=I$ だが $(\sum K^\dagger)(\sum K)=I+2\sqrt{p(1-p)}\sigma_x$。振幅減衰の $K_1^\dagger K_1=\gamma\lvert1\rangle\langle1\rvert$ | `test_sum_of_kraus_then_product_is_not_identity` |
+| 付録B-2 | 結果レジスタを測ったときの確率と状態、逆像の重ね合わせ | `test_result_register_collapse_for_example`、`test_result_register_collapse_is_uniform_on_preimage` |
+| 付録B-2、B-3 | $M'_y$ の直交・完全性、$M_xM'_y=P_x\otimes P'_y=M'_yM_x$、$M_xM'_y\Phi=c_{x,y}\lvert x\rangle\lvert y\rangle$、特異値分解の成分式とシュミット基底の正規直交性 | `test_result_projectors_and_schmidt_expansion_components` |
+| 付録B-3 | 係数行列の階数（定数 $1$、例 $2$、1対1 $4$）、階数 $1$ ⇔ 積状態、特異値とエントロピー | `test_rank_of_coefficient_matrix_decides_product_form`、`test_schmidt_numbers_of_example_and_entropy` |
+| 付録B-3 | 階数はエンタングルメントの量でない（偏った振幅の1対1は階数2・約 $0.469$ bit。階数3でも $p=(0.999,\ldots)$ は階数2の $p=(0.5,0.5)$ よりエントロピーが小さい） | `test_rank_is_not_a_measure_of_entanglement` |
+| 付録B-3 | 1対1では階数 $=$ 振幅が零でない入力の個数（$\alpha=(\sqrt{0.4},\ldots)$ は階数 $4$ でエントロピーは $2$ bit 未満）。入力が $\lvert0\rangle$ だけなら、非定数の $f$ でも積状態 | `test_injective_function_rank_counts_nonzero_amplitudes` |
+| 付録B | $CC^\dagger$ の対角成分が $P(x)$ | `test_reduced_state_diagonal_is_input_probability` |
 | 付録C-1 | Qiskit の並び順、cx(1, 0) の行列、Part VIII の回路の状態ベクトルと確率。$q_0$ に $X$ は $I\otimes X$、$q_1$ に $X$ は $X\otimes I$ | `test_qiskit_ordering_matches_the_note`、`test_qiskit_single_qubit_gate_positions` |
 | 図 | 各図の値を本文の式と `assert` で照合 | `figures/make_measurement_projection_figures.py` |
 
@@ -6057,3 +10349,149 @@ Qiskit のコードと教科書の式を突き合わせるときは、最初に�
 uv run pytest experiments/measurement_projection -q
 uv run python 研究ノート/08_量子コンピュータ/figures/make_measurement_projection_figures.py
 ```
+
+---
+
+<a id="appE"></a>
+
+# 付録E：グラム行列で見直す
+
+<!-- part-toc:start -->
+
+**この付録の内容**
+
+- [E-1. 定義と性質](#E-1)
+- [E-2. ノートの中のグラム行列](#E-2)
+- [E-3. まとめ](#E-3)
+
+<!-- part-toc:end -->
+
+このノートでは、ベクトルの組の内積を並べた行列を、名前を付けずに何度も使いました。この付録では、それにグラム行列という名前を付け、性質を1か所で導きます。そのあと、ノートのどこで使ったかを見直します。見直しのついでに、直交しない組での係数（E-2 の (3)）と、ヒルベルト行列との関係（E-2 の (4)）を少し足します。
+
+<a id="E-1"></a>
+
+## E-1. 定義と性質
+
+この付録では、$d$ と $s$ を正の整数とします。$|\xi_1\rangle,\dots,|\xi_s\rangle\in\mathbb C^d$ をベクトルの組とし、これを列に並べた $d\times s$ 行列を $A$ とします。行列の成分の添字は、この節では $1$ から数えます。
+
+**定義**：組のどの2本の内積も並べた $s\times s$ 行列 $G$ を、組の**グラム行列**と呼びます（名前は、デンマークの数学者グラムにちなみます。グラム・シュミットの直交化のグラムと同じ人です）。
+
+$$
+G_{jk}:=\langle\xi_j|\xi_k\rangle\qquad(j,k=1,\dots,s)
+$$
+
+$G$ は、$A^\dagger A$ と同じ行列です。$A$ の $(i,k)$ 成分は $|\xi_k\rangle$ の第 $i$ 成分 $(\xi_k)_i$ で、$A^\dagger$ の $(j,i)$ 成分は $(\xi_j)_i^\ast$ です。行列の積の成分を、記号の表の内積 $\langle\phi|\psi\rangle=\sum_i\phi_i^\ast\psi_i$ と比べます。
+
+$$
+(A^\dagger A)_{jk}=\sum_{i=1}^d(\xi_j)_i^\ast(\xi_k)_i=\langle\xi_j|\xi_k\rangle=G_{jk}
+$$
+
+グラム行列は、次の4つの性質を持ちます。
+
+**性質1（エルミート）**：内積の2つの入力を入れ替えると、値は複素共役になります（成分の式 $\sum_i\phi_i^\ast\psi_i$ の複素共役は $\sum_i\psi_i^\ast\phi_i$ です）。したがって、$G_{kj}=G_{jk}^\ast$ で、$G^\dagger=G$ です。
+
+**性質2（$0$ 以上）**：任意の $|c\rangle=(c_1,\dots,c_s)^T\in\mathbb C^s$ について、$\langle c|G|c\rangle$ は、$A|c\rangle=\sum_kc_k|\xi_k\rangle$ のノルムの2乗です。$\langle c|$ の成分は $c_j^\ast$ で、$\sum_kc_k|\xi_k\rangle$ のブラは $\sum_jc_j^\ast\langle\xi_j|$ なので、次のとおりです。
+
+$$
+\langle c|G|c\rangle=\sum_{j,k}c_j^\ast\,\langle\xi_j|\xi_k\rangle\,c_k=\Big(\sum_jc_j^\ast\langle\xi_j|\Big)\Big(\sum_kc_k|\xi_k\rangle\Big)=\Big\|\sum_kc_k|\xi_k\rangle\Big\|^2\ge0
+$$
+
+**性質3（一次独立）**：ノルムの2乗が $0$ になるのは、零ベクトルのときだけです（成分の絶対値の2乗の和なので、どれかの成分が $0$ でなければ正です）。したがって、性質2の右辺が $0$ になるのは、$\sum_kc_k|\xi_k\rangle=0$ のときだけです。
+
+付録A-5-1 の (A-11) のあとで、$d$ 本の組について一次独立を定義しました。$s$ 本の組についても同じく、$\sum_kc_k|\xi_k\rangle=0$ ならすべての $c_k=0$ のとき、一次独立と呼びます。この定義と上のことから、組が一次独立であることは、「$|c\rangle\neq0$ なら $\langle c|G|c\rangle>0$」と同じです。
+
+**性質4（正規直交）**：組が正規直交であることは、$G_{jk}=\delta_{jk}$、つまり $G=I_s$ と同じです。$G=A^\dagger A$ なので、次の2つは同じことの言いかえです。
+
+$$
+\text{列が正規直交}\iff A^\dagger A=I_s
+$$
+
+$A^\dagger A=I_s$ なら、$A$ は内積を保ちます。$|v\rangle,|w\rangle\in\mathbb C^s$ について、(P1) から $A|v\rangle$ のブラは $\langle v|A^\dagger$ なので、次の式です。
+
+$$
+\langle Av|Aw\rangle=\langle v|A^\dagger A|w\rangle=\langle v|w\rangle
+$$
+
+逆に、内積を保つなら、$|v\rangle,|w\rangle$ に $\mathbb C^s$ の計算基底を入れると $(A^\dagger A)_{jk}=\delta_{jk}$ です。内積を保つ写像を、等長写像と呼びます。
+
+$\mathbb C^d$ の中に $s$ 本の正規直交な組があるのは、$s\le d$ のときだけです。正規直交な組は、性質 (a)（付録A-5-3）で $\mathbb C^d$ の正規直交基底に広げられ、加える本数 $d-s$ が $0$ 以上だからです。
+
+ユニタリは、正方行列についての言葉です（付録A-1 の定義 $W^\dagger W=I$ は、$d\times d$ の行列についてのものです）。正方（$s=d$）の等長写像がユニタリです。$s<d$ の等長写像はユニタリではなく、$AA^\dagger$ は $I_d$ になりません。トレースの巡回性 (A-16) から、トレースが違うからです。
+
+$$
+\operatorname{tr}(AA^\dagger)=\operatorname{tr}(A^\dagger A)=\operatorname{tr}I_s=s<d=\operatorname{tr}I_d
+$$
+
+<a id="E-2"></a>
+
+## E-2. ノートの中のグラム行列
+
+**(1) 測定の確率**：測定演算子 $K_m$ による結果 $m$ の確率は、次の式でした。
+
+$$
+P(m)=\|K_m\Phi\|^2=\langle\Phi|K_m^\dagger K_m|\Phi\rangle\qquad(\text{A-7 の第1式：再掲})
+$$
+
+$K_m^\dagger K_m$ は、$A=K_m$ としたグラム行列で、(A-7) の2つ目の等号は、性質2で $|c\rangle=|\Phi\rangle$ としたものです。付録A-5-2 で、$E_m=K_m^\dagger K_m$ がエルミートで、固有値が $0$ 以上であることを導いたのは、この性質1・性質2を $A=K_m$ で示したものです。(A-51) の $E_m=\sum_\alpha K_{m\alpha}^\dagger K_{m\alpha}$ は、グラム行列の和なので、同じく $\langle\Phi|E_m|\Phi\rangle\ge0$ です。
+
+**(2) 完全性と等長写像**：付録A-5-3 では、測定演算子の組から、次の写像 $V$ を作りました。
+
+$$
+V|v\rangle:=\sum_{m,\alpha}\big(K_{m\alpha}|v\rangle\big)\otimes|m\alpha\rangle_E\qquad(\text{A-63：再掲})
+$$
+
+$V|v\rangle$ と $V|w\rangle$ の内積は、次の式でした。
+
+$$
+\langle Vv|Vw\rangle=\sum_{m,\alpha}\big\langle K_{m\alpha}v\big|K_{m\alpha}w\big\rangle=\Big\langle v\Big|\sum_{m,\alpha}K_{m\alpha}^\dagger K_{m\alpha}\Big|w\Big\rangle\qquad(\text{A-64 の途中まで：再掲})
+$$
+
+この項だけ、行列の成分の添字を、計算基底と同じく $0$ から数え、$X_{jk}:=\langle j|X|k\rangle$（$j,k=0,\dots,d-1$）とします。$|v\rangle=|j\rangle$、$|w\rangle=|k\rangle$ とすると、$\langle Vv|Vw\rangle$ は $V|j\rangle$ と $V|k\rangle$ の内積で、(P1) から $\langle j|V^\dagger V|k\rangle$ です。
+
+$$
+(V^\dagger V)_{jk}=\langle j|V^\dagger V|k\rangle=\Big(\sum_{m,\alpha}K_{m\alpha}^\dagger K_{m\alpha}\Big)_{jk}
+$$
+
+$V$ の列のグラム行列は、各 $K_{m\alpha}$ の列のグラム行列の和です。したがって、完全性の条件 (A-52) $\sum_{m,\alpha}K_{m\alpha}^\dagger K_{m\alpha}=I$ は、性質4で $A=V$（E-1 の $d$ を $dr$、$s$ を $d$ として）とした「$V$ の列が正規直交」、つまり「$V$ が等長写像」と同じです。組 $(m,\alpha)$ が2つ以上（$r\ge2$）なら、$V$ は正方でないので、ユニタリではありません。
+
+付録A-5-3 では、出力側の正規直交な組 $V|k\rangle$ と、入力側の正規直交な組 $|k\rangle\otimes|0_E\rangle$ を、性質 (a) でそれぞれ $\mathbb C^{dr}$ の正規直交基底に広げ、2つの基底を対応させてユニタリ $U$ を作りました。等長写像を、性質4の正方の場合（ユニタリ）に広げる操作です。
+
+**(3) 基底での展開の係数**：$|v\rangle=\sum_kc_k|\xi_k\rangle$ と書けるとき、両辺に $\langle\xi_j|$ を左から掛けると、係数 $c_k$ はグラム行列を係数とする連立方程式を満たします。
+
+$$
+\langle\xi_j|v\rangle=\sum_{k=1}^sG_{jk}\,c_k\qquad(j=1,\dots,s)
+$$
+
+組が互いに直交する基底だと、$G$ は対角行列で、どの $|\xi_j\rangle$ も $0$ でないので $G_{jj}=\langle\xi_j|\xi_j\rangle>0$ です。各式に $c_j$ が1つずつしか現れず、$c_j=\langle\xi_j|v\rangle/G_{jj}$ です。(A-22) の $e_j$ を $|\xi_j\rangle$、$e_j^\dagger e_j$ を $G_{jj}$ と読み替えたものが、この式です。正規直交なら $G=I_s$ で、$c_j=\langle\xi_j|v\rangle$ です。
+
+直交しない組では、連立方程式を解く必要があります。組が一次独立なら、係数は一通りに決まります。$G|c\rangle=0$ なら $\langle c|G|c\rangle=0$ で、性質3から $|c\rangle=0$ なので、$G$ は逆行列を持つからです。一次従属なら、係数は一通りとは限りません。
+
+$|v\rangle$ が組の線形結合で書けないときは、組が張る空間への直交射影 $P|v\rangle$ を考えます。直交射影は、残り $|v\rangle-P|v\rangle$ が、その空間のどのベクトルとも直交するベクトルで、空間の中で $|v\rangle$ に最も近いベクトルです（[関数のノートの Part IX §4](../01_基礎・ベクトル解析/functions_linear_maps_derivatives_integrals.md#p9-4)）。$P|v\rangle=\sum_kc_k|\xi_k\rangle$ と書き、$\langle\xi_j|\big(|v\rangle-P|v\rangle\big)=0$ を展開すると、係数は同じ連立方程式を満たします（最小二乗法の正規方程式です）。
+
+この場合、組に1本足すと、前からあった係数も変わることがあります。たとえば $|\xi_1\rangle=(1,0)^T$、$|v\rangle=(0,1)^T$ では、$|\xi_1\rangle$ だけの組の係数は $c_1=\langle\xi_1|v\rangle/G_{11}=0$ です。$|\xi_2\rangle=(1,1)^T$ を足すと、$|v\rangle=-|\xi_1\rangle+|\xi_2\rangle$ と書けるので、$c_1=-1$ に変わります。組が正規直交なら、足したベクトルは前の組と直交するので、前の係数 $\langle\xi_j|v\rangle$ は変わりません。
+
+**(4) グラム・シュミットの直交化と、ヒルベルト行列**：グラム・シュミットの直交化（付録A-5-3）は、一次独立な組から、張る空間が同じで、グラム行列が $I$ の組を作る手順です。
+
+「計算機での誤差」の比較の表に使ったヒルベルト行列 $A_{jk}=\frac1{j+k-1}$（$j,k=1,\dots,s$）は、区間 $[0,1]$ の実数値の連続関数に積分 $\langle f,g\rangle=\int_0^1f(t)\,g(t)\,dt$ で内積を入れたときの、関数の組 $1,t,\dots,t^{s-1}$ のグラム行列でもあります（E-1 の定義を、関数の組に広げたものです）。
+
+$$
+\int_0^1t^{j-1}t^{k-1}\,dt=\frac1{j+k-1}
+$$
+
+ただし、比較の表で直交化したのは、関数ではなく、ヒルベルト行列の列（$\mathbb C^s$ のベクトル）です。その列のグラム行列は、ヒルベルト行列そのものではなく、$A^\dagger A=A^2$（$A$ は実対称）です。2つの組は別のものです。
+
+**(5) 付録B の係数行列**：係数行列 $C=(c_{x,y})$ は $m\times n$ です（$m,n$ は付録B のレジスタの次元で、測定の結果の添字 $m$ とは別です）。$C^\dagger C$ は、$C$ の列のグラム行列です（E-1 の $d$ を $m$、$s$ を $n$ として）。付録B-3 で、Part VIII の例の $C^TC$ を「第 $y$ 列と第 $y'$ 列の対応する成分の積の和」として計算したのは、このグラム行列を求めたものです。
+
+対角成分 $(C^\dagger C)_{yy}=\sum_x|c_{x,y}|^2$ は、第 $y$ 列のノルムの2乗で、結果レジスタの確率 $P(y)$（付録B-2）です。$C^\dagger C$ の固有値も $0$ 以上です。固有値 $\lambda$ の固有ベクトル $|w\rangle$ について、性質2から $\lambda\langle w|w\rangle=\langle w|C^\dagger C|w\rangle\ge0$ で、$\langle w|w\rangle>0$ だからです（付録A-5-2 で $E_m$ について行ったのと同じ手順です）。付録B-3 の (1) で示したとおり、$k\le\min(m,n)$ に対応する固有値は特異値の2乗 $s_k^2$ で、残りの固有値は $0$ です（特異値の $s_k$ は、E-1 の本数 $s$ とは別の文字です）。
+
+同じく、$CC^\dagger=(C^\dagger)^\dagger C^\dagger$ は $C^\dagger$ の列のグラム行列で、対角成分 $\sum_y|c_{x,y}|^2$ は、入力レジスタの確率 $P(x)$（Part IV、付録B-1）です。
+
+<a id="E-3"></a>
+
+## E-3. まとめ
+
+- 「列が正規直交」「グラム行列が単位行列」「等長写像」は、同じことの言いかえです。等長写像のうち、正方のものがユニタリです。
+- 測定の確率が $0$ 以上なのはグラム行列の性質2から、完全性の条件は (A-63) の $V$ の列のグラム行列が $I$ であることです。
+- グラム・シュミットの直交化は、グラム行列を $I$ にする手順です。直交しない組では、係数を求めるのにグラム行列の連立方程式が要り、組が一次独立なら係数は一通りに決まります。
+
+<!-- 出典（グラム行列の名前）：Jørgen Pedersen Gram（1850–1916）。Wikipedia "Gram matrix"、"Jørgen Pedersen Gram"、MacTutor "Jorgen Pedersen Gram"（2026-11-23 に確かめた）。 -->

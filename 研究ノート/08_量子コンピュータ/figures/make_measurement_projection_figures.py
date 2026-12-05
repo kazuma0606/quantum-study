@@ -22,6 +22,15 @@
     mp15_unsharp_p0_range.png   付録A-5-3  誤差のある Z 測定の P(0)：θ と cos²(θ/2) を横軸に、範囲 ε〜1−ε と両端
     mp16_unsharp_post_state.png 付録A-5-3  測定前の状態と結果 0 のあとの状態（ε=0 と ε=0.1）
     mp17_readout_vs_unsharp.png 付録A-5-3  読み出し誤差との違い：同じ E_0・確率で、結果 0 のあとの密度行列が違う
+    mp18_partial_trace_blocks.png  付録A-5-3  環境のトレースアウト：d=2, r=3 の 6×6 行列をブロック R^(k,k') に分け、対角成分の和で 2×2 を作る
+    mp19_partial_trace_example.png 付録A-5-3  トレースアウトの数値例：4×4 の |Ω_m><Ω_m| から 2×2 を作る
+    mp20_state_vectors_not_subspace.png 付録A-5-3 (E5)  状態ベクトルの全体 Q（成分が実数の部分は円周）と、線形結合が Q から外れること、規格化で戻ること
+    mp21_continuous_norm_positive.png  付録A-5-3 無限次元の場合  連続関数 f≠0 のノルムの2乗が正：f(t)^2 > c の区間の長方形（面積 ℓc）と、外の部分は 0 以上
+    mp22_power_functions.png  付録A-5-3 無限次元の場合  χ0(t)=1、χ1(t)=t、χ2(t)=t^2 のグラフと、t=0.5 での値 1、0.5、0.25
+    mp23_abs_expansion.png    付録A-5-3 無限次元の場合  |t| を e_k で展開した和 s_N（N=0,2,4,10）
+    mp24_bernstein_abs.png    付録A-5-3 無限次元の場合  |t| とバーンスタイン多項式から作った w（q=2,8,32,128）
+    mp25_expansion_map.png    付録A-5-3 無限次元の場合  係数の決め方（微分・内積・連立方程式や最適化）と組の作り方で並べた、主な展開の見取り図
+    mp26_overlap_intervals.png  付録A-5-3 無限次元の場合  一様連続性の証明：J を重なりのある J^-, J^+ に分ける様子と、距離 ℓ/4 未満の2点が入る区間（2つの場合）
 
 各図は、描く値が本文の式と一致することを assert で確認してから保存する。
 """
@@ -31,7 +40,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import FancyBboxPatch, Rectangle
+from matplotlib.patches import FancyBboxPatch, Patch, Rectangle
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "experiments" / "measurement_projection"))
@@ -810,7 +819,7 @@ def mp17():
     E0_a = K0.conj().T @ K0
     p_a = np.trace(K0 @ rho @ K0.conj().T).real
     rho_a = K0 @ rho @ K0.conj().T / p_a
-    # ラベル取り違えの模型
+    # 読み出し誤差の模型
     Q0, Q1 = np.diag([1, 0]).astype(complex), np.diag([0, 1]).astype(complex)
     K01, K02 = np.sqrt(1 - eps) * Q0, np.sqrt(eps) * Q1
     E0_b = K01.conj().T @ K01 + K02.conj().T @ K02
@@ -824,7 +833,7 @@ def mp17():
     fig, axs = plt.subplots(1, 3, figsize=(11.5, 3.9))
     mats = [(E0_a.real, r"$E_0$（2つの模型で同じ）" + "\n" + r"$P(0)=\langle+|E_0|+\rangle=0.5$", "#fff1d6"),
             (rho_a.real, "誤差のある $Z$ 測定：結果 $0$ のあとの状態\n純粋状態（階数 $1$）", "#e6f4e6"),
-            (rho_b.real, "ラベル取り違えの模型：結果 $0$ のあとの状態\n混合状態（階数 $2$）", "#e8f1fa")]
+            (rho_b.real, "読み出し誤差の模型：結果 $0$ のあとの状態\n混合状態（階数 $2$）", "#e8f1fa")]
     for ax, (M, ttl, fc) in zip(axs, mats):
         ax.set_xlim(0, 2)
         ax.set_ylim(0, 2)
@@ -843,7 +852,470 @@ def mp17():
     plt.close(fig)
 
 
-FIGS = dict(mp01=mp01, mp02=mp02, mp03=mp03, mp04=mp04, mp05=mp05, mp06=mp06, mp07=mp07, mp08=mp08, mp09=mp09, mp10=mp10, mp11=mp11, mp12=mp12, mp13=mp13, mp14=mp14, mp15=mp15, mp16=mp16, mp17=mp17)
+# ------------------------------------------------------------------------------------- mp18, mp19
+C_BLK = {(0, 0): C_A, (0, 1): C_B, (1, 0): C_C, (1, 1): "#9467bd"}
+
+
+def _ptrace_panel(ax, d, r, cell_text, fs):
+    """dr×dr 行列を、系の添字の組 (k,k') ごとの r×r ブロックに分けて描く。ブロックの対角成分（l=l'）を濃く塗る。"""
+    N = d * r
+    ax.set_xlim(-1.9, N + 0.1)
+    ax.set_ylim(-0.1, N + 0.8)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    for i in range(N):
+        for j in range(N):
+            k, l = divmod(i, r)
+            kp, lp = divmod(j, r)
+            diag = l == lp
+            ax.add_patch(Rectangle((j, N - 1 - i), 1, 1, fc=C_BLK[(k, kp)], alpha=0.55 if diag else 0.12, ec="none"))
+            ax.add_patch(Rectangle((j, N - 1 - i), 1, 1, fc="none", ec="k" if diag else C_GRAY, lw=1.6 if diag else 0.5))
+            ax.text(j + 0.5, N - 0.5 - i, cell_text(k, l, kp, lp), ha="center", va="center", fontsize=fs)
+    for b in range(d + 1):  # ブロックの境界
+        ax.plot([b * r, b * r], [0, N], color="k", lw=2.4)
+        ax.plot([0, N], [b * r, b * r], color="k", lw=2.4)
+    for i in range(N):
+        k, l = divmod(i, r)
+        ax.text(-0.15, N - 0.5 - i, f"$({k},{l})$", ha="right", va="center", fontsize=10)
+        ax.text(i + 0.5, N + 0.15, f"$({k},{l})$", ha="center", va="bottom", fontsize=10, rotation=0)
+    ax.text(-0.15, N + 0.15, r"$(k,l)\backslash(k',l')$", ha="right", va="bottom", fontsize=9.5, color=C_GRAY)
+    hs = [Patch(fc=C_BLK[(k, kp)], alpha=0.55, ec="k", label=f"$R^{{({k},{kp})}}$") for k in range(d) for kp in range(d)]
+    ax.legend(handles=hs, loc="upper center", bbox_to_anchor=((N / 2 + 1.9) / (N + 2.0), 0.0), ncol=4,
+              fontsize=11, frameon=False, handlelength=1.2, columnspacing=1.2, title="ブロック（濃い色はブロックの対角成分 $l=l'$）",
+              title_fontsize=10)
+
+
+def _result_panel(ax, d, entry_text, fs):
+    ax.set_xlim(-0.55, d + 0.1)
+    ax.set_ylim(-0.1, d + 0.9)
+    for k in range(d):
+        ax.text(-0.06, d - 0.5 - k, f"$k={k}$", ha="right", va="center", fontsize=10)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    for k in range(d):
+        for kp in range(d):
+            ax.add_patch(Rectangle((kp, d - 1 - k), 1, 1, fc=C_BLK[(k, kp)], alpha=0.55, ec="k", lw=1.2))
+            ax.text(kp + 0.5, d - 0.5 - k, entry_text(k, kp), ha="center", va="center", fontsize=fs)
+    for kp in range(d):
+        ax.text(kp + 0.5, d + 0.08, f"$k'={kp}$", ha="center", va="bottom", fontsize=10)
+
+
+def _arrow(ax):
+    ax.axis("off")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.annotate("", xy=(0.95, 0.5), xytext=(0.05, 0.5), arrowprops=dict(arrowstyle="-|>", lw=2.2, color="k"))
+    ax.text(0.5, 0.54, r"$\mathrm{Tr}_E$", ha="center", va="bottom", fontsize=15)
+
+
+def mp18():
+    d, r = 2, 3
+    rng = np.random.default_rng(18)
+    w = rng.normal(size=(d, r)) + 1j * rng.normal(size=(d, r))
+    w /= np.linalg.norm(w)
+    big = np.outer(w.reshape(-1), w.reshape(-1).conj())  # |Ω_m><Ω_m|、行・列の番号は k r + l
+    trE = np.array([[np.trace(big[k * r:(k + 1) * r, kp * r:(kp + 1) * r]) for kp in range(d)] for k in range(d)])  # (A-61)
+    assert np.allclose(trE, w @ w.conj().T)  # (A-60) の (ρ_m)_{k,k'} = Σ_l w_{k,l} w*_{k',l}
+
+    fig, (ax1, axm, ax2) = plt.subplots(1, 3, figsize=(12.5, 6.2), gridspec_kw=dict(width_ratios=[8.0, 1.2, 2.4]))
+    _ptrace_panel(ax1, d, r, lambda k, l, kp, lp: f"$w_{{{k},{l}}}w^*_{{{kp},{lp}}}$", 8.6)
+    _result_panel(ax2, d, lambda k, kp: f"$\\mathrm{{tr}}\\,R^{{({k},{kp})}}$\n$=\\sum_l w_{{{k},l}}w^*_{{{kp},l}}$", 10.5)
+    _arrow(axm)
+    ax1.set_title(r"$|\Omega_m\rangle\langle\Omega_m|$（$d=2$、$r=3$ で $6\times6$）：太線で $3\times3$ のブロックに分ける", fontsize=11)
+    ax2.set_title(r"$\mathrm{Tr}_E(|\Omega_m\rangle\langle\Omega_m|)$（$2\times2$）" + "\n成分は、同じ色のブロックの\n濃い成分の和", fontsize=11)
+    fig.tight_layout()
+    fig.savefig(OUT / "mp18_partial_trace_blocks.png", dpi=150, bbox_inches="tight", pad_inches=0.2)
+    plt.close(fig)
+
+
+def mp19():
+    d = r = 2
+    w = np.array([1, 1, 1, 0]) / np.sqrt(3)  # 本文の数値例：w_{0,0}=w_{0,1}=w_{1,0}=1/√3、w_{1,1}=0
+    big = np.outer(w, w.conj())
+    assert np.allclose(3 * big, [[1, 1, 1, 0], [1, 1, 1, 0], [1, 1, 1, 0], [0, 0, 0, 0]])  # 本文の 4×4 行列
+    trE = np.array([[np.trace(big[k * r:(k + 1) * r, kp * r:(kp + 1) * r]) for kp in range(d)] for k in range(d)])  # (A-61)
+    assert np.allclose(3 * trE, [[2, 1], [1, 1]])  # 本文の 2×2 行列
+    W = w.reshape(d, r)
+    assert np.allclose(trE, W @ W.conj().T)  # (A-60)
+    A = np.diag([1, -1])
+    assert np.isclose(w @ np.kron(A, np.eye(2)) @ w, 1 / 3) and np.isclose(np.trace(trE @ A), 1 / 3)  # 期待値 1/3
+
+    frac = {0: "$0$", 1: r"$\frac{1}{3}$", 2: r"$\frac{2}{3}$"}
+    sums = {(0, 0): r"$\frac{1}{3}+\frac{1}{3}$", (0, 1): r"$\frac{1}{3}+0$", (1, 0): r"$\frac{1}{3}+0$", (1, 1): r"$\frac{1}{3}+0$"}
+    fig, (ax1, axm, ax2) = plt.subplots(1, 3, figsize=(10.5, 5.2), gridspec_kw=dict(width_ratios=[6.0, 1.2, 2.4]))
+    _ptrace_panel(ax1, d, r, lambda k, l, kp, lp: frac[int(round(3 * big[k * r + l, kp * r + lp].real))], 15)
+    _result_panel(ax2, d, lambda k, kp: sums[(k, kp)] + "\n" + "$=$" + frac[int(round(3 * trE[k, kp].real))], 13)
+    _arrow(axm)
+    ax1.set_title(r"数値例の $|\Omega_m\rangle\langle\Omega_m|$（$4\times4$）", fontsize=12)
+    ax2.set_title(r"$\mathrm{Tr}_E(|\Omega_m\rangle\langle\Omega_m|)$（$2\times2$）", fontsize=12)
+    fig.tight_layout()
+    fig.savefig(OUT / "mp19_partial_trace_example.png", dpi=150, bbox_inches="tight", pad_inches=0.2)
+    plt.close(fig)
+
+
+# ------------------------------------------------------------------------------------- mp20
+def mp20():
+    ket0, ket1 = np.array([1.0, 0.0]), np.array([0.0, 1.0])
+    s = ket0 + ket1  # |0>+|1> = (1,1)^T
+    two0 = 2 * ket0  # 2|0> = (2,0)^T
+    sn = s / np.linalg.norm(s)  # 規格化：(1/√2, 1/√2)^T
+    nsq = lambda v: float(np.sum(np.abs(v) ** 2))  # ノルムの2乗＝成分の絶対値の2乗の和
+    assert np.isclose(nsq(ket0), 1) and np.isclose(nsq(ket1), 1)  # |0>, |1> ∈ Q
+    assert np.isclose(nsq(s), 2) and np.isclose(nsq(two0), 4)  # 本文：ノルムの2乗が 2 と 4（Q に属さない）
+    assert np.isclose(nsq(sn), 1) and np.allclose(two0 / 2, ket0)  # 規格化すると Q に戻る
+    assert np.isclose(nsq(np.zeros(2)), 0)  # 零ベクトルは Q に属さない
+
+    fig, ax = plt.subplots(figsize=(7.4, 5.6))
+    ax.set_xlim(-0.7, 2.6)
+    ax.set_ylim(-0.7, 1.75)
+    ax.set_aspect("equal")
+    ax.set_facecolor("#f3f6fb")
+    ax.axhline(0, color=C_GRAY, lw=0.8)
+    ax.axvline(0, color=C_GRAY, lw=0.8)
+    th = np.linspace(0, 2 * np.pi, 400)
+    ax.plot(np.cos(th), np.sin(th), color=C_C, lw=2.2, label=r"$\mathcal{Q}$ のうち成分が実数の部分：半径 $1$ の円周")
+    arrow = dict(arrowstyle="-|>", lw=1.6, mutation_scale=14)
+    # 長い赤の矢印を先に描き、その上に青・緑の矢印を重ねる（同じ向きで重なるため）
+    for v, c in [(s, C_BAD), (two0, C_BAD), (ket0, C_A), (ket1, C_A), (sn, C_C)]:
+        ax.annotate("", xy=v, xytext=(0, 0), arrowprops=dict(arrow, color=c))
+    ax.plot([1, 1], [0, 1], [0, 1], [1, 1], color=C_GRAY, lw=0.9, ls=":")
+    dash = dict(arrowstyle="-|>", lw=1.3, ls="--", color=C_C, mutation_scale=12)
+    ax.annotate("", xy=sn + [0.07, -0.03], xytext=s + [0.05, -0.06], arrowprops=dict(dash, connectionstyle="arc3,rad=-0.6"))
+    ax.annotate("", xy=ket0 + [0.06, 0.1], xytext=two0 + [-0.08, 0.1], arrowprops=dict(dash, connectionstyle="arc3,rad=0.35"))
+    ax.plot(*np.zeros(2), "o", ms=7, mfc="white", mec="black", zorder=5)
+    pts = [(ket0, C_A, r"$|0\rangle=(1,0)^T$", (0.06, -0.17)), (ket1, C_A, r"$|1\rangle=(0,1)^T$", (-0.62, 0.08)),
+           (s, C_BAD, r"$|0\rangle+|1\rangle=(1,1)^T$" + "\n" + "ノルムの2乗 $2$", (0.06, 0.04)),
+           (two0, C_BAD, r"$2|0\rangle=(2,0)^T$" + "\n" + "ノルムの2乗 $4$", (-0.35, -0.38)),
+           (sn, C_C, r"$\frac{1}{\sqrt{2}}(|0\rangle+|1\rangle)$", (-0.62, 0.06))]
+    for v, c, txt, off in pts:
+        ax.plot(*v, "o", color=c, ms=7, zorder=5)
+        ax.text(v[0] + off[0], v[1] + off[1], txt, color=c, fontsize=10.5)
+    ax.text(0.04, -0.2, "零ベクトル\n（ノルムの2乗 $0$）", fontsize=9.5, ha="left", va="top")
+    ax.text(1.12, 0.66, r"$\sqrt{2}$ で割る（規格化）", color=C_C, fontsize=10)
+    ax.text(1.18, 0.38, "$2$ で割る（規格化）", color=C_C, fontsize=10)
+    ax.text(2.55, 1.68, "平面全体：線形結合を作る場所" + "\n" + r"（$\mathbb{C}^2$ のうち成分が実数の部分）", fontsize=9.5, ha="right", va="top", color="#3b4a6b")
+    ax.set_xlabel(r"第1成分（$|0\rangle$ の係数）")
+    ax.set_ylabel(r"第2成分（$|1\rangle$ の係数）")
+    ax.legend(loc="lower right", fontsize=9.5, framealpha=0.95)
+    ax.set_title(r"$\mathcal{Q}$ の2つのベクトルの線形結合は、$\mathcal{Q}$ から外れることがある", fontsize=12)
+    fig.tight_layout()
+    fig.savefig(OUT / "mp20_state_vectors_not_subspace.png", dpi=150, bbox_inches="tight", pad_inches=0.2)
+    plt.close(fig)
+
+
+# ------------------------------------------------------------------------------------- mp21
+def mp21():
+    # 付録A-5-3「無限次元の場合」：連続な f≠0 なら <f,f> ≥ ℓc > 0
+    f = lambda t: t - 0.2
+    t0 = 0.8
+    c = f(t0) ** 2 / 2  # 本文：c = f(t0)^2 / 2
+    delta = 0.12
+    a, b = max(-1, t0 - delta / 2), min(1, t0 + delta / 2)  # 本文：a=max(-1,t0-δ/2)、b=min(1,t0+δ/2)
+    ell = b - a
+    assert np.isclose(f(t0) ** 2, 0.36) and np.isclose(c, 0.18) and np.isclose(ell, 0.12)
+    assert np.isclose(a, 0.74) and np.isclose(b, 0.86)
+    td = np.linspace(t0 - delta, t0 + delta, 4001)[1:-1]
+    assert np.all(np.abs(f(td) ** 2 - f(t0) ** 2) < c)  # 本文：|t-t0|<δ で |f(t)^2-f(t0)^2| < c
+    assert np.isclose(f(t0 - delta) ** 2, 0.2304) and np.isclose(f(t0 + delta) ** 2, 0.5184)  # 本文：0.2304<f(t)^2<0.5184
+    assert np.isclose(0.2304 - 0.36, -0.1296) and np.isclose(0.5184 - 0.36, 0.1584)  # 本文：差は -0.1296 と 0.1584 の間
+    tt = np.linspace(a, b, 2001)
+    assert np.all(f(tt) ** 2 > c)  # 本文：区間 [a,b] で f(t)^2 > c
+    G = lambda x: (x - 0.2) ** 3 / 3  # (t-0.2)^2 の原始関数
+    left, mid, right = G(a) - G(-1), G(b) - G(a), G(1) - G(b)
+    assert np.isclose(left, 0.628488) and np.isclose(mid, 0.043344) and np.isclose(right, 0.074835, atol=1e-6)  # 本文の3つの値
+    assert np.isclose(left + mid + right, 56 / 75)  # <f,f> = 56/75 ≈ 0.746667
+    assert mid >= ell * c and np.isclose(ell * c, 0.0216)  # 真ん中の積分 ≥ ℓc
+
+    t = np.linspace(-1, 1, 801)
+    fig, ax = plt.subplots(figsize=(8.2, 4.8))
+    ax.fill_between(t, 0, f(t) ** 2, color=C_A, alpha=0.12, label=r"$\langle f,f\rangle$（$f(t)^2$ の下の面積の全体）")
+    ax.plot(t, f(t) ** 2, color=C_A, lw=2.2, label=r"$f(t)^2=(t-0.2)^2$")
+    ax.add_patch(Rectangle((a, 0), ell, c, facecolor="none", edgecolor=C_B, hatch="///", lw=1.6,
+                           label=r"高さ $c$、幅 $\ell$ の長方形（面積 $\ell c$）"))
+    ax.axhline(c, color=C_B, ls="--", lw=1.0)
+    ax.text(-0.98, c + 0.03, r"$c=\frac{f(t_0)^2}{2}=0.18$", color=C_B, fontsize=10.5)
+    ax.plot([t0], [f(t0) ** 2], "o", color=C_BAD, ms=7, zorder=5)
+    ax.text(t0 - 0.02, f(t0) ** 2 + 0.06, r"$f(t_0)^2=0.36$", color=C_BAD, fontsize=10.5, ha="right")
+    ax.plot([0.2], [0], "o", color=C_GRAY, ms=6, zorder=5)
+    ax.annotate(r"$f(t)^2=0$ の点（$t=0.2$）" + "\n" + "外の部分は $0$ 以上", xy=(0.2, 0), xytext=(-0.35, 0.55),
+                fontsize=10, color="#444444", arrowprops=dict(arrowstyle="->", color="#444444", lw=1))
+    ax.annotate("", xy=(a, -0.07), xytext=(b, -0.07), arrowprops=dict(arrowstyle="<->", color=C_B, lw=1.3))
+    ax.text((a + b) / 2, -0.15, r"$\ell=b-a=0.12$", color=C_B, ha="center", va="top", fontsize=10.5)
+    for x, lab in [(a, r"$a$"), (b, r"$b$"), (t0, r"$t_0$")]:
+        ax.axvline(x, color=C_GRAY, lw=0.7, ls=":")
+    ax.set_xticks([-1, -0.5, 0, 0.2, 0.5, a, t0, b, 1])
+    ax.set_xticklabels(["$-1$", "$-0.5$", "$0$", "$0.2$", "$0.5$", "$a$", "$t_0$", "$b$", "$1$"])
+    ax.set_xlim(-1.05, 1.08)
+    ax.set_ylim(-0.3, 1.6)
+    ax.axhline(0, color="black", lw=0.8)
+    ax.set_xlabel(r"$t$")
+    ax.set_ylabel(r"$f(t)^2$")
+    ax.legend(loc="upper center", fontsize=9.5, framealpha=0.95)
+    ax.set_title(r"$f\neq0$ が連続なら $\langle f,f\rangle\geq\ell c>0$", fontsize=12)
+    fig.tight_layout()
+    fig.savefig(OUT / "mp21_continuous_norm_positive.png", dpi=150, bbox_inches="tight", pad_inches=0.2)
+    plt.close(fig)
+
+
+def mp22():
+    # 付録A-5-3「無限次元の場合」：χ_k(t)=t^k（k=0,1,2）のグラフ。各点 t に1つの値を対応させる
+    chis = [(r"$\chi_0(t)=1$", lambda t: np.ones_like(t), C_A),
+            (r"$\chi_1(t)=t$", lambda t: t, C_B),
+            (r"$\chi_2(t)=t^2$", lambda t: t ** 2, C_C)]
+    t0 = 0.5
+    vals = [float(g(np.array(t0))) for _, g, _ in chis]
+    assert np.allclose(vals, [1.0, 0.5, 0.25])  # 本文の図の説明：t=0.5 での値
+    t = np.linspace(-1, 1, 801)
+    fig, ax = plt.subplots(figsize=(7.6, 4.6))
+    for lab, g, col in chis:
+        ax.plot(t, g(t), color=col, lw=2.2, label=lab)
+    ax.axvline(t0, color=C_GRAY, lw=0.9, ls=":")
+    for (lab, g, col), v in zip(chis, vals):
+        ax.plot([t0], [v], "o", color=col, ms=7, zorder=5)
+        ax.text(t0 + 0.04, v - 0.02, f"${v:g}$", color=col, fontsize=11, va="top")
+    ax.axhline(0, color="black", lw=0.8)
+    ax.axvline(0, color="black", lw=0.8)
+    ax.set_xlim(-1.05, 1.05)
+    ax.set_ylim(-1.15, 1.3)
+    ax.set_xticks([-1, -0.5, 0, 0.5, 1])
+    ax.set_yticks([-1, -0.5, 0, 0.5, 1])
+    ax.set_xlabel(r"$t$")
+    ax.set_ylabel("関数の値")
+    ax.legend(loc="lower right", fontsize=10.5, framealpha=0.95)
+    ax.set_title(r"$\chi_0,\chi_1,\chi_2$ のグラフ（点線は $t=0.5$）", fontsize=12)
+    fig.tight_layout()
+    fig.savefig(OUT / "mp22_power_functions.png", dpi=150, bbox_inches="tight", pad_inches=0.2)
+    plt.close(fig)
+
+
+def mp23():
+    # 付録A-5-3「無限次元の場合」：|t| を、χ_k(t)=t^k の直交化で作った e_k で展開した和 s_n=Σ_{k≤n}<e_k,f>e_k
+    from numpy.polynomial import Polynomial as P
+    from numpy.polynomial import legendre as L
+    x1, w1 = L.leggauss(40)  # [-1,1] のガウス求積（40 点で 79 次までの多項式は厳密）
+    xg, wg = (x1 + 1) / 2, w1 / 2  # [0,1] のガウス求積
+
+    def ip(p, q):  # 本文の内積 <p,q>=∫_{-1}^1 p q dt（多項式どうし）
+        return np.sum(w1 * p(x1) * q(x1))
+
+    nmax = 10
+    es = []  # 本文の直交化：y=χ_k-Σ_{i<k}<e_i,χ_k>e_i、e_k=y/√<y,y>
+    for k in range(nmax + 1):
+        chi = P([0] * k + [1])
+        y = chi - sum((ip(ei, chi) * ei for ei in es), P([0]))
+        es.append(y / np.sqrt(ip(y, y)))
+    assert np.allclose(es[2].coef, np.sqrt(5 / 8) * np.array([-1, 0, 3]))  # 本文：e_2=√(5/8)(3t^2-1)
+
+    def e(k, t):
+        return es[k](t)
+
+    # |t| は偶関数：<e_k,|t|> = 2∫_0^1 t e_k(t) dt（k が偶数）、0（k が奇数）
+    c = [2 * np.sum(wg * xg * e(k, xg)) if k % 2 == 0 else 0.0 for k in range(nmax + 1)]
+    assert np.allclose(c[:3], [1 / np.sqrt(2), 0.0, np.sqrt(10) / 8])  # 本文：<e_0,f>=1/√2、<e_2,f>=(1/2)√(5/8)
+
+    def s(n, t):
+        return sum(c[k] * e(k, t) for k in range(n + 1))
+
+    tt = np.linspace(-1, 1, 7)
+    assert np.allclose(s(0, tt), 0.5) and np.allclose(s(2, tt), 3 / 16 + 15 / 16 * tt ** 2)  # 本文：s_0、s_2
+    err = {n: 2 * np.sum(wg * (xg - s(n, xg)) ** 2) for n in (0, 2, 4, 10)}
+    assert np.allclose([err[0], err[2], err[4], err[10]], [1 / 6, 1 / 96, 1 / 384, 147 / 524288])  # 本文の表
+    t = np.linspace(-1, 1, 801)
+    fig, ax = plt.subplots(figsize=(7.6, 4.6))
+    ax.plot(t, np.abs(t), color="black", lw=2.6, label=r"$f(t)=|t|$")
+    for n, col, ls in [(0, C_GRAY, "--"), (2, C_A, "-"), (4, C_B, "-"), (10, C_C, "-")]:
+        ax.plot(t, s(n, t), color=col, lw=1.8, ls=ls, label=rf"$s_{{{n}}}$")
+    ax.axhline(0, color="black", lw=0.8)
+    ax.axvline(0, color="black", lw=0.8)
+    ax.set_xlim(-1.05, 1.05)
+    ax.set_ylim(-0.1, 1.2)
+    ax.set_xticks([-1, -0.5, 0, 0.5, 1])
+    ax.set_yticks([0, 0.5, 1])
+    ax.set_xlabel(r"$t$")
+    ax.set_ylabel("関数の値")
+    ax.legend(loc="upper center", fontsize=10.5, framealpha=0.95, ncol=5)
+    ax.set_title(r"$|t|$ と、$e_0,\dots,e_N$ の和 $s_N$（$N=0,2,4,10$）", fontsize=12)
+    fig.tight_layout()
+    fig.savefig(OUT / "mp23_abs_expansion.png", dpi=150, bbox_inches="tight", pad_inches=0.2)
+    plt.close(fig)
+
+
+def mp24():
+    # 付録A-5-3「無限次元の場合」：ワイエルシュトラスの近似定理の証明のバーンスタイン多項式。
+    # f(t)=|t|、g(x)=f(2x-1)=|2x-1|、B_n(x)=Σ g(k/n) C(n,k) x^k (1-x)^(n-k)、p(t)=B_n((t+1)/2)
+    from math import comb
+
+    def p(n, t):
+        x = (t + 1) / 2
+        return sum(abs(2 * k / n - 1) * comb(n, k) * x ** k * (1 - x) ** (n - k) for k in range(n + 1))
+
+    t = np.linspace(-1, 1, 2001)
+    assert np.allclose(p(2, t), (1 + t ** 2) / 2)  # 本文：n=2 で p(t)=(1+t^2)/2
+    for n in (2, 3, 8):  # 本文の (A-67)〜(A-69)（x を数点で）
+        for x in (0.0, 0.3, 0.71, 1.0):
+            b = np.array([comb(n, k) * x ** k * (1 - x) ** (n - k) for k in range(n + 1)])
+            k = np.arange(n + 1)
+            assert np.isclose(b.sum(), 1) and np.isclose((k * b).sum(), n * x)
+            assert np.isclose((k * (k - 1) * b).sum(), n * (n - 1) * x ** 2)
+            assert np.isclose(((k / n - x) ** 2 * b).sum(), x * (1 - x) / n)  # (A-70) の前の等式
+            assert ((k / n - x) ** 2 * b).sum() <= 1 / (4 * n) + 1e-12  # (A-70)
+    ns = (2, 8, 32, 128)
+    gaps = {n: p(n, t) - np.abs(t) for n in ns}
+    assert all(g.min() > -1e-12 for g in gaps.values())  # 差は 0 以上
+    assert all(abs(t[g.argmax()]) < 1e-9 for g in gaps.values())  # 差の最大は t=0
+    mx = [gaps[n].max() for n in ns]
+    assert np.allclose(mx[:2], [0.5, 35 / 128]) and np.allclose(mx[2:], [0.13995, 0.070386], atol=5e-5)  # 本文の値
+    fig, ax = plt.subplots(figsize=(7.6, 4.6))
+    ax.plot(t, np.abs(t), color="black", lw=2.6, label=r"$f(t)=|t|$")
+    for n, col in zip(ns, [C_GRAY, C_A, C_B, C_C]):
+        ax.plot(t, p(n, t), color=col, lw=1.8, label=rf"$q={n}$")
+    ax.axhline(0, color="black", lw=0.8)
+    ax.axvline(0, color="black", lw=0.8)
+    ax.set_xlim(-1.05, 1.05)
+    ax.set_ylim(-0.1, 1.2)
+    ax.set_xticks([-1, -0.5, 0, 0.5, 1])
+    ax.set_yticks([0, 0.5, 1])
+    ax.set_xlabel(r"$t$")
+    ax.set_ylabel("関数の値")
+    ax.legend(loc="upper center", fontsize=10.5, framealpha=0.95, ncol=5)
+    ax.set_title(r"$|t|$ と、バーンスタイン多項式から作った $w$（$q=2,8,32,128$）", fontsize=12)
+    fig.tight_layout()
+    fig.savefig(OUT / "mp24_bernstein_abs.png", dpi=150, bbox_inches="tight", pad_inches=0.2)
+    plt.close(fig)
+
+
+def mp25():
+    # 付録A-5-3「無限次元の場合」：係数の決め方（横）と組の作り方（縦）で並べた、主な展開の見取り図。
+    # 載せる15個と、各箱の文言は、出典で照合した一覧（案215）に合わせる。
+    # 列：A 微分の値／B 正規直交な組との内積／C 連立方程式・最適化
+    # 行：0 式で決まる／1 微分方程式の固有関数／2 データから作る
+    # (番号, 名前, 1行目, 2行目, 列, 行, このノートで扱ったか)
+    items = [
+        (1, "テイラー展開", r"係数 $f^{(k)}(a)/k!$", "点のまわりの近似", "A", 0, True),
+        (2, "パデ近似", "有理関数（分数の形）", "微分の値から係数を解く", "A", 0, False),
+        (3, "フーリエ級数", r"三角関数、$[-\pi,\pi]$", "熱伝導", "B", 0, True),
+        (4, "ルジャンドル展開", r"$[-1,1]$、重み $1$", r"このノートの $e_k$", "B", 0, True),
+        (5, "チェビシェフ展開", r"$[-1,1]$、重み $1/\sqrt{1-t^2}$", "数値計算の関数近似", "B", 0, False),
+        (8, "離散フーリエ変換", "有限次元（複素指数）", "MRI の画像再構成", "B", 0, False),
+        (9, "離散コサイン変換", r"有限次元、$8\times8$ ブロック", "JPEG", "B", 0, False),
+        (10, "直交ウェーブレット", "局在する組（ドブシー）", "ノイズ除去", "B", 0, False),
+        (6, "エルミート関数", r"$H_k(t)\,e^{-t^2/2}$、実数全体", "量子の調和振動子", "B", 1, False),
+        (7, "球面調和関数", "球面", "水素原子の角度部分", "B", 1, False),
+        (11, "主成分分析（PCA）", "共分散行列の固有ベクトル", "固有顔（顔画像）", "B", 2, False),
+        (12, "線形最小二乗", "正規直交でない組", "正規方程式を解く", "C", 0, True),
+        (13, "スプライン", "局在する区分多項式・有理関数", "CAD（NURBS）", "C", 0, False),
+        (14, "辞書学習・圧縮センシング", r"過完備な辞書、$\ell^1$ 最小化", "MRI の高速撮像", "C", 2, False),
+        (15, "ニューラルネット", "勾配法（パラメータに非線形）", "連続関数の近似", "C", 2, False),
+    ]
+    assert sorted(i[0] for i in items) == list(range(1, 16))  # 一覧の15個がすべて載っている
+    assert {i[1] for i in items if i[6]} == {"テイラー展開", "フーリエ級数", "ルジャンドル展開", "線形最小二乗"}  # 本文の太枠
+    cols = {"A": (0.0, 2.2, 1), "B": (2.4, 7.0, 2), "C": (7.2, 9.9, 1)}  # x0, x1, 横に並べる数
+    rows = {0: (3.95, 7.9), 1: (2.55, 3.75), 2: (0.0, 2.35)}  # y0, y1
+    face = {"A": "#fde9d9", "B": "#dbe9f6", "C": "#e3f1df"}
+    edge = {"A": C_B, "B": C_A, "C": C_C}
+    fig, ax = plt.subplots(figsize=(13, 8.4))
+    ax.set_xlim(-1.75, 10.0)
+    ax.set_ylim(-0.15, 8.8)
+    ax.axis("off")
+    heads = {"A": "A. 微分の値で決める", "B": "B. 正規直交な組との内積で決める", "C": "C. 連立方程式・最適化で決める"}
+    for c, (x0, x1, _) in cols.items():
+        ax.add_patch(Rectangle((x0, -0.1), x1 - x0, 8.1, facecolor=face[c], edgecolor="none", alpha=0.45, zorder=0))
+        ax.text((x0 + x1) / 2, 8.35, heads[c], ha="center", va="center", fontsize=13, fontweight="bold", color=edge[c])
+    ax.text(4.0, 8.72, "係数の決め方 →", ha="center", va="center", fontsize=11, color="#444")
+    labels = {0: "組が式で\n決まる", 1: "微分方程式の\n固有関数", 2: "データから\n作る"}
+    for r, (y0, y1) in rows.items():
+        ax.text(-0.95, (y0 + y1) / 2, labels[r], ha="center", va="center", fontsize=11.5, color="#333")
+        if r > 0:
+            ax.plot([-1.7, 9.95], [y1 + 0.1, y1 + 0.1], color="#999", lw=0.8, ls=":")
+    ax.text(-0.95, 8.35, "組の作り方 ↓", ha="center", va="center", fontsize=11, color="#444")
+    cells = {}
+    for it in items:
+        cells.setdefault((it[4], it[5]), []).append(it)
+    bh = 1.05
+    for (c, r), its in cells.items():
+        x0, x1, ncol = cols[c]
+        y0, y1 = rows[r]
+        w = (x1 - x0 - 0.15 * (ncol + 1)) / ncol
+        nrow = -(-len(its) // ncol)
+        gap = ((y1 - y0) - nrow * bh) / (nrow + 1)
+        assert gap > 0  # 箱がセルに収まる
+        for k, (_, name, l1, l2, _, _, used) in enumerate(its):
+            i, j = k % ncol, k // ncol
+            bx = x0 + 0.15 + i * (w + 0.15)
+            by = y1 - gap - (j + 1) * bh - j * gap
+            ax.add_patch(FancyBboxPatch((bx, by), w, bh, boxstyle="round,pad=0.02,rounding_size=0.08",
+                                        facecolor="white", edgecolor=edge[c], lw=2.6 if used else 1.1, zorder=2))
+            ax.text(bx + w / 2, by + bh * 0.74, name, ha="center", va="center", fontsize=11.5, fontweight="bold", zorder=3)
+            ax.text(bx + w / 2, by + bh * 0.44, l1, ha="center", va="center", fontsize=9.5, zorder=3)
+            ax.text(bx + w / 2, by + bh * 0.17, l2, ha="center", va="center", fontsize=9.5, color="#555", zorder=3)
+    ax.text(9.9, -0.42, "太枠：このノートで扱ったもの", ha="right", va="center", fontsize=9.5, color="#444")
+    fig.savefig(OUT / "mp25_expansion_map.png", dpi=150, bbox_inches="tight", pad_inches=0.2)
+    plt.close(fig)
+
+
+def mp26():
+    # 付録A-5-3「無限次元の場合」：一様連続性の証明で、悪い区間 J=[τ1,τ2] を重なりのある J^-, J^+ に分ける。
+    # J^-=[τ1, τ1+3ℓ/4]、J^+=[τ1+ℓ/4, τ2]。距離が ℓ/4 より小さい2点 τ≤τ' は、
+    # τ'≤τ1+3ℓ/4 なら2点とも J^-、τ'>τ1+3ℓ/4 なら τ>τ'-ℓ/4>τ1+ℓ/2 で2点とも J^+ に入る。
+    # 横軸は (τ-τ1)/ℓ（0〜1）で描き、目盛りに記号を付ける。
+    from fractions import Fraction as Fr
+
+    q1, q2, q3 = Fr(1, 4), Fr(1, 2), Fr(3, 4)
+    jm, jp = (Fr(0), q3), (q1, Fr(1))
+    assert jm[1] - jm[0] == q3 and jp[1] - jp[0] == q3  # 幅はどちらも 3ℓ/4
+    assert (max(jm[0], jp[0]), min(jm[1], jp[1])) == (q1, q3)  # 重なりは [τ1+ℓ/4, τ1+3ℓ/4]
+    cases = [  # (τ, τ', 入る区間)
+        (Fr(40, 100), Fr(58, 100), "J-"),
+        (Fr(70, 100), Fr(88, 100), "J+"),
+    ]
+    for a, b, which in cases:
+        assert 0 <= a <= b <= 1 and b - a < q1  # 距離が ℓ/4 より小さい
+        if b <= q3:
+            assert which == "J-" and jm[0] <= a and b <= jm[1]
+        else:
+            assert which == "J+" and a > b - q1 > q2 and jp[0] <= a and b <= jp[1]
+    ticks = [0, 0.25, 0.5, 0.75, 1]
+    tlabels = [r"$\tau_1$", r"$\tau_1+\frac{1}{4}\ell$", r"$\tau_1+\frac{1}{2}\ell$",
+               r"$\tau_1+\frac{3}{4}\ell$", r"$\tau_2$"]
+    fig, axes = plt.subplots(3, 1, figsize=(9.0, 6.6), gridspec_kw=dict(height_ratios=[0.8, 1, 1]))
+    titles = [r"区間の分け方：$J^-$ と $J^+$（緑の部分が重なり）",
+              r"場合1：$\tau'\leq\tau_1+\frac{3}{4}\ell$ なら、2点とも $J^-$ に入る",
+              r"場合2：$\tau'>\tau_1+\frac{3}{4}\ell$ なら、$\tau>\tau_1+\frac{1}{2}\ell$ で、2点とも $J^+$ に入る"]
+    for k, ax in enumerate(axes):
+        ax.set_xlim(-0.06, 1.06)
+        ax.set_ylim(-0.5 if k == 0 else -0.95, 1.15)
+        ax.axis("off")
+        ax.plot([0, 1], [0, 0], color="black", lw=1.6)
+        for x, lab in zip(ticks, tlabels):
+            ax.plot([x, x], [-0.07, 0.07], color="black", lw=1.2)
+            ax.text(x, -0.2, lab, ha="center", va="top", fontsize=10.5)
+        ax.set_title(titles[k], fontsize=11.5, loc="left")
+        hl = [None, "J-", "J+"][k]
+        for (lo, hi), name, col, y in ((jm, r"$J^-$", C_A, 0.72), (jp, r"$J^+$", C_B, 0.38)):
+            on = hl is None or (hl == "J-" and col == C_A) or (hl == "J+" and col == C_B)
+            ax.add_patch(Rectangle((float(lo), y - 0.1), float(hi - lo), 0.2, color=col,
+                                   alpha=0.85 if on else 0.18, lw=0))
+            ax.text(float(lo) - 0.015, y, name, ha="right", va="center", fontsize=12,
+                    color=col if on else C_GRAY)
+        if k == 0:
+            ax.add_patch(Rectangle((0.25, -0.04), 0.5, 0.08, color=C_C, alpha=0.9, lw=0))
+            ax.text(0.5, 0.11, "重なり", ha="center", va="bottom", fontsize=10, color=C_C)
+        else:
+            a, b, _ = cases[k - 1]
+            for x, lab in ((float(a), r"$\tau$"), (float(b), r"$\tau'$")):
+                ax.plot([x], [0], "o", color=C_BAD, ms=8, zorder=5)
+                ax.text(x, 0.12, lab, ha="center", va="bottom", fontsize=12, color=C_BAD)
+            ax.annotate("", xy=(float(b), -0.62), xytext=(float(a), -0.62),
+                        arrowprops=dict(arrowstyle="<->", color=C_BAD, lw=1.2))
+            ax.text(float(a + b) / 2, -0.67, r"距離 $<\frac{1}{4}\ell$", ha="center", va="top",
+                    fontsize=10, color=C_BAD)
+            mark = 0.75 if k == 1 else 0.5
+            ax.plot([mark, mark], [-0.08, 0.95], color=C_GRAY, ls="--", lw=1)
+    fig.tight_layout()
+    fig.savefig(OUT / "mp26_overlap_intervals.png", dpi=150, bbox_inches="tight", pad_inches=0.2)
+    plt.close(fig)
+
+FIGS = dict(mp01=mp01, mp02=mp02, mp03=mp03, mp04=mp04, mp05=mp05, mp06=mp06, mp07=mp07, mp08=mp08, mp09=mp09, mp10=mp10, mp11=mp11, mp12=mp12, mp13=mp13, mp14=mp14, mp15=mp15, mp16=mp16, mp17=mp17, mp18=mp18, mp19=mp19, mp20=mp20, mp21=mp21, mp22=mp22, mp23=mp23, mp24=mp24, mp25=mp25, mp26=mp26)
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(FIGS)
