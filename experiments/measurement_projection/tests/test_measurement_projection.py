@@ -1038,3 +1038,35 @@ def test_continuous_ramp_error_exact():
     # 複素関数 i を実数値の連続関数だけで近似することはできない。
     h = sp.Symbol("h", real=True)
     assert sp.expand((sp.I - h) * sp.conjugate(sp.I - h)) == 1 + h**2
+
+
+def test_legendre_rodrigues_and_gram_schmidt_exact():
+    """Part XVI §16。微分と単項式の内積から独立に構成し、次数 0〜8 を比較。"""
+    import sympy as sp
+
+    t = sp.Symbol("t", real=True)
+
+    def inner(f, g):
+        # ∫_{-1}^1 t^n dt は奇数次で零、偶数次で 2/(n+1)。
+        terms = sp.Poly(f * g, t).terms()
+        return sum(c * sp.Rational(2, n + 1) for (n,), c in terms if n % 2 == 0)
+
+    basis = []
+    for k in range(9):
+        w = (t**2 - 1) ** k
+        p = sp.expand(sp.diff(w, t, k) / (2**k * sp.factorial(k)))
+        assert p == sp.legendre(k, t) and p.subs(t, 1) == 1
+        assert sp.Poly(p, t).LC() == sp.binomial(2 * k, k) / 2**k
+        assert sp.diff((1 - t**2) * sp.diff(p, t), t).expand() == -k * (k + 1) * p
+        assert all(inner(p, t**j) == 0 for j in range(k))
+        assert inner(p, p) == sp.Rational(2, 2 * k + 1)
+
+        # Mathlib の shiftedLegendre は定数項が 1。変数の向きも含めて照合する。
+        x = sp.Symbol("x", real=True)
+        shifted = sum((-1)**r * sp.binomial(k, r) * sp.binomial(k + r, r) * x**r for r in range(k + 1))
+        assert sp.expand(p.subs(t, 1 - 2 * x) - shifted) == 0
+
+        residual = t**k - sum(inner(v, t**k) * v for v in basis)
+        e = sp.expand(residual / sp.sqrt(inner(residual, residual)))
+        assert sp.expand(e - sp.sqrt(sp.Rational(2 * k + 1, 2)) * p) == 0
+        basis.append(e)
