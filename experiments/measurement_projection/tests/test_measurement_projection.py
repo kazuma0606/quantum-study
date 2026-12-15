@@ -903,3 +903,22 @@ def test_projection_and_norm_examples_exact():
     j = sp.Symbol("j", integer=True, positive=True)
     assert 2 * sp.integrate((1 - j * t) ** 2, (t, 0, 1 / j)) == 2 / (3 * j)
     assert sp.integrate(j, (t, 0, 1 / j)) == 1
+
+
+def test_subnormal_probability_does_not_set_state_norm():
+    # 4e-324 は最小の正の倍精度数に丸められる。√p で割るとノルムが約 0.90。
+    psi = mp.ket(0, 4) + 2e-162j * mp.ket(3, 4)
+    smallest = np.finfo(float).smallest_subnormal
+    for collapse in (mp.post_measurement_state, mp.result_register_collapse):
+        state, p = collapse(psi, 1, 2, 2)
+        assert p == smallest
+        np.testing.assert_allclose(state, 1j * mp.ket(3, 4))
+    # 二つの成分の二乗が別々に零に丸まるケースも、和を先に評価できる。
+    psi = mp.ket(0, 4) + 1.5e-162 * (mp.ket(2, 4) + 1j * mp.ket(3, 4))
+    state, p = mp.post_measurement_state(psi, 1, 2, 2)
+    assert p == mp.prob_input(psi, 1, 2, 2) == mp.prob_input_born(psi, 1, 2, 2) == smallest
+    np.testing.assert_allclose(state, (mp.ket(2, 4) + 1j * mp.ket(3, 4)) / np.sqrt(2))
+    for probability in (mp.prob_input, mp.prob_input_born):
+        assert probability(mp.ket(0, 4), 1, 2, 2) == 0
+        with pytest.raises(FloatingPointError, match="表現範囲"):
+            probability(mp.ket(0, 4) + 1e-200 * mp.ket(3, 4), 1, 2, 2)
