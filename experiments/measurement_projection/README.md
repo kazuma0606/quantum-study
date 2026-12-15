@@ -41,16 +41,21 @@ uv run pytest experiments/measurement_projection -q                          # �
 | 編集案 Part IX〜XII | `e0e71ba`、検算 `9463367`。純粋状態の範囲、(X-5) で虚部の負号と対角和、(X-6) で同じ密度行列の異なる準備を確認 | 一般の2行2列の自己共役行列を SymPy で検算。(XII-1) の必要性を本文で導出 |
 | 編集案 Part XII〜XIV | `230903b`、検算 `3dffff2`。同じ効果と再現性から (IX-3) まで従うかを再検証 | (XII-7) の必要十分条件を導出。縮退があるとき (XIV-6) の三手順で再現性は同じでも、もう一方を $+$ で読む確率は 1、0、1/2。記号行列と Qiskit の理想回路で照合 |
 | Part XV〜XVI | `b4c32b4`、`f6c2e27`、`0ec25c7`、`8adb84d`。有限次元の拡張と独立な固定版 7101〜10710 行を移動 | 別行数式 383 件を式番号・再掲注記などを除いて照合。単関数から単調収束、内積、完備性、稠密性、複素パーセバルの順に導出 |
+| Part XVI §11〜13 | `fd4db8b`、`a80c6ef`、検算 `997fdf8`。完備性の循環と近似の値域を再点検 | 原点で発散する例の二乗誤差は (XVI-13c)。実数値だけでは定数関数 i を近似できない。段差の二乗誤差は (XVI-16c) と (XV-28) で一致 |
+| Part XVI §16 | `aeaba76`、検算 `cfc5c05`。高次での一致を引用に留めていた箇所を再検証 | (XVI-22)〜(XVI-30) で全次数を導出。SymPy で次数0〜8を比較。Mathlib の変数の向きも照合 |
+| 付録B末尾（固定版12235行） | `0863747`、検算 `e3ab4b4` と `b687e3c`。候補外だけで値が違う関数で反例を構成 | (XI-5)〜(XI-11) で逆像とシュミット係数を結ぶ。全4入力と3候補では積状態の判定も異なる |
+| エントロピー | `12dc5eb`。旧実装は正の確率 2⁻⁵⁰ を除外し、二値分布で約 1.28×10⁻¹⁵ bit | 零だけを除き約 4.57×10⁻¹⁴ bit。50桁で評価した式と倍精度の範囲で照合。規格化済みの非負の確率を入力とする |
+| 復元後の照合 | `87aea9c`。既存の目次処理を呼び、両版の内容を読み取り専用で比較 | 一時コピーのハッシュ違い・目次のずれ・再掲先・式中の下限・重複・未定義参照・図・出典・テスト名・Part の順序の異常を検出 |
 | 再掲箇所（固定版の行） | 8880→7572、8888→7608、8894→7692、8944→7736 | 順に (XV-4)、(XV-5)、(XV-6)、(XV-7) の両端。`c1098de` までに周辺の定義も特定 |
 | 付録と検査 | `ba45927`、`482be93`。長い付録Aを小目次から参照可能にした | 旧アンカー・図参照24件・出典コメント23件を保持。編集案の目次再生成差分と lint の指摘はいずれも零 |
 
 ### 現在地と次回の確認事項
 
-2026-12-15 の編集案の原稿最終変更は `230903b`。14,004 行、SHA-256 は `559c6278ab8392c3ed6e320e35db589cae8421d409ee7f3461013e49b8878ba3`。`git log -1 --format=%h -- 研究ノート/08_量子コンピュータ/measurement_projection_born_rule.md` で、メモや検算を含むブランチ先端と区別する。本文は査読用。固定版への採用は未決定。両ブランチでこのメモと検算を共有し、原稿・図の式参照・概念表の変更は編集案だけに置く。手計算済みと明示された範囲の変更は本人の指示があるまで行わない。
+2026-12-15 の編集案の原稿最終変更は `0863747`。14,423 行、SHA-256 は `82ef6ea98e80c617aa55e2689ed63fb8348bf3a5f3b4422045522acd3ad1e35e`。`git log -1 --format=%h -- 研究ノート/08_量子コンピュータ/measurement_projection_born_rule.md` で、メモや検算を含むブランチ先端と区別する。本文は査読用。固定版への採用は未決定。両ブランチでこのメモと検算を共有し、原稿・図の式参照・概念表の変更は編集案だけに置く。手計算済みと明示された範囲の変更は本人の指示があるまで行わない。
 
-- 計算環境は Python 3.12.14。`uv.lock` の主要版（NumPy 2.5.3、SymPy 1.14.0、SciPy 1.18.1、Qiskit 2.5.2、pytest 9.1.1、Matplotlib 3.11.2）を分離環境に入れた。`python -m pytest experiments/measurement_projection 研究ノート/tools/test_build_toc.py -q -W error` で測定62件・目次2件。状態ベクトルと行列による検算で、ショット・ノイズ・実機は使っていない。図26件は一時出力先で生成し数値検査を実行。mp24 の表示を確認。
+- 計算環境は Python 3.12.14。`uv.lock` の主要版（NumPy 2.5.3、SymPy 1.14.0、SciPy 1.18.1、Qiskit 2.5.2、pytest 9.1.1、Matplotlib 3.11.2）を分離環境に入れた。`python -m pytest experiments/measurement_projection 研究ノート/tools/test_build_toc.py -q -W error` で測定67件・目次と復元時の照合5件。状態ベクトルと行列による検算で、ショット・ノイズ・実機は使っていない。図26件は一時出力先で生成し数値検査を実行。mp24 の表示を確認。
 - 定理文は Part XVI 末尾の Mathlib 固定版を参照。Lean の形式証明は未実行。SymPy の有限例や表示検査では無限次元の証明の妥当性は判定できない。既存の全出典の再照合と全式の本人による手計算確認は未完了。
-- 本人の手計算候補は (IX-3) と (XII-5)〜(XII-11) の比較。次回の査読では (XVI-10)〜(XVI-13) の極限、(XVI-14)〜(XVI-16) の近似を独立な例で確認する。付録Aの詳解をどこまで残すかは、本文との重複だけで削らず、確認済みの式と照合して決める。
+- 本人の手計算候補は (IX-3) と (XII-5)〜(XII-11) の比較、(XI-9) と (XI-11)、(XVI-13c) と (XVI-16c)。次の査読候補は付録Bの特異値分解と、Part XV で引用した二項定理の前提。付録Aの詳解をどこまで残すかは、本文との重複だけで削らず、確認済みの式と照合して決める。
 - 共通の変更は固定版側から編集案側に反映する。固定版への逆向きのマージは禁止。本人の1回分の push 許可は固定版 `ebcce66`・編集案 `09f23b2` の保存に使用済み。再開後の変更はローカルにあり、追加の push は未許可。新しいスレッドでは、GitHub より新しい bundle がある場合は下記の復元を先に行う。
 
 ### 新しいスレッドでの再開
@@ -79,12 +84,17 @@ git bundle create "$out.bundle" "$fixed" "$draft" refs/remotes/origin/master
 git bundle create "$out-delta.bundle" "$fixed" "$draft" "^$base"
 git bundle verify "$out.bundle"
 git bundle verify "$out-delta.bundle"
-sha256sum "$out.bundle" "$out-delta.bundle"
+(
+  cd "$(dirname "$out")"
+  name=$(basename "$out")
+  sha256sum "$name.bundle" "$name-delta.bundle" > "$name-SHA256SUMS"
+  sha256sum -c "$name-SHA256SUMS"
+)
 ```
 
 ### バックアップからの復元
 
-新規ディレクトリで配布時の SHA-256 と `git bundle list-heads` を確認する。以下は完全版を `measurement.bundle`、差分版を `measurement-delta.bundle` とした例。いずれか一方を使う。
+新規ディレクトリに bundle と対応する `-SHA256SUMS` を置く。配布名のまま `sha256sum -c --ignore-missing 測定用ファイル名-SHA256SUMS`（GNU 版。実際の名前に置き換える）で手元の bundle が `OK` と表示されることを確かめ、`git bundle list-heads ファイル名.bundle` で両先端を記録する。以下は完全版を `measurement.bundle`、差分版を `measurement-delta.bundle` とした例。いずれか一方を使う。
 
 **完全版**。GitHub への接続は不要。バックアップのリモート名は `snapshot` にし、GitHub のブランチとは区別する。
 
@@ -116,8 +126,7 @@ git remote add origin https://github.com/kazuma0606/quantum-study.git
 f=研究ノート/08_量子コンピュータ/measurement_projection_born_rule.md
 sha256sum "$f" "../proposal/$f"
 cmp experiments/measurement_projection/README.md ../proposal/experiments/measurement_projection/README.md
-python 研究ノート/tools/build_toc.py --check "$f"
-python 研究ノート/tools/build_toc.py --check "../proposal/$f"
+python 研究ノート/tools/check_measurement_manuscripts.py . ../proposal
 ```
 
-両作業ツリーで「変更なし」を確認し、上の検算を再実行する。ハッシュ不一致や未コミット変更があれば、別の復元先で差分を調べる。復元に push は不要。
+[原稿の照合](../../研究ノート/tools/check_measurement_manuscripts.py) は Python 標準ライブラリで動く。引数は固定版・編集案の順に作業ツリーのルートを渡す。固定版の SHA-256、両版の目次の再生成結果、旧アンカー・図・出典の保持、移動式の内容と出現回数、4組の再掲先、式番号の重複・参照先、付録Dのテスト名を照合する。数式の正しさは別途確認する。両作業ツリーで上の検算も再実行する。ハッシュ不一致や未コミット変更があれば、別の復元先で差分を調べる。復元に push は不要。
