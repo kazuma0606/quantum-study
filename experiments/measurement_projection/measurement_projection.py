@@ -64,11 +64,20 @@ def prob_input_born(psi, x, N, M):
 
 
 # ---------------------------------------------------------------- 付録A
+def _conditional_state(v):
+    """規格化前の射影から、全体系の条件付き状態とその結果の確率を返す。"""
+    p = float(np.vdot(v, v).real)
+    if p == 0:
+        if np.any(v):
+            raise FloatingPointError("確率が浮動小数点の表現範囲を下回りました")
+        raise ValueError("確率 0 の結果に対する条件付き状態は定義できません")
+    return v / np.sqrt(p), p
+
+
 def post_measurement_state(psi, x, N, M):
     """射影仮説：M_x|Ψ⟩ / √P(x)"""
     v = M_op(x, N, M) @ psi
-    p = float(np.vdot(v, v).real)
-    return v / np.sqrt(p), p
+    return _conditional_state(v)
 
 
 def unsharp_measurement_kraus(eps):
@@ -90,11 +99,10 @@ def amplitude_damping_kraus(gamma):
 
 # ---------------------------------------------------------------- 付録B
 def result_register_collapse(psi, y, N, M):
-    """結果レジスタを測って y が出たとき、入力レジスタに残る状態（規格化済み）と確率 P(y)。"""
+    """結果レジスタを測って y が出たとき、全体系の状態（規格化済み）と確率 P(y)。"""
     My = np.kron(np.eye(N), proj(y, M))
     v = My @ psi
-    p = float(np.vdot(v, v).real)
-    return v / np.sqrt(p), p
+    return _conditional_state(v)
 
 
 def schmidt_probabilities(psi, N, M):

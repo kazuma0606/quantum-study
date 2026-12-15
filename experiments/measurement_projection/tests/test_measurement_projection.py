@@ -805,3 +805,17 @@ def test_part8_column_vector_walkthrough():
         assert np.allclose(v, 0.5 * mp.ket(pos - 1, 8)) and np.isclose(np.vdot(v, v).real, 0.25)
         pair = psi[2 * x: 2 * x + 2]
         assert np.isclose(np.sum(np.abs(pair) ** 2), 0.25)
+
+
+@pytest.mark.parametrize("collapse", [mp.post_measurement_state, mp.result_register_collapse])
+def test_conditioning_requires_positive_probability(collapse):
+    with np.errstate(divide="raise", invalid="raise"):
+        with pytest.raises(ValueError, match="確率 0"):
+            collapse(mp.ket(0, 4), 1, 2, 2)
+        # 小さくても正の確率を許す。位相も含めて全体系の状態を確認する。
+        psi = mp.ket(0, 4) + 1e-12j * mp.ket(3, 4)
+        state, p = collapse(psi, 1, 2, 2)
+        assert np.isclose(p, 1e-24, atol=0)
+        np.testing.assert_allclose(state, 1j * mp.ket(3, 4))
+        with pytest.raises(FloatingPointError, match="表現範囲"):
+            collapse(mp.ket(0, 4) + 1e-200 * mp.ket(3, 4), 1, 2, 2)
