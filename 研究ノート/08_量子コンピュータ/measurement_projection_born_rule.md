@@ -13986,15 +13986,38 @@ $$
 
 **シュミット分解**：目標は、$|\Phi\rangle$ を、正規直交な入力レジスタのベクトル $|u_k\rangle$、正規直交な結果レジスタのベクトル $|v_k\rangle$、$0$ 以上の数 $s_k$ を使って、$\sum_ks_k|u_k\rangle\otimes|v_k\rangle$ の形に書くことです（シュミット分解）。道具は、係数行列 $C\in\mathbb C^{m\times n}$ の特異値分解です。
 
-特異値分解は、任意の複素行列 $C$ が、ユニタリ行列 $U\in\mathbb C^{m\times m}$、$V\in\mathbb C^{n\times n}$ と、実数の行列 $S\in\mathbb R^{m\times n}$ で、次の形に書けるという線形代数の定理です（付録Bでは証明せず、引用します）。$S$ の成分は、$k=1,\dots,\min(m,n)$ で $S_{kk}=s_k$（$s_1\ge s_2\ge\cdots\ge0$）、ほかは $0$ です。
+**特異値分解を構成する**。$C$ の列は一般には正規直交しません。そこで、結果側の座標をどのように組み合わせたら、$C$ を掛けた後の列が互いに直交するかを調べます。$w_j,w_k\in\mathbb C^n$ の像の内積は $(Cw_j)^\dagger(Cw_k)=w_j^\dagger(C^\dagger C)w_k$ です。
+
+1. **右側の基底を選ぶ**。$C^\dagger C$ は $n\times n$ で、$(C^\dagger C)^\dagger=C^\dagger(C^\dagger)^\dagger=C^\dagger C$ です。(A-8c) により、正規直交固有基底 $w_1,\dots,w_n$ を取れます。対応する固有値 $\lambda_k$ を大きい順に並べます。$w_k^\dagger w_k=1$ と固有方程式から
 
 $$
-C=USV^\dagger
+\lambda_k=w_k^\dagger(\lambda_k w_k)=w_k^\dagger C^\dagger Cw_k
+=(Cw_k)^\dagger(Cw_k)=\|Cw_k\|^2\ge0 .\tag{B-3a}
 $$
 
-$s_k\ge0$ を**特異値**と呼びます。$U$ の行は入力 $x$ で、列は $k=1,\dots,m$ で数えます。$V$ の行は結果 $y$ で、列は $k=1,\dots,n$ で数えます。
+2. **像を規格化する**。正の固有値の個数を $r$ とします。$k\le r$ に限って $s_k:=\sqrt{\lambda_k}$、$u_k:=Cw_k/s_k$ とします。$1\le j,k\le r$ で
 
-行列の積の定義から、$C=USV^\dagger$ の $(x,y)$ 成分は次の式です。
+$$
+u_j^\dagger u_k=\frac{w_j^\dagger C^\dagger Cw_k}{s_js_k}
+=\frac{\lambda_k w_j^\dagger w_k}{s_js_k}
+=\frac{s_k^2\delta_{jk}}{s_js_k}=\delta_{jk} .\tag{B-3b}
+$$
+
+$j\ne k$ なら分子が零、$j=k$ なら分子と分母が等しいからです。$k>r$ では (B-3a) から $Cw_k=0$ です。この列は規格化しません。
+
+3. **左右の基底を行列に並べる**。(XIV-3) で $u_1,\ldots,u_r$ を $\mathbb C^m$ の正規直交基底に延長できます。延長後は $m$ 本なので $r\le m$ です。初めから $r=m$ なら加える列はありません。$C=0$ なら $r=0$ で、左側には計算基底を選べます。零行列は一般の行列としては扱えますが、規格化された状態の係数行列にはなりません。
+
+左側の基底を列に持つユニタリ行列を $U\in\mathbb C^{m\times m}$、$w_1,\ldots,w_n$ を列に持つユニタリ行列を $V\in\mathbb C^{n\times n}$ とします。$S\in\mathbb R^{m\times n}$ は $k\le r$ で $S_{kk}=s_k$ とし、ほかをすべて零にします。$r<k\le\min(m,n)$ では $s_k=0$ と書きます。
+
+$CV$ の第 $k$ 列は、$k\le r$ なら $Cw_k=s_ku_k$、$k>r$ なら零です。これらは順に $US$ の第 $k$ 列です。$m<n$ のときの $k>m$ の列も両方とも零です。したがって $CV=US$ となり、右から $V^\dagger$ を掛けて $VV^\dagger=I_n$ を使えば、
+
+$$
+C=USV^\dagger .\tag{B-3c}
+$$
+
+この (B-3c) が**特異値分解**で、$s_1\ge\cdots\ge s_{\min(m,n)}\ge0$ を**特異値**と呼びます。$U$ の行は入力 $x$ で、列は $k=1,\dots,m$ で数えます。$V$ の行は結果 $y$ で、列は $k=1,\dots,n$ で数えます。
+
+行列の積の定義から、(B-3c) の $(x,y)$ 成分は次の式です。
 
 $$
 c_{x,y}=\sum_{k=1}^{m}\sum_{k'=1}^{n}U_{xk}\,S_{kk'}\,(V^\dagger)_{k'y}
@@ -14035,6 +14058,37 @@ $|v_k\rangle$ の成分は $V_{yk}^\ast$ なので、ブラ $\langle v_k|$ の�
 $$
 \langle v_k|v_{k'}\rangle=\sum_yV_{yk}\,V_{yk'}^\ast=(V^\dagger V)_{k'k}=\delta_{kk'}
 $$
+
+**複素共役を取る側を部分トレースで確かめる**。入力を $A$、結果を $B$ とします。(XI-2) の和を取る側を入れ替え、$|\Phi\rangle\langle\Phi|$ から結果だけの密度行列 $\rho_B$ を作ります。$C^\ast$ は各成分を複素共役にした行列です。
+
+$$
+\begin{aligned}
+(\rho_B)_{yy'}&=\sum_x\langle x,y|\Phi\rangle\langle\Phi|x,y'\rangle
+=\sum_x c_{x,y}c_{x,y'}^\ast\\
+&=(C^TC^\ast)_{yy'}=(C^\dagger C)_{y'y}.
+\end{aligned}\tag{B-4a}
+$$
+
+最後は各項の二つの数を入れ替えたものです。つまり $\rho_B=(C^\dagger C)^T$ です。入力側は (XI-2) のまま和を取り、$(\rho_A)_{xx'}=\sum_y c_{x,y}c_{x',y}^\ast=(CC^\dagger)_{xx'}$ です。
+
+$C^\dagger C$ はエルミートなので、その転置は成分ごとの複素共役と一致します。$C^\dagger Cw_k=\lambda_k w_k$ の両辺の成分を複素共役にすると、$\lambda_k$ は実数なので $\rho_B w_k^\ast=\lambda_k w_k^\ast$ です。$k\le\min(m,n)$ では、この $w_k^\ast$ が (B-4) の $|v_k\rangle$ の成分です。対角成分や固有値だけを比べても転置の有無は判定できません。
+
+たとえば $|b_{\pi/2}\rangle=(|0\rangle+i|1\rangle)/\sqrt2$ とし、$|\Phi\rangle=|0\rangle\otimes|b_{\pi/2}\rangle$ とします。係数を入力の行、結果の列に並べて掛け算すると、
+
+$$
+C=\frac{1}{\sqrt2}\begin{pmatrix}1&i\\0&0\end{pmatrix},\qquad
+C^\dagger C=\frac12\begin{pmatrix}1&i\\-i&1\end{pmatrix},\qquad
+\rho_B=\frac12\begin{pmatrix}1&-i\\i&1\end{pmatrix} .\tag{B-4b}
+$$
+
+$\rho_B$ を $|b_{\pi/2}\rangle$ に作用させると、第1成分の分子は $1-i^2=2$、第2成分は $i+i=2i$ で、元の単位ベクトルが戻ります。$C^\dagger C$ ではそれぞれ $1+i^2=0$、$-i+i=0$ です。したがって、この方向を測ると
+
+$$
+\langle b_{\pi/2}|\rho_B|b_{\pi/2}\rangle=1,\qquad
+\langle b_{\pi/2}|C^\dagger C|b_{\pi/2}\rangle=0 .\tag{B-4c}
+$$
+
+積状態の結果側に用意したケットから直接得る確率は $1$ です。実係数だけの例では見えない符号の違いが、この測定で確かめられます。
 
 特異値と $C$ の関係を、3つ確かめます。
 
@@ -14080,14 +14134,18 @@ $$
 
 $k>\min(m,n)$ では、$S$ の第 $k$ 列がすべて $0$ なので、$US$ の第 $k$ 列も $0$ です。$k\le\min(m,n)$ では、$US$ の第 $k$ 列は $|u_k\rangle$ の成分の $s_k$ 倍です。$s_k>0$ の列が一次独立であることを示します。$\sum_ka_ks_k|u_k\rangle=0$ とし、$\langle u_j|$ との内積を取ると、正規直交性から $a_js_j=0$ で、$s_j>0$ から $a_j=0$ です。したがって、$US$ の階数は、零でない特異値の個数です。
 
-次に、$C$ と $CV$ の階数が等しいことを示します。$CV$ の各列は $C$ の列の一次結合で、$C=(CV)V^\dagger$ の各列は $CV$ の列の一次結合です。したがって、$C$ の列の一次結合の全体と、$CV$ の列の一次結合の全体は、同じ空間です。一次独立な列の最大本数は、列の一次結合の全体の次元に等しいので（線形代数の定理として、ここでは証明せず引用します）、$C$ と $CV=US$ の階数は等しいです。
+次に、$C$ と $CV$ の階数が等しいことを示します。$CV$ の各列は $C$ の列の一次結合で、$C=(CV)V^\dagger$ の各列は $CV$ の列の一次結合です。したがって、$C$ の列の一次結合の全体と、$CV$ の列の一次結合の全体は、同じ空間です。
+
+列から一次独立な組を最大本数だけ選びます。ほかの列の中にこの組の一次結合で書けないものがあれば、それを1本加えても一次独立です。実際、新しい列の係数が零でない関係式があれば、その係数で割って新しい列をもとの列の一次結合で表せてしまいます。したがって最大本数の組は全列を張ります。
+
+この組に (XIV-3) の直交化を順に行うと、元の組が一次独立なので途中で残りが零になることはなく、張る空間も変わりません。得られた正規直交基底の本数は空間だけで決まるので（[付録A-5-3-5](#A-5-3-5)）、最大本数はその空間の次元です。列がすべて零ならどちらも $0$ です。したがって同じ空間を張る $C$ と $CV=US$ は階数が等しいです。
 
 まとめると、$C$ の階数は、零でない特異値の個数です。B-3 の主張と合わせると、$|\Phi\rangle$ が積状態であることと、零でない特異値がちょうど1つであることは同値です。零でない特異値が $s_1$ だけなら、(2) から $s_1^2=1$ で、(B-4) は $|\Phi\rangle=|u_1\rangle\otimes|v_1\rangle$ です。
 
 **エンタングルメントエントロピー**：階数は、積状態かどうかを判定する整数です。特異値の大きさの違いまで表す量を作ります。(2) から、$p_k:=s_k^2$ は $p_k\ge0$、$\sum_kp_k=1$ を満たすので、確率分布とみなせます。$p_k$ の偏りを表す量として、次のエントロピーを使います（$p_k=0$ の項は $0\log_20:=0$ とします。特異値の行列 $S$ と区別するため、$H_{\mathrm{ent}}$ と書きます）。
 
 $$
-H_{\mathrm{ent}}:=-\sum_kp_k\log_2p_k
+H_{\mathrm{ent}}:=-\sum_kp_k\log_2p_k .\tag{B-5}
 $$
 
 $0<p_k<1$ の項は $-p_k\log_2p_k>0$ です。したがって、$H_{\mathrm{ent}}=0$ となるのは、$p_k$ の1つが $1$ で残りが $0$ のとき、つまり零でない特異値が1つだけのとき（(3) から積状態）に限ります。零でない $p_k$ の個数を $r$（(3) から階数）とします。$r$ 個の $p_k$ がすべて $\frac1r$ なら、次の値です。
@@ -14096,7 +14154,7 @@ $$
 H_{\mathrm{ent}}=-r\cdot\frac1r\log_2\frac1r=\log_2r
 $$
 
-Part VIII の例で、$C$ から $p_k$ と $H_{\mathrm{ent}}$ を求めます。$C$ は実数なので $C^\dagger=C^T$ で、$C^TC$ の $(y,y')$ 成分は、第 $y$ 列と第 $y'$ 列の対応する成分の積の和 $\sum_xc_{x,y}c_{x,y'}$ です。第0列同士は $\frac14(1+1+1)=\frac34$、第1列同士は $\frac14$、第0列と第1列は、どの行でも片方が $0$ なので $0$ です。
+Part VIII の例で、$C$ から $p_k$ と (B-5) の $H_{\mathrm{ent}}$ を求めます。$C$ は実数なので $C^\dagger=C^T$ で、$C^TC$ の $(y,y')$ 成分は、第 $y$ 列と第 $y'$ 列の対応する成分の積の和 $\sum_xc_{x,y}c_{x,y'}$ です。第0列同士は $\frac14(1+1+1)=\frac34$、第1列同士は $\frac14$、第0列と第1列は、どの行でも片方が $0$ なので $0$ です。
 
 $$
 C^\dagger C=C^TC=\frac14\begin{pmatrix}3&0\\0&1\end{pmatrix}
@@ -14335,6 +14393,7 @@ Qiskit のコードと教科書の式を突き合わせるときは、最初に�
 | 付録A-5 | 読み出し誤差の模型は、$\epsilon=0.1$ で、結果 $0$ に2つの演算子が要る（状態 $\lvert+\rangle$ での結果 $0$ のあとの状態 $\rho_0=\mathrm{diag}(1-\epsilon,\epsilon)$ は階数 $2$、$E_0=(1-\epsilon)Q_0+\epsilon Q_1$） | `test_readout_error_needs_several_operators_per_outcome` |
 | 付録A-5 | $\sum K^\dagger K=I$ だが $(\sum K^\dagger)(\sum K)=I+2\sqrt{p(1-p)}\sigma_x$。振幅減衰の $K_1^\dagger K_1=\gamma\lvert1\rangle\langle1\rvert$ | `test_sum_of_kraus_then_product_is_not_identity` |
 | 付録B-2 | 結果レジスタを測ったときの確率と状態、逆像の重ね合わせ | `test_result_register_collapse_for_example`、`test_result_register_collapse_is_uniform_on_preimage` |
+| (A-8b)、(A-8c)、(B-3a)〜(B-3c)、(B-4a)〜(B-4c) | 固有値の符号・重複・零、矩形行列の特異方向、複素係数の縮約状態と転置（SymPy） | `test_hermitian_maximum_and_singular_directions_exact` |
 | 付録B-2、B-3 | $M'_y$ の直交・完全性、$M_xM'_y=P_x\otimes P'_y=M'_yM_x$、$M_xM'_y\Phi=c_{x,y}\lvert x\rangle\lvert y\rangle$、特異値分解の成分式とシュミット基底の正規直交性 | `test_result_projectors_and_schmidt_expansion_components` |
 | 付録B-3 | 係数行列の階数（定数 $1$、例 $2$、1対1 $4$）、階数 $1$ ⇔ 積状態、特異値とエントロピー | `test_rank_of_coefficient_matrix_decides_product_form`、`test_schmidt_numbers_of_example_and_entropy` |
 | 付録B-3 | 階数はエンタングルメントの量でない（偏った振幅の1対1は階数2・約 $0.469$ bit。階数3でも $p=(0.999,\ldots)$ は階数2の $p=(0.5,0.5)$ よりエントロピーが小さい） | `test_rank_is_not_a_measure_of_entanglement` |
@@ -14481,7 +14540,7 @@ $$
 
 **(5) 付録B の係数行列**：係数行列 $C=(c_{x,y})$ は $m\times n$ です（$m,n$ は付録B のレジスタの次元で、測定の結果の添字 $m$ とは別です）。$C^\dagger C$ は、$C$ の列のグラム行列です（E-1 の $d$ を $m$、$s$ を $n$ として）。付録B-3 で、Part VIII の例の $C^TC$ を「第 $y$ 列と第 $y'$ 列の対応する成分の積の和」として計算したのは、このグラム行列を求めたものです。
 
-対角成分 $(C^\dagger C)_{yy}=\sum_x|c_{x,y}|^2$ は、第 $y$ 列のノルムの2乗で、結果レジスタの確率 $P(y)$（付録B-2）です。$C^\dagger C$ の固有値も $0$ 以上です。固有値 $\lambda$ の固有ベクトル $|w\rangle$ について、性質2から $\lambda\langle w|w\rangle=\langle w|C^\dagger C|w\rangle\ge0$ で、$\langle w|w\rangle>0$ だからです（付録A-5-2 で $E_m$ について行ったのと同じ手順です）。付録B-3 の (1) で示したとおり、$k\le\min(m,n)$ に対応する固有値は特異値の2乗 $s_k^2$ で、残りの固有値は $0$ です（特異値の $s_k$ は、E-1 の本数 $s$ とは別の文字です）。
+対角成分 $(C^\dagger C)_{yy}=\sum_x|c_{x,y}|^2$ は、第 $y$ 列のノルムの2乗で、結果レジスタの確率 $P(y)$（付録B-2）です。$C^\dagger C$ の固有値も $0$ 以上です。固有値 $\lambda$ の固有ベクトル $|w\rangle$ について、性質2から $\lambda\langle w|w\rangle=\langle w|C^\dagger C|w\rangle\ge0$ で、$\langle w|w\rangle>0$ だからです（付録A-5-2 で $E_m$ について行ったのと同じ手順です）。(B-4a) により、結果レジスタの密度行列はこのグラム行列の転置です。(B-3a) と (B-3c) から、$k\le\min(m,n)$ に対応する固有値は特異値の2乗 $s_k^2$ で、残りの固有値は $0$ です（特異値の $s_k$ は、E-1 の本数 $s$ とは別の文字です）。
 
 同じく、$CC^\dagger=(C^\dagger)^\dagger C^\dagger$ は $C^\dagger$ の列のグラム行列で、対角成分 $\sum_y|c_{x,y}|^2$ は、入力レジスタの確率 $P(x)$（Part IV、付録B-1）です。
 
