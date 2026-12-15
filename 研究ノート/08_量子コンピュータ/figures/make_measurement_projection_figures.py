@@ -1151,14 +1151,14 @@ def mp24():
 
     t = np.linspace(-1, 1, 2001)
     assert np.allclose(p(2, t), (1 + t ** 2) / 2)  # 本文：n=2 で p(t)=(1+t^2)/2
-    for n in (2, 3, 8):  # 本文の (A-67)〜(A-69)（x を数点で）
+    for n in (2, 3, 8):  # 本文の (XV-13)・(XV-15)・(XV-16)（x を数点で）
         for x in (0.0, 0.3, 0.71, 1.0):
             b = np.array([comb(n, k) * x ** k * (1 - x) ** (n - k) for k in range(n + 1)])
             k = np.arange(n + 1)
             assert np.isclose(b.sum(), 1) and np.isclose((k * b).sum(), n * x)
             assert np.isclose((k * (k - 1) * b).sum(), n * (n - 1) * x ** 2)
-            assert np.isclose(((k / n - x) ** 2 * b).sum(), x * (1 - x) / n)  # (A-70) の前の等式
-            assert ((k / n - x) ** 2 * b).sum() <= 1 / (4 * n) + 1e-12  # (A-70)
+            assert np.isclose(((k / n - x) ** 2 * b).sum(), x * (1 - x) / n)  # (XV-17) の前の等式
+            assert ((k / n - x) ** 2 * b).sum() <= 1 / (4 * n) + 1e-12  # (XV-17)
     ns = (2, 8, 32, 128)
     gaps = {n: p(n, t) - np.abs(t) for n in ns}
     assert all(g.min() > -1e-12 for g in gaps.values())  # 差は 0 以上

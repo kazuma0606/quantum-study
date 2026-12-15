@@ -1,9 +1,9 @@
 # 射影演算子による測定確率の計算 ―$P(x^\ast)=\big\|(|x^\ast\rangle\langle x^\ast|\otimes I)|\Psi\rangle\big\|^2=\tfrac1N$の導出―
 
-> **作成** 2026-10-17　**更新** 2026-12-15　**編集案**（固定版 48f8312 とは別に管理）
-> 入力レジスタを測ると正解の確率が $\frac1N$ になることを、射影演算子 $P_{x^\ast}\otimes I$ とボルン則から導出する。テンソル積の作用の証明、4候補の数値例、付録（完全な射影測定とPOVM、結果レジスタの測定とエンタングルメント、クロネッカー積の性質とQiskitの並び順、検算の一覧）。
+> **作成** 2026-10-17　**更新** 2026-12-15
+> **編集案**（固定版 48f8312 とは別に管理）。均等な入力で正解を測る確率 $1/N$ を導きます。測定後の状態、記録を捨てたときの干渉、環境を使う測定を調べ、関数空間で確率の和が $1$ になる条件まで追います。
 
-関数を計算する量子回路に、すべての候補の均等な重ね合わせを入力したあと、入力レジスタを測定して正解$x^\ast$が得られる確率が$\tfrac1N$であることを、射影演算子を使って導出します。物理の仮定（ボルン則）を使う箇所と、線形代数だけで導ける箇所を区別しながら進めます。最後に4候補の数値例で確認します。
+関数の値をすべての候補について一度に書き込めたとき、正解を読み出す確率も上がるでしょうか。Part I〜VIII で入力の計算基底に限ってこの問いに答えます。Part IX〜XIV では、同じ確率を与える装置を続けて測定することで区別します。Part XV〜XVI は、測定の結果が無限個あるときに有限和の議論をどこまで使えるかを調べます。
 
 - **Part I**：何を計算するのか（$|\Psi\rangle$ と、求めたい確率）
 - **Part II**：正解の成分だけを取り出す射影演算子 $|x^\ast\rangle\langle x^\ast|$
@@ -98,6 +98,7 @@
   - [12. 連続関数による近似](#p16-12)
   - [13. 各点収束とノルム収束の二つの反例](#p16-13)
   - [14. 実数値の連続関数でのパーセバルの等式](#p16-14)
+  - [15. 複素 L² での直交展開と量子測定](#p16-15)
   - [16. ルジャンドル多項式との対応](#p16-16)
 - [まとめ](#summary)
 - [付録A：完全な射影測定、測定後の状態、POVM](#appA)
@@ -778,7 +779,7 @@ $$
 M_{x^\ast}=P_{x^\ast}\otimes I_2\in\mathbb C^{8\times8}
 $$
 
-これはPart III §2-f-4の「まとめて見る」形で、$P_{x^\ast}$は入力レジスタの2量子ビットにまとめて作用し、$I_2$は結果レジスタに作用します。$P_{x^\ast}$を1量子ビットずつに分けるかどうか（Part III §2-g-1）は、この計算には必要ありません。各項への作用はPart III §3で、和で書かれた$|\Psi\rangle$全体への作用はPart III §4の線形性で扱います。
+これはPart III §2-f-4の「まとめて見る」形で、$P_{x^\ast}$は入力レジスタの2量子ビットにまとめて作用し、$I_2$は結果レジスタに作用します。$P_{x^\ast}$を1量子ビットずつに分けるかどうか（Part III §2-g-1）は、この計算には必要ありません。ここからは、積状態で書かれた各項と、それらを足した状態を順に調べます。
 
 <a id="p3-3"></a>
 
@@ -854,7 +855,7 @@ $$
 
 ## 3. 入力レジスタだけを測定する場合
 
-全体を測って入力の値だけを読むとき、同じ $x$ に対応する事象 $(x,y)$ は $y$ ごとに排反です。入力の計算基底だけを測る場合にもこの周辺分布を使うのが、局所測定に対するボルン則です。ここで一致を求めるのは入力の統計だけです。
+全体を測って入力の値だけを読むとき、同じ $x$ に対応する事象 $(x,y)$ は $y$ ごとに排反です。入力だけを測るときには、同じ $x$ を持つすべての基底を一つの結果に対応させます。この直交部分空間の各成分の確率を足すのが、局所測定に対するボルン則です。ここで一致を求めるのは入力の統計だけです。
 
 $$
 P(x)=\sum_y|c_{x,y}|^2\tag{IV-1}
@@ -872,7 +873,7 @@ $$
 (P_x\otimes I)\,|x'\rangle|y\rangle=\big(P_x|x'\rangle\big)\otimes\big(I|y\rangle\big)=\big(\delta_{x,x'}|x\rangle\big)\otimes|y\rangle=\delta_{x,x'}\,|x\rangle|y\rangle
 $$
 
-です（最後の等号は、スカラー$\delta_{x,x'}$をテンソル積の外に出しています：Part III §2-cの双線形性）。Part III §4の線形性で$|\Phi\rangle$の和の各項に作用させます：
+です（最後の等号は、スカラー$\delta_{x,x'}$をテンソル積の外に出しています：Part III §2-cの双線形性）。(III-3) の線形性で$|\Phi\rangle$の和の各項に作用させます：
 
 $$
 (P_x\otimes I)|\Phi\rangle=\sum_{x',y}c_{x',y}\,\delta_{x,x'}\,|x\rangle|y\rangle
@@ -920,7 +921,7 @@ $$
 
 ## 6. ノルムの2乗を計算する
 
-Part IV §4のベクトルを$|w\rangle:=\sum_yc_{x,y}|x\rangle|y\rangle$とおき、ノルムの2乗$\|w\|^2:=\langle w|w\rangle$を計算します。ブラは係数を複素共役にして$\langle w|=\sum_{y}c_{x,y}^\ast\,\langle x|\langle y|$です。2つの和は別々の文字$y,y'$で書きます：
+(IV-1a) の右辺のベクトルを$|w\rangle:=\sum_yc_{x,y}|x\rangle|y\rangle$とおき、ノルムの2乗$\|w\|^2:=\langle w|w\rangle$を計算します。ブラは係数を複素共役にして$\langle w|=\sum_{y}c_{x,y}^\ast\,\langle x|\langle y|$です。2つの和は別々の文字$y,y'$で書きます：
 
 $$
 \langle w|w\rangle=\sum_y\sum_{y'}c_{x,y}^\ast\,c_{x,y'}\,\big(\langle x|\langle y|\big)\big(|x\rangle|y'\rangle\big)
@@ -1176,7 +1177,7 @@ $$
 M_{11}|\Psi\rangle=\begin{pmatrix}0&0&0&0&0&0&0&\tfrac12\end{pmatrix}^T=\tfrac12|111\rangle
 $$
 
-**(b) 各項ごとに**（Part III §4の線形性と(III-2)で）：$|\Psi\rangle$の4つの項に、$M_{11}$を1つずつ作用させます。
+**(b) 各項ごとに**（(III-3) の線形性と(III-2)で）：$|\Psi\rangle$の4つの項に、$M_{11}$を1つずつ作用させます。
 
 $$
 M_{11}|\Psi\rangle=\tfrac12\big(M_{11}|00\rangle|0\rangle+M_{11}|01\rangle|0\rangle+M_{11}|10\rangle|0\rangle+M_{11}|11\rangle|1\rangle\big)
@@ -1604,7 +1605,7 @@ $$
 =\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger.\tag{XIII-3}
 $$
 
-右辺は (XII-3) です。正の確率のときだけ $p_m$ で割ります。入力が混合なら、各準備に対する等式を重み付きで足します。
+右辺は (XII-3) です。結果 $m$ に条件付けるときだけ、$p_m>0$ を確かめて $p_m$ で割ります。入力が混合なら、各準備に対する等式を重み付きで足します。
 
 | 手元に残す記録 | 系の状態 |
 |---|---|
@@ -2551,7 +2552,7 @@ $\chi_0,\chi_1,\chi_2,\dots$ のすべてから作った組については、次
 
 > $C([-1,1];\mathbb R)$ の関数 $f$ と $\varepsilon>0$ に対して、区間のすべての $t$ で $|f(t)-w(t)|\le\varepsilon$ となる多項式 $w$ がある。
 
-**この証明の中だけで使う記号**：次の記号は、「近似定理が示せたので」の段落で証明を終えるまでの意味です。$q$ と $M$ は、ノートの初めでは量子ビットの数と測定の演算子ですが、この証明の中では下の意味です。それぞれの式での定義は、使う場所で述べます。
+**この証明の中だけで使う記号**：次の記号は、Part XV §4 の終わりまでの意味です。$q$ と $M$ は、ノートの初めでは量子ビットの数と測定の演算子ですが、この証明の中では下の意味です。それぞれの式での定義は、使う場所で述べます。
 
 - $\tau$：$[0,1]$ の点（変数）。$\tilde f$：$[0,1]$ に移した関数。$\tilde w$：$[0,1]$ での近似多項式。
 - $J$：$[0,1]$ に含まれる閉区間。$J^-,J^+$：その左右の部分。$J_0,J_1,\dots$：区間の列。$\ell$：区間の幅。$\tau_*$：区間の列に共通な点。
@@ -3469,7 +3470,7 @@ $$
 w=\sum_{k=0}^Da_k\,\chi_k\qquad(a_k\in\mathbb R)\tag{XV-24}
 $$
 
-次に、(XV-24) の各 $\chi_k$ に代入する式を用意します。$k\ge1$ の $\chi_k$ は、(XV-21) のあとの式で、次のように書きました（その式の左端と右端です）。$y$ は、直交化で $\chi_k$ を入れた回の $y$ で、$k$ ごとに別の関数です。
+次に、(XV-24) の各 $\chi_k$ に代入する式を用意します。$k\ge1$ の $\chi_k$ は、(XV-22) で、次のように書きました（その式の左端と右端です）。$y$ は、直交化で $\chi_k$ を入れた回の $y$ で、$k$ ごとに別の関数です。
 
 $$
 \chi_k=\sqrt{\langle y,y\rangle}\,e_k+\sum_{i=0}^{k-1}\langle e_i,\chi_k\rangle\,e_i\quad(k\ge1)\qquad\text{(XV-22) の再掲}
@@ -3487,7 +3488,7 @@ $$
 \chi_k=\sum_{i=0}^kc_{ki}\,e_i\qquad(k=0,1,2,\dots)\tag{XV-25}
 $$
 
-最後に、(XV-24) の各 $\chi_k$ に、(XV-25) を代入します。(XV-25) の和は $i=k$ までなので、先に、和の範囲を $i=0,\dots,D$ にそろえます。「正規直交基底に広げる」の項目で、あとで加えたベクトルの係数を $0$ としたのと同じく、$i=k+1,\dots,D$ の $c_{ki}$ を $0$ とおきます。係数が $0$ の項を足しても和は変わらないので、$k=0,\dots,D$ の $\chi_k$ は、次の形にも書けます（$k=D$ では、足す項はありません）。
+最後に、(XV-24) の各 $\chi_k$ に、(XV-25) を代入します。(XV-25) の和は $i=k$ までなので、先に、和の範囲を $i=0,\dots,D$ にそろえます。$i=k+1,\dots,D$ の $c_{ki}$ を $0$ とおきます。係数が $0$ の項を足しても和は変わらないので、$k=0,\dots,D$ の $\chi_k$ は、次の形にも書けます（$k=D$ では、足す項はありません）。
 
 $$
 c_{ki}=0\quad(k<i\le D),\qquad\chi_k=\sum_{i=0}^Dc_{ki}\,e_i\qquad(k=0,\dots,D)
@@ -3812,6 +3813,10 @@ $y\neq0$ なら、$y$ を規格化した関数を組に加えられます。そ�
   - [12-c. 係数を戻す](#p16-12c)
 - [13. 各点収束とノルム収束の二つの反例](#p16-13)
 - [14. 実数値の連続関数でのパーセバルの等式](#p16-14)
+- [15. 複素 L² での直交展開と量子測定](#p16-15)
+  - [15-a. 近似を連続関数から移す](#p16-15a)
+  - [15-b. 複素共役と残差](#p16-15b)
+  - [15-c. 数えられる結果と、位置の区間を分ける](#p16-15c)
 - [16. ルジャンドル多項式との対応](#p16-16)
 
 <!-- part-toc:end -->
@@ -3822,9 +3827,9 @@ $y\neq0$ なら、$y$ を規格化した関数を組に加えられます。そ�
 
 **不連続な関数の積分（ルベーグ積分）の方針**。Part XV で問題にした極限を扱うため、区間 $[-1,1]$ 上で積分と $L^2$ を構成します。
 
-「無限次元の場合」の項目から $L^2$ の項目までで積分を計算した関数は、連続関数か、$\operatorname{sgn}(t)^2$ や $\big(f_j(t)-\operatorname{sgn}(t)\big)^2$ のように、1点で値を変えると連続関数になる関数でした。後者では、計算の途中で、1点での値を変えて、連続関数の積分に置き換えました（$\operatorname{sgn}(t)^2$ は定数 $1$ に、$\big(f_j(t)-\operatorname{sgn}(t)\big)^2$ は $[0,\frac1j]$ で $(1-jt)^2$ に置き換えました）。
+Part XV §6 までの計算では連続関数のほかに、$\operatorname{sgn}(t)^2$ や $\big(f_j(t)-\operatorname{sgn}(t)\big)^2$ のように、1点で値を変えると連続関数になる関数も扱いました。後者では、計算の途中で、1点での値を変えて、連続関数の積分に置き換えました（$\operatorname{sgn}(t)^2$ は定数 $1$ に、$\big(f_j(t)-\operatorname{sgn}(t)\big)^2$ は $[0,\frac1j]$ で $(1-jt)^2$ に置き換えました）。
 
-置き換えてよい理由は、「1点だけの違いは積分の値を変えない」ことでした。「無限次元の場合」の項目で、内積を連続関数に限る理由として述べた「1点だけで $0$ でない関数は、積分が $0$ になります」も、値がどこでも $0$ の関数と1点だけ違う関数についての、同じ事実です。ここでは、ルベーグ積分でも成り立つことを確かめます。
+置き換えてよい理由は、「1点だけの違いは積分の値を変えない」ことでした。Part XV §1 で、内積を連続関数に限る理由として述べた「1点だけで $0$ でない関数は、積分が $0$ になります」も、値がどこでも $0$ の関数と1点だけ違う関数についての、同じ事実です。ここでは、ルベーグ積分でも成り立つことを確かめます。
 
 また、$L^2$ の定義は、2乗の積分が有限であることを求めるだけで、関数が連続であることも、1点で値を変えると連続になることも求めていません。連続でも、1点で値を変えて連続になるのでもない関数の積分の意味は、まだ定めていません。
 
@@ -5716,7 +5721,7 @@ u_{2^k+j}=\mathbf1_{[j2^{-k},(j+1)2^{-k})},\qquad
 \|u_{2^k+j}\|_2^2=2^{-k}.
 $$
 
-添字が大きくなると段 $k$ も大きくなるので、列はノルムで零に収束します。しかし $[0,1)$ の各点で、各段にちょうど1回は値が $1$、第1段以降はほかの区間で $0$ です。両方が無限回現れ、測度 $1$ の集合で収束しません。各項の代表元を変えても変更した零集合の可算和の外ではこの事実が残ります。§11 で各点の極限を作ったのは選び出した部分列です。
+添字が大きくなると段 $k$ も大きくなるので、列はノルムで零に収束します。しかし $[0,1)$ の各点で、各段にちょうど1回は値が $1$、$k\ge1$ ならほかの区間で $0$ です。両方が無限回現れ、測度 $1$ の集合で収束しません。各項の代表元を変えても変更した零集合の可算和の外ではこの事実が残ります。§11 で各点の極限を作ったのは選び出した部分列です。
 
 <a id="p16-14"></a>
 
@@ -5731,10 +5736,10 @@ $$
 組 $e_0,e_1,e_2,\dots$ は完全なので、左辺は $N\to\infty$ で $0$ に近づきます。したがって、右辺の係数の2乗の和は $\langle f,f\rangle$ に近づき、無限個の和として次の式が成り立ちます。これを**パーセバルの等式**と呼びます。
 
 $$
-\sum_{k=0}^\infty\langle e_k,f\rangle^2=\langle f,f\rangle
+\sum_{k=0}^\infty\langle e_k,f\rangle^2=\langle f,f\rangle\tag{XVI-17}
 $$
 
-「正規直交基底と、展開の係数」の項目では、$\mathbb C^n$ の部分空間のベクトルを正規直交基底で展開すると、ノルムの2乗は、係数の絶対値の2乗の和になりました。パーセバルの等式は、その無限次元版です。有限次元で、組が基底として空間を張っていたことにあたる条件が、無限次元では、組が完全であることです。
+有限次元で $v=\sum_k c_k u_k$ と正規直交基底で展開したとき、$\langle v,v\rangle=\sum_{j,k}c_j^\ast c_k\delta_{jk}=\sum_k|c_k|^2$ です。(XVI-17) はこの等式を実数値の連続関数で無限和に広げたものです。有限次元で組が空間を張ることに対応する条件が、ノルムでの近似による完全性です。
 
 完全でない組では、等式が成り立たない関数があります。偶数次の $\chi_0,\chi_2,\chi_4,\dots$ だけから作った組の関数は、どれも偶関数です（偶関数の組から作る $r$ は偶関数で、$y=\chi_k-r$ も偶関数だからです）。$\chi_1$ を規格化した $\sqrt{3/2}\,\chi_1$（$\langle\chi_1,\chi_1\rangle=\int_{-1}^1t^2\,dt=\frac23$ なので、ノルムの2乗は $\frac32\cdot\frac23=1$）は奇関数なので、組の各関数との積は奇関数で、その $[-1,1]$ での積分、つまり内積はどれも $0$ です。そのため、係数の2乗の和は $0$ で、ノルムの2乗 $1$ に届きません。
 
@@ -5754,6 +5759,101 @@ $$
 
 ここで示したのは実数値の連続関数についての等式です。複素数値の関数では内積の第1引数に共役が入るので、係数を扱う箇所を改めて確かめます。
 
+<a id="p16-15"></a>
+
+## 15. 複素 L² での直交展開と量子測定
+
+<a id="p16-15a"></a>
+
+### 15-a. 近似を連続関数から移す
+
+Part XV の実数値の組 $e_0,e_1,\ldots$ を複素数値関数と見ます。実数値なら共役で変わらず、§9-b で積分も一致するので、(XVI-8) でも正規直交です。以下、$N$ は候補数とは独立な打ち切り次数です。
+
+$f\in L^2(D;\mathbb C)$ と $\varepsilon>0$ を選びます。§12-c から連続な $h=u+iv$ で $\|f-h\|_2<\varepsilon/2$ となるものを取ります。$u,v$ は実数値の連続関数です。Part XV §5 で各々の有限展開の誤差が零に近づくことを示したので、同じ $N$ までで両方の誤差を $\varepsilon/4$ 未満にできます。二つの有限展開を $a,b$ と書くと $w=a+ib$ は $e_0,\ldots,e_N$ の複素線形結合です。三角不等式と $|i|=1$ から
+
+$$
+\|f-w\|_2\le\|f-h\|_2+\|u-a\|_2+\|v-b\|_2
+<\frac\varepsilon2+\frac\varepsilon4+\frac\varepsilon4=\varepsilon.\tag{XVI-18}
+$$
+
+ここで使ったのは連続関数での近似と §12 の稠密性です。空間が完備というだけでは、選んだ組が全方向を近似できるとはいえません。
+
+<a id="p16-15b"></a>
+
+### 15-b. 複素共役と残差
+
+$c_k=\langle e_k,f\rangle$、$s_N=\sum_{k=0}^N c_ke_k$ と置きます。$0\le j\le N$ なら第2引数の線形性と正規直交性から
+
+$$
+\langle e_j,f-s_N\rangle
+=c_j-\sum_{k=0}^N c_k\langle e_j,e_k\rangle
+=c_j-c_j=0.
+$$
+
+$w$ を同じ範囲の任意の線形結合とすると、$s_N-w$ もそうです。従って $\langle s_N-w,f-s_N\rangle=0$ で、引数を入れ替えた内積も零です。$f-w=(f-s_N)+(s_N-w)$ に対し内積を展開すれば交差項が消えて
+
+$$
+\|f-w\|_2^2=\|f-s_N\|_2^2+\|s_N-w\|_2^2.\tag{XVI-19}
+$$
+
+(XVI-18) の $w$ は $M\ge N$ でも $e_0,\ldots,e_M$ の線形結合です。従って (XVI-19) を $M$ で使えば $\|f-s_M\|_2\le\|f-w\|_2<\varepsilon$ です。これで部分和の**ノルム収束**が分かりました。
+
+一方、(XVI-8) の第1引数で係数に共役が付くので、
+
+$$
+\|s_N\|_2^2
+=\sum_{j,k=0}^N c_j^\ast c_k\langle e_j,e_k\rangle
+=\sum_{k=0}^N c_k^\ast c_k
+=\sum_{k=0}^N|c_k|^2.
+$$
+
+(XVI-19) に $w=0$ を入れてこの式を代入し、残差が零に近づくことを使います。
+
+$$
+\|f\|_2^2-\sum_{k=0}^N|\langle e_k,f\rangle|^2=\|f-s_N\|_2^2
+\ \longrightarrow\ 0,\qquad
+\boxed{\sum_{k=0}^\infty|\langle e_k,f\rangle|^2=\|f\|_2^2}.\tag{XVI-20}
+$$
+
+これが複素 $L^2$ でのパーセバルの等式です。有限和の等式はどの正規直交系でも成り立つので、逆にすべての $f$ で無限和の等式が成り立てば残差が零に近づき、組は完全です。
+
+では、空間の完備性が役立つのはどこでしょうか。今度は関数を与えずに、$\sum_k|a_k|^2<\infty$ を満たす複素数列から始めます。$S_N=\sum_{k=0}^N a_ke_k$、$M>N$ とすると、先ほどの有限和の計算で
+
+$$
+\|S_M-S_N\|_2^2=\sum_{k=N+1}^M |a_k|^2
+\le\sum_{k>N}|a_k|^2\longrightarrow0 .
+$$
+
+このコーシー列が $L^2$ の元 $g$ に収束することを保証するのが §11 です。固定した $j$ と $N\ge j$ では $\langle e_j,S_N\rangle=a_j$ です。§10-b の不等式で $|\langle e_j,g\rangle-a_j|\le\|e_j\|_2\|g-S_N\|_2\to0$ なので、得られた $g$ は指定した係数を持ちます。
+
+<a id="p16-15c"></a>
+
+### 15-c. 数えられる結果と、位置の区間を分ける
+
+**物理的仮定**。規格化した $f$ を状態として、完全な正規直交系の各方向への射影を結果とする測定にボルン則を適用します。$P_k f=\langle e_k,f\rangle e_k$ と置くと、結果 $k$ の確率は $\|P_k f\|_2^2=|\langle e_k,f\rangle|^2$ です。(XVI-20) が保証するのはその和が $1$ になることです。内積の恒等式から確率の解釈自体は導けません。
+
+$\sum_{k=0}^N P_k$ を $Q_N$ と書けば、$Q_N f=s_N$ なので任意の固定した $f$ について $\|(I-Q_N)f\|_2\to0$ です。これを強収束と呼びます。しかし、各 $N$ で単位ベクトル $e_{N+1}$ を選ぶと $Q_N e_{N+1}=0$ です。単位ベクトル全体での誤差の上限（作用素ノルム）は少なくとも $1$ です。(XVI-19) で $w=0$ とすると誤差は $\|f\|_2$ 以下なので、この上限は常に $1$ です。全状態に共通する打ち切り次数で誤差を一様に小さくすることはできません。
+
+**例**。$g(t)=1+it$ では $|g(t)|^2=1+t^2$ なので $\|g\|_2^2=2+2/3=8/3$ です。Part XV §2 の $e_0=1/\sqrt2$、$e_1=\sqrt{3/2}\,t$ を使います。定数項と1次の項をそれぞれ書き換えると、
+
+$$
+f=\sqrt{3/8}\,g
+=\sqrt{3/8}\left(\sqrt2\,e_0+i\sqrt{2/3}\,e_1\right)
+=\frac{\sqrt3}{2}e_0+\frac i2 e_1 .
+$$
+
+正規直交性から確率は $3/4,1/4,0,\ldots$ です。第2係数を共役なしに二乗すれば $-1/4$ になってしまいます。
+
+同じ $f$ でも、位置が可測集合 $A\subseteq D$ に入るかを測るモデルでは $P_A f=\mathbf1_A f$ を使います。$\mathbf1_A^2=\mathbf1_A$、$\mathbf1_A^\ast=\mathbf1_A$ なので二度作用させても変わらず、(XVI-8) から $\langle P_Au,v\rangle=\langle u,P_Av\rangle$ です。$P_A+P_{D\setminus A}=I$、$P_AP_{D\setminus A}=0$ なので二択の射影測定です。ボルン則で
+
+$$
+P(A)=\|P_Af\|_2^2=\int_D\mathbf1_A|f|^2\,d\lambda
+=\int_A|f|^2\,d\lambda.\tag{XVI-21}
+$$
+
+最後の等号は集合上の積分の定義です。互いに素な $A_j$ なら $\sum_{j=1}^n\mathbf1_{A_j}|f|^2$ は和集合の指示関数と $|f|^2$ の積に向かい増加します。有限和の線形性と (XVI-3) から $P(\bigcup_j A_j)=\sum_jP(A_j)$ です。
+
+直前の例で $A=[0,1]$ なら $(3/8)\int_0^1(1+t^2)\,dt=(3/8)(1+1/3)=1/2$ です。1点だけなら §9-a で確率は零です。密度 $|f(t)|^2$ の一点での値を確率と取り違えたり、その点への射影を規格化したりはできません。正の確率の区間で (IX-3) と同じ更新を仮定すれば、条件付き状態は $\mathbf1_A f/\sqrt{P(A)}$ です。
 
 <a id="p16-16"></a>
 
@@ -5801,6 +5901,17 @@ $k\ge3$ でも、$e_k$ は $P_k$ に $\sqrt{\frac{2k+1}2}$ を掛けたもので
 
 伸びた組は、ワイエルシュトラスの近似定理を使って示したとおり完全で、どの $f\in C([-1,1];\mathbb R)$ についても、パーセバルの等式が成り立ちます。連続関数の列の近づく先は、不連続な関数になることがあり、それも含めて扱うには $L^2$ を使います。$k=0,1,2$ では、$e_k$ が、ルジャンドル多項式 $P_k$ に $\sqrt{\frac{2k+1}2}$ を掛けたものと一致することを確かめました。$k\ge3$ でも同じであることは、知られている事実として引きました。
 
+連続関数から $L^2$ に移る際には、(XVI-13) でコーシー列の極限の存在を、(XVI-16) から連続関数で近似できることを別々に示しました。測定確率の和に直接使ったのは、(XVI-19) の直交性と、選んだ組の完全性から得た (XVI-20) です。
+
+**定理の照合先**。このリポジトリの Lean プロジェクトが指定する Mathlib の版で、次の定理文を参照しました。本文は区間 $[-1,1]$ についての導出です。下の一般定理を証明の前提にはしていません。
+
+| 本文 | 対応する Mathlib の定理・仮定 |
+|---|---|
+| (XVI-3) | [lintegral_iSup](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean#L34-L35)。非負拡張実数値の可測な増加列 |
+| §11 | [instCompleteSpace](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Function/LpSpace/Complete.lean#L393-L396)。値域が完備で $1\le p$、ここでは $p=2$ |
+| §12 | [ContinuousMap.toLp_denseRange](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Function/ContinuousMapDense.lean#L358-L366)。コンパクトな定義域、弱正則な有限測度、$p\ne\infty$ |
+| (XVI-20) | [HilbertBasis.tsum_inner_mul_inner](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Analysis/InnerProductSpace/l2Space.lean#L470-L472)。二つの引数を同じ元にした場合 |
+
 ---
 
 <a id="summary"></a>
@@ -5814,7 +5925,7 @@ $k\ge3$ でも、$e_k$ は $P_k$ に $\sqrt{\frac{2k+1}2}$ を掛けたもので
 5. Part VI：そのノルムの2乗が$P(x^\ast)=\frac1N$。
 6. Part VII：一般の入力では$P(x^\ast)=|\alpha_{x^\ast}|^2$で、$U_f$は入力の計算基底での確率を変えない。
 7. Part VIII：4候補の例で、行列$P_{11}\otimes I_2$（第7・第8対角成分だけが1）を使って$\frac14$になることを確認。
-8. Part IX〜XI：確率が正の結果に条件付けるには状態更新の仮定が要ります。測定結果を区別せずに次の測定を予測するときは、条件付き状態の密度行列を確率で平均します。
+8. Part IX〜XI：確率が正の結果に条件付けた測定後の状態を決めるには、更新の仮定が要ります。測定結果を区別せずに次の測定を予測するときは、条件付き状態の密度行列を確率で平均します。
 9. Part XII〜XIV：同じ POVM に複数の状態更新が対応します。環境の記録を含めると、(XII-1) を満たす測定演算子をユニタリと射影測定で実現できます。
 10. Part XV〜XVI：完全性は展開に使う組の性質で、完備性は極限を受け入れる空間の性質です。
 
@@ -6544,9 +6655,9 @@ $$
 
 | 性質 | 使う場所 |
 |---|---|
-| (A-1) | A-2（$M_xM_{x'}$）、付録B-2（$M_xM'_y$）、Part III §2-f-7 |
+| (A-1) | A-2（$M_xM_{x'}$）、付録B-2（$M_xM'_y$）。Part III §2-f-7 では独立に証明 |
 | 補題2（線形性、単位行列） | A-2（$\sum_xM_x=I$） |
-| 補題3（共役転置） | Part IV §7（$M_x^\dagger=M_x$） |
+| 補題3（共役転置） | A-5-2 での (IV-5) の検算（$M_x^\dagger=M_x$） |
 | 補題4（ユニタリ性） | 回路の1層（別々のレジスタへのゲート）がユニタリであること |
 | 補題5（トレース） | 例：$\operatorname{tr}M_x=\operatorname{tr}P_x\cdot\operatorname{tr}I_n=n$ |
 | 補題6、7 | 参考（固有値と行列式） |
@@ -6618,7 +6729,7 @@ $$
 
 です。
 
-**(c) 確率の和**：Part IV §7 の括弧書きの式 $P(x)=\langle\Phi|M_x|\Phi\rangle$ を $x$ について足し、(A-3) $\sum_xM_x=I_{mn}$ を使います。$I_{mn}|\Phi\rangle=|\Phi\rangle$ で、状態は規格化されている（$\langle\Phi|\Phi\rangle=1$）ので
+**(c) 確率の和**：(IV-6) の式 $P(x)=\langle\Phi|M_x|\Phi\rangle$ を $x$ について足し、(A-3) $\sum_xM_x=I_{mn}$ を使います。$I_{mn}|\Phi\rangle=|\Phi\rangle$ で、状態は規格化されている（$\langle\Phi|\Phi\rangle=1$）ので
 
 $$
 \sum_xP(x)=\Big\langle\Phi\Big|\Big(\sum_xM_x\Big)\Big|\Phi\Big\rangle=\langle\Phi|I_{mn}|\Phi\rangle=\langle\Phi|\Phi\rangle=1\tag{A-4}
@@ -6639,7 +6750,7 @@ $$
 |\Phi\rangle\in\mathcal H_A\otimes\mathcal H_B=\mathbb C^{mn},\qquad\langle\Phi|\Phi\rangle=1
 $$
 
-です。入力が $x$ になる確率は $P(x)=\|M_x\Phi\|^2=\langle\Phi|M_x|\Phi\rangle$ で、$M_x\in\mathbb C^{mn\times mn}$ は A-2 節の射影演算子です。$M_x^2=M_x$ は、(A-2) で $x'=x$ とした式 $M_xM_x=\delta_{xx}M_x$ です。$M_x^\dagger=M_x$ は、補題3 と $P_x^\dagger=P_x$ から、Part IV §7 の補足で示しました。
+です。入力が $x$ になる確率は $P(x)=\|M_x\Phi\|^2=\langle\Phi|M_x|\Phi\rangle$ で、$M_x\in\mathbb C^{mn\times mn}$ は A-2 節の射影演算子です。$M_x^2=M_x$ は、(A-2) で $x'=x$ とした式 $M_xM_x=\delta_{xx}M_x$ です。$M_x^\dagger=M_x$ は、補題3 と $P_x^\dagger=P_x$ から、(IV-5) とは別にここでも確認できます。
 
 **仮定（射影仮説）**：入力レジスタの測定で $x$ が得られたとき、測定直後の状態は
 
@@ -6705,7 +6816,7 @@ $$
 M_{x'}|\Phi_x\rangle=\frac{M_{x'}M_x|\Phi\rangle}{\sqrt{P(x)}}=0,\qquad\|M_{x'}\Phi_x\|^2=0
 $$
 
-で、確率は $0$ です。**測定は再現できる**、というのが射影測定の性質です。測定後の状態 $|\Phi_x\rangle$ は、入力レジスタが $x$ に確定した状態になっています。
+で、確率は $0$ です。**(A-5) の更新を仮定し、間に別の操作を挟まなければ同じ結果が得られます**。(XII-5) が示すように、射影で確率を与えることだけでは再現性は保証されません。測定後の状態 $|\Phi_x\rangle$ は、入力レジスタが $x$ に確定した状態になっています。
 
 <a id="A-5"></a>
 
@@ -6771,9 +6882,9 @@ $$
 |\Phi_x\rangle=\frac{M_x|\Phi\rangle}{\sqrt{P(x)}},\qquad P(x)=\|M_x\Phi\|^2
 $$
 
-となり、(A-5) と、本編 Part IV §7 の確率に一致します。規格化前のケットは $M_x|\Phi\rangle$ で、そのノルムの2乗が $P(x)$ です。たとえば本編 Part VIII では、$M_{11}|\Psi\rangle=\frac12|111\rangle$ で、そのノルムの2乗は $\frac14=P(11)$ です。
+となり、(A-5) と、(IV-4) の確率に一致します。規格化前のケットは $M_x|\Phi\rangle$ で、そのノルムの2乗が $P(x)$ です。たとえば本編 Part VIII では、$M_{11}|\Psi\rangle=\frac12|111\rangle$ で、そのノルムの2乗は $\frac14=P(11)$ です。
 
-規格化前のケットのブラ（共役転置）は、積の共役転置は順序を逆にした共役転置の積になる（$(ST)^\dagger=T^\dagger S^\dagger$。Part IV §7 の補足）ので、$S=K_m$、$T=|\Phi\rangle$ として
+規格化前のケットのブラ（共役転置）は、積の共役転置は順序を逆にした共役転置の積になる（$(ST)^\dagger=T^\dagger S^\dagger$。列ベクトルの場合は (IV-6) の直前で使用）ので、$S=K_m$、$T=|\Phi\rangle$ として
 
 $$
 \big(K_m|\Phi\rangle\big)^\dagger=\langle\Phi|K_m^\dagger
@@ -7327,7 +7438,7 @@ $$
 P(m)=\|K_m\Phi\|^2=\langle\Phi|K_m^\dagger K_m|\Phi\rangle,\qquad|\Phi_m\rangle=\frac{K_m|\Phi\rangle}{\sqrt{P(m)}}
 $$
 
-これは、射影測定の確率 $P(x)=\|M_x\Phi\|^2$（Part IV §7）と、測定後の状態 $|\Phi_x\rangle=M_x|\Phi\rangle/\sqrt{P(x)}$（(A-5)）を、射影演算子 $M_x$ から、一般の $K_m$ に広げたものです（$K_m=M_x$ のとき、一致します）。$\sum_mP(m)=1$ は、(A-6) $\sum_mK_m^\dagger K_m=I$ から出ます。
+これは、射影測定の確率 $P(x)=\|M_x\Phi\|^2$(IV-4)と、測定後の状態 $|\Phi_x\rangle=M_x|\Phi\rangle/\sqrt{P(x)}$（(A-5)）を、射影演算子 $M_x$ から、一般の $K_m$ に広げたものです（$K_m=M_x$ のとき、一致します）。$\sum_mP(m)=1$ は、(A-6) $\sum_mK_m^\dagger K_m=I$ から出ます。
 
 **添字 $m$ と $j$ の違い**：$m$ は、測定 $\{K_m\}$ の結果の番号です。$j$ は、① と同じで、観測量 $A$ の固有ベクトルの基底 $\{|a_j\rangle\}$ の番号です。別の測定の、別の番号なので、文字を分けています。
 
@@ -7361,19 +7472,19 @@ $$
 これを (A-8) に代入します。
 
 $$
-\langle A\rangle=\sum_mP(m)\sum_ja_j\,\big|\langle a_j|\Phi_m\rangle\big|^2
+\langle A\rangle=\sum_{m:P(m)>0}P(m)\sum_ja_j\,\big|\langle a_j|\Phi_m\rangle\big|^2
 $$
 
 和は有限なので、$m$ と $j$ の和の順序を入れ替えられます。$a_j$ は $m$ によらないので、$m$ の和の外に出せます。
 
 $$
-\langle A\rangle=\sum_ja_j\Big[\sum_mP(m)\,\big|\langle a_j|\Phi_m\rangle\big|^2\Big]
+\langle A\rangle=\sum_ja_j\Big[\sum_{m:P(m)>0}P(m)\,\big|\langle a_j|\Phi_m\rangle\big|^2\Big]
 $$
 
 角括弧の中を、$q_j$ と書きます。
 
 $$
-q_j=\sum_mP(m)\,\big|\langle a_j|\Phi_m\rangle\big|^2
+q_j=\sum_{m:P(m)>0}P(m)\,\big|\langle a_j|\Phi_m\rangle\big|^2
 $$
 
 $q_j$ の意味を、確かめます。$P(j\mid m):=|\langle a_j|\Phi_m\rangle|^2$ は、結果 $m$ が出たあとの状態 $|\Phi_m\rangle$ を、基底 $\{|a_j\rangle\}$ で測ったときの、結果 $j$ の確率です。これは、結果 $m$ が出たという条件のもとでの、結果 $j$ の**条件付き確率**で、① の $p_j$ に、$|\varphi\rangle=|\Phi_m\rangle$ を入れたものです。全確率の法則から、$q_j=\sum_mP(m)\,P(j\mid m)$ は、結果 $m$ を記録せずに、そのあと基底 $\{|a_j\rangle\}$ で測ったときの、結果 $j$ の確率です。したがって、$\langle A\rangle$ は、次のように、値 $a_j$ と確率 $q_j$ の積の和になります。
@@ -7428,10 +7539,10 @@ $$
 \sum_ja_j\,\big|\langle a_j|\varphi\rangle\big|^2=\langle\varphi|A|\varphi\rangle
 $$
 
-結果を記録しない場合は、結果 $j$ の値が $a_j$、確率が $\sum_mP(m)\,|\langle a_j|\Phi_m\rangle|^2$ で、結果は次の式です。
+結果を記録しない場合は、結果 $j$ の値が $a_j$、確率が $\sum_{m:P(m)>0}P(m)\,|\langle a_j|\Phi_m\rangle|^2$ で、結果は次の式です。
 
 $$
-\sum_ja_j\sum_mP(m)\,\big|\langle a_j|\Phi_m\rangle\big|^2=\sum_mP(m)\,\langle\Phi_m|A|\Phi_m\rangle
+\sum_ja_j\sum_{m:P(m)>0}P(m)\,\big|\langle a_j|\Phi_m\rangle\big|^2=\sum_{m:P(m)>0}P(m)\,\langle\Phi_m|A|\Phi_m\rangle
 $$
 
 右辺は、各 $m$ の期待値 $\langle\Phi_m|A|\Phi_m\rangle$ を値、$P(m)$ を確率とみなした平均にもなっています（全期待値の法則）。
@@ -7446,7 +7557,7 @@ $$
 
 - **空間と次元**：$\mathcal H=\mathbb C^d$。$|\Phi\rangle\in\mathcal H$（$\langle\Phi|\Phi\rangle=1$）、$K_m\in\mathbb C^{d\times d}$、$A=A^\dagger\in\mathbb C^{d\times d}$。
 - **(A-7)**：$P(m)>0$ のとき、$|\Phi_m\rangle=K_m|\Phi\rangle/\sqrt{P(m)}$。
-- **(A-8)**：$\langle A\rangle=\sum_mP(m)\,\langle\Phi_m|A|\Phi_m\rangle$。
+- **(A-8)**：$\langle A\rangle=\sum_{m:P(m)>0}P(m)\,\langle\Phi_m|A|\Phi_m\rangle$。
 - **共役転置**：$(K|\Phi\rangle)^\dagger=\langle\Phi|K^\dagger$。
 - **完全性関係**：$\{|j\rangle\}$（$j=1,\dots,d$）を、$\mathbb C^d$ の計算基底（$j$ 番目の成分だけが $1$ のベクトル）とします。$|j\rangle\langle j|$ は、$(j,j)$ 成分だけが $1$ の行列なので、$\sum_j|j\rangle\langle j|=I$ です。
 
@@ -8227,7 +8338,7 @@ $$
 結果を記録しない場合の、$A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ の期待値 $\langle A\rangle$ を、(A-8) から直接求めて、$\operatorname{tr}(XA)$ と比べます。
 
 $$
-\langle A\rangle=\sum_mP(m)\langle\Phi_m|A|\Phi_m\rangle\qquad(\text{A-8：再掲})
+\langle A\rangle=\sum_{m:P(m)>0}P(m)\langle\Phi_m|A|\Phi_m\rangle\qquad(\text{A-8：再掲})
 $$
 
 ここで、各記号は次のとおりです。
@@ -8340,18 +8451,18 @@ $$
 K_m\rho K_m^\dagger=\sqrt{P(m)}\,|\Phi_m\rangle\;\sqrt{P(m)}\,\langle\Phi_m|=P(m)\,|\Phi_m\rangle\langle\Phi_m|\tag{A-27}
 $$
 
-ここまでは、$P(m)>0$ の結果についてでした。$P(m)=0$ の結果では、$\|K_m\Phi\|^2=0$ から $K_m|\Phi\rangle=0$ で、$K_m\rho K_m^\dagger=0$ です。$P(m)=0$ のとき、$|\Phi_m\rangle$ は定まりません。そこで、$P(m)\,|\Phi_m\rangle\langle\Phi_m|$ は $0$ と約束します。こうすると、この項は、足しても足さなくても同じなので、和は、すべての $m$ にわたってよいことになります。
+ここまでは、$P(m)>0$ の結果についてでした。$P(m)=0$ の結果では、$\|K_m\Phi\|^2=0$ から $K_m|\Phi\rangle=0$ で、$K_m\rho K_m^\dagger=0$ です。$P(m)=0$ のとき、$|\Phi_m\rangle$ は定まりません。従って、条件付き状態を使う左辺は正の確率の項だけを足します。右辺の規格化前の行列は零の項も含めて足せます。
 
 したがって、次の等式が成り立ちます。
 
 $$
-\sum_mP(m)\,|\Phi_m\rangle\langle\Phi_m|=\sum_mK_m\rho K_m^\dagger\tag{A-28}
+\sum_{m:P(m)>0}P(m)\,|\Phi_m\rangle\langle\Phi_m|=\sum_mK_m\rho K_m^\dagger\tag{A-28}
 $$
 
 ---
 
 <!-- 出典（アンサンブル）：Preskill, Lecture Notes for Physics 219, Chapter 2 §2.3, 式 (2.69) の直後（「ρ を、状態 |a> が確率 p_a で現れる、純粋状態のアンサンブルを表すものと解釈できる」）。Wikipedia "Density matrix"（確率 p_j で用意された純粋状態 |ψ_j> の集まり、ρ = Σ_j p_j |ψ_j><ψ_j|）。Nielsen & Chuang の Theorem 2.5 に、アンサンブルとその密度演算子の対応がある（二次資料による引用で確認。本文は未確認）。 -->
-ここまでで、結果を記録しない場合の状態 $X=\sum_mK_m\rho K_m^\dagger$ は、結果 $m$ ごとの状態 $|\Phi_m\rangle$ を、確率 $P(m)$ で混ぜ合わせた行列 $\sum_mP(m)\,|\Phi_m\rangle\langle\Phi_m|$ に等しいことが分かりました（(A-28)）。このように、状態に確率を割り当てて混ぜ合わせたもの（状態が1つだけの場合も含みます）を、**アンサンブル**と呼びます。次に、アンサンブルを一般の形で考え、その状態を行列（密度行列）で表します。そのあとで、純粋状態と混合状態の区別を述べ、この状態 $X$ が、そのどちらになるかを調べます。
+ここまでで、結果を記録しない場合の状態 $X=\sum_mK_m\rho K_m^\dagger$ は、結果 $m$ ごとの状態 $|\Phi_m\rangle$ を、確率 $P(m)$ で混ぜ合わせた行列 $\sum_{m:P(m)>0}P(m)\,|\Phi_m\rangle\langle\Phi_m|$ に等しいことが分かりました（(A-28)）。このように、状態に確率を割り当てて混ぜ合わせたもの（状態が1つだけの場合も含みます）を、**アンサンブル**と呼びます。次に、アンサンブルを一般の形で考え、その状態を行列（密度行列）で表します。そのあとで、純粋状態と混合状態の区別を述べ、この状態 $X$ が、そのどちらになるかを調べます。
 
 <!-- 出典（密度行列の一般の定義）：Preskill, Ph219, Ch.2 §2.3, 式 (2.56)、(2.62)、(2.69)（すべての観測量 M で <M> = tr(Mρ)。ρ は自己共役、半正定値、トレース 1）。Wikipedia "Density matrix"（<A> = tr(ρA)、半正定値・自己共役・トレース 1）。 -->
 一般の形では、アンサンブルの混ぜる $j$ 番目の状態を、規格化された状態ベクトル $|\psi_j\rangle$ とし、その状態にある確率を $p_j$ とします（$p_j\ge0$、$\sum_jp_j=1$）。
@@ -8360,7 +8471,7 @@ $$
 アンサンブルでは、確率 $p_j$ で状態 $|\psi_j\rangle$ にあるので、アンサンブルでの $A$ の期待値 $\langle A\rangle$ は、各状態での期待値の、確率 $p_j$ での平均です。(A-8) は、次の式でした。
 
 $$
-\langle A\rangle=\sum_mP(m)\,\langle\Phi_m|A|\Phi_m\rangle\qquad(\text{A-8：再掲})
+\langle A\rangle=\sum_{m:P(m)>0}P(m)\,\langle\Phi_m|A|\Phi_m\rangle\qquad(\text{A-8：再掲})
 $$
 
 $m\to j$、$P(m)\to p_j$、$|\Phi_m\rangle\to|\psi_j\rangle$ とすると、次の式です。
@@ -8393,7 +8504,7 @@ $$
 \rho_{\mathrm{ens}}=\sum_jp_j\,|\psi_j\rangle\langle\psi_j|\tag{A-29}
 $$
 
-(A-28) の左辺 $\sum_mP(m)\,|\Phi_m\rangle\langle\Phi_m|$ は、この形です。添字 $j$ が結果 $m$、重み $p_j$ が確率 $P(m)$、状態 $|\psi_j\rangle$ が測定後の状態 $|\Phi_m\rangle$ にあたります（$P(m)\ge0$ で、$\sum_mP(m)=1$ は (A-6) から出ます。$P(m)=0$ の結果は $|\Phi_m\rangle$ が定まらないので、その項を $0$ と約束しました）。
+(A-28) の左辺 $\sum_{m:P(m)>0}P(m)\,|\Phi_m\rangle\langle\Phi_m|$ は、この形です。添字 $j$ が結果 $m$、重み $p_j$ が確率 $P(m)$、状態 $|\psi_j\rangle$ が測定後の状態 $|\Phi_m\rangle$ にあたります（$P(m)\ge0$ で、$\sum_mP(m)=1$ は (A-6) から出ます。$P(m)=0$ の結果は $|\Phi_m\rangle$ が定まらないので、その項を $0$ と約束しました）。
 
 <!-- 出典（純粋状態）：Preskill, Ph219, Ch.2 §2.3, 式 (2.67) の後（「状態が ray なら純粋。そのとき ρ = |ψ><ψ|、ρ^2 = ρ」）。Wikipedia "Density matrix"（純粋状態：他の状態の確率的な混合として書けない状態）。 -->
 **純粋状態**は、測定前の $|\Phi\rangle$ のように、状態ベクトル $|\psi\rangle$ で記述できる状態です。その密度行列を $\rho_{\mathrm{pure}}$ と書くと、次の形になります。
@@ -10311,10 +10422,10 @@ $$
 |\Omega\rangle=\sum_{k,l}\gamma_{k,l}\,|k\rangle\otimes|l\rangle_E
 $$
 
-行列の線形性（Part III §4）を、再掲します。
+行列の線形性 (III-3)を、再掲します。
 
 $$
-M\Big(\sum_ic_i|v_i\rangle\Big)=\sum_ic_i\,M|v_i\rangle\qquad(\text{Part III §4 の線形性：再掲})
+M\Big(\sum_ic_i|v_i\rangle\Big)=\sum_ic_i\,M|v_i\rangle\qquad(\text{(III-3) の線形性：再掲})
 $$
 
 $I\otimes|m\alpha\rangle_E\langle m\alpha|_E$ を、線形性で、展開の各項に作用させます（第1の等号）。各項は、上の式の $|u\rangle=|k\rangle$、$|f\rangle=|l\rangle_E$ の場合です（第2の等号）。
@@ -12817,9 +12928,9 @@ $$
 
 ## B-1. 係数行列
 
-状態 $|\Phi\rangle=\sum_{x,y}c_{x,y}|x\rangle|y\rangle$（Part IV §1）の係数を、入力 $x$ を行、結果 $y$ を列とする $m\times n$ の行列に並べたものを、**係数行列** $C=(c_{x,y})$ と呼びます。
+状態 $|\Phi\rangle=\sum_{x,y}c_{x,y}|x\rangle|y\rangle$(IV-0)の係数を、入力 $x$ を行、結果 $y$ を列とする $m\times n$ の行列に並べたものを、**係数行列** $C=(c_{x,y})$ と呼びます。
 
-本編の、$U_f$ を掛けたあとの状態（Part VII）は、候補 $x_i$ についての和 $\sum_i\alpha_i|x_i\rangle|f(x_i)\rangle$ です。付録Bでは、和を入力レジスタのすべての基底 $x=0,\dots,m-1$ に広げます。候補 $x=x_i$ の振幅を $\alpha_x:=\alpha_i$ と書き、候補でない入力 $x$ では $\alpha_x:=0$、$f(x):=0$ と決めます（振幅が $0$ の項は状態に寄与しないので、$f(x)$ をどの値に決めても状態は変わりません）。すると、状態は次の式です。
+本編の、$U_f$ を掛けたあとの状態 (VII-1)は、候補 $x_i$ についての和 $\sum_i\alpha_i|x_i\rangle|f(x_i)\rangle$ です。付録Bでは、和を入力レジスタのすべての基底 $x=0,\dots,m-1$ に広げます。候補 $x=x_i$ の振幅を $\alpha_x:=\alpha_i$ と書き、候補でない入力 $x$ では $\alpha_x:=0$、$f(x):=0$ と決めます（振幅が $0$ の項は状態に寄与しないので、$f(x)$ をどの値に決めても状態は変わりません）。すると、状態は次の式です。
 
 $$
 |\Psi\rangle=\sum_x\alpha_x\,|x\rangle|f(x)\rangle,\qquad\sum_x|\alpha_x|^2=1
@@ -12863,7 +12974,7 @@ $$
 M'_y:=I_m\otimes P'_y\in\mathbb C^{mn\times mn},\qquad P'_y:=|y\rangle\langle y|\in\mathbb C^{n\times n}
 $$
 
-入力の測定演算子 $M_x$ の3つの性質、$M_xM_{x'}=\delta_{xx'}M_x$（(A-2)）、$\sum_xM_x=I_{mn}$（(A-3)）、$M_x^\dagger=M_x$（Part IV §7 の補足）が、$M'_y$ でも成り立つことを、入力と結果の役割を入れ替えて確かめます。
+入力の測定演算子 $M_x$ の3つの性質、$M_xM_{x'}=\delta_{xx'}M_x$（(A-2)）、$\sum_xM_x=I_{mn}$（(A-3)）、$M_x^\dagger=M_x$(IV-5)が、$M'_y$ でも成り立つことを、入力と結果の役割を入れ替えて確かめます。
 
 1つ目は、$M'_yM'_{y'}=\delta_{yy'}M'_y$ です。混合積の公式 (A-1) $(A\otimes B)(A'\otimes B')=AA'\otimes BB'$ を、$A=A'=I_m$、$B=P'_y$、$B'=P'_{y'}$ として使います。
 
@@ -12903,7 +13014,7 @@ $$
 M'_y\big(|x\rangle|y'\rangle\big)=I_m|x\rangle\otimes P'_y|y'\rangle=|x\rangle\otimes\delta_{y,y'}|y\rangle=\delta_{y,y'}\,|x\rangle|y\rangle
 $$
 
-Part III §4 の線形性で、$|\Phi\rangle$ の和の各項に作用させます。$|\Phi\rangle$ の和の、結果の基底の文字を $y'$ と書くと、次の式です。
+(III-3) の線形性で、$|\Phi\rangle$ の和の各項に作用させます。$|\Phi\rangle$ の和の、結果の基底の文字を $y'$ と書くと、次の式です。
 
 $$
 M'_y|\Phi\rangle=\sum_{x,y'}c_{x,y'}\,\delta_{y,y'}\,|x\rangle|y\rangle
@@ -13003,7 +13114,7 @@ $$
 \|M_xM'_y\Phi\|^2=|c_{x,y}|^2\,\big(\langle x|\langle y|\big)\big(|x\rangle|y\rangle\big)=|c_{x,y}|^2
 $$
 
-このノルムの2乗が、続けて測ったときの確率になることを確かめます。結果レジスタを先に測って $y$ が出る確率は $P(y)$ で（$P(y)>0$ とします）、そのあとの状態は (B-2) の $|\Phi_y\rangle=M'_y|\Phi\rangle/\sqrt{P(y)}$ です。この状態で入力レジスタを測って $x$ が出る確率は、Part IV §7 の $P(x)=\|M_x\Phi\|^2$ の $|\Phi\rangle$ を $|\Phi_y\rangle$ に置き換えたものです。
+このノルムの2乗が、続けて測ったときの確率になることを確かめます。結果レジスタを先に測って $y$ が出る確率は $P(y)$ で（$P(y)>0$ とします）、そのあとの状態は (B-2) の $|\Phi_y\rangle=M'_y|\Phi\rangle/\sqrt{P(y)}$ です。この状態で入力レジスタを測って $x$ が出る確率は、(IV-4) の $P(x)=\|M_x\Phi\|^2$ の $|\Phi\rangle$ を $|\Phi_y\rangle$ に置き換えたものです。
 
 $$
 \|M_x\Phi_y\|^2=\frac{\|M_xM'_y\Phi\|^2}{P(y)}=\frac{|c_{x,y}|^2}{P(y)}
@@ -13380,6 +13491,7 @@ Qiskit のコードと教科書の式を突き合わせるときは、最初に�
 
 | ノートの箇所 | 確かめたこと | テスト |
 |---|---|---|
+| Part XV・XVI | 符号関数の例・複素係数の有限和・幅と高さの積（SymPy） | test_projection_and_norm_examples_exact |
 | Part XII〜XIV | 同じ効果を持つ装置とユニタリ拡張 | test_same_effects_different_updates_and_dilation |
 | Part IX | 確率零の結果と微小な正の確率の区別 | test_conditioning_requires_positive_probability |
 | Part IX・XI | 候補外・零振幅・測定順・部分トレース（全16関数） | test_candidates_support_and_commuting_registers |
