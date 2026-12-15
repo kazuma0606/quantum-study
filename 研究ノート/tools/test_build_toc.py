@@ -30,3 +30,34 @@ def test_part_xvi_and_appendix_e():
         assert generated.count(f'<a id="{anchor}"></a>') == 1
         assert f"](#{anchor})" in generated
     assert build(generated)[0] == generated
+
+
+def test_numbered_appendix_subsections_only_enter_local_toc():
+    source = """# 測定
+
+<a id="toc"></a>
+
+<!-- toc:start -->
+<!-- toc:end -->
+
+# Part III：テンソル積
+
+#### 2-f-1. 設定
+
+# 付録A：検算
+
+## A-5. 一般の測定
+
+### A-5-3. 環境
+
+#### A-5-3-1. 基底の延長
+
+#### 数値例
+"""
+    generated, heads, warnings, _ = build(source)
+    assert not warnings
+    assert [h[2] for h in heads] == ["p3", "appA", "A-5", "A-5-3", "A-5-3-1"]
+    toc, body = generated.split("<!-- toc:end -->")
+    assert "A-5-3-1" not in toc
+    assert "    - [A-5-3-1. 基底の延長](#A-5-3-1)" in body
+    assert build(generated)[0] == generated

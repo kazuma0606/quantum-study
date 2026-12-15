@@ -76,7 +76,14 @@ def classify(lines, global_style=False):
             continue
         if in_code:
             continue
-        m = re.match(r"^(#{1,3}) (.*)$", ln)
+        # 付録の番号付き小項目だけは第4階層まで小目次に含める。
+        # 本編の #### 2-f-1. や番号のない補足にはアンカーを新設しない。
+        if ln.startswith("#### "):
+            if not part or not part.startswith("app") or not re.match(
+                rf"^#### {part[-1]}-\d+-\d+-\d+\. ", ln
+            ):
+                continue
+        m = re.match(r"^(#{1,4}) (.*)$", ln)
         if not m:
             continue
         lv, text = len(m.group(1)), m.group(2).strip()
@@ -200,7 +207,7 @@ def main():
     new, heads, warn, nlinks = build(raw)
     n1 = sum(1 for h in heads if h[1] == 1)
     n2 = sum(1 for h in heads if h[1] == 2)
-    n3 = sum(1 for h in heads if h[1] == 3)
+    n3 = sum(1 for h in heads if h[1] >= 3)
     print(f"見出し: Part/付録 {n1}、節 {n2}、小項目 {n3}（アンカー {len(heads)}、目次リンク {nlinks}）")
     for w in warn:
         print("  警告:", w)
