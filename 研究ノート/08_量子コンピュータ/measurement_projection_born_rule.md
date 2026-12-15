@@ -4029,6 +4029,7 @@ $y\neq0$ なら、$y$ を規格化した関数を組に加えられます。そ�
   - [12-a. 単関数まで近づける](#p16-12a)
   - [12-b. 可測集合の指示関数を連続関数で近似する](#p16-12b)
   - [12-c. 係数を戻す](#p16-12c)
+  - [12-d. 段差をどの程度近似できるか](#p16-12d)
 - [13. 各点収束とノルム収束の二つの反例](#p16-13)
 - [14. 実数値の連続関数でのパーセバルの等式](#p16-14)
 - [15. 複素 L² での直交展開と量子測定](#p16-15)
@@ -5954,19 +5955,52 @@ $j=1$ では $f_1=0$ なので $\|f\|_2^2=5/36$ です。ノルムでの誤差�
 
 ### 12-a. 単関数まで近づける
 
-任意の $f\in L^2$ と $\varepsilon>0$ に対し、連続関数 $h$ で $\|f-h\|_2<\varepsilon$ とできることを、連続関数が $L^2$ で**稠密**であるといいます。まず非負の $f$ で (XVI-4) を使います。$0\le s_n\le f$ から
+任意の $f\in L^2$ と $\varepsilon>0$ に対し、連続関数 $h$ で $\|f-h\|_2<\varepsilon$ とできることを、連続関数が $L^2$ で**稠密**であるといいます。ここでは複素数値の $f$ に対しては複素数値の $h$ を許します。実部と虚部はそれぞれ連続なので、§9-b からどちらも有界で、区間 $D$ は有限の長さを持つので $h$ は $L^2$ に属します。
+
+値域をそろえる理由を確認します。たとえば $f(t)=i$ とし、$h$ を実数値に限ると、
+
+$$
+\|f-h\|_2^2=\int_D |i-h(t)|^2\,d\lambda
+=\int_D(1+h(t)^2)\,d\lambda\ge\lambda(D)=2.
+$$
+
+これでは任意の精度の近似はできません。
+
+最初に、$f$ の値が非負の実数の場合を考えます。(XVI-4) の $s_n=s_n(f)$ は $0\le s_n\le f$ を満たすので、
 
 $$
 0\le(f-s_n)^2\le(f-s_n)(f+s_n)=f^2-s_n^2 .
 $$
 
-$s_n^2\uparrow f^2$ なので、(XVI-3) より $\int s_n^2\to\int f^2<\infty$ です。したがって $0\le\|f-s_n\|_2^2\le\int f^2-\int s_n^2\to0$ です。複素数値なら実部・虚部の正負の4部分はどれも $|f|$ 以下で $L^2$ に属します。各部分を誤差 $\varepsilon/8$ 未満で近似し、符号と $i$ を戻して足せば (XVI-9) で誤差は $\varepsilon/2$ 未満です。有限個の値どうしの和も有限個の値しか取らないので、得た関数 $s$ は複素数値の単関数です。
+$s_n^2\uparrow f^2$ なので、(XVI-3) より $\int s_n^2\to\int f^2<\infty$ です。上の不等式を積分するとき、右辺の二つの積分は有限です。従って
+
+$$
+0\le\|f-s_n\|_2^2\le\int f^2-\int s_n^2\longrightarrow0.\tag{XVI-13d}
+$$
+
+複素数値なら、実部と虚部をそれぞれ正負の部分に分けます。各部分は $|f|$ 以下なので $L^2$ に属し、(XVI-13d) により一つずつノルムの誤差を $\varepsilon/8$ 未満にできます。符号と $i$ を戻して足せば、(XVI-9) で誤差は $4\varepsilon/8=\varepsilon/2$ 未満です。各部分で値が一定の集合を四つずつ交差させると、有限個の可測集合に分かれます。その各集合で和も一定なので、得た関数 $s$ は複素数値の単関数です。
 
 <a id="p16-12b"></a>
 
 ### 12-b. 可測集合の指示関数を連続関数で近似する
 
-可測集合 $A\subseteq D$ と $\eta>0$ を取ります。§3 の外測度の定義で、$A$ を覆う開区間の列を、幅の和が $\lambda(A)+\eta$ 未満になるように選びます。その和集合と $D$ の共通部分を $O$ とします。$O$ は $D$ の中で開いており、可算劣加法性で $\lambda(O)<\lambda(A)+\eta$ です。$A\subseteq O$ でどちらも可測なので $\lambda(O\setminus A)<\eta$ です。
+まず、区間 $D$ の中で「開いている」とは、その集合の各点 $t$ に対し、ある $r>0$ で $(t-r,t+r)\cap D$ が集合に含まれることとします。補集合が $D$ の中で開いている集合を、$D$ の中で閉じているといいます。たとえば $(0,1]$ は $D=[-1,1]$ の中では開いています。右端 $1$ で右側にはみ出した部分は $D$ に入らないからです。
+
+可測集合 $A\subseteq D$ と $\eta>0$ を取ります。(XVI-0c) により $\lambda(A)=\lambda^\ast(A)$ です。外測度は (XVI-0a) の下限なので、$A$ を覆う開区間 $(a_k,b_k)$ の列で、幅の和が $\lambda(A)+\eta$ 未満になるものを選べます。
+
+$$
+O=\bigcup_{k=1}^\infty\big((a_k,b_k)\cap D\big).
+$$
+
+各点 $t\in O$ には $a_k<t<b_k$ を満たす $k$ があり、$r=\min(t-a_k,b_k-t)>0$ を使えます。よって $O$ は $D$ の中で開いています。各区間と $D$ の共通部分は可測で、長さは元の幅以下です。その可算和集合 $O$ も可測です。$A\subseteq O$ と可算劣加法性から
+
+$$
+\lambda(A)\le\lambda(O)
+\le\sum_{k=1}^\infty\lambda((a_k,b_k)\cap D)
+\le\sum_{k=1}^\infty(b_k-a_k)<\lambda(A)+\eta .
+$$
+
+$O$ は $A$ と $O\setminus A$ の互いに素な和集合で、どちらの測度も有限です。従って $\lambda(O\setminus A)=\lambda(O)-\lambda(A)<\eta$ です。
 
 $D\setminus A$ に同じ手順を使って開いた集合 $V$ で覆い、$F=D\setminus V$ とします。$F$ は $D$ の中で閉じ、$F\subseteq A$、$\lambda(A\setminus F)=\lambda(V\setminus(D\setminus A))<\eta$ です。従って
 
@@ -5975,7 +6009,18 @@ F\subseteq A\subseteq O,\qquad
 \lambda(O\setminus F)=\lambda(O\setminus A)+\lambda(A\setminus F)<2\eta.\tag{XVI-14}
 $$
 
-$F$ と $B=D\setminus O$ がともに空でない場合、空でない閉集合 $C\subseteq D$ への距離を $d(t,C)=\inf_{z\in C}|t-z|$ とします。$|t-z|\le|t-u|+|u-z|$ で両辺の下限を取り、$t,u$ を入れ替えた不等式も使うと $|d(t,C)-d(u,C)|\le |t-u|$ です。つまり距離は連続です。$t\in C$ なら距離は零です。$t\notin C$ なら補集合が開いていて、$t$ の周りに $C$ と交わらない正の半径の近傍があるので距離は正です。
+$F$ と $B=D\setminus O$ がともに空でないとします。これらはどちらも $D$ の中で閉じています。空でない閉集合 $C\subseteq D$ への距離を $d(t,C)=\inf_{z\in C}|t-z|$ とします。この下限は、空でない集合の下限で、$0$ 以上 $2$ 以下です。
+
+任意の $z\in C$ について $d(t,C)\le |t-z|\le |t-u|+|u-z|$ です。左端が $z$ によらないので右端の下限を取れます。次に $t,u$ を入れ替えると、
+
+$$
+\begin{aligned}
+d(t,C)-d(u,C)&\le |t-u|,\\
+d(u,C)-d(t,C)&\le |u-t| .
+\end{aligned}
+$$
+
+従って $|d(t,C)-d(u,C)|\le |t-u|$ が成り立ち、距離は連続です。$t\in C$ なら $z=t$ を選べるので距離は零です。$t\notin C$ なら補集合が開いていて、$(t-r,t+r)\cap D$ が $C$ と交わらない $r>0$ があります。このときどの $z\in C$ に対しても $|t-z|\ge r$ なので距離は正です。
 
 $F$ と $B$ は交わらないので二つの距離は同時に零になりません。そこで
 
@@ -5983,24 +6028,82 @@ $$
 h_A(t)=\frac{d(t,B)}{d(t,B)+d(t,F)}.\tag{XVI-15}
 $$
 
-これは連続で $0\le h_A\le1$、$F$ 上で $1$、$B$ 上で $0$ です。$F$ が空なら定数 $0$、$F$ が空でなく $B$ が空なら定数 $1$ にすれば、同じ条件を満たします。差があるのは $O\setminus F$ の中だけで、絶対値は高々 $1$ です。(XVI-14) から
+これは連続で $0\le h_A\le1$、$F$ 上で $1$、$B$ 上で $0$ です。$F$ が空なら定数 $0$、$F$ が空でなく $B$ が空なら定数 $1$ にすれば、同じ条件を満たします。差があるのは $O\setminus F$ の中だけで、絶対値は高々 $1$ です。(XVI-0h) と (XVI-14) から
 
 $$
-\|\mathbf1_A-h_A\|_2^2\le\int\mathbf1_{O\setminus F}<2\eta.\tag{XVI-16}
+\|\mathbf1_A-h_A\|_2^2\le\int\mathbf1_{O\setminus F}
+=\lambda(O\setminus F)<2\eta.\tag{XVI-16}
 $$
 
 <a id="p16-12c"></a>
 
 ### 12-c. 係数を戻す
 
-§12-a の $s$ を $\sum_{i=1}^l c_i\mathbf1_{A_i}$ と書き、$C_0=\sum_i|c_i|$ とします。$C_0=0$ なら連続関数 $0$ で足ります。そうでなければ各集合に (XVI-16) を $\eta=\varepsilon^2/(8C_0^2)$ で使います。$h=\sum_i c_i h_{A_i}$ は有限和なので連続です。(XVI-9) を使うと
+(XVI-13d) を使って作った単関数を $s=\sum_{i=1}^l c_i\mathbf1_{A_i}$ と書き、$C_0=\sum_i|c_i|$ とします。$C_0=0$ なら係数はすべて零なので、連続関数 $h=0$ を選べます。$C_0>0$ の場合は、各集合に (XVI-16) を $\eta=\varepsilon^2/(8C_0^2)$ で使います。すると
+
+$$
+\|\mathbf1_{A_i}-h_{A_i}\|_2
+<\sqrt{2\eta}=\sqrt{\frac{\varepsilon^2}{4C_0^2}}=\frac{\varepsilon}{2C_0}.
+$$
+
+$h=\sum_i c_i h_{A_i}$ は有限和なので連続です。(XVI-9) を使い、少なくとも一つは $|c_i|>0$ であることに注意すると、
 
 $$
 \|s-h\|_2\le\sum_i |c_i|\|\mathbf1_{A_i}-h_{A_i}\|_2
 <C_0\frac{\varepsilon}{2C_0}=\frac{\varepsilon}{2}.
 $$
 
-従って $\|f-h\|_2\le\|f-s\|_2+\|s-h\|_2<\varepsilon$ です。実数値の場合は実部の正負だけで進めれば $h$ も実数値です。§1 の二乗積分を $\delta>0$ 未満にするには $\varepsilon=\sqrt\delta$ とします。
+どちらの場合も $\|s-h\|_2<\varepsilon/2$ です。単関数までの誤差と合わせて
+
+$$
+\|f-h\|_2\le\|f-s\|_2+\|s-h\|_2
+<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon.\tag{XVI-16a}
+$$
+
+実数値の $f$ には実部の正負だけで進めれば $h$ も実数値です。§1 の二乗積分を $\delta>0$ 未満にするには $\varepsilon=\sqrt\delta$ とします。
+
+<a id="p16-12d"></a>
+
+### 12-d. 段差をどの程度近似できるか
+
+$A=[0,1]$ の指示関数で、(XVI-15) の距離を実際に求めます。$0<\delta<1$ とし、(XVI-14) で $\eta=2\delta$ として
+
+$$
+F=[\delta,1],\qquad O=(-\delta,1],\qquad B=D\setminus O=[-1,-\delta]
+$$
+
+を使います。$O\setminus A$ と $A\setminus F$ の長さはそれぞれ $\delta<\eta$ です。$-\delta<t<\delta$ のとき、$B$ の最も近い点は $-\delta$、$F$ の最も近い点は $\delta$ です。従って二つの距離は $t+\delta$ と $\delta-t$、その和は $2\delta$ です。両側の定数部分も合わせると、
+
+$$
+h_A(t)=\begin{cases}
+0 &(-1\le t\le-\delta),\\
+\displaystyle\frac{t+\delta}{2\delta} &(-\delta<t<\delta),\\
+1 &(\delta\le t\le1).
+\end{cases}\tag{XVI-16b}
+$$
+
+誤差が生じるのは中央の区間だけです。負の側で $t$ を $-t$ に置き換えると、両側の積分は同じになります。原点の値は (XVI-7) により積分に影響しません。
+
+$$
+\begin{aligned}
+\|\mathbf1_A-h_A\|_2^2
+&=\int_{-\delta}^0\left(\frac{t+\delta}{2\delta}\right)^2 dt
+ +\int_0^\delta\left(\frac{\delta-t}{2\delta}\right)^2 dt\\
+&=\frac{2}{4\delta^2}\int_0^\delta(\delta-t)^2\,dt\\
+&=\frac{1}{2\delta^2}\left[-\frac{(\delta-t)^3}{3}\right]_{0}^{\delta}
+=\frac{\delta}{6}.
+\end{aligned}\tag{XVI-16c}
+$$
+
+ここで $\delta=1/j$（整数 $j\ge2$）とすると、(XVI-16b) は (XV-26) の $(1+f_j)/2$ です。$\mathbf1_A$ も原点以外では (XV-27) の $(1+\operatorname{sgn})/2$ です。従って (XV-28) の二乗積分の $1/4$ 倍、すなわち $(2/(3j))/4=1/(6j)$ となり、(XVI-16c) と一致します。
+
+一方、原点では $h_A(0)=1/2$ で、$\mathbf1_A(0)=1$ です。実は、ほかの連続関数を使っても、区間全体の誤差の上限を $1/2$ 未満にはできません。連続な $h$ は有界なので誤差にも有限の上限があります。これを $M=\sup_{t\in D}|\mathbf1_A(t)-h(t)|$ とします。$t<0$ なら $|h(t)|\le M$ なので、左から原点に近づけると連続性から $|h(0)|\le M$ です。原点では $|1-h(0)|\le M$ です。三角不等式で
+
+$$
+1=|(1-h(0))+h(0)|\le |1-h(0)|+|h(0)|\le2M .
+$$
+
+この例で任意に小さくできたのは、(XVI-16c) で求めた二乗積分です。
 
 <a id="p16-13"></a>
 
@@ -6071,14 +6174,14 @@ $$
 
 Part XV の実数値の組 $e_0,e_1,\ldots$ を複素数値関数と見ます。実数値なら共役で変わらず、§9-b で積分も一致するので、(XVI-8) でも正規直交です。以下、$N$ は候補数とは独立な打ち切り次数です。
 
-$f\in L^2(D;\mathbb C)$ と $\varepsilon>0$ を選びます。§12-c から連続な $h=u+iv$ で $\|f-h\|_2<\varepsilon/2$ となるものを取ります。$u,v$ は実数値の連続関数です。Part XV §5 で各々の有限展開の誤差が零に近づくことを示したので、同じ $N$ までで両方の誤差を $\varepsilon/4$ 未満にできます。二つの有限展開を $a,b$ と書くと $w=a+ib$ は $e_0,\ldots,e_N$ の複素線形結合です。三角不等式と $|i|=1$ から
+$f\in L^2(D;\mathbb C)$ と $\varepsilon>0$ を選びます。(XVI-16a) から連続な $h=u+iv$ で $\|f-h\|_2<\varepsilon/2$ となるものを取ります。$u,v$ は実数値の連続関数です。(XV-20) で各々の有限展開の誤差が零に近づくことを示したので、同じ $N$ までで両方の誤差を $\varepsilon/4$ 未満にできます。二つの有限展開を $a,b$ と書くと $w=a+ib$ は $e_0,\ldots,e_N$ の複素線形結合です。三角不等式と $|i|=1$ から
 
 $$
 \|f-w\|_2\le\|f-h\|_2+\|u-a\|_2+\|v-b\|_2
 <\frac\varepsilon2+\frac\varepsilon4+\frac\varepsilon4=\varepsilon.\tag{XVI-18}
 $$
 
-ここで使ったのは連続関数での近似と §12 の稠密性です。空間が完備というだけでは、選んだ組が全方向を近似できるとはいえません。
+ここで使ったのは (XV-20) の連続関数での近似と (XVI-16a) の稠密性です。空間が完備というだけでは、選んだ組が全方向を近似できるとはいえません。
 
 <a id="p16-15b"></a>
 
@@ -6203,7 +6306,7 @@ $k\ge3$ でも、$e_k$ は $P_k$ に $\sqrt{\frac{2k+1}2}$ を掛けたもので
 
 伸びた組は、ワイエルシュトラスの近似定理を使って示したとおり完全で、どの $f\in C([-1,1];\mathbb R)$ についても、パーセバルの等式が成り立ちます。連続関数の列の近づく先は、不連続な関数になることがあり、それも含めて扱うには $L^2$ を使います。$k=0,1,2$ では、$e_k$ が、ルジャンドル多項式 $P_k$ に $\sqrt{\frac{2k+1}2}$ を掛けたものと一致することを確かめました。$k\ge3$ でも同じであることは、知られている事実として引きました。
 
-連続関数から $L^2$ に移る際には、(XVI-13) でコーシー列の極限の存在を、(XVI-16) から連続関数で近似できることを別々に示しました。測定確率の和に直接使ったのは、(XVI-19) の直交性と、選んだ組の完全性から得た (XVI-20) です。
+連続関数から $L^2$ に移る際には、(XVI-13) で部分列の誤差を評価し、コーシー条件で元の列全体の収束を導きました。連続関数で近似できることは (XVI-16a) で別に示しました。測定確率の和に直接使ったのは、(XVI-19) の直交性と、選んだ組の完全性から得た (XVI-20) です。
 
 **定理の照合先**。このリポジトリの Lean プロジェクトが指定する Mathlib の版で、次の定理文を参照しました。本文は区間 $[-1,1]$ についての導出です。下の一般定理を証明の前提にはしていません。
 
@@ -13917,6 +14020,7 @@ Qiskit のコードと教科書の式を突き合わせるときは、最初に�
 | (XII-7)〜(XII-11)、(XIV-6) | 三つの装置の効果・再現性・状態更新（SymPy）、記録を含む4量子ビット回路での条件付き確率（Qiskit） | `test_repeatable_instruments_on_rank_two_projectors_exact`、`test_repeatable_instruments_with_record_qubits` |
 | Part XV・XVI | 符号関数の例・複素係数の有限和・幅と高さの積（SymPy） | `test_projection_and_norm_examples_exact` |
 | (XVI-13a)〜(XVI-13c) | 入れ子の指示関数の有限和を2通りで積分し、層ごとの級数を記号計算 | `test_nested_indicator_tails_exact` |
+| (XVI-16b)、(XVI-16c) | 段差の左右の積分、原点の誤差、実数値だけで近似できない複素定数（SymPy） | `test_continuous_ramp_error_exact` |
 | 付録A-1 | $(A\otimes B)(A'\otimes B')=AA'\otimes BB'$（(A-1)）、$\mathrm{CNOT}^2=I$ | `test_mixed_product_of_tensor_products_and_cnot_squared` |
 | 付録A-1 | トレース、転置、共役転置、固有値、行列式、ユニタリ性 | `test_tensor_product_invariants` |
 | 付録A-1 | 大きさの違う組での混合積、$\Pi(A\otimes I_n)\Pi^{-1}=I_n\otimes A$、$\det(A\otimes I_n)=(\det A)^n$、$A\otimes B$ の対角化、3個の固有ベクトルのテンソル積 | `test_swap_permutation_turns_a_kron_i_into_i_kron_a` |
