@@ -1729,7 +1729,7 @@ $$
 (S\Lambda\otimes T\Theta)(S^{-1}\otimes T^{-1})=S\Lambda S^{-1}\otimes T\Theta T^{-1}
 $$
 
-です。2つをつなげると
+です。1つ目の式の両辺に、右から $S^{-1}\otimes T^{-1}$ を掛け、右辺に2つ目の式を使います。さらに、(1) の式で右辺を $A\otimes B$ に戻すと、次の式が成り立ちます。
 
 $$
 (S\otimes T)(\Lambda\otimes\Theta)(S^{-1}\otimes T^{-1})=S\Lambda S^{-1}\otimes T\Theta T^{-1}=A\otimes B
@@ -1885,7 +1885,7 @@ $$
 \Pi\big(A|k\rangle\otimes|l\rangle\big)=\sum_{k'}A_{k'k}\,\Pi\big(|k'\rangle\otimes|l\rangle\big)=\sum_{k'}A_{k'k}\,|l\rangle\otimes|k'\rangle=|l\rangle\otimes\sum_{k'}A_{k'k}|k'\rangle=|l\rangle\otimes A|k\rangle
 $$
 
-3つをつなげると
+1.〜3. を順にたどると、$|l\rangle\otimes|k\rangle$ の行き先は、次のとおり
 
 $$
 |l\rangle\otimes|k\rangle\ \xrightarrow{\ \Pi^{-1}\ }\ |k\rangle\otimes|l\rangle\ \xrightarrow{\ A\otimes I_n\ }\ A|k\rangle\otimes|l\rangle\ \xrightarrow{\ \Pi\ }\ |l\rangle\otimes A|k\rangle
@@ -2989,7 +2989,7 @@ $$
 \operatorname{tr}\big(\rho K_m^\dagger A\,K_m\big)=\operatorname{tr}\big(K_m\,\rho K_m^\dagger A\big)
 $$
 
-2つの式をつなぐと、次の式が成り立ちます。
+したがって、$\langle\Phi|K_m^\dagger AK_m|\Phi\rangle$ は、次のトレースに等しくなります。
 
 $$
 \langle\Phi|K_m^\dagger AK_m|\Phi\rangle=\operatorname{tr}\big(K_m\rho K_m^\dagger\,A\big)\tag{A-17}
@@ -4807,7 +4807,7 @@ $$
 \operatorname{tr}\big(\rho K_m^\dagger K_m\big)=\operatorname{tr}\big(K_m^\dagger K_m\,\rho\big)
 $$
 
-2つの式をつなげます。
+したがって、$\operatorname{tr}\big(K_m\rho K_m^\dagger\big)$ は、次のように書き換えられます。
 
 $$
 \operatorname{tr}\big(K_m\rho K_m^\dagger\big)=\operatorname{tr}\big(\rho K_m^\dagger K_m\big)=\operatorname{tr}\big(K_m^\dagger K_m\,\rho\big)
@@ -5740,7 +5740,7 @@ $$
 \sum_{k,l}\gamma_{k,l}\Big[\big(I\otimes\langle m\alpha|_E\big)\big(|k\rangle\otimes|l\rangle_E\big)\Big]\otimes|m\alpha\rangle_E=\Big[\sum_{k,l}\gamma_{k,l}\big(I\otimes\langle m\alpha|_E\big)\big(|k\rangle\otimes|l\rangle_E\big)\Big]\otimes|m\alpha\rangle_E=\Big[\big(I\otimes\langle m\alpha|_E\big)\sum_{k,l}\gamma_{k,l}\,|k\rangle\otimes|l\rangle_E\Big]\otimes|m\alpha\rangle_E=\Big[\big(I\otimes\langle m\alpha|_E\big)|\Omega\rangle\Big]\otimes|m\alpha\rangle_E
 $$
 
-2つの式をつなぐと、$|\Omega\rangle$ でも、上の式と同じ形が成り立ちます。
+したがって、$|\Omega\rangle$ でも、上の式と同じ形が成り立ちます。
 
 $$
 \big(I\otimes|m\alpha\rangle_E\langle m\alpha|_E\big)|\Omega\rangle=\Big[\big(I\otimes\langle m\alpha|_E\big)|\Omega\rangle\Big]\otimes|m\alpha\rangle_E
@@ -8236,7 +8236,7 @@ $$
 q\tau\sum_{j=0}^{q-1}\binom{q-1}j\tau^j(1-\tau)^{(q-1)-j}=q\tau
 $$
 
-4つの式をつなぐと、(A-68) が成り立ちます。
+したがって、$\sum_{k=0}^qk\,b_{q,k}(\tau)=q\tau$ となり、(A-68) が成り立ちます。
 
 (A-69) を示します。$k=0,1$ の項は $k(k-1)=0$ なので、和を $k\ge2$ の項に限り、$b_{q,k}(\tau)$ を定義の式で書きます。
 
@@ -8268,7 +8268,7 @@ $$
 q(q-1)\tau^2\sum_{j=0}^{q-2}\binom{q-2}j\tau^j(1-\tau)^{(q-2)-j}=q(q-1)\tau^2
 $$
 
-4つの式をつなぐと、(A-69) が成り立ちます。
+したがって、$\sum_{k=0}^qk(k-1)\,b_{q,k}(\tau)=q(q-1)\tau^2$ となり、(A-69) が成り立ちます。
 
 (A-67)〜(A-69) から、$k$ が $q\tau$ のまわりにどれだけ散らばるかが分かります。まず、$(k-q\tau)^2$ を展開します。
 
@@ -8404,7 +8404,11 @@ $$
 \frac\varepsilon2\sum_{\substack{0\le k\le q\\|k/q-\tau|<\delta}}b_{q,k}(\tau)\le\frac\varepsilon2
 $$
 
-3つの式をつなぐと、近い項の和は $\frac\varepsilon2$ 以下です。
+したがって、近い項の和について、次の式が成り立ちます。
+
+$$
+\sum_{\substack{0\le k\le q\\|k/q-\tau|<\delta}}\Big|\tilde f(\tau)-\tilde f\Big(\frac kq\Big)\Big|\,b_{q,k}(\tau)\le\frac\varepsilon2
+$$
 
 遠い項では、$\tilde f$ の値の差を、有界性で抑えます。$\tilde f(\tau)-\tilde f\big(\frac kq\big)$ を $\tilde f(\tau)+\big(-\tilde f\big(\frac kq\big)\big)$ とみて、三角不等式を使います。
 
@@ -8424,7 +8428,11 @@ $$
 |\tilde f(\tau)|+\Big|\tilde f\Big(\frac kq\Big)\Big|<M+M
 $$
 
-$M+M=2M$ なので、3つの式をつなぐと、遠い項では $\big|\tilde f(\tau)-\tilde f\big(\frac kq\big)\big|<2M$ です。
+右辺は $M+M=2M$ です。したがって、遠い項では、次の式が成り立ちます。
+
+$$
+\Big|\tilde f(\tau)-\tilde f\Big(\frac kq\Big)\Big|<2M
+$$
 
 次に、遠い項の $b_{q,k}(\tau)$ の和を、(A-70) で抑えます。遠い項では $\big|\frac kq-\tau\big|\ge\delta$ で、両辺は $0$ 以上なので、2乗しても大小は変わりません。
 
@@ -8468,7 +8476,13 @@ $$
 \frac1{\delta^2}\sum_{k=0}^q\Big(\frac kq-\tau\Big)^2b_{q,k}(\tau)\le\frac1{4q\delta^2}
 $$
 
-最後の4つの式をつなぐと、遠い項の $b_{q,k}(\tau)$ の和は $\frac1{4q\delta^2}$ 以下です。$\delta$ は $\varepsilon$ からとったもので、$q$ によりません。そのため、$q$ を大きくするほど、上界の $\frac1{4q\delta^2}$ は $0$ に近づき、$\frac kq$ が $\tau$ から $\delta$ 以上離れた $k$ の重みの和は、小さく抑えられます。これが、重みに求めた3つ目（$q$ を大きくするほど重みが集中すること）を、式で確かめたものです。
+したがって、遠い項の $b_{q,k}(\tau)$ の和について、次の式が成り立ちます。
+
+$$
+\sum_{\substack{0\le k\le q\\|k/q-\tau|\ge\delta}}b_{q,k}(\tau)\le\frac1{4q\delta^2}
+$$
+
+$\delta$ は $\varepsilon$ からとったもので、$q$ によりません。そのため、$q$ を大きくするほど、上界の $\frac1{4q\delta^2}$ は $0$ に近づき、$\frac kq$ が $\tau$ から $\delta$ 以上離れた $k$ の重みの和は、小さく抑えられます。これが、重みに求めた3つ目（$q$ を大きくするほど重みが集中すること）を、式で確かめたものです。
 
 遠い項の和で、各項の差を $2M$ に置き換えると、$b_{q,k}(\tau)\ge0$ なので、小さくなりません。
 
@@ -8494,21 +8508,87 @@ $$
 2M\cdot\frac1{4q\delta^2}=\frac M{2q\delta^2}
 $$
 
-4つの式をつなぐと、遠い項の和は $\frac M{2q\delta^2}$ 以下です。
-
-$q\ge\frac M{\varepsilon\delta^2}$ となる $q$（$2$ 以上）をとります。この不等式の両辺に正の数 $\frac\varepsilon{2q}$ を掛けると、次のとおりです。
+したがって、遠い項の和について、次の式が成り立ちます。
 
 $$
-\frac\varepsilon2\ge\frac M{2q\delta^2}
+\sum_{\substack{0\le k\le q\\|k/q-\tau|\ge\delta}}\Big|\tilde f(\tau)-\tilde f\Big(\frac kq\Big)\Big|\,b_{q,k}(\tau)\le\frac M{2q\delta^2}
 $$
 
-したがって、遠い項の和は $\frac\varepsilon2$ 以下です。近い項と遠い項に分けた式の右辺に、近い項の和の評価 $\frac\varepsilon2$ と、遠い項の和の評価 $\frac\varepsilon2$ を使います。
+ここで、差の評価のここまでを、まとめます。方針は、$|\tilde f(\tau)-B_q(\tau)|$ を、近い項の和と遠い項の和で上から抑え、どちらの和も $\frac\varepsilon2$ 以下にして、合わせて $\varepsilon$ 以下にすることでした。近い項の和は、$\delta$ を一様連続性で $\varepsilon'=\frac\varepsilon2$ としてとったので、すでに $\frac\varepsilon2$ 以下です。遠い項の和は、直前の式のとおり $\frac M{2q\delta^2}$ 以下です。
+
+この2つの評価は、$2$ 以上のどの整数 $q$ でも成り立ちます。$q$ は、バーンスタイン多項式の項目で $2$ 以上の整数としただけで、値はまだ決めていないからです。一方、$\delta$ と $M$ は、$\varepsilon$ と $\tilde f$ から、$q$ と関係なく、先に決めてあります。そのため、遠い項の和の上界 $\frac M{2q\delta^2}$ の中で、これから選べるのは $q$ だけです。$q$ を大きくするほど、分母の $2q\delta^2$ が大きくなるので、上界は小さくなります。そこで、$q$ を選んで、上界を残りの $\frac\varepsilon2$ 以下にします。
+
+直前の段落の「$2$ 以上」は、3つの和で置いた仮定です。(A-68) と (A-69) の導出では、$0$ 以上の整数 $r$ について示した (A-66) を、$r=q-1$ と $r=q-2$ として使いました。そのため、$q-1$ と $q-2$ がどちらも $0$ 以上、つまり $q\ge2$ でないと、この導出は成り立ちません。(A-70) と遠い項の和の評価は、この仮定のもとで導いたので、これから選ぶ $q$ も、$2$ 以上の整数にします。
+
+上界が $\frac\varepsilon2$ 以下になる条件を、$q$ について解きます。
+
+$$
+\frac M{2q\delta^2}\le\frac\varepsilon2
+$$
+
+両辺に正の数 $\frac{2q}\varepsilon$ を掛けます。正の数を掛けても大小は変わらず、逆に $\frac\varepsilon{2q}$ を掛ければ上の不等式に戻るので、次の不等式は、上の不等式と同じ条件です。
+
+$$
+\frac M{\varepsilon\delta^2}\le q
+$$
+
+$M$、$\varepsilon$、$\delta$ は $\tau$ によらずに決めた正の数なので、$\frac M{\varepsilon\delta^2}$ も、$\tau$ によらない1つの正の数です。また、$q$ は、バーンスタイン多項式の項目で、$2$ 以上の整数としました（(A-68)・(A-69) の導出で、$q-1$ と $q-2$ を $0$ 以上にするためです）。$\frac M{\varepsilon\delta^2}$ 以上の最小の整数と $2$ の、大きいほうを $q$ にとれば、$q$ は $2$ 以上の整数で、$\frac M{\varepsilon\delta^2}\le q$ を満たします。この $q$ では $\frac M{2q\delta^2}\le\frac\varepsilon2$ なので、遠い項の和は $\frac\varepsilon2$ 以下です。
+
+差の評価の初めに、近い項と遠い項に分けた式は、次のとおりでした。
+
+$$
+|\tilde f(\tau)-B_q(\tau)|\le\sum_{\substack{0\le k\le q\\|k/q-\tau|<\delta}}\Big|\tilde f(\tau)-\tilde f\Big(\frac kq\Big)\Big|\,b_{q,k}(\tau)+\sum_{\substack{0\le k\le q\\|k/q-\tau|\ge\delta}}\Big|\tilde f(\tau)-\tilde f\Big(\frac kq\Big)\Big|\,b_{q,k}(\tau)
+$$
+
+右辺の近い項の和は $\frac\varepsilon2$ 以下で、遠い項の和も、この $q$ では $\frac\varepsilon2$ 以下です。2つの和を、それぞれ $\frac\varepsilon2$ に置き換えても、右辺は小さくなりません。
 
 $$
 |\tilde f(\tau)-B_q(\tau)|\le\frac\varepsilon2+\frac\varepsilon2
 $$
 
-右辺は $\frac\varepsilon2+\frac\varepsilon2=\varepsilon$ なので、$|\tilde f(\tau)-B_q(\tau)|\le\varepsilon$ です。$q$ は $\tau$ によらずに選んだので、これは $[0,1]$ のすべての $\tau$ で成り立ちます。$\tilde w=B_q$ とすれば、近似定理が示せました。
+右辺は $\frac\varepsilon2+\frac\varepsilon2=\varepsilon$ なので、$|\tilde f(\tau)-B_q(\tau)|\le\varepsilon$ です。$q$ は $\tau$ によらずに選んだので、これは $[0,1]$ のすべての $\tau$ で成り立ちます。したがって、$\tilde w=B_q$ とできます。
+
+最後に、区間を $[-1,1]$ に戻します。「区間を $[0,1]$ に移す」の項目と同じく、$w(t)=\tilde w\big(\frac{t+1}2\big)$ とおきます。$\tilde w=B_q$ なので、次の式です。
+
+$$
+w(t)=B_q\Big(\frac{t+1}2\Big)
+$$
+
+$B_q(\tau)$ は、$q$ 次以下の多項式なので、$\tau^j$（$j=0,1,\dots,q$）のスカラー倍の和です。$\tau$ に $\frac{t+1}2$ を入れると、各 $\tau^j$ は $\big(\frac{t+1}2\big)^j$ になり、これは展開すると $t$ の $j$ 次の多項式です。$j$ は $q$ 以下なので、$w$ は $t$ の $q$ 次以下の多項式です。
+
+$[-1,1]$ の $t$ に対して $\tau=\frac{t+1}2$ とおきます。$-1\le t\le1$ の各辺に $1$ を足して $2$ で割ると $0\le\tau\le1$ なので、$\tau$ は $[0,1]$ に入ります。$2\tau-1=t$ なので、$\tilde f$ の定義と $w$ の式から、次のとおりです。
+
+$$
+f(t)=f(2\tau-1)=\tilde f(\tau),\qquad w(t)=B_q\Big(\frac{t+1}2\Big)=B_q(\tau)
+$$
+
+$[0,1]$ のすべての $\tau$ で $|\tilde f(\tau)-B_q(\tau)|\le\varepsilon$ なので、次のとおりです。
+
+$$
+|f(t)-w(t)|=|\tilde f(\tau)-B_q(\tau)|\le\varepsilon\qquad(-1\le t\le1)\tag{A-71}
+$$
+
+これで、ワイエルシュトラスの近似定理が示せました。
+
+**近似定理から分かること**：(A-71) の $\varepsilon$ は、どんな正の数でもかまいません。そのため、$[-1,1]$ の連続関数は、区間のすべての点で同時に、いくらでも近い多項式で近似できます。この近さは、どの点でも差が $\varepsilon$ 以下という意味です。離れ具合を決めたときの「近い」（差の2乗の積分が小さい）は、幅の狭い突起のように、1点で差が大きくても成り立ちましたが、(A-71) の近さは、差が $\varepsilon$ を超える点を1つも許しません。完全性の証明では、この近さから、$f$ と $w$ の離れ具合を上から抑えます。
+
+証明で $f$ について使ったのは、連続であることだけです。一様連続性と有界性は、連続性から導きました。微分できることは使っていないので、$|t|$ のように、$t=0$ で微分できない（$t=0$ の左側では傾きが $-1$、右側では $1$ に分かれる）関数にも、近似定理は当てはまります。
+
+近さと、多項式の次数の関係も分かります。$w$ は $t$ の $q$ 次以下の多項式で、証明では、$q$ を、次の不等式を満たす $2$ 以上の整数にとりました。
+
+$$
+q\ge\frac M{\varepsilon\delta^2}
+$$
+
+$\delta$ は、一様連続性で $\varepsilon'=\frac\varepsilon2$ としてとった数で、距離が $\delta$ より小さい2点では、$\tilde f$ の値の差が $\frac\varepsilon2$ より小さくなります。$M$ は有界性でとった数で、$\varepsilon$ によりません。
+
+$\varepsilon$ を、それより小さい正の数 $\varepsilon_1$ に変えて、近似を細かくするときを考えます。$\varepsilon_1$ に対して（$\varepsilon'=\frac{\varepsilon_1}2$ として）とった $\delta$ は、$\varepsilon$ に対しても使えます。距離が $\delta$ より小さい2点で、値の差が $\frac{\varepsilon_1}2$ より小さければ、$\frac\varepsilon2$ よりも小さいからです。この同じ $\delta$ を両方に使って比べると、$\varepsilon_1<\varepsilon$ で、$M$ と $\delta$ は同じ正の数なので、不等式の右辺は $\varepsilon_1$ のほうが大きくなります。
+
+$$
+\frac M{\varepsilon_1\delta^2}>\frac M{\varepsilon\delta^2}
+$$
+
+同じ $\delta$ で比べるかぎり、近さを細かく求めるほど、この証明で $q$ に課す不等式の右辺は大きくなります。ただし、$q\ge\frac M{\varepsilon\delta^2}$ は、この証明の作り方で $q$ を選ぶための条件です。近似に必要な次数の最小値を示したものではありません。
 
 **例（$f(t)=|t|$、$q=2$）**：証明の手順に、値をはめます。$\tilde f(\tau)=f(2\tau-1)=|2\tau-1|$ で、$\tilde f(0)=1$、$\tilde f\big(\frac12\big)=0$、$\tilde f(1)=1$ です。$b_{2,0}(\tau)=(1-\tau)^2$、$b_{2,1}(\tau)=2\tau(1-\tau)$、$b_{2,2}(\tau)=\tau^2$ なので、バーンスタイン多項式は次のとおりです。
 
@@ -8528,7 +8608,7 @@ $t^2=|t|^2$ なので、$|t|$ との差は $w(t)-|t|=\frac{1-2|t|+|t|^2}2=\frac{
 
 *$f(t)=|t|$（黒）と、バーンスタイン多項式 $B_q$ から作った $w(t)=B_q\big(\frac{t+1}2\big)$ です（$q=2$ は灰、$8$ は青、$32$ は橙、$128$ は緑）。$q=2$ の $w$ は $\frac{1+t^2}2$ です。図を描くときに、$q=2$ の $w$、(A-67)〜(A-69)、(A-70)、差が $0$ 以上で最大が $t=0$ にあること（図に使った $2001$ 個の格子点で）、差の最大の値を確かめています。*
 
-**近似定理の証明のまとめ**：近似定理は、$C([-1,1];\mathbb R)$ の関数 $f$ と $\varepsilon>0$ に対して、区間のすべての $t$ で $|f(t)-w(t)|\le\varepsilon$ となる多項式 $w$ がある、という主張でした。その証明は、次の順に進めました。
+**近似定理の証明のまとめ**：ワイエルシュトラスの近似定理は、$C([-1,1];\mathbb R)$ の関数 $f$ と $\varepsilon>0$ に対して、(A-71) のように、区間のすべての $t$ で $|f(t)-w(t)|\le\varepsilon$ となる多項式 $w$ がある、という主張でした。その証明は、次の順に進めました。
 
 1. 「区間を $[0,1]$ に移す」の項目で、$\tilde f(\tau)=f(2\tau-1)$ について、$[0,1]$ のすべての $\tau$ で $|\tilde f(\tau)-\tilde w(\tau)|\le\varepsilon$ となる多項式 $\tilde w$ を見つければよいことを示しました（$w(t)=\tilde w\big(\frac{t+1}2\big)$ とおけば、$w$ が求める多項式です）。
 2. 「一様連続性」と「有界性」の項目で、$[0,1]$ の上の連続関数 $\tilde f$ について、一様連続性（$\delta$ を点によらずにとれること）と、有界性（すべての $\tau$ で $|\tilde f(\tau)|<M$ となる正の数 $M$ があること）を示しました。
@@ -8536,47 +8616,2025 @@ $t^2=|t|^2$ なので、$|t|$ との差は $w(t)-|t|=\frac{1-2|t|+|t|^2}2=\frac{
 4. 「3つの和」の項目で、(A-67)〜(A-69) を組み合わせて、$\frac kq$ と $\tau$ の距離の2乗の重みつきの平均（$\frac kq$ の $\tau$ のまわりの散らばり）が $\frac1{4q}$ 以下であること（(A-70)）を導きました。
 5. 「差の評価」の項目で、一様連続性で $\varepsilon'=\frac\varepsilon2$ としてとった $\delta$ について、$\big|\frac kq-\tau\big|<\delta$ の近い項の和を一様連続性で、それ以外の遠い項の和を有界性と (A-70) で、どちらも $\frac\varepsilon2$ 以下に抑えました。$\tau$ によらない $q$（$q\ge\frac M{\varepsilon\delta^2}$ となる $2$ 以上の整数）で、すべての $\tau$ について $|\tilde f(\tau)-B_q(\tau)|\le\varepsilon$ となるので、$\tilde w=B_q$ とできました。
 
-近似定理が示せたので、完全性の証明に戻ります。示すのは、$\chi_0,\chi_1,\chi_2,\dots$ のすべてから作った組 $e_0,e_1,e_2,\dots$ が完全であること、つまり、$C([-1,1];\mathbb R)$ のどの関数 $f$ についても、$f$ と $s_N$ の離れ具合が、$N\to\infty$ で $0$ に近づくことです。
+**完全性の証明**：ワイエルシュトラスの近似定理が示せたので、これを使って、完全性を証明します。$f\in C([-1,1];\mathbb R)$ と $0$ 以上の整数 $N$ に対して、$s_N$ は、$e_0,\dots,e_N$ と $f$ との内積を係数にして足した和でした。
+
+$$
+s_N=\sum_{k=0}^N\langle e_k,f\rangle\,e_k
+$$
+
+示すのは、$\chi_0,\chi_1,\chi_2,\dots$ のすべてから作った組 $e_0,e_1,e_2,\dots$ が完全であること、つまり、$C([-1,1];\mathbb R)$ のどの関数 $f$ についても、$f$ と $s_N$ の離れ具合が、$N\to\infty$ で $0$ に近づくことです。
 
 $$
 \lim_{N\to\infty}\langle f-s_N,f-s_N\rangle=0
 $$
 
-近似定理の多項式 $w$ は、$s_N$ と比べる相手に使います。$w$ が $N$ 次以下なら $e_0,\dots,e_N$ の線形結合になることを確かめ、近似定理の前に示した、$e_0,\dots,e_N$ の線形結合のなかで $s_N$ が $f$ に最も近いことから、$f$ と $s_N$ の離れ具合を、$f$ と $w$ の離れ具合で上から抑えます。$f$ と $w$ の離れ具合は、$f$ と $w$ の差がどの点でも $\varepsilon$ 以下であることから抑えます。
-
-$f\in C([-1,1];\mathbb R)$ と $\varepsilon>0$ を与えて、近似定理の多項式 $w$ をとります。$w$ の次数が $D$ 以下となる、$0$ 以上の整数 $D$ をとります。
-
-$w$ が $e_0,\dots,e_D$ の線形結合であることを確かめます。$\chi_0$ は、$e_0=\chi_0/\sqrt2$ から $\chi_0=\sqrt2\,e_0$ です。$k\ge1$ の $\chi_k$ の回では、$y=\chi_k-r$、$r=\sum_{i=0}^{k-1}\langle e_i,\chi_k\rangle\,e_i$ で、$e_k=y/\sqrt{\langle y,y\rangle}$ から $y=\sqrt{\langle y,y\rangle}\,e_k$ です。$y=\chi_k-r$ を移項すると、次の式になります。
+$f\in C([-1,1];\mathbb R)$ と $\varepsilon>0$ を与えて、ワイエルシュトラスの近似定理の多項式 $w$ をとり、$w$ の次数が $D$ 以下となる、$0$ 以上の整数 $D$ をとります。$w$ は、(A-71) の左端と右端のとおり、区間のすべての $t$ で次の不等式を満たします。
 
 $$
-\chi_k=y+r=\sqrt{\langle y,y\rangle}\,e_k+\sum_{i=0}^{k-1}\langle e_i,\chi_k\rangle\,e_i
+|f(t)-w(t)|\le\varepsilon\qquad(-1\le t\le1)
 $$
 
-したがって、$k=0$ も含めて、各 $\chi_k$ は $e_0,\dots,e_k$ の線形結合です。$D$ 次以下の多項式 $w$ は、$\chi_k(t)=t^k$ を使って $w=\sum_{k=0}^D a_k\chi_k$（$a_k\in\mathbb R$）と書けるので、$e_0,\dots,e_D$ の線形結合です。$N\ge D$ なら、$w$ は $e_0,\dots,e_N$ の線形結合でもあります。$e_0,\dots,e_N$ の線形結合のなかで $s_N$ が $f$ に最も近いことを、$g=w$ で使います。さらに、離れ具合を積分で書き、近似定理の $|f(t)-w(t)|\le\varepsilon$ の両辺を2乗した $\big(f(t)-w(t)\big)^2\le\varepsilon^2$（区間のすべての $t$ で）を使うと、$N\ge D$ で次のとおりです。
+示す式の $\langle f-s_N,f-s_N\rangle$ は、$f$ と $s_N$ の差の、自分自身との内積です。内積は積分なので、これは、差の2乗を区間全体で積分した値です。一方、近似定理の不等式は、$f$ と $w$ の差を、区間の点ごとに抑えます。2つの式は、$f$ と比べる関数（$s_N$ と $w$）と、近さの測り方（差の2乗の積分と、点ごとの差）の2点で違います。この2つの違いを、近さの測り方、比べる関数の順に、1つずつ埋めます。
+
+まず、近さの測り方の違いを埋めます。$f$ と $w$ の離れ具合 $\langle f-w,f-w\rangle$ は、差の2乗の積分なので、点ごとの不等式を、積分する前に2乗します。$f(t)-w(t)$ は実数なので、$|f(t)-w(t)|^2=\big(f(t)-w(t)\big)^2$ です。点ごとの不等式の両辺は $0$ 以上なので、両辺を2乗しても大小は変わらず、区間のすべての $t$ で次のとおりです。
 
 $$
-\langle f-s_N,f-s_N\rangle\le\langle f-w,f-w\rangle=\int_{-1}^1(f-w)^2\,dt\le\int_{-1}^1\varepsilon^2\,dt=2\varepsilon^2
+\big(f(t)-w(t)\big)^2\le\varepsilon^2\qquad(-1\le t\le1)
 $$
 
-目標の正の数をどんなに小さく与えても、$2\varepsilon^2$ がそれより小さくなるように $\varepsilon$ をとって、上のように $w$ と $D$ を選べば、$N\ge D$ のすべての $N$ で、$\langle f-s_N,f-s_N\rangle$ は目標より小さくなります。したがって、$\langle f-s_N,f-s_N\rangle$ は $N\to\infty$ で $0$ に近づき、組 $e_0,e_1,e_2,\dots$ は完全です。
-
-一方、積分の内積から決まる長さ $\sqrt{\langle f,f\rangle}$ で測ると、連続関数の列が、不連続な関数に近づくことがあります。たとえば、正の整数 $j$ に対して、$f_j(t)$ を、$t\le-\frac1j$ で $-1$、$|t|<\frac1j$ で $jt$、$t\ge\frac1j$ で $1$ とします。$f_j$ は連続です。$t<0$ で $-1$、$t=0$ で $0$、$t>0$ で $1$ をとる不連続な関数を $\operatorname{sgn}$ と書きます。$\operatorname{sgn}$ は $C([-1,1];\mathbb R)$ に入らないので、内積の記号は使わずに、差の2乗の積分を直接計算します。差は $|t|<\frac1j$ の外では $0$ で、$t$ と $-t$ で値の符号だけが変わるので、次のとおりです。
+区間のすべての $t$ で、積分する関数 $\big(f(t)-w(t)\big)^2$ は $\varepsilon^2$ 以下なので、その積分は、$\varepsilon^2$ の積分以下です。$\varepsilon^2$ は $t$ によらないので、その積分は、$\varepsilon^2$ に区間の長さ $2$ を掛けた $2\varepsilon^2$ です。
 
 $$
-\int_{-1}^1\big(f_j(t)-\operatorname{sgn}(t)\big)^2\,dt=2\int_0^{1/j}(1-jt)^2\,dt=\frac2{3j}
+\langle f-w,f-w\rangle=\int_{-1}^1\big(f(t)-w(t)\big)^2\,dt\le\int_{-1}^1\varepsilon^2\,dt=2\varepsilon^2
 $$
 
-これは $j\to\infty$ で $0$ に近づきます。連続関数の列の近づく先が、$C([-1,1];\mathbb R)$ の外にあるということです。これは、無限個の和の収束先が外に出る例にもなります。連続関数を項とする和 $f_1+(f_2-f_1)+(f_3-f_2)+\cdots$ は、項を $j$ 個まで足すと、途中の項が打ち消し合って、次のとおり $f_j$ になります。
+完全性の主張のあとに述べた方針の式 $\langle f-s_N,f-s_N\rangle\le\langle f-w,f-w\rangle\le2\varepsilon^2$ のうち、右側の不等号は、この不等式です。
+
+逆に、離れ具合が小さくても、差がどの点でも小さいとは限りません。「近似定理から分かること」で述べたとおり、点ごとの近さは、差が $\varepsilon$ を超える点を1つも許しませんが、離れ具合は、幅の狭い突起のように、差が大きい点を含んでいても小さくなるからです。そのため、近似定理は、点ごとの近さから離れ具合の近さを導く向きで使います。
+
+次に、比べる関数の違いを埋めます。$s_N$ は、$e_0,\dots,e_N$ の線形結合のなかで $f$ に最も近いので、$w$ がその線形結合の1つであれば、方針の式の左側の不等号 $\langle f-s_N,f-s_N\rangle\le\langle f-w,f-w\rangle$ が言えます。$w$ がその線形結合の1つになるように、方針のとおり、$N\ge D$ のすべての $N$ で示します。まず、$w$ が $e_0,\dots,e_D$ の線形結合であることを確かめます。$\chi_0$ は、$e_0=\chi_0/\sqrt2$ から $\chi_0=\sqrt2\,e_0$ です。
+
+$k\ge1$ では、直交化で $\chi_k$ を入れた回に、$y=\chi_k-r$、$r=\sum_{i=0}^{k-1}\langle e_i,\chi_k\rangle\,e_i$ とおきました。$y$ を $k$ 回微分すると定数 $k!$ になり、$0$ ではないので（$y=0$ なら、微分も $0$ です）、どの回でも $y\neq0$ で、内積の3つ目の性質（零ベクトルでないベクトルのノルムの2乗は正）から、$\langle y,y\rangle>0$ です。
+
+「グラム・シュミットの直交化」の項目では、$|y\rangle\neq0$ なら、$|y\rangle$ を $\sqrt{\langle y|y\rangle}$ で割って規格化したベクトル $|u_{p+1}\rangle=|y\rangle/\sqrt{\langle y|y\rangle}$ を、組に加えました。「無限次元の場合」の項目では、$|u_i\rangle$ を $e_{i-1}$ に、$p$ を $k$ に置き換えて、同じことを関数で行いました。$p=k$ なので、加える $|u_{p+1}\rangle=|u_{k+1}\rangle$ は $e_k$ にあたり、$y$ を $\sqrt{\langle y,y\rangle}$ で割って規格化した関数を $e_k$ としました。そこでは文で述べただけでしたが、式で書くと、次のとおりです。
 
 $$
-f_1+\sum_{i=1}^{j-1}\big(f_{i+1}-f_i\big)=f_j
+e_k=\frac{y}{\sqrt{\langle y,y\rangle}}\tag{A-72}
 $$
 
-したがって、この和は、上の計算のとおり $\operatorname{sgn}$ に近づきます。そのため、収束先も含むように空間を広げた $L^2([-1,1];\mathbb R)$ を使います。これは、2乗の積分が有限な実数値の関数の空間で、差の2乗の積分が $0$ になる関数どうしは同じとみなします（[関数のノートの Part IX §8](../01_基礎・ベクトル解析/functions_linear_maps_derivatives_integrals.md#p9-8)）。以下、$L^2$ と書きます。
+(A-72) の両辺に $\sqrt{\langle y,y\rangle}$ を掛けると、$y=\sqrt{\langle y,y\rangle}\,e_k$ です。$y=\chi_k-r$ を移項して $\chi_k=y+r$ とし（1つ目の等号）、$y$ に $\sqrt{\langle y,y\rangle}\,e_k$ を入れ（2つ目の等号）、$r$ に和の式を入れると（3つ目の等号）、次の式になります。
 
-直交化と展開で、要る条件を分けておきます。直交化が続く条件は、各回で $y\neq0$ になることだけです。各回の $y$ は有限個の和で作るので、収束も完全性も要りません。完全性が要るのは、空間のどの関数も、作った組の無限個の和に（積分の内積から決まる長さで近づく意味で）展開したいときです。さらに、和の極限を、不連続な関数になる場合も含めて、いつも空間の要素として扱うには、収束先を含む空間（$L^2$）が要ります。
+$$
+\chi_k=y+r=\sqrt{\langle y,y\rangle}\,e_k+r=\sqrt{\langle y,y\rangle}\,e_k+\sum_{i=0}^{k-1}\langle e_i,\chi_k\rangle\,e_i
+$$
 
-完全性を、係数の言葉で書き直します。$C([-1,1];\mathbb R)$ の関数 $f$ と $s_N$ の離れ具合は、係数で次のように書けました。
+したがって、$k=0$ も含めて、各 $\chi_k$ は $e_0,\dots,e_k$ の線形結合です。$D$ 次以下の多項式 $w$ は、$\chi_k(t)=t^k$ を使って、$\chi_0,\dots,\chi_D$ の、実数を係数にした線形結合で書けます。このことを、$w$ の作り方から確かめます。そのあとで、その線形結合の各 $\chi_k$ に、$e_0,\dots,e_k$ の線形結合を代入して、$w$ を $e_0,\dots,e_D$ の線形結合で書きます。
+
+完全性の証明の初めでは、区間のすべての $t$ で $|f(t)-w(t)|\le\varepsilon$ となる多項式 $w$ をとりましたが、どの多項式をとるかは決めていませんでした。近似定理は、そのような多項式があることを示したので、ここで、その $w$ を、近似定理の証明で作った多項式に決めます。この多項式は、(A-71) のとおり、区間のすべての $t$ で $|f(t)-w(t)|\le\varepsilon$ を満たすので、初めの条件を満たします。
+
+近似定理の証明の中だけで使うとした記号のうち、$\tau$、$\tilde f$、$q$、$b_{q,k}$、$B_q$ を、$w$ を $\chi_0,\dots,\chi_D$ の線形結合で書くところまで、その証明と同じ意味で使います。それぞれの意味と式を、作った順に再掲します。
+
+$\tau$ は、区間 $[0,1]$ の点です。$\tau$ が $0$ から $1$ まで動くと、$t=2\tau-1$ は $-1$ から $1$ まで動きます。$\tilde f$ は、$f$ を $[0,1]$ に移した関数で、「区間を $[0,1]$ に移す」項目で、次のようにおきました。
+
+$$
+\tilde f(\tau)=f(2\tau-1)\qquad(0\le\tau\le1)\qquad(\text{区間を }[0,1]\text{ に移す項目の式：再掲})
+$$
+
+$q$ は、「バーンスタイン多項式」の項目でとった $2$ 以上の整数で、$\tilde f$ の値を拾う $q+1$ 個の点 $\frac kq$（$k=0,1,\dots,q$）を決めるものです。$b_{q,k}$ は、点 $\frac kq$ での値 $\tilde f\big(\frac kq\big)$ にかける重みで、$B_q$ は、重みをかけた値を $k$ について足した多項式（$\tilde f$ のバーンスタイン多項式）です。式は、次のとおりでした。
+
+$$
+b_{q,k}(\tau)=\binom qk\tau^k(1-\tau)^{q-k},\qquad B_q(\tau)=\sum_{k=0}^q\tilde f\Big(\frac kq\Big)\,b_{q,k}(\tau)\qquad(\text{バーンスタイン多項式の項目の式：再掲})
+$$
+
+近似定理の証明の初めに並べた記号の一覧では、$q$ を「バーンスタイン多項式の次数」と書きましたが、厳密には、「バーンスタイン多項式」の項目で述べたとおり、$B_q$ は $q$ 次以下の多項式で、$q$ 次とは限りません（足すときに $\tau^q$ の項が打ち消し合うことがあるからです）。近似定理の証明の最後では、$[0,1]$ のすべての $\tau$ で $|\tilde f(\tau)-B_q(\tau)|\le\varepsilon$ となるように $q$ を選び、その $q$ の $B_q$ を使って、$w$ を、次のようにおきました。
+
+$$
+w(t)=B_q\Big(\frac{t+1}2\Big)\qquad(\text{近似定理の証明の式：再掲})
+$$
+
+そこでは、$w$ が $t$ の $q$ 次以下の多項式であることを、文で述べただけでした。ここでは、$w$ を $t$ のべきの和に展開して、そのことを式で確かめ、係数が実数であることも確かめます。
+
+$B_q$ の定義の和の添字 $k$ は、このあと $t$ のべきの指数に使うので、$j$ と書き替えます（次の式の1つ目の等号）。$b_{q,j}$ の定義を代入します（2つ目の等号）。
+
+$$
+B_q(\tau)=\sum_{j=0}^q\tilde f\Big(\frac jq\Big)\,b_{q,j}(\tau)=\sum_{j=0}^q\tilde f\Big(\frac jq\Big)\binom qj\tau^j(1-\tau)^{q-j}
+$$
+
+$w(t)=B_q\big(\frac{t+1}2\big)$ なので、$\tau$ に $\frac{t+1}2$ を入れます。$1-\tau$ は、$1-\frac{t+1}2=\frac{2-(t+1)}2=\frac{1-t}2$ になります。
+
+$$
+w(t)=\sum_{j=0}^q\tilde f\Big(\frac jq\Big)\binom qj\Big(\frac{t+1}2\Big)^j\Big(\frac{1-t}2\Big)^{q-j}
+$$
+
+$\big(\frac{t+1}2\big)^j=\frac{(t+1)^j}{2^j}$、$\big(\frac{1-t}2\big)^{q-j}=\frac{(1-t)^{q-j}}{2^{q-j}}$ で、分母の積は $2^j\cdot2^{q-j}=2^q$ です。そこで、各項を、分子 $(t+1)^j(1-t)^{q-j}$ を $2^q$ で割る形に書きます（次の式の1つ目の等号）。$j$ によらない $\frac1{2^q}$ を、和の外に出します（2つ目の等号）。
+
+$$
+w(t)=\sum_{j=0}^q\tilde f\Big(\frac jq\Big)\binom qj\frac{(t+1)^j(1-t)^{q-j}}{2^q}=\frac1{2^q}\sum_{j=0}^q\tilde f\Big(\frac jq\Big)\binom qj(t+1)^j(1-t)^{q-j}
+$$
+
+$(t+1)^j$ と $(1-t)^{q-j}$ を、二項定理で展開します。二項定理は、次の式でした。
+
+$$
+(u+v)^r=\sum_{k=0}^r\binom rk u^kv^{r-k}\qquad(\text{バーンスタイン多項式の項目の式：再掲})
+$$
+
+$(t+1)^j$ では、$u=t$、$v=1$、$r=j$ とし、和の添字を $l$ と書きます。$(1-t)^{q-j}$ では、$u=-t$、$v=1$、$r=q-j$ とし（$-t+1=1-t$ です）、和の添字を $l'$ と書いて、$(-t)^{l'}=(-1)^{l'}t^{l'}$ とします。どちらも、$v=1$ の累乗は $1$ です。
+
+$$
+(t+1)^j=\sum_{l=0}^j\binom jl t^l,\qquad(1-t)^{q-j}=\sum_{l'=0}^{q-j}\binom{q-j}{l'}(-1)^{l'}t^{l'}
+$$
+
+2つの和を掛けます。左の和の各項と右の和の各項の積を、すべての組について足し、$t^l\cdot t^{l'}=t^{l+l'}$ とします。
+
+$$
+(t+1)^j(1-t)^{q-j}=\sum_{l=0}^j\sum_{l'=0}^{q-j}\binom jl\binom{q-j}{l'}(-1)^{l'}t^{l+l'}
+$$
+
+これを、$\frac1{2^q}$ を和の外に出した $w$ の式の $(t+1)^j(1-t)^{q-j}$ に代入します。
+
+$$
+w(t)=\frac1{2^q}\sum_{j=0}^q\tilde f\Big(\frac jq\Big)\binom qj\sum_{l=0}^j\sum_{l'=0}^{q-j}\binom jl\binom{q-j}{l'}(-1)^{l'}t^{l+l'}
+$$
+
+外側の $\frac1{2^q}$ と、$j$ ごとの $\tilde f\big(\frac jq\big)\binom qj$ を、分配法則で、内側の和の各項に掛けます。
+
+$$
+w(t)=\sum_{j=0}^q\sum_{l=0}^j\sum_{l'=0}^{q-j}\frac1{2^q}\tilde f\Big(\frac jq\Big)\binom qj\binom jl\binom{q-j}{l'}(-1)^{l'}\,t^{l+l'}
+$$
+
+各項は、$t^{l+l'}$ に実数を掛けたものです。$\tilde f\big(\frac jq\big)$ は、実数値の関数 $f$ から作った $\tilde f$ の値です。二項係数は、正の数である階乗どうしの割り算なので、正の数です。$(-1)^{l'}$ と $\frac1{2^q}$ も実数です。
+
+$0\le l\le j$ と $0\le l'\le q-j$ を辺ごとに足すと、指数 $l+l'$ は $0$ 以上 $q$ 以下です。その指数を $k$ と書くと、$k$ のとりうる値は $0,1,\dots,q$ です（どの値にも、それを指数とする添字の組 $(j,l,l')$ があります。$0\le k\le q$ のとき、$j=l=k$、$l'=0$ とすると、$0\le l\le j$ と $0\le l'\le q-j$ を満たし、$l+l'=k$ です）。
+
+ここから、和の項を、$t$ の指数 $k$ ごとに集めます。項の係数は6つの因子の積で長く、足す添字の組には3つの条件が付いているので、先に、係数と、添字の組の集合に、名前を付けます。
+
+分配法則で内側の和の各項に掛けたあとの $w$ の式で、$t^{l+l'}$ に掛かっている実数を、$h_{j,l,l'}$ と書きます。
+
+$$
+h_{j,l,l'}=\frac1{2^q}\tilde f\Big(\frac jq\Big)\binom qj\binom jl\binom{q-j}{l'}(-1)^{l'}
+$$
+
+この記号で、その $w$ の式を書き直すと、次のようになります。
+
+$$
+w(t)=\sum_{j=0}^q\sum_{l=0}^j\sum_{l'=0}^{q-j}h_{j,l,l'}\,t^{l+l'}
+$$
+
+この三重の和で足す添字の組 $(j,l,l')$ を、1つの集合にまとめます。条件を満たすものを集めた集合は、張る空間を定めたときと同じく、$\{\,x\mid y\,\}$（条件 $y$ を満たす $x$ をすべて集めた集合）の形で書きます。実数の集合を $\mathbb R$ と書いてきたのと同じく、整数の集合を $\mathbb Z$ と書きます。三重の和では、$j$ を $0$ から $q$ まで、$l$ を $0$ から $j$ まで、$l'$ を $0$ から $q-j$ まで動かすので、足す添字の組の全体は、次の $\Gamma$ です。
+
+$$
+\Gamma=\{\,(j,l,l')\mid j,l,l'\in\mathbb Z,\ 0\le j\le q,\ 0\le l\le j,\ 0\le l'\le q-j\,\}
+$$
+
+$j,l,l'$ はどれも $0$ 以上 $q$ 以下の整数なので、$\Gamma$ の要素は有限個です。三重の和は、$\Gamma$ の要素ごとに、その項 $h_{j,l,l'}t^{l+l'}$ を1回ずつ足したものです。$\Gamma$ のすべての要素について、項を1回ずつ足した和を、$\sum_{(j,l,l')\in\Gamma}$ と書きます。有限個の項の和なので、どの順序で足しても和は同じで、この書き方で和が1つに決まります。
+
+$$
+w(t)=\sum_{(j,l,l')\in\Gamma}h_{j,l,l'}\,t^{l+l'}
+$$
+
+$\Gamma$ の要素を、指数 $l+l'$ の値で分けます。$k=0,1,\dots,q$ のそれぞれについて、$\Gamma$ の要素のうち $l+l'=k$ となるものの全体を、$\Gamma_k$ と書きます。
+
+$$
+\Gamma_k=\{\,(j,l,l')\in\Gamma\mid l+l'=k\,\}\qquad(k=0,1,\dots,q)
+$$
+
+指数 $l+l'$ は、整数どうしの和なので整数です。また、$0\le l\le j$ と $0\le l'\le q-j$ を辺ごとに足して、$0$ 以上 $q$ 以下であることを確かめました。指数は要素ごとに1つの値なので、$\Gamma$ の各要素は、$\Gamma_0,\dots,\Gamma_q$ のちょうど1つに入ります。また、そのとき、$0,1,\dots,q$ のどの値にも、それを指数とする添字の組があることも確かめたので（$j=l=k$、$l'=0$ の組です）、どの $\Gamma_k$ も空ではありません。そのため、次の式で $\Gamma_k$ について足す和は、どれも1つ以上の項の和です。
+
+$\Gamma$ の各要素がちょうど1つの $\Gamma_k$ に入るので、$k$ ごとに $\Gamma_k$ の要素の項を足し、その和を $k=0,1,\dots,q$ について足すと、$\Gamma$ のすべての要素の項を1回ずつ足したことになります。$\sum_{(j,l,l')\in\Gamma}$ の和は、どの順序で足しても同じなので、この足し方でも値は変わりません。そこで、$w(t)=\sum_{(j,l,l')\in\Gamma}h_{j,l,l'}\,t^{l+l'}$ の右辺を、この足し方で書きます（次の式の1つ目の等号）。$\Gamma_k$ の要素では $l+l'=k$ なので、$t^{l+l'}$ を $t^k$ と書きます（2つ目の等号）。$\Gamma_k$ の要素の項は、どれも $t^k$ を含むので、各 $k$ について、分配法則で、$t^k$ を $\Gamma_k$ についての和の外に出します（3つ目の等号）。
+
+$$
+\begin{aligned}
+w(t)&=\sum_{k=0}^q\ \sum_{(j,l,l')\in\Gamma_k}h_{j,l,l'}\,t^{l+l'}\\
+&=\sum_{k=0}^q\ \sum_{(j,l,l')\in\Gamma_k}h_{j,l,l'}\,t^k\\
+&=\sum_{k=0}^q\Big(\sum_{(j,l,l')\in\Gamma_k}h_{j,l,l'}\Big)t^k
+\end{aligned}
+$$
+
+括弧の中は、実数 $h_{j,l,l'}$ の和なので実数で、$k$ ごとに1つ決まります。これを $a_k$ と書きます。
+
+$$
+w(t)=\sum_{k=0}^qa_kt^k,\qquad a_k=\sum_{(j,l,l')\in\Gamma_k}h_{j,l,l'}\tag{A-73}
+$$
+
+(A-73) は、$w$ が $t^0,\dots,t^q$ のスカラー倍の和で、その係数 $a_k$ が実数であることを、式で表しています（「無限次元の場合」の項目で、1次以下の多項式を $a+bt$（$a,b\in\mathbb R$）と書いたのと同じ形です）。多項式の次数が $q$ 以下とは、$t^0,\dots,t^q$ のスカラー倍の和で書けることなので（係数をすべて $0$ とした多項式 $0$ も、この形に書けます）、$w$ は $q$ 次以下の多項式です。近似定理の証明で文で述べたことが、式で確かめられました。
+
+完全性の証明の初めでは、$w$ の次数が $D$ 以下となる $0$ 以上の整数 $D$ をとりましたが、どの整数をとるかは決めていませんでした。$q$ は $2$ 以上の整数なので、$0$ 以上の整数です。$w$ は $q$ 次以下なので、$q$ はこの条件を満たします。そこで、$D$ を $q$ に決めます。
+
+$w$ を $\chi_0,\dots,\chi_D$ で書くために、$\chi_k$ の定義を使います。$\chi_k$ の定義は、次のとおりでした。
+
+$$
+\chi_k(t)=t^k\qquad(k=0,1,2,\dots;\ -1\le t\le1)\qquad(\text{無限次元の場合の項目の式：再掲})
+$$
+
+次の式の1つ目の等号は、(A-73) の和の上限 $q$ を $D$ と書いたもので、2つ目の等号は、$t^k$ を $\chi_k(t)$ に置き換えたものです。
+
+$$
+w(t)=\sum_{k=0}^Da_kt^k=\sum_{k=0}^Da_k\chi_k(t)\qquad(-1\le t\le1)
+$$
+
+関数の和とスカラー倍は、各点の値の和と、各点の値に掛けたもので定めたので、右辺は、関数 $\sum_{k=0}^Da_k\chi_k$ の $t$ での値です。区間のすべての $t$ で値が等しいので、2つの関数は等しく、$w$ は $\chi_0,\dots,\chi_D$ の、実数を係数にした線形結合です。
+
+$$
+w=\sum_{k=0}^Da_k\,\chi_k\qquad(a_k\in\mathbb R)\tag{A-74}
+$$
+
+次に、(A-74) の各 $\chi_k$ に代入する式を用意します。$k\ge1$ の $\chi_k$ は、(A-72) のあとの式で、次のように書きました（その式の左端と右端です）。$y$ は、直交化で $\chi_k$ を入れた回の $y$ で、$k$ ごとに別の関数です。
+
+$$
+\chi_k=\sqrt{\langle y,y\rangle}\,e_k+\sum_{i=0}^{k-1}\langle e_i,\chi_k\rangle\,e_i\qquad(k\ge1\text{。完全性の証明の式：再掲})
+$$
+
+右辺の係数を、$c_{k0},\dots,c_{kk}$ と書きます。添字の $k$ は展開する $\chi_k$ を、$i$ は掛かる相手の $e_i$ を表します。$e_i$（$i\le k-1$）の係数は $\langle e_i,\chi_k\rangle$ で、$e_k$ の係数は $\sqrt{\langle y,y\rangle}$ です。$k=0$ では、$\chi_0=\sqrt2\,e_0$ だったので、$e_0$ の係数は $\sqrt2$ です。
+
+$$
+c_{ki}=\langle e_i,\chi_k\rangle\quad(0\le i\le k-1),\qquad c_{kk}=\sqrt{\langle y,y\rangle}\quad(k\ge1\text{。$y$ は $\chi_k$ の回の $y$}),\qquad c_{00}=\sqrt2
+$$
+
+どの係数も実数です。$\langle e_i,\chi_k\rangle$ は、実数値の関数の積を積分した値です。$\sqrt{\langle y,y\rangle}$ は、(A-72) の前で $\langle y,y\rangle>0$ を示したので、正の数の正の平方根で、$c_{00}=\sqrt2$ も正の数の正の平方根です。この係数で、$k\ge1$ の式の右辺の項を、$e_0,\dots,e_k$ の順に並べ替えて書き、$k=0$ の式もあわせると、各 $\chi_k$ は次のとおりです。
+
+$$
+\chi_k=\sum_{i=0}^kc_{ki}\,e_i\qquad(k=0,1,2,\dots)\tag{A-75}
+$$
+
+最後に、(A-74) の各 $\chi_k$ に、(A-75) を代入します。(A-75) の和は $i=k$ までなので、先に、和の範囲を $i=0,\dots,D$ にそろえます。「正規直交基底に広げる」の項目で、あとで加えたベクトルの係数を $0$ としたのと同じく、$i=k+1,\dots,D$ の $c_{ki}$ を $0$ とおきます。係数が $0$ の項を足しても和は変わらないので、$k=0,\dots,D$ の $\chi_k$ は、次の形にも書けます（$k=D$ では、足す項はありません）。
+
+$$
+c_{ki}=0\quad(k<i\le D),\qquad\chi_k=\sum_{i=0}^Dc_{ki}\,e_i\qquad(k=0,\dots,D)
+$$
+
+この $\chi_k$ の式を、(A-74) に代入します。
+
+$$
+w=\sum_{k=0}^Da_k\sum_{i=0}^Dc_{ki}\,e_i
+$$
+
+ここからは、「正規直交基底に広げる」の項目で、計算基底の展開を $|v\rangle$ の式に代入したときと同じ手順です。$a_k$ を内側の和の各項に掛けて、二重和にします（1つ目の等号）。有限個の項の和なので、足す順序を入れ替えて、$i$ の和を外側にします（2つ目の等号）。$e_i$ は $k$ によらないので、内側の $k$ の和の外に出します（3つ目の等号）。
+
+$$
+w=\sum_{k=0}^D\sum_{i=0}^Da_kc_{ki}\,e_i=\sum_{i=0}^D\sum_{k=0}^Da_kc_{ki}\,e_i=\sum_{i=0}^D\Big(\sum_{k=0}^Da_kc_{ki}\Big)e_i
+$$
+
+括弧の中の $\sum_{k=0}^Da_kc_{ki}$ は、実数の積の和なので実数で、$i$ ごとに1つ決まります。これを $w_i$ と書きます。
+
+$$
+w_i=\sum_{k=0}^Da_kc_{ki}\qquad(i=0,\dots,D)
+$$
+
+この記号で書くと、$w$ は、$e_0,\dots,e_D$ の、実数を係数にした線形結合です。
+
+$$
+w=\sum_{i=0}^Dw_i\,e_i\qquad(w_i\in\mathbb R)
+$$
+
+$i>D$ の $w_i$ は、$0$ とおきます。$c_{ki}$ を $0$ とおいたときと同じく、係数が $0$ の項を足しても和は変わりません。そのため、$N\ge D$ なら、$w$ は $e_0,\dots,e_N$ の線形結合の形にも書けます（$N=D$ では、足す項はありません）。
+
+$$
+w_i=0\quad(i>D),\qquad w=\sum_{i=0}^Nw_i\,e_i\qquad(N\ge D)
+$$
+
+$N\ge D$ のとき、$w$ が $e_0,\dots,e_N$ の線形結合で書けました。ただし、完全性で $f$ に近づくことを示すのは、$w$ ではなく、$s_N$ です。
+
+$s_N$ は、「無限次元の場合」の項目で、無限個の項の和を考える準備として作った和で、項を $e_0,\dots,e_N$ までに限り、各 $e_k$ への $f$ の成分（係数は内積 $\langle e_k,f\rangle$）を足したものでした。
+
+$$
+s_N=\sum_{k=0}^N\langle e_k,f\rangle\,e_k\qquad(\text{無限次元の場合の項目の式：再掲})
+$$
+
+完全性は、$N$ を大きくすると、この $s_N$ が $f$ に近づく（離れ具合が $0$ に近づく）ことでした。一方、$w$ が $f$ に近いことは、近似定理から分かっています。そこで、$s_N$ と $w$ を比べます。残るのは、$f$ と $s_N$ の離れ具合が、$f$ と $w$ の離れ具合以下であること、つまり、方針の式の左側の不等号 $\langle f-s_N,f-s_N\rangle\le\langle f-w,f-w\rangle$ を示すことです。
+
+そのために、「無限次元の場合」の項目で、$s_N$ を、その係数 $\langle e_k,f\rangle$ を別の実数に替えた和と比べた結果を使います。その項目では、比べる相手として、$e_0,\dots,e_N$ の線形結合で書ける関数を、$g$ と書きました。
+
+$$
+g=\sum_{k=0}^Nd_k\,e_k\quad(d_k\in\mathbb R)\qquad(\text{無限次元の場合の項目の式：再掲})
+$$
+
+そして、係数 $d_0,\dots,d_N$ がどの実数でも、次の不等式が成り立つこと（$s_N$ が $f$ に最も近いこと）を示しました。
+
+$$
+\langle f-g,f-g\rangle\ge\langle f-s_N,f-s_N\rangle\qquad(\text{無限次元の場合の項目の式：再掲})
+$$
+
+$N\ge D$ のとき、$w$ の式の和の添字を $k$ と書き替えます（添字の文字を替えても、和は変わりません）。
+
+$$
+w=\sum_{k=0}^Nw_k\,e_k\qquad(N\ge D)
+$$
+
+これは、$g$ の係数 $d_k$ を $w_k$ にしたものです。そこで、不等式の $d_k$ を $w_k$ にとると、$g=w$ なので、次の不等式が成り立ちます。
+
+$$
+\langle f-w,f-w\rangle\ge\langle f-s_N,f-s_N\rangle\qquad(N\ge D)
+$$
+
+両辺を入れ替えて書くと、次のとおりです。
+
+$$
+\langle f-s_N,f-s_N\rangle\le\langle f-w,f-w\rangle\qquad(N\ge D)
+$$
+
+一方、近さの測り方の違いを埋めたところで、次の不等式を示しました。
+
+$$
+\langle f-w,f-w\rangle\le2\varepsilon^2
+$$
+
+2つの不等号をつなぐと、$N\ge D$ のすべての $N$ で次のとおりです。
+
+$$
+\langle f-s_N,f-s_N\rangle\le\langle f-w,f-w\rangle\le2\varepsilon^2\qquad(N\ge D)
+$$
+
+完全性の主張のあとに述べた方針では、$\varepsilon>0$ を与えて、$f$ との差がどの点でも $\varepsilon$ 以下の多項式 $w$ をとり、$N\ge D$ のすべての $N$ で、$f$ と $s_N$ の離れ具合が $f$ と $w$ の離れ具合以下で、$f$ と $w$ の離れ具合が $2\varepsilon^2$ 以下であることを示す、としました。いま得た式は、そのことを1つの式に書いたもの（方針の式）なので、方針で示すとしたことは、ここまでで示せました。
+
+最後に、これから完全性が言えることを確かめます。示す完全性の式は、次のとおりでした。
+
+$$
+\lim_{N\to\infty}\langle f-s_N,f-s_N\rangle=0\qquad(\text{完全性の証明の初めの式：再掲})
+$$
+
+この式の左辺の離れ具合について、「無限次元の場合」の項目で述べた2つのことを使います。1つ目は、離れ具合が $0$ 以上であることです。離れ具合 $\langle f-s_N,f-s_N\rangle$ は、差 $f-s_N$ の自分自身との内積で、$f$ も $s_N$ も連続関数なので、差も連続関数です。差が零でなければ、内積の3つ目の性質（零でない連続関数の、自分自身との内積は正）から、離れ具合は正です。差が零なら、離れ具合は $0$ です。
+
+$$
+\langle f-s_N,f-s_N\rangle\ge0
+$$
+
+2つ目は、$N$ を1つ増やしても、離れ具合が増えないことです。「無限次元の場合」の項目では、$f$ と $s_N$ の離れ具合を、次のように係数で書きました。
+
+$$
+\langle f-s_N,f-s_N\rangle=\langle f,f\rangle-\sum_{k=0}^N\langle e_k,f\rangle^2\qquad(\text{無限次元の場合の項目の式：再掲})
+$$
+
+$N$ を $N+1$ に替えると、右辺の和に $\langle e_{N+1},f\rangle^2$ の項が1つ加わり、残りの $\langle f,f\rangle-\sum_{k=0}^N\langle e_k,f\rangle^2$ は $N$ のときの離れ具合なので、次の式の等号が成り立ちます。不等号は、引く $\langle e_{N+1},f\rangle^2$ が $0$ 以上であることからです。
+
+$$
+\langle f-s_{N+1},f-s_{N+1}\rangle=\langle f-s_N,f-s_N\rangle-\langle e_{N+1},f\rangle^2\le\langle f-s_N,f-s_N\rangle
+$$
+
+この2つを使って、完全性の式を、正の数を使った条件に言い換えます。ここでは、文字 $\varepsilon$ を、証明の初めに与えた正の数（近似定理の不等式 $|f(t)-w(t)|\le\varepsilon$ の $\varepsilon$）に使っているので、離れ具合と比べる正の数を $\varepsilon_0$ と書きます。
+
+ある $N_0$ で、離れ具合が $\varepsilon_0$ より小さくなったとします。$N_0$ より大きい整数 $M$ について、$N$ を1つ増やしても離れ具合が増えないことを表す不等式 $\langle f-s_{N+1},f-s_{N+1}\rangle\le\langle f-s_N,f-s_N\rangle$ の $N$ に、$M-1,M-2,\dots,N_0$ を順に入れると、次のとおりです。
+
+$$
+\langle f-s_M,f-s_M\rangle\le\langle f-s_{M-1},f-s_{M-1}\rangle\le\cdots\le\langle f-s_{N_0},f-s_{N_0}\rangle<\varepsilon_0
+$$
+
+1つ目と合わせると、$N_0$ より大きいどの $M$ でも、離れ具合は $0$ 以上 $\varepsilon_0$ 未満にとどまります。離れ具合が $0$ に近づくなら、どんな $\varepsilon_0$ に対しても、ある $N$ で $\varepsilon_0$ より小さくなります。逆に、どんな $\varepsilon_0$ に対しても、ある $N$ で $\varepsilon_0$ より小さくなるなら、いま見たとおり、その先はずっと $0$ 以上 $\varepsilon_0$ 未満なので、離れ具合は $0$ に近づきます。
+
+そのため、完全性の式は、次のことと同じです（「無限次元の場合」の項目で完全性を定めたときも、こう言い換えました）。どの $f$ についても、どんな正の数 $\varepsilon_0$ に対しても、（$f$ と $\varepsilon_0$ ごとに選んでよい）ある $N$ で、次の不等式が成り立つことです。
+
+$$
+\langle f-s_N,f-s_N\rangle<\varepsilon_0
+$$
+
+ここまでの議論は、どの $\varepsilon>0$ でも成り立ちます。そこで、$f$ と $\varepsilon_0>0$ を与えたら、方針の式の右端の $2\varepsilon^2$ が $\varepsilon_0$ の半分になるように、$\varepsilon$ を次のようにとります。正の数の正の平方根なので、$\varepsilon>0$ です。
+
+$$
+\varepsilon=\sqrt{\frac{\varepsilon_0}4}
+$$
+
+両辺を2乗すると、次の式の1つ目になります。それを2倍すると、2つ目になります。
+
+$$
+\varepsilon^2=\frac{\varepsilon_0}4,\qquad2\varepsilon^2=\frac{\varepsilon_0}2
+$$
+
+この $\varepsilon$ に対して、完全性の証明の初めのとおりに、$w$ と $D$ をとります。次の式の1つ目の不等号は、方針の式の左端と右端です。等号は、$2\varepsilon^2=\frac{\varepsilon_0}2$ です。最後の不等号は、$\varepsilon_0>0$ なので $\frac{\varepsilon_0}2<\varepsilon_0$ であることです。
+
+$$
+\langle f-s_N,f-s_N\rangle\le2\varepsilon^2=\frac{\varepsilon_0}2<\varepsilon_0\qquad(N\ge D)
+$$
+
+$N$ を $D$ にとると、離れ具合は $\varepsilon_0$ より小さくなります。$f$ と $\varepsilon_0$ は、どれを与えてもよかったので、言い換えた条件が成り立ちます。したがって、完全性の式が成り立ち、組 $e_0,e_1,e_2,\dots$ は完全です。
+
+**不連続な関数に近づく列と、$L^2$**：完全性の証明では、$C([-1,1];\mathbb R)$ のどの関数 $f$ についても、$f$ と $s_N$ の離れ具合 $\langle f-s_N,f-s_N\rangle$ が $0$ に近づくことを示しました。このとき、近づく先の $f$ は連続関数です。
+
+一方、積分の内積から決まる長さ $\sqrt{\langle f,f\rangle}$ で測ると、連続関数の列が、不連続な関数に近づくことがあります。この項目では、その例を示して、近づく先も含むように空間を広げ、最後に、直交化と展開で要る条件を分けます。
+
+たとえば、正の整数 $j$ に対して、$[-1,1]$ の関数 $f_j$ を、次のように定めます。
+
+$$
+f_j(t)=\begin{cases}-1&(-1\le t\le-\frac1j)\\ jt&(-\frac1j<t<\frac1j)\\ 1&(\frac1j\le t\le1)\end{cases}
+$$
+
+2行目の $jt$ は、$t=-\frac1j$ で $-1$、$t=\frac1j$ で $1$ になり、1行目と3行目の値につながります。定数と1次式は連続なので、$f_j$ は連続です。$j$ を大きくするほど、値が $-1$ から $1$ へ移る区間 $-\frac1j<t<\frac1j$ は狭くなり、その外では、$f_j$ の値は、$t<0$ の側で $-1$、$t>0$ の側で $1$ です。
+
+そこで、比べる相手として、$t$ の符号だけを取り出す次の関数を考えます。これを**符号関数**と呼び、$\operatorname{sgn}$ と書きます（sgn は、英語の sign（符号）にあたるラテン語 signum の略です）。
+
+$$
+\operatorname{sgn}(t)=\begin{cases}-1&(-1\le t<0)\\ 0&(t=0)\\ 1&(0<t\le1)\end{cases}
+$$
+
+$t$ が負の側から $0$ に近づくと値は $-1$ のまま、正の側から近づくと $1$ のままで、$t=0$ で値が跳ぶので、$\operatorname{sgn}$ は不連続です。
+
+$\operatorname{sgn}$ は $C([-1,1];\mathbb R)$ に入らないので、内積の記号は使わずに、$f_j$ と $\operatorname{sgn}$ の差の2乗の積分を、直接計算します。
+
+まず、$t$ を $-t$ に替えたときを調べます。$f_j$ の定義では、1行目と3行目の場合が入れ替わり、2行目の $jt$ は $-jt$ になります。$\operatorname{sgn}$ でも、1行目と3行目が入れ替わり、$t=0$ では $0$ のままです。どちらも、値の符号だけが変わります。
+
+$$
+f_j(-t)=-f_j(t),\qquad\operatorname{sgn}(-t)=-\operatorname{sgn}(t)\qquad(-1\le t\le1)
+$$
+
+$-t$ での差の2乗に、この2つの式を入れ（1つ目の等号）、括弧の中から $-1$ をくくり出し（2つ目の等号）、積の2乗を2乗の積にして（3つ目の等号）、$(-1)^2=1$ を使うと（4つ目の等号）、$t$ での差の2乗と同じ値になります。
+
+$$
+\big(f_j(-t)-\operatorname{sgn}(-t)\big)^2=\big(-f_j(t)+\operatorname{sgn}(t)\big)^2=\Big(-\big(f_j(t)-\operatorname{sgn}(t)\big)\Big)^2=(-1)^2\big(f_j(t)-\operatorname{sgn}(t)\big)^2=\big(f_j(t)-\operatorname{sgn}(t)\big)^2
+$$
+
+そのため、差の2乗のグラフは縦軸について対称で、$[-1,0]$ での積分は $[0,1]$ での積分と等しくなります。全体の積分は、$[-1,0]$ と $[0,1]$ での積分の和なので、$[0,1]$ での積分の2倍です。
+
+$$
+\int_{-1}^1\big(f_j(t)-\operatorname{sgn}(t)\big)^2\,dt=2\int_0^1\big(f_j(t)-\operatorname{sgn}(t)\big)^2\,dt
+$$
+
+次に、$[0,1]$ での差を、$f_j$ と $\operatorname{sgn}$ の定義から求めます。$t=0$ では $0-0$、$0<t<\frac1j$ では $jt-1$、$\frac1j\le t\le1$ では $1-1$ です。
+
+$$
+f_j(t)-\operatorname{sgn}(t)=\begin{cases}0&(t=0)\\ jt-1&(0<t<\frac1j)\\ 0&(\frac1j\le t\le1)\end{cases}
+$$
+
+差が $0$ の $\frac1j\le t\le1$ の部分は、積分に何も足しません。そのため、$[0,1]$ での積分は、$[0,\frac1j]$ での積分に等しくなります。
+
+$$
+\int_0^1\big(f_j(t)-\operatorname{sgn}(t)\big)^2\,dt=\int_0^{1/j}\big(f_j(t)-\operatorname{sgn}(t)\big)^2\,dt
+$$
+
+$0<t<\frac1j$ では、差の2乗は $(jt-1)^2=(1-jt)^2$ です。$t=\frac1j$ では、差は $0$ で、$(1-jt)^2$ も $0$ です。$t=0$ の1点だけは、差の2乗が $0$ で、$(1-jt)^2$ の値 $1$ と違います。1点だけの違いは積分の値を変えないので、差の2乗を $(1-jt)^2$ に替えて積分できます。
+
+$$
+\int_0^{1/j}\big(f_j(t)-\operatorname{sgn}(t)\big)^2\,dt=\int_0^{1/j}(1-jt)^2\,dt
+$$
+
+この積分は、2乗を展開し（1つ目の等号）、項ごとに積分して（2つ目の等号）、$t=\frac1j$ と $t=0$ での値の差をとり（3つ目の等号）、まとめると（4つ目の等号）、次のとおりです。
+
+$$
+\int_0^{1/j}(1-jt)^2\,dt=\int_0^{1/j}\big(1-2jt+j^2t^2\big)\,dt=\Big[\,t-jt^2+\frac{j^2}3t^3\,\Big]_0^{1/j}=\frac1j-\frac1j+\frac1{3j}=\frac1{3j}
+$$
+
+$[0,1]$ での積分は、$[0,\frac1j]$ での積分に等しく、それは $(1-jt)^2$ の積分 $\frac1{3j}$ に等しくなりました。全体の積分は、$[0,1]$ での積分の2倍なので、次のとおりです。
+
+$$
+\int_{-1}^1\big(f_j(t)-\operatorname{sgn}(t)\big)^2\,dt=2\cdot\frac1{3j}=\frac2{3j}
+$$
+
+$j\to\infty$ で、これは $0$ に近づきます。
+
+$$
+\lim_{j\to\infty}\frac2{3j}=0
+$$
+
+$f_j$ と $\operatorname{sgn}$ の差の長さは、差の2乗の積分の平方根なので、これも $0$ に近づきます。つまり、積分の内積から決まる長さで測ると、連続関数の列 $f_1,f_2,f_3,\dots$ は、$C([-1,1];\mathbb R)$ の外にある $\operatorname{sgn}$ に近づきます。
+
+同じ例を、連続関数を項とする無限個の和でも確かめます。次の和を考えます。
+
+$$
+f_1+(f_2-f_1)+(f_3-f_2)+\cdots
+$$
+
+各項は、連続関数 $f_1$ か、連続関数の差なので、どれも $C([-1,1];\mathbb R)$ に入ります。$j\ge2$ のとき、項を $j$ 個まで足した和を書き並べ（1つ目の等号）、途中の打ち消し合う項を消すと（2つ目の等号）、次のとおりです。
+
+$$
+f_1+\sum_{i=1}^{j-1}\big(f_{i+1}-f_i\big)=f_1+(f_2-f_1)+\cdots+(f_j-f_{j-1})=f_j\qquad(j\ge2)
+$$
+
+$j=1$ では、和は $f_1$ だけで、これも $f_j$ です。$j$ 個までの和が $f_j$ なので、この和も、$f_j$ と同じく、積分の内積から決まる長さで $\operatorname{sgn}$ に近づきます。連続関数を項とする無限個の和の収束先も、$C([-1,1];\mathbb R)$ の外に出ることがあるということです。
+
+そのため、収束先も含むように空間を広げた $L^2([-1,1];\mathbb R)$ を使います。以下、$L^2$ と書きます。
+
+$L^2$ は、2乗の積分が有限な実数値の関数の空間です。差の2乗の積分が $0$ になる関数どうしは、同じとみなします（[関数のノートの Part IX §8](../01_基礎・ベクトル解析/functions_linear_maps_derivatives_integrals.md#p9-8)）。$\operatorname{sgn}$ の2乗は、$t=0$ の1点を除いて $1$ なので、2乗の積分は次のとおり有限で、$\operatorname{sgn}$ は $L^2$ に入ります。
+
+$$
+\int_{-1}^1\operatorname{sgn}(t)^2\,dt=\int_{-1}^{1}1\,dt=2
+$$
+
+$L^2$ の関数の列で、積分の内積から決まる長さで、先へ行くほど互いに近づくもの（どの正の数を与えても、ある所から先のどの2つの関数も、差の長さがその数より小さくなるもの）を考えます。$L^2$ では、このような列は、いつも $L^2$ の中に近づく先を持つことが知られています。空間のこの性質を**完備性**と呼びます（同じ §8）。
+
+最後に、直交化と展開で、要る条件を分けておきます。直交化の各回では、正規直交な前の組 $u_1,\dots,u_p$（$p\ge1$）があり、入れる連続関数 $x$ から、前の組の成分を引いて、次の $y$ を作りました。
+
+$$
+y=x-\sum_{i=1}^p\langle u_i,x\rangle\,u_i\qquad(\text{無限次元の場合の項目の式：再掲})
+$$
+
+$y\neq0$ なら、$y$ を規格化した関数を組に加えられます。そのため、この前提のもとで、各回に組が1本伸びる条件は、$y\neq0$ になることだけです。$y$ は有限個の項の和なので、作るのに、収束も完全性も要りません。
+
+組の完全性が要るのは、$C([-1,1];\mathbb R)$ のどの関数も、直交化で作った組 $e_0,e_1,e_2,\dots$ の無限個の和に、積分の内積から決まる長さで近づく意味で展開したいときです。さらに、項を有限個まで足した和が、先へ行くほど互いに近づくような無限個の和について、その極限を、不連続な関数になる場合も含めて、いつも空間の要素として扱うには、完備性を持つ空間（$L^2$）が要ります。
+
+**不連続な関数の積分（ルベーグ積分）の方針**：「不連続な関数に近づく列と、$L^2$」の項目では、$L^2$ を、2乗の積分が有限な実数値の関数の空間とし、その完備性を、知られている事実として引きました。この項目から「パーセバルの等式」の項目の前までで、そこで使った積分の意味を定め、完備性を証明します。
+
+「無限次元の場合」の項目から $L^2$ の項目までで積分を計算した関数は、連続関数か、$\operatorname{sgn}(t)^2$ や $\big(f_j(t)-\operatorname{sgn}(t)\big)^2$ のように、1点で値を変えると連続関数になる関数でした。後者では、計算の途中で、1点での値を変えて、連続関数の積分に置き換えました（$\operatorname{sgn}(t)^2$ は定数 $1$ に、$\big(f_j(t)-\operatorname{sgn}(t)\big)^2$ は $[0,\frac1j]$ で $(1-jt)^2$ に置き換えました）。
+
+置き換えてよい理由は、「1点だけの違いは積分の値を変えない」ことでした。「無限次元の場合」の項目で、内積を連続関数に限る理由として述べた「1点だけで $0$ でない関数は、積分が $0$ になります」も、値がどこでも $0$ の関数と1点だけ違う関数についての、同じ事実です。この事実は、まだ証明していません。
+
+また、$L^2$ の定義は、2乗の積分が有限であることを求めるだけで、関数が連続であることも、1点で値を変えると連続になることも求めていません。連続でも、1点で値を変えて連続になるのでもない関数の積分の意味は、まだ定めていません。
+
+そこで、以下の項目では、連続でない関数にも使える積分を定め、その積分を使って、次の2つを示します。
+
+> $L^2$ は完備である。
+
+> $L^2$ のどの関数 $f$ と、どの正の数 $\varepsilon$ に対しても、$\int_{-1}^1\big(f(t)-h(t)\big)^2\,dt<\varepsilon$ となる $h\in C([-1,1];\mathbb R)$ がある。
+
+1つ目は、$L^2$ の項目で引いた性質です。2つ目は、どの $L^2$ の関数にも、積分の内積から決まる長さでいくらでも近い連続関数があることを言っています（差の長さは、差の2乗の積分の平方根です）。「パーセバルの等式」の項目のあとで、2つ目を使って、パーセバルの等式を $L^2$ の関数に広げます。
+
+これまで使ってきた積分は、[関数のノートの Part V §1](../01_基礎・ベクトル解析/functions_linear_maps_derivatives_integrals.md#p5-1) で述べたとおり、リーマン和の極限です。区間 $[-1,1]$ を有限個の小区間に分け、各小区間から1点を選んで、その点での関数の値に小区間の幅を掛け、すべての小区間について足した和を、**リーマン和**と呼びます。どの小区間の幅も十分に小さくすれば、点をどう選んでも、リーマン和がある1つの数にいくらでも近くなるとき、その数が積分です。
+
+以下で定める積分（**ルベーグ積分**。数学者アンリ・ルベーグ（Henri Lebesgue）にちなむ名前です）では、分け方を逆にします。$t$ の区間を分ける代わりに、関数の値で点を分けます。関数が有限個の値 $c_1,\dots,c_m$ だけをとるとき、$i=1,\dots,m$ に対して、値が $c_i$ になる点の集合を $A_i$ とし、各 $c_i$ に $A_i$ の長さを掛けて足した和を積分にする、という考え方です。$L^2$ も、ルベーグにちなんで名付けられた空間で（ルベーグ空間とも呼ばれます）、肩の $2$ は、関数の2乗を積分することを表します。
+
+たとえば、$\operatorname{sgn}(t)^2$ は、$t\neq0$ で $1$、$t=0$ で $0$ です。値 $1$ をとる点の集合は、2つの区間 $[-1,0)$ と $(0,1]$ を合わせた集合で、値 $0$ をとる点の集合は、$0$ だけからなる集合 $\{0\}$ です。2つの区間を合わせた集合の長さを、幅の和 $1+1=2$ とし、1点だけからなる集合の長さを $0$ とすると、値と長さの積の和は次のとおりで、$L^2$ の項目で計算した $\int_{-1}^1\operatorname{sgn}(t)^2\,dt=2$ と一致します。
+
+$$
+1\times2+0\times0=2
+$$
+
+1点だけからなる集合の長さが $0$ なので、1点での値は、この和に効きません。「1点だけの違いは積分の値を変えない」ことは、この考え方を使って、「長さ $0$ の集合」の項目で示します。
+
+この考え方では、値 $c_i$ をとる点の集合 $A_i$ は、関数によって、$[-1,1]$ のどんな部分集合にもなります。たとえば、$[-1,1]$ の部分集合 $A$ を1つ決め、$A$ の点で $1$、それ以外の点で $0$ をとる関数では、値 $1$ をとる点の集合は $A$ そのものです。そのため、区間でない集合にも長さを定める必要があります。
+
+ただし、区間では幅に等しく、重なりのない集合の列を合わせると長さが各集合の長さの和になり、集合をずらしても長さが変わらない、という性質をすべて保ったまま、実数のすべての部分集合に長さを割り当てることはできないことが知られています（ここでは証明せず、以下の項目の証明でも使いません）。そのため、長さを割り当てる集合を選び、選んだ集合を使って積分を定めます。また、$f(t)=t$ のように値が無限個ある関数には、値が有限個の関数で近づけて、積分を定めます。
+
+項目は、次の順に進みます。出発点にする実数の性質は、区間縮小法の原理（空でない有界な閉区間の入れ子の列には、すべての区間に入る点がある。一様連続性の証明で使いました）と、アルキメデスの性質（どんな実数をとっても、それより大きい整数がある）の2つで、どちらも証明せずに使います。四則演算や大小の規則のように、これまで断らずに使ってきた計算の規則は、ここでも断らずに使います。
+
+- 「上限と下限」「有理数と、列に並べられる集合」：長さと積分を定めるのに使う実数の性質を、この2つの性質から導きます。
+- 「外測度」「区間の外測度」：集合を開区間の列で覆い、開区間の幅の和をできるだけ小さくした値（正確には下限）を、その集合の外測度と呼びます。外測度は、$[-1,1]$ のどの部分集合にも決まる、長さの候補です。区間では、外測度が区間の幅に等しいことを示します。
+- 「可測集合とルベーグ測度」：外測度は、どの集合にも決まる代わりに、重なりのない集合の列を合わせたときに、各集合の外測度の和になるとは限りません。そこで、和になるように集合を選び出し、可測集合と呼びます（選ぶ条件は、その項目で述べます）。可測集合の外測度が、ルベーグ測度で、これを集合の長さとします。
+- 「可測関数」「単関数とその積分」「$0$ 以上の関数の積分と、単調収束定理」「積分の線形性」：関数の値がある数より大きくなる点の集合が、どの数についても可測集合になる関数を、可測関数と呼び、可測関数を対象に積分を定めます。値が有限個の可測関数（単関数）から始め、$0$ 以上の可測関数には、単関数で下から近づけて広げます（積分が有限にならない関数もあります）。負の値もとる可測関数には、正の部分と負の部分に分け、2つの積分がどちらも有限なときに、その差として広げます。$0$ 以上の関数の増加列について、極限の関数の積分が積分の極限に等しいこと（単調収束定理）と、積分の線形性を示します。
+- 「長さ $0$ の集合」：長さ $0$ の集合の上での値の違いは、積分の値を変えないことを示します。
+- 「連続関数の積分との一致」：連続関数では、ルベーグ積分がリーマン和の極限に一致することを示します。これで、これまでの積分の計算（1点で値を変えて連続関数の積分に置き換えた計算も含みます）は、ルベーグ積分の計算としても成り立ちます。
+- 「$L^2$ の定義と内積」「$L^2$ の完備性」：ルベーグ積分を使って $L^2$ を定め直し、1つ目の主張を証明します。
+- 「連続関数による近似」：2つ目の主張を証明します。
+- 「$L^2$ でのパーセバルの等式」（「パーセバルの等式」の項目のあと）：2つ目の主張を使って、パーセバルの等式を $L^2$ の関数に広げます。
+
+<!-- 出典（ルベーグ積分の方針）：リーマン和と、リーマン積分の定義（小区間の幅の最大が δ より小さい分け方なら、点の選び方によらず、リーマン和と積分の差が ε より小さい）：英語版 Wikipedia "Riemann integral"。リーマン積分は定義域を区間に分け、ルベーグ積分は値の範囲を分ける、という説明：英語版 Wikipedia "Lebesgue integral"（Folland, Real Analysis, 1999 の引用）。区間では幅に等しく、重なりのない集合の列について足し算になり、ずらしても変わらない長さを、実数のすべての部分集合に割り当てることはできないこと：英語版 Wikipedia "Non-measurable set" の Historical constructions の節（"The Vitali set shows that no countably additive, translation-invariant measure can be defined on every subset of the real line while assigning a length to each interval."）。同じ記事によれば、足し算を有限個の集合に限れば、実数直線と平面ではそのような長さがある（Banach 1923）ので、「列」の条件は外せない。また、ヴィタリの構成は選択公理を使う（英語版 Wikipedia "Vitali set"）。"Lebesgue integral" の Measure theory の節にも、同じ趣旨の文（"it is actually impossible to assign a length to all subsets of R in a way that preserves some natural additivity and translation invariance properties"）がある。L^p 空間はルベーグにちなんで名付けられ、ルベーグ空間とも呼ばれる（Dunford & Schwartz 1958, III.3。Bourbaki によれば最初に導入したのは F. Riesz 1910）、p は関数の絶対値の p 乗を積分することを表す：英語版 Wikipedia "Lp space"。Claude が 2026-12-12 に確かめた。 -->
+
+**上限と下限**：方針の項目で、出発点にする実数の性質を、区間縮小法の原理とアルキメデスの性質の2つとしました。この項目では、実数の集合の上限と下限を定め、その2つの性質から、上に有界な空でない集合には上限が、下に有界な空でない集合には下限があることを示します。続いて、上限と下限を正の数 $\varepsilon$ を使って言い直し、その形を使って、項が減らない数列（増加列）で上に有界なものと、項が増えない数列（減少列）で下に有界なものが、収束することを示します。
+
+上限と下限が要る理由は、次のとおりです。方針の項目では、外測度を、集合を覆う開区間の幅の和をできるだけ小さくした値（正確には下限）と述べました。「できるだけ小さくした値」を、幅の和のうち最も小さい値とすると、その値がないことがあります。
+
+たとえば、1点 $0$ を含む開区間は、どれも幅が正です。そのような開区間の幅 $w$ をどれか1つとると、$w>0$ なので、開区間 $(-\frac w4,\frac w4)$ も $0$ を含み、その幅 $\frac w2$ は $w$ より小さくなります。どの幅にも、それより小さい幅があるので、$0$ を含む開区間の幅には、最も小さい値がありません。最も小さい値の代わりに使うのが、下限です。
+
+また、「$0$ 以上の関数の積分と、単調収束定理」の項目では、増え続ける列の極限を使います。上に有界な増加列に極限があることは、上限から導きます。
+
+上限があることは、一様連続性の証明と同じく、閉区間を2つに分けて一方を残すことをくり返し（ここでは、中点で半分に分けます）、区間縮小法の原理で得られる点として示します。区間の幅が $0$ に近づくことは、アルキメデスの性質から導きます。
+
+実数の集合 $S$ と実数 $M$ について、$S$ のすべての要素 $t$ で $t\le M$ となるとき、$M$ を $S$ の**上界**といいます。$S$ が上界を少なくとも1つ持つとき、$S$ は**上に有界**であるといいます。同じく、$S$ のすべての要素 $t$ で $K\le t$ となる実数 $K$ を、$S$ の**下界**といい、$S$ が下界を少なくとも1つ持つとき、$S$ は**下に有界**であるといいます。
+
+一様連続性の証明で区間の書き方を述べたところでは、$S$ が**有界**であることを、ある実数 $R$ があり、$S$ のすべての要素 $t$ で $|t|\le R$ となることと定めました。$|t|\le R$ は $-R\le t\le R$ と同じなので、有界な集合では、$R$ が上界、$-R$ が下界で、上にも下にも有界です。
+
+上界は、あっても1つとは限りません。$M$ が上界なら、$M$ より大きいどの数も上界です。上界のうち最も小さいもの、つまり、次の2つの条件を満たす実数 $s$ を、$S$ の**上限**といいます。
+
+- $s$ は $S$ の上界である。
+- $S$ のどの上界 $M$ に対しても、$s\le M$ である。
+
+上限は、あれば1つだけです。$s$ と $s'$ がどちらも $S$ の上限だとします。$s$ は上限で、$s'$ は上界なので、2つ目の条件から $s\le s'$ です。$s'$ は上限で、$s$ は上界なので、同じ条件から $s'\le s$ です。したがって $s=s'$ です。$S$ の上限を $\sup S$ と書きます（$\sup$ は、英語の supremum の略です）。上限は、**最小上界**（least upper bound）とも呼ばれます。
+
+このノートでは、和の添え字がとる最後の値（たとえば $\sum_{k=0}^N$ の $N$）を「上限」と呼んだ所がありました。ここで定める上限は、実数の集合についての言葉で、それとは別のものです。
+
+$S$ の要素であって、$S$ の上界でもある数 $t_*$ を、$S$ の最大の要素といいます。最大の要素があれば、それは $S$ の上限です。$t_*$ は上界で、$S$ のどの上界 $M$ も、$S$ の要素 $t_*$ について $t_*\le M$ を満たすからです。逆に、上限 $s$ が $S$ の要素なら、$s$ は $S$ の要素で上界でもあるので、最大の要素です。したがって、最大の要素がない集合では、上限は、あっても $S$ の要素ではありません。
+
+下限は、不等号の向きを逆にして定めます。次の2つの条件を満たす実数 $r$ を、$S$ の**下限**といいます。
+
+- $r$ は $S$ の下界である。
+- $S$ のどの下界 $K$ に対しても、$K\le r$ である。
+
+下限も、あれば1つだけです。$r$ と $r'$ がどちらも $S$ の下限なら、$r$ は下限で $r'$ は下界なので $r'\le r$、$r'$ は下限で $r$ は下界なので $r\le r'$ となり、$r=r'$ です。$S$ の下限を $\inf S$ と書きます（$\inf$ は、英語の infimum の略です）。下限は、**最大下界**（greatest lower bound）とも呼ばれます。$S$ の要素であって $S$ の下界でもある数を、$S$ の最小の要素といいます。最小の要素があれば、それは下界で、$S$ の要素でもあるので、$S$ のどの下界もそれ以下です。したがって、最小の要素は $S$ の下限です。
+
+上限があることの証明では、区間の幅が、$0$ 以上の実数 $L$ を $2^j$ で割った $\frac{L}{2^j}$ の形になり、これが $0$ に近づくことを使います。そのために、アルキメデスの性質（どんな実数をとっても、それより大きい整数がある）から、次のことを導きます。
+
+> $L\ge0$ と $\varepsilon>0$ に対して、$\dfrac{L}{2^j}<\varepsilon$ となる $0$ 以上の整数 $j$ がある。
+
+まず、$0$ 以上のすべての整数 $j$ で、次の不等式が成り立つことを、$j$ についての数学的帰納法で示します。
+
+$$
+2^j\ge j+1
+$$
+
+$j=0$ では、$2^0=1=0+1$ なので成り立ちます。ある $j$ で $2^j\ge j+1$ が成り立つとすると、両辺を $2$ 倍して、次のとおり、$j+1$ でも成り立ちます（最後の不等号は、$j\ge0$ によります）。
+
+$$
+2^{j+1}=2\cdot2^j\ge2(j+1)=(j+2)+j\ge j+2
+$$
+
+$L=0$ なら、どの $j$ でも $\frac{L}{2^j}=0<\varepsilon$ です。$L>0$ なら、アルキメデスの性質から、$j>\frac{L}{\varepsilon}$ となる整数 $j$ があります。$\frac{L}{\varepsilon}>0$ なので、$j$ は正です。この $j$ について、$2^j\ge j+1$ から、次が成り立ちます。
+
+$$
+2^j\ge j+1>j>\frac{L}{\varepsilon}
+$$
+
+$2^j>\frac{L}{\varepsilon}$ の両辺に正の数 $\frac{\varepsilon}{2^j}$ を掛けると $\varepsilon>\frac{L}{2^j}$ となり、主張が成り立ちます。
+
+上限があることを示します。
+
+> 上に有界な空でない実数の集合 $S$ には、上限がある。
+
+証明の方針は、次のとおりです。右端が $S$ の上界で、左端以上の $S$ の要素がある閉区間から始め、区間を半分に分けて、同じ2つの性質を持つ方を残すことをくり返します。区間は入れ子なので、区間縮小法の原理から、すべての区間に入る点があります。その点が上限であることを、幅が半分ずつ小さくなることを使って、背理法で示します。
+
+閉区間 $[a,b]$（$a\le b$）について、次の2つの性質を考えます。
+
+- 性質1：右端 $b$ は、$S$ の上界である。
+- 性質2：$a\le t$ となる $S$ の要素 $t$ がある。
+
+$S$ は空でないので、要素を1つとり、$t_0$ とします。$S$ は上に有界なので、上界を1つとり、$M_0$ とします。$M_0$ は上界なので、$t_0\le M_0$ です。閉区間 $J_0=[a_0,b_0]$ を、$a_0=t_0$、$b_0=M_0$ で定めます。右端 $b_0=M_0$ は上界で、$t=t_0$ は $a_0\le t$ を満たすので、$J_0$ は2つの性質を持ちます。
+
+2つの性質を持つ閉区間 $J_j=[a_j,b_j]$（$a_j\le b_j$）から、$J_{j+1}$ を次のように作ります。中点を $d_j=\frac{a_j+b_j}2$ とおきます。$a_j\le b_j$ の両辺に $a_j$ を足して $2$ で割ると $a_j\le d_j$、$b_j$ を足して $2$ で割ると $d_j\le b_j$ です。
+
+- $d_j$ が $S$ の上界なら、$J_{j+1}=[a_j,d_j]$ とします。右端 $d_j$ は上界なので、性質1を持ちます。左端は $J_j$ と同じ $a_j$ なので、$J_j$ の性質2の要素 $t$ が、そのまま $a_j\le t$ を満たし、性質2を持ちます。
+- $d_j$ が $S$ の上界でないなら、$J_{j+1}=[d_j,b_j]$ とします。右端は $J_j$ と同じ $b_j$ なので、性質1を持ちます。$d_j$ が上界でないことは、$S$ のすべての要素 $t$ で $t\le d_j$ となるわけではないこと、つまり、$d_j<t$ となる $S$ の要素 $t$ があることです。この $t$ は $d_j\le t$ を満たすので、性質2を持ちます。
+
+どちらの場合も、$J_{j+1}$ は、左端が右端以下の閉区間で、2つの性質を持ちます。$a_j\le d_j\le b_j$ なので、$J_{j+1}$ は $J_j$ に含まれます。$d_j-a_j$ と $b_j-d_j$ は、どちらも $\frac{b_j-a_j}2$ なので、$J_{j+1}$ の幅は $J_j$ の幅の半分です。$J_j$ の幅を $\ell_j=b_j-a_j$ と書くと、$\ell_0=M_0-t_0$ で、$\ell_{j+1}=\frac{\ell_j}2$ です。ある $j$ で $\ell_j=\frac{M_0-t_0}{2^j}$ なら、$\ell_{j+1}=\frac{M_0-t_0}{2^j\cdot2}=\frac{M_0-t_0}{2^{j+1}}$ となるので、$j$ についての数学的帰納法で、$0$ 以上のすべての整数 $j$ について、次が成り立ちます。
+
+$$
+\ell_j=\frac{M_0-t_0}{2^j}
+$$
+
+こうして、入れ子の閉区間の列 $J_0\supset J_1\supset J_2\supset\cdots$ ができます。一様連続性の証明で区間の書き方を述べたところで、閉区間 $[a,b]$（$a\le b$）は、$a$ を要素に持つので空でなく、$R=\max(|a|,|b|)$ とおくとすべての要素 $t$ で $|t|\le R$ となるので有界であることを、示しました。そのため、どの $J_j$ も、空でなく有界です。区間縮小法の原理（空でない有界な閉区間の入れ子の列 $J_0\supset J_1\supset J_2\supset\cdots$ には、すべての $J_j$ に入る点がある）から、すべての $J_j$ に入る点があります。その点を $s$ とすると、どの $j$ でも $a_j\le s\le b_j$ です。
+
+$s$ が $S$ の上界であることを、背理法で示します。$s<t$ となる $S$ の要素 $t$ があるとします。$L=M_0-t_0\ge0$、$\varepsilon=t-s>0$ として、アルキメデスの性質から導いた主張（$L\ge0$ と $\varepsilon>0$ に対して、$\frac{L}{2^j}<\varepsilon$ となる $0$ 以上の整数 $j$ がある）を使うと、$\ell_j=\frac{L}{2^j}$ なので、$\ell_j<t-s$ となる $j$ があります。この $j$ について、$a_j\le s$ から、次が成り立ちます。
+
+$$
+b_j=a_j+\ell_j\le s+\ell_j<s+(t-s)=t
+$$
+
+$b_j<t$ なので、$b_j$ は上界ではありません。これは、$J_j$ が性質1を持つことに反します。したがって、$S$ のすべての要素 $t$ で $t\le s$ となり、$s$ は上界です。
+
+$S$ のどの上界 $M$ に対しても $s\le M$ であることを、背理法で示します。$M<s$ となる上界 $M$ があるとします。$L=M_0-t_0$、$\varepsilon=s-M>0$ として、同じ主張を使うと、$\ell_j<s-M$ となる $j$ があります。この $j$ について、$J_j$ の性質2から、$a_j\le t$ となる $S$ の要素 $t$ があります。$s\le b_j$ から、次が成り立ちます。
+
+$$
+t\ge a_j=b_j-\ell_j\ge s-\ell_j>s-(s-M)=M
+$$
+
+$M<t$ なので、$M$ は上界ではありません。これは、$M$ を上界としたことに反します。したがって、どの上界 $M$ でも $s\le M$ です。
+
+以上の2つから、$s$ は上限の定義の2つの条件を満たし、$S$ の上限です。
+
+実数の作り方によっては、上に有界な空でない集合に上限があることを、実数の連続性を言い表す公理として、証明せずに出発点にします。区間縮小法の原理は、アルキメデスの性質と合わせると、この性質と同じ内容になることが知られています（ここでは証明せず、以下でも使いません）。このノートでは、その2つの性質から、上限があることを導きました。
+
+次に、下限があることを示します。
+
+> 下に有界な空でない実数の集合 $S$ には、下限がある。
+
+$S$ の要素の符号を変えた数を集めた集合を、$-S$ と書きます。
+
+$$
+-S=\{\,w\in\mathbb R\mid -w\in S\,\}
+$$
+
+$-S$ に上限があることを使い、その上限の符号を変えた数が $S$ の下限であることを示します。
+
+まず、$S$ の下界 $K$ に対して、$-K$ は $-S$ の上界です。$-S$ の要素 $w$ では、$-w\in S$ なので $K\le-w$ で、両辺に $-1$ を掛けると、不等号の向きが変わって $w\le-K$ となるからです。
+
+$S$ は空でないので、要素 $t$ をとると、$-(-t)=t\in S$ なので、$-t$ は $-S$ の要素で、$-S$ は空ではありません。$S$ は下に有界なので、下界 $K$ をとると、$-K$ は $-S$ の上界なので、$-S$ は上に有界です。したがって、$-S$ には上限があります。それを $s=\sup(-S)$ とし、$r=-s$ が $S$ の下限であることを、下限の定義の2つの条件で確かめます。
+
+- 1つ目の条件（$r$ は $S$ の下界）：$S$ の要素 $t$ では、$-(-t)=t\in S$ なので $-t\in-S$ で、$s$ は $-S$ の上界なので、$-t\le s$ です。両辺に $-1$ を掛けると $-s\le t$、つまり $r\le t$ です。
+- 2つ目の条件（$S$ のどの下界 $K$ に対しても $K\le r$）：$-K$ は $-S$ の上界で、$s$ は $-S$ の上限なので、$s\le-K$ です。両辺に $-1$ を掛けると $K\le-s$、つまり $K\le r$ です。
+
+したがって、$S$ の下限は $-\sup(-S)$ です。
+
+上限の定義の2つ目の条件は、$S$ のすべての上界についての条件です。上限の近くにある $S$ の要素を取り出すには、正の数 $\varepsilon$ を使った次の形が便利です。数列の収束の証明では、この形を使います。
+
+> 実数の集合 $S$ と実数 $s$ について、$s=\sup S$ であることは、次の2つが成り立つことと同じである。
+>
+> - $s$ は $S$ の上界である。
+> - どんな $\varepsilon>0$ に対しても、$s-\varepsilon<t$ となる $S$ の要素 $t$ がある。
+
+2つ目の条件は、$s$ より少しでも小さい数は上界でないこと、つまり、$S$ の要素が $s$ にいくらでも近い所まで来ることを言っています。
+
+$s=\sup S$ とします。上限の定義から、$s$ は上界です。$\varepsilon>0$ をとると、$s-\varepsilon<s$ で、どの上界も $s$ 以上なので、$s-\varepsilon$ は上界ではありません。上界でないことは、$s-\varepsilon<t$ となる $S$ の要素 $t$ があることなので、2つ目の条件が成り立ちます。
+
+逆に、2つの条件が成り立つとします。1つ目の条件から、$s$ は上界です。$S$ の上界 $M$ をとり、$M<s$ と仮定します。$\varepsilon=s-M>0$ について、2つ目の条件から、$s-\varepsilon<t$、つまり $M<t$ となる $S$ の要素 $t$ があり、$M$ が上界であることに反します。したがって $s\le M$ で、$s$ は上限の定義の2つの条件を満たし、$s=\sup S$ です。
+
+下限も、不等号の向きを変えて、次のように言い直せます。
+
+> 実数の集合 $S$ と実数 $r$ について、$r=\inf S$ であることは、次の2つが成り立つことと同じである。
+>
+> - $r$ は $S$ の下界である。
+> - どんな $\varepsilon>0$ に対しても、$t<r+\varepsilon$ となる $S$ の要素 $t$ がある。
+
+$r=\inf S$ とします。下限の定義から、$r$ は下界です。$\varepsilon>0$ をとると、$r<r+\varepsilon$ で、どの下界も $r$ 以下なので、$r+\varepsilon$ は下界ではありません。下界でないことは、$t<r+\varepsilon$ となる $S$ の要素 $t$ があることなので、2つ目の条件が成り立ちます。
+
+逆に、2つの条件が成り立つとします。1つ目の条件から、$r$ は下界です。$S$ の下界 $K$ をとり、$r<K$ と仮定します。$\varepsilon=K-r>0$ について、2つ目の条件から、$t<r+\varepsilon$、つまり $t<K$ となる $S$ の要素 $t$ があり、$K$ が下界であることに反します。したがって $K\le r$ で、$r=\inf S$ です。
+
+正の整数 $k$ ごとに実数 $a_k$ を1つずつ決めて、$a_1,a_2,a_3,\dots$ と並べたものを、**数列**といい、$a_k$ を数列の**項**といいます。添え字を $0$ から始めて $a_0,a_1,a_2,\dots$ と並べることもあり、その場合は、以下の $N$ と $k$ を $0$ 以上の整数とします。
+
+「無限次元の場合」の項目で完全性を定めたところでは、$\lim$ を、限りなく大きくしたときに近づく値と述べました。以下では、「近づく」を、次の意味で使います。数列 $a_1,a_2,\dots$ と実数 $\alpha$ について、どんな $\varepsilon>0$ に対しても、ある正の整数 $N$ があり、$k\ge N$ を満たすどの整数 $k$ でも $|a_k-\alpha|<\varepsilon$ となるとき、数列は $\alpha$ に**収束する**といいます。
+
+同じところでは、正規直交な組 $\varphi_0,\varphi_1,\varphi_2,\dots$ と、$C([-1,1];\mathbb R)$ の関数 $f$ から作った和 $p_N$ について、どの $f$ でも離れ具合 $\langle f-p_N,f-p_N\rangle$ が $N\to\infty$ で $0$ に近づくことを、組が完全であることと定めました。そして、これを、どんな正の数 $\varepsilon$ に対しても、ある $N$ で離れ具合が $\varepsilon$ より小さくなること、と言い直しました。
+
+離れ具合は $0$ 以上なので、離れ具合と $0$ の差の絶対値は、離れ具合そのものです。また、そこで示したとおり、$N$ を1つ増やすと、離れ具合は $\langle\varphi_{N+1},f\rangle^2$ を引いた値になり、引く項は $0$ 以上なので、離れ具合は増えません。そのため、一度 $\varepsilon$ より小さくなれば、それより大きい $N$ でも小さいままです。したがって、この言い直しは、離れ具合の列が、ここで定めた意味で $0$ に収束することと同じです。
+
+収束する先は、あれば1つだけです。数列が $\alpha$ と $\beta$ に収束し、$\alpha\neq\beta$ だとします。$\varepsilon=\frac{|\alpha-\beta|}2>0$ とおくと、ある $N_1$ があり、$k\ge N_1$ なら $|a_k-\alpha|<\varepsilon$ です。また、ある $N_2$ があり、$k\ge N_2$ なら $|a_k-\beta|<\varepsilon$ です。$k=\max(N_1,N_2)$ とすると、両方が成り立ちます。
+
+$\alpha-\beta$ は、$a_k$ を引いて足すと、$(\alpha-a_k)+(a_k-\beta)$ と書けます。三角不等式（実数 $x,y$ について $|x+y|\le|x|+|y|$）と、$|\alpha-a_k|=|a_k-\alpha|$ から、次のとおりです。
+
+$$
+|\alpha-\beta|\le|\alpha-a_k|+|a_k-\beta|<\varepsilon+\varepsilon=|\alpha-\beta|
+$$
+
+$|\alpha-\beta|<|\alpha-\beta|$ は成り立たないので、矛盾です。したがって、収束する先は1つです。それを数列の**極限**と呼び、次のように書きます。
+
+$$
+\lim_{k\to\infty}a_k=\alpha
+$$
+
+すべての正の整数 $k$ で $a_k\le a_{k+1}$ となる数列を**増加列**といい、すべての正の整数 $k$ で $a_k\ge a_{k+1}$ となる数列を**減少列**といいます（どちらも、隣り合う項が等しいことを許します）。項を集めた集合 $\{a_1,a_2,a_3,\dots\}$ が上に有界なとき、数列は上に有界であるといい、下に有界なとき、数列は下に有界であるといいます。
+
+増加列では、$N\le k$ なら $a_N\le a_k$ です。$a_N\le a_{N+1}\le\cdots\le a_k$ と、隣り合う項の不等式をつなげられるからです。減少列では、$a_N\ge a_{N+1}\ge\cdots\ge a_k$ とつなげて、$N\le k$ なら $a_N\ge a_k$ です。
+
+> 上に有界な増加列は、項を集めた集合の上限に収束する。下に有界な減少列は、項を集めた集合の下限に収束する。
+
+増加列 $a_1,a_2,\dots$ が上に有界だとします。項を集めた集合は、$a_1$ を要素に持つので空でなく、上に有界なので、上限があります。それを $s$ とします。$\varepsilon>0$ をとると、上限の言い直しの2つ目の条件（どんな $\varepsilon>0$ に対しても、$s-\varepsilon<t$ となる要素 $t$ がある）から、$s-\varepsilon<t$ となる要素 $t$ があります。この集合の要素は項なので、$t$ はある項 $a_N$ で、$s-\varepsilon<a_N$ です。$k\ge N$ なら、増加列なので $a_N\le a_k$ で、$s$ は上界なので $a_k\le s$ です。したがって、次が成り立ちます。
+
+$$
+s-\varepsilon<a_N\le a_k\le s<s+\varepsilon
+$$
+
+$s-\varepsilon<a_k<s+\varepsilon$ は $|a_k-s|<\varepsilon$ と同じなので、数列は $s$ に収束します。
+
+減少列 $a_1,a_2,\dots$ が下に有界だとします。項を集めた集合は、$a_1$ を要素に持つので空でなく、下に有界なので、下限があります。それを $r$ とします。$\varepsilon>0$ をとると、下限の言い直しの2つ目の条件（どんな $\varepsilon>0$ に対しても、$t<r+\varepsilon$ となる要素 $t$ がある）から、$t<r+\varepsilon$ となる要素 $t$ があります。この集合の要素は項なので、$t$ はある項 $a_N$ で、$a_N<r+\varepsilon$ です。$k\ge N$ なら、減少列なので $a_k\le a_N$ で、$r$ は下界なので $r\le a_k$ です。したがって、次が成り立ちます。
+
+$$
+r-\varepsilon<r\le a_k\le a_N<r+\varepsilon
+$$
+
+$r-\varepsilon<a_k<r+\varepsilon$ は $|a_k-r|<\varepsilon$ と同じなので、数列は $r$ に収束します。
+
+ここまでの定義と証明に、例をはめます。まず、$S=[0,1)=\{\,t\in\mathbb R\mid 0\le t<1\,\}$ とします。$1$ は $S$ の上界です。$S$ には、最大の要素がありません。$S$ のどの要素 $t$ についても、$\frac{t+1}2$ は $S$ の要素で、$t<\frac{t+1}2$ だからです（$0\le t$ から $0<\frac{t+1}2$ です。$t<1$ の両辺に $t$ を足して $2$ で割ると $t<\frac{t+1}2$、$1$ を足して $2$ で割ると $\frac{t+1}2<1$ です）。
+
+上限があることの証明の手順に、$t_0=0$、$M_0=2$ をはめます。$J_0=[0,2]$ で、中点 $d_0=1$ は上界なので、$J_1=[0,1]$ です。中点 $d_1=\frac12$ は、$S$ の要素 $\frac34$ が $\frac12<\frac34$ を満たすので上界でなく、$J_2=[\frac12,1]$ です。中点 $d_2=\frac34$ は、$S$ の要素 $\frac78$ が $\frac34<\frac78$ を満たすので上界でなく、$J_3=[\frac34,1]$ です。
+
+一般に、$j\ge1$ で $J_j=[1-2^{1-j},1]$ となります。$j=1$ では $[1-2^0,1]=[0,1]$ です。$J_j$ がこの形なら、中点は $d_j=1-2^{-j}$ です。$1-2^{-j-1}$ は $0$ 以上 $1$ 未満なので $S$ の要素で、$d_j<1-2^{-j-1}$ を満たすので、$d_j$ は上界でなく、$J_{j+1}=[1-2^{-j},1]$ となります。これは、$j+1$ での形 $[1-2^{1-(j+1)},1]$ です。幅は、$j=0$ も含めて $\ell_j=\frac{2}{2^j}$ で、$\frac{M_0-t_0}{2^j}$ と一致します。
+
+$1$ は、$J_0=[0,2]$ にも、$j\ge1$ の $J_j=[1-2^{1-j},1]$ にも入ります。証明では、すべての $J_j$ に入る点が上限であることを示したので、$\sup S=1$ です。上限 $1$ は $S$ の要素ではなく、$S$ に最大の要素がないことと合っています。
+
+上限の言い直しでも確かめます。1つ目の条件は、$1$ が上界であることです。2つ目の条件では、$\varepsilon>0$ に対して、$0<\varepsilon\le1$ なら $t=1-\frac\varepsilon2$ が、$\varepsilon>1$ なら $t=0$ が、$S$ の要素で $1-\varepsilon<t$ を満たします。
+
+次に、項目の初めに挙げた、$0$ を含む開区間の幅を集めた集合を、$W$ とします。$0$ を含む開区間 $(a,b)$ では $a<0<b$ なので、幅 $b-a$ は正で、$0$ は $W$ の下界です。正の数 $v$ は、どれも、$0$ を含む開区間 $(-\frac v2,\frac v2)$ の幅なので、$W$ は正の数全体です。
+
+下限があることの証明の形でも確かめます。$w\in-W$ は $-w\in W$、つまり $-w>0$ のことで、これは $w<0$ と同じなので、$-W$ は負の数全体です。$0$ は $-W$ の上界で、$\varepsilon>0$ に対して、$-W$ の要素 $-\frac\varepsilon2$ が $0-\varepsilon<-\frac\varepsilon2$ を満たすので、上限の言い直しから $\sup(-W)=0$ です。したがって、$\inf W=-\sup(-W)=0$ です。下限の言い直しでも、$0$ は下界で、$\varepsilon>0$ に対して、$W$ の要素 $\frac\varepsilon2$ が $\frac\varepsilon2<0+\varepsilon$ を満たすので、$\inf W=0$ です。下限 $0$ は $W$ の要素ではないので、$W$ に最小の要素はありません（最小の要素があれば、それが下限になるからです）。
+
+数列の例です。$[0,1)$ の例の $J_j$（$j\ge1$）の左端を並べた数列 $a_k=1-2^{1-k}$（$k=1,2,3,\dots$）、つまり $0,\frac12,\frac34,\frac78,\dots$ を考えます。$a_{k+1}-a_k=2^{1-k}-2^{-k}=2^{-k}>0$ なので増加列で、どの項も $1$ 以下なので、上に有界です。上限の言い直しで、項を集めた集合の上限が $1$ であることを確かめます。$1$ は上界です。$\varepsilon>0$ に対して、$L=1$ としてアルキメデスの性質から導いた主張を使うと、$\frac{1}{2^{j}}<\varepsilon$ となる $0$ 以上の整数 $j$ があり、$k=j+1$ とおくと $a_k=1-2^{-j}>1-\varepsilon$ となります。したがって、上限は $1$ で、数列は $1$ に収束します。
+
+減少列の例として、$L^2$ の項目で $\lim_{j\to\infty}\frac2{3j}=0$ と書いた、$\frac2{3j}$（$j=1,2,3,\dots$）を項とする数列をとります。$\frac2{3(j+1)}<\frac2{3j}$ なので減少列で、どの項も正なので、$0$ は下界です。
+
+下限の言い直しで、項を集めた集合の下限が $0$ であることを確かめます。$\varepsilon>0$ に対して、アルキメデスの性質から $j>\frac{2}{3\varepsilon}$ となる整数 $j$ があります（$\frac{2}{3\varepsilon}>0$ なので、$j$ は正です）。両辺に正の数 $\frac{3\varepsilon}{2}$ を掛けると $\frac{3\varepsilon j}{2}>1$、さらに両辺を正の数 $\frac{3j}{2}$ で割ると $\varepsilon>\frac2{3j}$ で、項 $\frac2{3j}$ は $0+\varepsilon$ より小さくなります。
+
+したがって、下限は $0$ で、数列は $0$ に収束し、$L^2$ の項目の式は、ここで定めた意味でも成り立ちます。
+
+<!-- 出典（上限と下限）：上限・下限の略記 sup・inf と、別名の最小上界（least upper bound）・最大下界（greatest lower bound）：英語版 Wikipedia "Infimum and supremum"（"The supremum (abbreviated sup; pl.: suprema)"、"the infimum (abbreviated inf; pl.: infima)"、"the supremum is also referred to as the least upper bound (or LUB)"、"the term greatest lower bound (abbreviated as GLB) is also commonly used for the infimum"）。上限があることを公理として出発点にする作り方があること：英語版 Wikipedia "Least-upper-bound property"（"It is usually taken as an axiom in synthetic constructions of the real numbers"、"in other approaches, the property must be proved as a theorem"）。区間縮小法の原理は、アルキメデスの性質と合わせると、上限があることと同じ内容になること：英語版 Wikipedia "Completeness of the real numbers"（"nested intervals theorem by itself is weaker than other forms of completeness, although taken together with Archimedean property, it is equivalent to the others."）。アルキメデスの性質：英語版 Wikipedia "Archimedean property"（"Let x be any element of K. Then there exists a natural number n such that n>x."、"the field of real numbers is Archimedean both as an ordered field and as a normed field."）。Claude が 2026-12-12 に確かめた。 -->
+
+**有理数と、列に並べられる集合**：「上限と下限」の項目では、上に有界な空でない集合に上限があることと、上に有界な増加列が収束することを、区間縮小法の原理とアルキメデスの性質から示しました。この項目では、それらを使って、次の3つを示します。1つ目は、2つの実数の間に有理数があることです。2つ目は、有理数をすべて、1つの列に並べられることです。3つ目は、$0$ 以上の数を無限個足した和が、足す順序によらないことと、組 $(k,l)$ ごとの数を足すときに、組を1つの列に並べてその順に足しても、$k$ ごとの和をさらに足しても、同じ値になることです。
+
+これらが要る理由は、次のとおりです。方針の項目で述べたとおり、外測度では、集合を開区間の列で覆い、開区間の幅の和を考えます。幅の和は、$0$ 以上の数を無限個足した和です。外測度の項目では、集合の列のそれぞれを開区間の列で覆い、すべての開区間を1つの列にまとめて覆いにします。そのとき、集合ごとの幅の和がどれも実数なら、まとめた列の幅の和が、集合ごとの幅の和をさらに足した和に等しいことを使います（どれかが $\infty$ の場合は、外測度の項目で別に扱います）。また、可測関数の項目では、2つの実数の間に有理数があることと、有理数を1つの列に並べられることを使います。
+
+有理数があることは、アルキメデスの性質から示します。列に並べることは、正の整数の組 $(k,l)$ を、$k+l$ の小さい順に並べることから始め、有理数の列はその並びから作ります。$0$ 以上の数の和は、最初の有限個の項の和（部分和）の上限として扱い、部分和の列が上に有界でないときは $\infty$ とします。足す順序を変えた和と、組 $(k,l)$ ごとの数を組の列の順に足した和は、部分和どうしを比べて2つの向きの不等号を示し、元の和に等しいことを示します。
+
+2つの整数 $p,q$（$q\neq0$）を使って $\frac pq$ と書ける実数を、**有理数**といいます。整数の集合を $\mathbb Z$ と書いたのと同じく、有理数の集合を $\mathbb Q$ と書きます。
+
+> 実数 $a<b$ に対して、$a<r<b$ となる有理数 $r$ がある。
+
+方針は、次のとおりです。分母 $q$ を、$\frac1q$ が $b-a$ より小さくなるように選びます。すると、$\frac1q$ ずつ並ぶ数 $\frac pq$（$p$ は整数）の間隔は、区間 $(a,b)$ の幅より小さいので、どれかが $a$ と $b$ の間に入ります。
+
+$b-a>0$ なので、$\frac1{b-a}$ は正の実数です。アルキメデスの性質（どんな実数をとっても、それより大きい整数がある）から、$q>\frac1{b-a}$ となる整数 $q$ があり、$\frac1{b-a}>0$ なので $q$ は正です。$q>\frac1{b-a}$ の両辺に正の数 $b-a$ を掛けると、次の不等式になります。
+
+$$
+q(b-a)>1
+$$
+
+次に、分子 $p$ を選びます。アルキメデスの性質から、$n_1>qa$ となる整数 $n_1$ と、$n_2>-qa$ となる整数 $n_2$ があります。$n_2>-qa$ の両辺に $-1$ を掛けると $-n_2<qa$ です。$-n_2$ から $n_1$ までの整数は有限個で、そのうち $qa$ より大きいものには $n_1$ が入っています。そこで、$-n_2$ から $n_1$ までの整数のうち、$qa$ より大きいものの中で最も小さいものを、$p$ とします。
+
+$p$ について、$qa<p$ と $p-1\le qa$ が成り立ちます。1つ目は $p$ の選び方そのものです。2つ目を示します。$p>qa>-n_2$ で、$p$ と $-n_2$ は整数なので、$p\ge-n_2+1$、つまり $p-1\ge-n_2$ です。また、$p-1<p\le n_1$ です。したがって、$p-1$ も $-n_2$ から $n_1$ までの整数で、$p$ より小さいので、$p$ の選び方から、$qa$ より大きくはありません。つまり $p-1\le qa$ です。
+
+$p-1\le qa$ の両辺に $1$ を足し、$1<q(b-a)$ を使い、最後に $qa+q(b-a)=qa+qb-qa=qb$ と整理すると、次のとおりです。
+
+$$
+qa<p\le qa+1<qa+q(b-a)=qb
+$$
+
+$qa<p<qb$ の各辺を正の数 $q$ で割ると $a<\frac pq<b$ となるので、$r=\frac pq$ が求める有理数です。
+
+次に、列に並べることを考えます。集合 $A$ について、正の整数 $k$ ごとに $A$ の要素 $x_k$ を1つずつ決めて、$x_1,x_2,x_3,\dots$ と並べたものを、$A$ の要素の**列**といい、$x_k$ を列の項といいます（数列は、実数の集合の要素の列です）。ここでの「列」は、「上限と下限」の項目で定めた数列と同じく、項を1つずつ並べたものです。行列の列（縦の並び）のことではありません。
+
+空でない集合 $A$ の要素の列で、$A$ のどの要素も、少なくとも1つの項として出てくるものがあるとき、$A$ は**列に並べられる**といいます。同じ要素が2回以上出てきてもかまいません。たとえば、要素が有限個の集合 $\{y_1,\dots,y_s\}$ は、$y_1,\dots,y_s$ のあとに $y_s$ をくり返した列 $y_1,\dots,y_s,y_s,y_s,\dots$ で、列に並べられます。列に並べられる集合は、**可算集合**とも呼ばれます（空でない有限集合も含める呼び方です。有限集合を含めないものを可算集合と呼び、有限集合も含めるときは「高々可算」と呼ぶ本もあります）。
+
+まず、正の整数の組を並べます。
+
+> 正の整数 $k,l$ の組 $(k,l)$ をすべて集めた集合は、どの組もちょうど1回ずつ出てくる列に並べられる。
+
+正の整数の組 $(k,l)$ を、$k+l$ の小さい順に、$k+l$ が等しい組の中では $k$ の小さい順に並べます。
+
+$$
+(1,1),\ (1,2),\ (2,1),\ (1,3),\ (2,2),\ (3,1),\ (1,4),\ \dots
+$$
+
+この並びが、どの位置にもちょうど1つの組が入り、どの組もちょうど1回ずつ出てくる列であることを、確かめます。
+
+$n\ge2$ の整数 $n$ について、$k+l=n$ となる組は、$k=1,\dots,n-1$ に対する $(k,n-k)$ の $n-1$ 個です。$k+l$ が $n$ より小さい組の個数を $T_n$ と書くと、$k+l=2,\dots,n-1$ の組がそれぞれ $1,\dots,n-2$ 個なので、$T_n$ は $1+2+\cdots+(n-2)$ です。この和と、同じ和を逆の順に並べた $(n-2)+\cdots+2+1$ を、項ごとに足すと、どの位置でも $n-1$ になり、それが $n-2$ 個あるので、和の2倍は $(n-2)(n-1)$ です（$n=2$ では、足す項がなく、$T_2=0$ です）。したがって、次のとおりです。
+
+$$
+T_n=1+2+\cdots+(n-2)=\frac{(n-2)(n-1)}2
+$$
+
+$k+l=n$ の組は、$k+l$ が $n$ より小さい $T_n$ 個の組のあとに、$k$ の小さい順に並ぶので、組 $(k,l)$ は、$n=k+l$ として、$T_n+k$ 番目に来ます。$1\le k\le n-1$ なので、$k+l=n$ の組が入る位置は、$T_n+1$ から $T_n+n-1$ までです。$T_{n+1}=T_n+(n-1)$ なので、これは $T_n+1$ から $T_{n+1}$ までの位置です。
+
+$T_{n+1}-T_n=n-1\ge1$ なので、$T_2<T_3<T_4<\cdots$ です。また、$T_{n+1}=1+2+\cdots+(n-1)\ge n-1$ です。正の整数 $m$ をとると、$T_{n+1}\ge n-1$ で $n=m+1$ とおいて $T_{m+2}\ge m$ です。そのため、$2$ から $m+1$ までの整数 $n$ のうち、$m\le T_{n+1}$ となるものがあり（$n=m+1$ がそうです）、その中で最も小さいものを $n$ とします。
+
+この $n$ について、$n=2$ なら $T_2=0<m$ で、$n>2$ なら、$n-1$ では $m\le T_n$ とならないので $T_n<m$ です。どちらの場合も $T_n<m\le T_{n+1}$ で、$T_{n+1}=T_n+(n-1)$ なので、$1\le m-T_n\le n-1$ です。そのため、$m$ 番目の位置には、$k+l=n$ の組のうち $k=m-T_n$ の組が入ります。$T_n$ は $n$ とともに大きくなるので、$T_n<m\le T_{n+1}$ となる $n$ は1つだけで、$m$ 番目に入る組も1つだけです。
+
+したがって、この並びは、どの位置にもちょうど1つの組が入る列です。また、組 $(k,l)$ は $T_{k+l}+k$ 番目だけに出てくるので、どの組もちょうど1回ずつ出てきます。以下、この列の $m$ 番目の組を $(k_m,l_m)$ と書きます。$N\ge2$ の整数 $N$ について、$1$ 番目から $T_{N+1}$ 番目までの位置は、$n=2,\dots,N$ の組が入る位置を合わせたものなので、そこに出てくる組は、$k+l\le N$ となる組のちょうど全部です。
+
+この列から、有理数の列を作ります。
+
+> 有理数の集合 $\mathbb Q$ は、列に並べられる。
+
+正の有理数は、正の整数 $p,q$ で $\frac pq$ と書けます。整数 $p,q$（$q\neq0$）で書いた $\frac pq$ が正なら、$p$ と $q$ は同じ符号で、どちらも負なら $\frac pq=\frac{-p}{-q}$ と書き直せるからです。正の整数 $m$ に対して $v_m=\frac{k_m}{l_m}$ とおくと、正の有理数 $\frac pq$（$p,q$ は正の整数）は、組 $(p,q)$ が列のどこかに出てくるので、どれかの $v_m$ に等しくなります。そこで、有理数の列 $r_1,r_2,r_3,\dots$ を、次のように定めます。
+
+$$
+r_1=0,\qquad r_{2m}=v_m,\qquad r_{2m+1}=-v_m\qquad(m=1,2,3,\dots)
+$$
+
+$1$ 以上のどの整数も、$1$ か、$2m$ か、$2m+1$（$m$ は正の整数）のどれかなので、$r_j$ はすべての正の整数 $j$ で決まります。有理数 $r$ は、$0$ なら $r_1$ です。正なら、ある $v_m$ に等しいので $r_{2m}$ です。負なら、$r=\frac pq$（$p,q$ は整数、$q\neq0$）と書くと、$-r=\frac{-p}q$ は正の有理数なので、ある $v_m$ に等しく、$r=-v_m=r_{2m+1}$ です。したがって、どの有理数も、この列のどこかに出てきます。
+
+一方で、実数全体の集合は、列に並べられないことが知られています（カントールによる。ここでは証明せず、以下でも使いません）。
+
+ここからは、$0$ 以上の数を無限個足した和を扱います。$0$ 以上の実数を項とする数列 $c_1,c_2,c_3,\dots$ について、最初の $N$ 項の和を、**部分和**と呼びます。
+
+$$
+S_N=\sum_{k=1}^Nc_k
+$$
+
+$S_{N+1}=S_N+c_{N+1}\ge S_N$ なので、部分和の列 $S_1,S_2,S_3,\dots$ は増加列です。
+
+- 部分和の列が上に有界なら、「上限と下限」の項目で示したとおり、部分和の列は、部分和を集めた集合の上限に収束します。この極限を $\sum_{k=1}^\infty c_k$ と書き、無限個の項の**和**と呼びます。
+- 部分和の列が上に有界でないなら、$\sum_{k=1}^\infty c_k=\infty$ と書き、和は $\infty$ であるといいます。
+
+一様連続性の証明で区間の書き方を述べたところのとおり、$\infty$ は実数ではありません。和を比べるときのために、どの実数 $x$ についても $x<\infty$ とし、$\infty\le\infty$ とする、と約束します。この約束のもとで、和は、部分和の列が上に有界かどうかによらず、次の2つの性質を持ちます。
+
+- 性質1：どの $N$ でも、$S_N\le\sum_{k=1}^\infty c_k$ である。
+- 性質2：実数 $U$ が、どの $N$ でも $S_N\le U$ を満たすなら、$\sum_{k=1}^\infty c_k\le U$ で、和は実数である。
+
+性質1を示します。部分和の列が上に有界なら、和は部分和を集めた集合の上限なので、その上界で、$S_N$ 以上です。上に有界でないなら、和は $\infty$ で、$S_N$ は実数なので $S_N<\infty$ です。
+
+性質2を示します。$U$ は部分和を集めた集合の上界なので、部分和の列は上に有界です。そのため、和は部分和を集めた集合の上限で、実数です。上限はどの上界以下でもあるので、和は $U$ 以下です。
+
+また、実数か $\infty$ の2つの値 $X,Y$ が、$X\le Y$ と $Y\le X$ をともに満たせば、$X=Y$ です。どちらも実数なら、そのとおりです。一方が $\infty$ で、他方が実数なら、実数は $\infty$ より小さいので、2つの不等号の一方に反します。したがって、一方が $\infty$ なら、他方も $\infty$ です。
+
+和の性質を、もう1つ用意します。
+
+> $k_1',\dots,k_s'$ が互いに異なる正の整数なら、$c_{k_1'}+\cdots+c_{k_s'}\le\sum_{k=1}^\infty c_k$ である。
+
+$k_1',\dots,k_s'$ の最大を $M$ とすると、$k_1',\dots,k_s'$ は $1$ から $M$ までの互いに異なる整数なので、左辺は、$S_M=c_1+\cdots+c_M$ の項のうち $s$ 個を足したものです。残りの項は $0$ 以上なので、左辺は $S_M$ 以下で、性質1から、和以下です。
+
+足す順序を変えても和が変わらないことを示します。正の整数の列 $\sigma(1),\sigma(2),\sigma(3),\dots$ で、どの正の整数もちょうど1回ずつ出てくるものを、**並べ替え**と呼びます。
+
+> $0$ 以上の実数を項とする数列 $c_1,c_2,\dots$ と、並べ替え $\sigma(1),\sigma(2),\dots$ について、次の式が成り立つ（両辺とも $\infty$ のこともある）。
+>
+> $$
+> \sum_{j=1}^\infty c_{\sigma(j)}=\sum_{k=1}^\infty c_k
+> $$
+
+並べ替えた数列 $c_{\sigma(1)},c_{\sigma(2)},\dots$ の部分和 $c_{\sigma(1)}+\cdots+c_{\sigma(N)}$ は、$\sigma(1),\dots,\sigma(N)$ が互いに異なるので、用意した性質（互いに異なる添え字の有限個の項の和は、和以下）から、$\sum_{k=1}^\infty c_k$ 以下です。$\sum_{k=1}^\infty c_k$ が実数なら、性質2（$U=\sum_{k=1}^\infty c_k$）から、左辺は右辺以下です。右辺が $\infty$ なら、左辺は右辺以下です（実数も $\infty$ も、$\infty$ 以下です）。
+
+逆向きを示します。並べ替えた数列を $c'_j=c_{\sigma(j)}$ と書きます。正の整数 $k$ ごとに、$\sigma(j)=k$ となる $j$ はちょうど1つなので、それを $j_k$ と書くと、$c_k=c_{\sigma(j_k)}=c'_{j_k}$ です。$j_k=j_{k'}$ なら $k=\sigma(j_k)=\sigma(j_{k'})=k'$ なので、$j_1,j_2,\dots$ は互いに異なります。
+
+そのため、元の数列の部分和 $c_1+\cdots+c_N=c'_{j_1}+\cdots+c'_{j_N}$ は、用意した性質を $0$ 以上の実数を項とする数列 $c'_1,c'_2,\dots$ に使うと、$\sum_{j=1}^\infty c'_j$（左辺）以下です。左辺が実数なら、性質2（$U$ を左辺とする）から、右辺は左辺以下です。左辺が $\infty$ なら、右辺は左辺以下です。2つの向きの不等号から、両辺は等しくなります。
+
+最後に、組 $(k,l)$ ごとの数を足した和を考えます。
+
+> 正の整数の組 $(k,l)$ ごとに $0$ 以上の実数 $c_{k,l}$ があり、どの $k$ でも $\gamma_k=\sum_{l=1}^\infty c_{k,l}$ が実数だとする。組を並べた列 $(k_1,l_1),(k_2,l_2),\dots$ について、次の式が成り立つ（両辺とも $\infty$ のこともある）。
+>
+> $$
+> \sum_{m=1}^\infty c_{k_m,l_m}=\sum_{k=1}^\infty\gamma_k
+> $$
+
+左辺を $X$、右辺を $Y$ と書きます。$\gamma_k$ は $0$ 以上の数の和なので $0$ 以上で、$Y$ も、$0$ 以上の実数を項とする数列の和です。
+
+$X\le Y$ を示します。$Y$ が $\infty$ なら、そのとおりです。$Y$ が実数だとします。正の整数 $M$ をとり、$k_1,\dots,k_M$ の最大を $K$、$l_1,\dots,l_M$ の最大を $L$ とします。組 $(k_1,l_1),\dots,(k_M,l_M)$ は互いに異なり、どれも $k\le K$、$l\le L$ を満たすので、$X$ の部分和は、$k\le K$、$l\le L$ の $KL$ 個の組についての和の項のうち $M$ 個を足したものです。残りの項は $0$ 以上なので、$X$ の部分和は、その $KL$ 個の項の和以下です。
+
+次に、$k$ ごとに、$\sum_{l=1}^Lc_{k,l}$ は $\gamma_k$ の部分和なので、性質1から $\gamma_k$ 以下です。これを $k=1,\dots,K$ について足すと、$KL$ 個の項の和は $\sum_{k=1}^K\gamma_k$ 以下です。さらに、$\sum_{k=1}^K\gamma_k$ は $Y$ の部分和なので、性質1から $Y$ 以下です。3つの不等号をつなぐと、次のとおりです。
+
+$$
+\sum_{m=1}^Mc_{k_m,l_m}\le\sum_{k=1}^K\sum_{l=1}^Lc_{k,l}\le\sum_{k=1}^K\gamma_k\le Y
+$$
+
+どの $M$ でも $X$ の部分和は $Y$ 以下なので、性質2（$U=Y$）から $X\le Y$ です。
+
+$Y\le X$ を示します。$X$ が $\infty$ なら、そのとおりです。$X$ が実数だとします。正の整数 $K$ と、$\varepsilon>0$ をとります。$k=1,\dots,K$ のそれぞれについて、$\gamma_k$ は実数なので、部分和の列は上に有界で、$\gamma_k$ は、部分和 $\sum_{l=1}^{L'}c_{k,l}$（$L'=1,2,3,\dots$）を集めた集合の上限です。そこで、上限の言い直し（どんな $\varepsilon>0$ に対しても、上限から $\varepsilon$ を引いた数より大きい要素がある）を $\frac\varepsilon K$ に使うと、次を満たす正の整数 $L_k$ があります。
+
+$$
+\sum_{l=1}^{L_k}c_{k,l}>\gamma_k-\frac\varepsilon K
+$$
+
+$L=\max(L_1,\dots,L_K)$ とおきます。部分和の列は増加列なので、$\sum_{l=1}^{L}c_{k,l}\ge\sum_{l=1}^{L_k}c_{k,l}>\gamma_k-\frac\varepsilon K$ です。これを $k=1,\dots,K$ について足すと、$\frac\varepsilon K$ が $K$ 個で $\varepsilon$ になるので、次の不等式になります。
+
+$$
+\sum_{k=1}^K\gamma_k-\varepsilon<\sum_{k=1}^K\sum_{l=1}^Lc_{k,l}
+$$
+
+$k\le K$、$l\le L$ の組は、$k+l\le K+L$ を満たすので、組の列の $1$ 番目から $T_{K+L+1}$ 番目までに、どれもちょうど1回ずつ出てきます。そのため、右辺は、$X$ の部分和 $\sum_{m=1}^{T_{K+L+1}}c_{k_m,l_m}$ の項のうちいくつかを足したもので、残りの項は $0$ 以上なので、その部分和以下です。性質1から、その部分和は $X$ 以下です。これらを前の不等式につなぐと、次のとおりです。
+
+$$
+\sum_{k=1}^K\gamma_k-\varepsilon<\sum_{k=1}^K\sum_{l=1}^Lc_{k,l}\le\sum_{m=1}^{T_{K+L+1}}c_{k_m,l_m}\le X
+$$
+
+左端と右端を比べると $\sum_{k=1}^K\gamma_k-\varepsilon<X$ で、両辺に $\varepsilon$ を足すと、次が成り立ちます。
+
+$$
+\sum_{k=1}^K\gamma_k<X+\varepsilon
+$$
+
+これは、どの $\varepsilon>0$ でも成り立ちます。もし $\sum_{k=1}^K\gamma_k>X$ なら、$\varepsilon=\sum_{k=1}^K\gamma_k-X$ とおくと、$\sum_{k=1}^K\gamma_k<\sum_{k=1}^K\gamma_k$ となって矛盾するので、$\sum_{k=1}^K\gamma_k\le X$ です。これは $Y$ の部分和がどれも $X$ 以下であることなので、性質2（$U=X$）から $Y\le X$ です。2つの向きの不等号から、$X=Y$ です。
+
+組をちょうど1回ずつ並べる列なら、$k+l$ の小さい順でなくても、左辺は同じ値です。そのような列の $j$ 番目の組が、$k+l$ の小さい順の列の $\sigma(j)$ 番目の組だとします。どちらの列にも、どの組もちょうど1回ずつ出てくるので、どの正の整数も $\sigma(j)$ としてちょうど1回ずつ出てきて、$\sigma(1),\sigma(2),\dots$ は並べ替えです。そのため、足す順序を変えても和が変わらないことから、左辺は変わりません。
+
+ここまでの主張に、例をはめます。まず、$a=\frac13$、$b=0.34$ の間の有理数を、証明の手順で探します。$b-a=\frac{34}{100}-\frac13=\frac{102-100}{300}=\frac1{150}$ なので、$\frac1{b-a}=150$ より大きい整数として $q=151$ をとると、$q(b-a)=\frac{151}{150}>1$ です。
+
+$qa=\frac{151}3=50.33\ldots$ です。$n_1>qa$ となる整数として $n_1=51$ を、$n_2>-qa=-50.33\ldots$ となる整数として $n_2=-50$ をとると、$-n_2=50$ から $n_1=51$ までの整数のうち、$qa$ より大きいものは $51$ だけなので、$p=51$ です。
+
+$qb=151\times0.34=51.34$ なので、$qa<p\le qa+1<qb$ は $50.33\ldots<51\le51.33\ldots<51.34$ となり、各辺を $151$ で割ると、$\frac13<\frac{51}{151}<0.34$ です。
+
+組の列では、組 $(2,3)$ は、$n=5$、$T_5=\frac{3\times4}2=6$ なので、$6+2=8$ 番目です。並べると、$(1,1),(1,2),(2,1),(1,3),(2,2),(3,1),(1,4),(2,3)$ で、確かに8番目です。逆に、$m=8$ では、$T_4=3<8$、$T_5=6<8\le T_6=10$ なので $n=5$ で、$k=8-6=2$、$l=5-2=3$ です。
+
+有理数の列は、$v_1=\frac11$、$v_2=\frac12$、$v_3=\frac21$、$v_4=\frac13$、$v_5=\frac22$、$v_6=\frac31$ から、$r_1=0$、$r_2=1$、$r_3=-1$、$r_4=\frac12$、$r_5=-\frac12$、$r_6=2$、$r_7=-2$、$r_8=\frac13$ と始まります。$v_5=\frac22=1$ は $v_1$ と同じ数なので、$r_{10}=1$ は $r_2$ と同じ数です。このように、同じ有理数が何度も出てきます。
+
+和の例として、$c_k=\frac1{2^k}$ をとります。部分和は $S_N=1-\frac1{2^N}$ です。$N=1$ では $S_1=\frac12=1-\frac12$ で、$S_N=1-\frac1{2^N}$ なら $S_{N+1}=1-\frac1{2^N}+\frac1{2^{N+1}}=1-\frac1{2^{N+1}}$ となるからです。
+
+どの部分和も $1$ より小さいので、$1$ は部分和を集めた集合の上界です。$\varepsilon>0$ に対して、「上限と下限」の項目でアルキメデスの性質から導いた主張（$L\ge0$ と $\varepsilon>0$ に対して、$\frac L{2^j}<\varepsilon$ となる $0$ 以上の整数 $j$ がある）を $L=1$ で使うと、$\frac1{2^j}<\varepsilon$ となる $j$ があり、$S_{j+1}=1-\frac1{2^{j+1}}>1-\frac1{2^j}>1-\varepsilon$ です。上限の言い直しから、部分和を集めた集合の上限は $1$ で、$\sum_{k=1}^\infty\frac1{2^k}=1$ です。
+
+隣り合う2項を入れ替える並べ替え $\sigma(2i-1)=2i$、$\sigma(2i)=2i-1$（$i=1,2,\dots$）では、並べ替えた数列は $\frac14,\frac12,\frac1{16},\frac18,\dots$ で、部分和は $\frac14,\frac34,\frac{13}{16},\frac{15}{16},\dots$ で、どれも $1$ 以下です。足す順序を変えても和が変わらないことから、並べ替えた数列の和も $1$ です。
+
+組ごとの和の例として、$c_{k,l}=\frac1{2^{k+l}}$ をとります。$k$ ごとの部分和は、$\frac1{2^k}$ をくくり出して $S_N=1-\frac1{2^N}$ を使い、括弧を開くと、次のとおりです。
+
+$$
+\sum_{l=1}^{N}\frac1{2^{k+l}}=\frac1{2^k}\sum_{l=1}^{N}\frac1{2^l}=\frac1{2^k}\Big(1-\frac1{2^N}\Big)=\frac1{2^k}-\frac1{2^{k+N}}
+$$
+
+どの部分和も $\frac1{2^k}$ より小さく、$\varepsilon>0$ に対して、同じ主張を $L=\frac1{2^k}$ で使うと、$\frac L{2^j}=\frac1{2^{k+j}}<\varepsilon$ となる $j$ があります。$N=j+1$ の部分和は $\frac1{2^k}-\frac1{2^{k+j+1}}$ で、$\frac1{2^{k+j+1}}<\frac1{2^{k+j}}<\varepsilon$ なので、$\frac1{2^k}-\varepsilon$ より大きくなります。したがって、上限の言い直しから $\gamma_k=\frac1{2^k}$ で、$Y=\sum_{k=1}^\infty\frac1{2^k}=1$ です。
+
+組の列の順に足すと、$k+l=n$ の $n-1$ 個の組の項はどれも $\frac1{2^n}$ なので、$k+l=n$ の組までの部分和は、$n=2,3,4,5,6$ で $\frac14,\frac12,\frac{11}{16},\frac{13}{16},\frac{57}{64}$ です。主張から $X=Y=1$ で、性質1から、これらの部分和はどれも $1$ 以下です。
+
+<!-- 出典（有理数と、列に並べられる集合）：可算集合の定義（有限集合も含める）と、別の呼び方：英語版 Wikipedia "Countable set"（"it is finite or it can be put in one to one correspondence with the set of natural numbers"、"An alternative style uses countable to mean what is here called countably infinite, and at most countable to mean what is here called countable"、空でない集合が可算であることと、自然数からの全射があることが同じ："S is empty or there exists a surjective function from ℕ to S."）。有理数の集合が可算で、実数の集合が可算でないこと：同じ記事（"ℤ (the set of all integers) and ℚ (the set of all rational numbers) are countable."、"The set of real numbers is uncountable"）、英語版 Wikipedia "Cantor's diagonal argument"（"The uncountability of the real numbers was already established by Cantor's first uncountability proof"）。組を斜めの順に数える並べ方（カントールの対関数）：英語版 Wikipedia "Pairing function"（"The graphical shape of Cantor's pairing function, a diagonal progression, is a standard trick in working with infinite sequences and countability."）。有理数が実数の中で稠密であること：英語版 Wikipedia "Rational number"（"the rational numbers form a dense subset of the real numbers"）。Claude が 2026-12-12 に確かめた。 -->
+
+**外測度**：「有理数と、列に並べられる集合」の項目までで、上限と下限、$0$ 以上の数を無限個足した和、組ごとの数を足した和を用意しました。この項目では、それらを使って、$[-1,1]$ の部分集合の外測度を定め、次の3つを示します。1つ目は、集合を大きくしても、外測度は小さくならないことです。2つ目は、空集合と、列に並べられる集合の外測度が $0$ であることです。3つ目は、集合の列を合わせた集合の外測度が、各集合の外測度を足した和以下であることです。
+
+これらが要る理由は、次のとおりです。方針の項目で、外測度は $[-1,1]$ のどの部分集合にも決まる長さの候補で、可測集合の項目では、重なりのない集合の列を合わせたときに、外測度が各集合の外測度の和になるように、集合を選び出すと述べました。3つ目の性質は、合わせた集合の外測度が、各集合の外測度の和を超えないことを、どの集合の列についても保証します。そのため、可測集合の項目では、逆向きの不等号を示すことが中心になります。また、方針の項目の $\operatorname{sgn}(t)^2$ の例では、1点だけからなる集合の長さを $0$ としました。2つ目の性質は、1点だけからなる集合の外測度が $0$ であることを含み、その値が外測度からも出てくることを示します。
+
+方針は、次のとおりです。外測度は、集合を覆う開区間の列について、幅の和を集めた集合の下限として定めます。1つ目の性質は、大きい集合を覆う列が、小さい集合も覆うことから示します。2つ目の性質は、列に並べた要素の $k$ 番目を、幅 $\frac\varepsilon{2^k}$ の開区間で覆って示します。3つ目の性質は、各集合を、幅の和と外測度の差が $\frac\varepsilon{2^k}$ より小さい開区間の列で覆い、それらを1つの列にまとめて、まとめた列の幅の和を、組ごとの数を足した和として計算します。
+
+幅の和の計算で何度も使う和を、先に求めます。
+
+> $c\ge0$ に対して、$\sum_{k=1}^\infty\frac c{2^k}=c$ である。
+
+「有理数と、列に並べられる集合」の項目の例で、$\sum_{k=1}^N\frac1{2^k}=1-\frac1{2^N}$ を示しました。部分和から $c$ をくくり出して、この式を使い、括弧を開くと、次のとおりです。
+
+$$
+\sum_{k=1}^N\frac c{2^k}=c\sum_{k=1}^N\frac1{2^k}=c\Big(1-\frac1{2^N}\Big)=c-\frac c{2^N}
+$$
+
+$\frac c{2^N}\ge0$ なので、どの部分和も $c$ 以下で、$c$ は部分和を集めた集合の上界です。$\varepsilon>0$ に対して、「上限と下限」の項目でアルキメデスの性質から導いた主張（$L\ge0$ と $\varepsilon>0$ に対して、$\frac L{2^j}<\varepsilon$ となる $0$ 以上の整数 $j$ がある）を $L=c$ で使うと、$\frac c{2^j}<\varepsilon$ となる $j$ があります。$N=j+1$ の部分和は $c-\frac c{2^{j+1}}$ で、$\frac c{2^{j+1}}\le\frac c{2^j}<\varepsilon$ なので、$c-\varepsilon$ より大きくなります。上限の言い直しから、部分和を集めた集合の上限は $c$ で、和は $c$ です。
+
+次に、外測度を定めます。このノートで扱う関数は $[-1,1]$ の上で定まるので、ここでは $[-1,1]$ の部分集合だけを考えます。
+
+開区間 $(a,b)$（$a<b$）の幅は $b-a$ で、正の数です。開区間の列 $(a_1,b_1),(a_2,b_2),\dots$（どの $k$ でも $a_k<b_k$）が集合 $A$ を**覆う**とは、$A$ のどの要素も、少なくとも1つの $(a_k,b_k)$ に属することです。これは、ワイエルシュトラスの近似定理の証明の「有界性」の項目で定めた「覆う」を、覆う側が開区間の列の場合に当てはめたものです。覆う列の幅の和 $\sum_{k=1}^\infty(b_k-a_k)$ は、$0$ 以上の数を無限個足した和なので、実数か $\infty$ です。
+
+$[-1,1]$ の部分集合 $A$ について、$A$ を覆う開区間の列のうち、幅の和が実数になるものをすべて考え、その幅の和を集めた集合を $\mathcal W(A)$ と書きます。
+
+$\mathcal W(A)$ は空ではありません。$k=1,2,\dots$ に対する開区間 $\big(-\frac4{2^k},\frac4{2^k}\big)$ の列は、1つ目が $(-2,2)$ で $[-1,1]$ を含むので、$A$ を覆います。幅は $\frac8{2^k}$ なので、幅の和は、前の主張を $c=8$ で使うと $8$ で、$8$ は $\mathcal W(A)$ の要素です。
+
+また、$0$ は $\mathcal W(A)$ の下界です。「有理数と、列に並べられる集合」の項目の性質1（どの部分和も和以下）から、幅の和は最初の部分和 $b_1-a_1>0$ 以上だからです。したがって、「上限と下限」の項目で示したとおり、下に有界な空でない集合 $\mathcal W(A)$ には下限があります。この下限を、$A$ の**外測度**と呼び、$\lambda^*(A)$ と書きます。
+
+$$
+\lambda^*(A)=\inf\mathcal W(A)
+$$
+
+幅の和が $\infty$ の列を $\mathcal W(A)$ から除いたのは、下限を、実数の集合について定めたためです。
+
+下限の定義と言い直しから、外測度について次の2つが分かります。1つ目は、$A$ を覆う開区間の列で幅の和が実数のものについて、$\lambda^*(A)$ はその幅の和以下であることです（下限は下界だからです）。幅の和が $\infty$ の列についても、実数は $\infty$ より小さいので、$\lambda^*(A)$ は幅の和以下です。2つ目は、どんな $\varepsilon>0$ に対しても、幅の和が $\lambda^*(A)+\varepsilon$ より小さい、$A$ を覆う開区間の列があることです（下限の言い直しの2つ目の条件で、そこでの要素は $\mathcal W(A)$ の要素、つまり、ある覆う列の幅の和です）。
+
+また、$0$ は $\mathcal W(A)$ の下界で、下限はどの下界以上でもあるので、$0\le\lambda^*(A)$ です。$8$ は $\mathcal W(A)$ の要素なので、$\lambda^*(A)\le8$ です。したがって、外測度はいつも実数です。
+
+1つ目の性質を示します。
+
+> $A\subseteq B\subseteq[-1,1]$ なら、$\lambda^*(A)\le\lambda^*(B)$ である。
+
+$B$ を覆う開区間の列は、$A$ も覆います。$A$ の要素は $B$ の要素で、$B$ の要素はどれも、列のどれかの開区間に属するからです。そのため、$\mathcal W(B)$ の要素はどれも $\mathcal W(A)$ の要素です。$\lambda^*(A)$ は $\mathcal W(A)$ の下界なので、$\mathcal W(B)$ のどの要素以下でもあり、$\mathcal W(B)$ の下界です。$\lambda^*(B)$ は $\mathcal W(B)$ の下限で、下限はどの下界以上でもあるので、$\lambda^*(A)\le\lambda^*(B)$ です。
+
+2つ目の性質を示します。
+
+> $A\subseteq[-1,1]$ が空集合か、列に並べられる集合なら、$\lambda^*(A)=0$ である。
+
+$\varepsilon>0$ をとります。$A$ が列に並べられるときは、$A$ のどの要素も少なくとも1つの項として出てくる、$A$ の要素の列 $x_1,x_2,\dots$ をとります。$A$ が空集合のときは、$k=1,2,\dots$ のすべてで $x_k=0$ とします。$k=1,2,\dots$ に対して、$x_k$ を真ん中の点とする、次の開区間を考えます。
+
+$$
+\Big(x_k-\frac\varepsilon{2^{k+1}},\ x_k+\frac\varepsilon{2^{k+1}}\Big)
+$$
+
+幅は $\frac{2\varepsilon}{2^{k+1}}=\frac\varepsilon{2^k}$ です。$A$ の要素はどれも、ある $x_k$ に等しく、$x_k$ はこの開区間に属するので、この列は $A$ を覆います（$A$ が空集合なら、確かめる要素がないので、覆うことが成り立ちます）。幅の和は、最初の主張を $c=\varepsilon$ で使うと $\varepsilon$ で、実数なので、$\varepsilon$ は $\mathcal W(A)$ の要素です。したがって $\lambda^*(A)\le\varepsilon$ です。
+
+これは、どの $\varepsilon>0$ でも成り立ちます。もし $\lambda^*(A)>0$ なら、$\varepsilon=\frac{\lambda^*(A)}2$ とおくと $\lambda^*(A)\le\frac{\lambda^*(A)}2$ で、両辺から $\frac{\lambda^*(A)}2$ を引くと $\frac{\lambda^*(A)}2\le0$ となり、$\lambda^*(A)>0$ に反します。$0\le\lambda^*(A)$ と合わせて、$\lambda^*(A)=0$ です。
+
+1点 $x$ だけからなる集合（$x\in[-1,1]$）は、$x,x,x,\dots$ と列に並べられるので、外測度は $0$ です。要素が有限個の集合も、「有理数と、列に並べられる集合」の項目で見たとおり列に並べられるので、外測度は $0$ です。
+
+3つ目の性質の前に、集合を合わせることを記号で書きます。集合の列 $A_1,A_2,\dots$ について、少なくとも1つの $A_k$ に属する要素をすべて集めた集合を、$A_1,A_2,\dots$ の**和集合**と呼び、$\bigcup_{k=1}^\infty A_k$ と書きます。2つの集合 $A,B$ についても、少なくとも一方に属する要素をすべて集めた集合を、$A$ と $B$ の和集合と呼び、$A\cup B$ と書きます。
+
+> $A_1,A_2,\dots$ が $[-1,1]$ の部分集合なら、次の式が成り立つ（右辺は $\infty$ のこともある）。
+>
+> $$
+> \lambda^*\Big(\bigcup_{k=1}^\infty A_k\Big)\le\sum_{k=1}^\infty\lambda^*(A_k)
+> $$
+
+和集合を $A$ と書きます。$A$ の要素はどれも、ある $A_k$ に属し、$A_k\subseteq[-1,1]$ なので、$A\subseteq[-1,1]$ で、$\lambda^*(A)$ が決まります。$\lambda^*(A_k)$ はどれも $0$ 以上の実数なので、右辺は、$0$ 以上の実数を項とする数列の和です。
+
+右辺が $\infty$ なら、$\lambda^*(A)$ は実数で、実数は $\infty$ より小さいと約束したので、そのとおりです。右辺が実数だとし、$\varepsilon>0$ をとります。
+
+正の整数 $k$ ごとに、外測度について分かったことの2つ目（どの正の数に対しても、幅の和が、外測度にその正の数を足した値より小さい、覆う開区間の列がある）を、$A_k$ と正の数 $\frac\varepsilon{2^k}$ に使うと、$A_k$ を覆う開区間の列で、幅の和が $\lambda^*(A_k)+\frac\varepsilon{2^k}$ より小さいものがあります。
+
+そのような列は、$k$ ごとに1つとは限らず、ここでは選び方の規則を決めません。それでも、$k=1,2,\dots$ のそれぞれについて1つずつ選び、選んだ列をすべて一度に使います。$k$ ごとに、そのような列をすべて集めた集合は、前の段落のとおり空ではありません。このように、空でない集合の列があるとき、各集合から要素を1つずつ一度に選べることを保証するのは、**可算選択公理**と呼ばれる、集合の扱いについての約束（公理）です。可算選択公理は、集合の個数を限らない選択公理を、可算個の集合の場合に限ったものです。選択公理を含まないツェルメロ・フレンケルの集合論からは証明できないことが、コーエンによって示されています。また、解析学の多くの結果が、この公理に頼っています。方針の項目で出発点として挙げたのは、実数の2つの性質（区間縮小法の原理とアルキメデスの性質）でしたが、それとは別に、このノートでは、可算選択公理も証明せずに使います。
+
+可算選択公理を使って $k$ ごとに選んだ列を、$(a_{k,1},b_{k,1}),(a_{k,2},b_{k,2}),\dots$ とし、幅の和を $\gamma_k$ と書きます。$\gamma_k$ は $\mathcal W(A_k)$ の要素で、実数です。
+
+$$
+\gamma_k=\sum_{l=1}^\infty(b_{k,l}-a_{k,l})<\lambda^*(A_k)+\frac\varepsilon{2^k}
+$$
+
+これらの開区間を、1つの列にまとめます。「有理数と、列に並べられる集合」の項目で、正の整数の組 $(k,l)$ を、どの組もちょうど1回ずつ出てくる列 $(k_1,l_1),(k_2,l_2),\dots$ に並べました。$m=1,2,\dots$ に対して、$m$ 番目の開区間を $(a_{k_m,l_m},b_{k_m,l_m})$ とする列を考えます。
+
+この列は $A$ を覆います。$A$ の要素 $t$ をとると、$t$ はある $A_k$ に属し、$A_k$ を覆う列のある開区間 $(a_{k,l},b_{k,l})$ に属します。組 $(k,l)$ は組の列のどこかに出てくるので、それを $m$ 番目とすると、$t$ はまとめた列の $m$ 番目の開区間に属します。
+
+まとめた列の幅の和を求めます。組ごとの数を足した和の主張を、$c_{k,l}=b_{k,l}-a_{k,l}$（$0$ 以上の実数）に使います。どの $k$ でも $\sum_{l=1}^\infty c_{k,l}=\gamma_k$ は実数なので、主張の仮定が成り立ち、次のとおりです。
+
+$$
+\sum_{m=1}^\infty(b_{k_m,l_m}-a_{k_m,l_m})=\sum_{k=1}^\infty\gamma_k
+$$
+
+右辺を押さえます。正の整数 $N$ をとり、$\gamma_k<\lambda^*(A_k)+\frac\varepsilon{2^k}$ を $k=1,\dots,N$ について足すと、右辺は $\sum_{k=1}^N\big(\lambda^*(A_k)+\frac\varepsilon{2^k}\big)$ です。有限個の数を足す順序は変えてよいので、この右辺を、$\lambda^*(A_k)$ の和と $\frac\varepsilon{2^k}$ の和に分けると、次のとおりです。
+
+$$
+\sum_{k=1}^N\gamma_k<\sum_{k=1}^N\lambda^*(A_k)+\sum_{k=1}^N\frac\varepsilon{2^k}
+$$
+
+右辺の1つ目の和は、$\sum_{k=1}^\infty\lambda^*(A_k)$ の部分和なので、性質1からその和以下です。この和は実数だとしているので、1つ目の和をこの和で置き換えると、次のとおりです。
+
+$$
+\sum_{k=1}^N\gamma_k<\sum_{k=1}^\infty\lambda^*(A_k)+\sum_{k=1}^N\frac\varepsilon{2^k}
+$$
+
+右辺の2つ目の和は、最初の主張を $c=\varepsilon$ で使った和 $\sum_{k=1}^\infty\frac\varepsilon{2^k}=\varepsilon$ の部分和なので、性質1から $\varepsilon$ 以下です。2つ目の和を $\varepsilon$ で置き換えると、どの $N$ でも次が成り立ちます。
+
+$$
+\sum_{k=1}^N\gamma_k<\sum_{k=1}^\infty\lambda^*(A_k)+\varepsilon
+$$
+
+右辺は $N$ によらない実数なので、「有理数と、列に並べられる集合」の項目の性質2（実数 $U$ がどの部分和以上でもあれば、和は $U$ 以下の実数）を、$U$ をこの右辺として使うと、$\sum_{k=1}^\infty\gamma_k$ は実数で、次のとおりです。
+
+$$
+\sum_{k=1}^\infty\gamma_k\le\sum_{k=1}^\infty\lambda^*(A_k)+\varepsilon
+$$
+
+まとめた列は $A$ を覆い、その幅の和は、組ごとの和の主張で求めたとおり $\sum_{k=1}^\infty\gamma_k$ で、実数です。外測度について分かったことの1つ目（覆う開区間の列で幅の和が実数のものについて、外測度はその幅の和以下）から、$\lambda^*(A)$ はこの幅の和以下です。前の不等式と合わせると、次が成り立ちます。
+
+$$
+\lambda^*(A)\le\sum_{k=1}^\infty\gamma_k\le\sum_{k=1}^\infty\lambda^*(A_k)+\varepsilon
+$$
+
+これは、どの $\varepsilon>0$ でも成り立ちます。右辺の和を $Y$ と書きます。もし $\lambda^*(A)>Y$ なら、$\varepsilon=\frac{\lambda^*(A)-Y}2$ とおくと、$\lambda^*(A)\le Y+\frac{\lambda^*(A)-Y}2$ で、両辺から $\frac{\lambda^*(A)+Y}2$ を引くと $\frac{\lambda^*(A)-Y}2\le0$ となり、$\lambda^*(A)>Y$ に反します。したがって、$\lambda^*(A)\le Y$ です。
+
+2つの集合の和集合についても、同じ不等式が成り立ちます。
+
+> $A,B\subseteq[-1,1]$ なら、$\lambda^*(A\cup B)\le\lambda^*(A)+\lambda^*(B)$ である。
+
+$A_1=A$、$A_2=B$ とし、$k\ge3$ では $A_k$ を空集合とします。少なくとも1つの $A_k$ に属する要素は、$A$ か $B$ に属する要素なので、和集合 $\bigcup_{k=1}^\infty A_k$ は $A\cup B$ です。
+
+空集合の外測度は $0$ なので、$\sum_{k=1}^\infty\lambda^*(A_k)$ の部分和は、$N=1$ で $\lambda^*(A)$、$N\ge2$ で $\lambda^*(A)+\lambda^*(B)$ です。$\lambda^*(B)\ge0$ なので、部分和を集めた集合 $\{\lambda^*(A),\ \lambda^*(A)+\lambda^*(B)\}$ の最大の要素は $\lambda^*(A)+\lambda^*(B)$ で、「上限と下限」の項目で示したとおり、最大の要素は上限です。そのため、和は $\lambda^*(A)+\lambda^*(B)$ で、前の主張から、示す不等式が成り立ちます。
+
+ここまでの主張に、例をはめます。まず、$c=8$ の和では、部分和 $8-\frac8{2^N}$ は、$N=1,2,3,4$ で $4,6,7,\frac{15}2$ です。
+
+$\varepsilon=\frac1{10}$ では、$\frac8{2^j}<\frac1{10}$ となる $j$ として $j=7$（$\frac8{128}=\frac1{16}$）をとると、$N=8$ の部分和は $8-\frac8{256}=8-\frac1{32}$ で、$8-\frac1{10}$ より大きくなります。
+
+外測度の定義では、$[-1,1]$ を覆う開区間の列 $(-2,2),(-1,1),\big(-\frac12,\frac12\big),\big(-\frac14,\frac14\big),\dots$ の幅は $4,2,1,\frac12,\dots$ で、幅の和は $8$ です。したがって、$8$ は $\mathcal W([-1,1])$ の要素で、$\lambda^*([-1,1])\le8$ です。
+
+1つ目の性質では、$A=\big[0,\frac12\big]$、$B=[-1,1]$ とすると $A\subseteq B$ です。$B$ を覆う前の段落の列は、$A$ も覆うので、$8$ は $\mathcal W(A)$ の要素でもあります。$\big[0,\frac12\big]$ と $[-1,1]$ の外測度の値は、次の「区間の外測度」の項目で求め、そこで $\lambda^*(A)\le\lambda^*(B)$ を値で確かめます。
+
+2つ目の性質では、集合 $\big\{0,\frac12\big\}$ を、$0,\frac12,\frac12,\frac12,\dots$ と列に並べます。$\varepsilon=\frac1{10}$ では、開区間は $\big(-\frac1{40},\frac1{40}\big)$、$\big(\frac12-\frac1{80},\frac12+\frac1{80}\big)$、$\big(\frac12-\frac1{160},\frac12+\frac1{160}\big),\dots$ で、幅は $\frac1{20},\frac1{40},\frac1{80},\dots$、幅の和は $\frac1{10}$ です。
+
+$[-1,1]$ に入る有理数の集合 $Q_1=\{\,t\in\mathbb Q\mid -1\le t\le1\,\}$ も、列に並べられます。「有理数と、列に並べられる集合」の項目の有理数の列 $r_1,r_2,\dots$ を使い、$r_j$ が $[-1,1]$ に入るなら $x_j=r_j$、入らないなら $x_j=0$ とすると、$x_1,x_2,\dots$ は $Q_1$ の要素の列で、$Q_1$ のどの要素も出てきます。
+
+$r_1,\dots,r_8$ が $0,1,-1,\frac12,-\frac12,2,-2,\frac13$ なので、$x_1,\dots,x_8$ は $0,1,-1,\frac12,-\frac12,0,0,\frac13$ です。したがって、$\lambda^*(Q_1)=0$ です。2つの実数の間には有理数があるので、$[-1,1]$ の中のどんなに短い開区間にも $Q_1$ の要素がありますが、それでも $Q_1$ の外測度は $0$ です。
+
+3つ目の性質では、$k=1,2,\dots$ に対して $A_k=\big\{\frac1k\big\}$ とします。和集合は $\big\{1,\frac12,\frac13,\dots\big\}$ で、1点の集合の外測度は $0$ なので、各 $\lambda^*(A_k)$ は $0$ です。
+
+証明の手順では、$A_k$ を、$l=1,2,\dots$ に対する開区間 $\big(\frac1k-\frac\varepsilon{2^{k+l+2}},\frac1k+\frac\varepsilon{2^{k+l+2}}\big)$（幅 $\frac\varepsilon{2^{k+l+1}}$）の列で覆えます。最初の主張を $c=\frac\varepsilon{2^{k+1}}$ で使うと、幅の和は $\gamma_k=\frac\varepsilon{2^{k+1}}$ で、$\lambda^*(A_k)+\frac\varepsilon{2^k}=\frac\varepsilon{2^k}$ より小さくなっています。
+
+まとめた列の最初の3つは、組 $(1,1),(1,2),(2,1)$ に対応する $\big(1-\frac\varepsilon{16},1+\frac\varepsilon{16}\big)$、$\big(1-\frac\varepsilon{32},1+\frac\varepsilon{32}\big)$、$\big(\frac12-\frac\varepsilon{32},\frac12+\frac\varepsilon{32}\big)$ です。まとめた列の幅の和は $\sum_{k=1}^\infty\frac\varepsilon{2^{k+1}}$ で、最初の主張を $c=\frac\varepsilon2$ で使うと $\frac\varepsilon2$ です。これは、証明で押さえた値 $\sum_{k=1}^\infty\lambda^*(A_k)+\varepsilon=\varepsilon$ 以下です。
+
+示した不等式の右辺は $\sum_{k=1}^\infty\lambda^*(A_k)=0$ なので、和集合の外測度は $0$ 以下です。外測度は $0$ 以上なので、和集合の外測度は $0$ です。
+
+2つの集合の和集合では、$A=\{0\}$、$B=Q_1$ とすると、$A\cup B=Q_1$ で、$\lambda^*(Q_1)\le0+0=0$ となり、2つ目の性質の結果と一致します。
+
+<!-- 出典（外測度）：ルベーグ外測度の定義（開区間の列で覆い、幅の和の下限をとる）と記号 λ*：英語版 Wikipedia "Lebesgue measure" の Carathéodory characterization の節（"For any subset E⊆ℝ, the Lebesgue outer measure λ∗(E) is defined as an infimum"、λ∗(E) = inf{ ∑_{k=1}^∞ ℓ(I_k) : (I_k)_{k∈ℕ} is a sequence of open intervals with E ⊂ ⋃_{k=1}^∞ I_k }）。同じ記事の Construction の節は、閉じた箱（退化したものも許す）の可算個の集まりで定義しており、覆う側の取り方には流儀がある。ここでは $[-1,1]$ の部分集合に限り、空でない開区間の列だけを使った。可算集合の測度が 0 であること：同じ記事（"Any countable set of real numbers has Lebesgue measure 0."、"All countable sets are null sets."）。外測度の条件（空集合で 0、単調、可算劣加法的）：英語版 Wikipedia "Outer measure"（"null empty set: μ(∅)=0"、"monotone: if A and B are subsets of X with A⊆B, then μ(A)≤μ(B)"、"for arbitrary subsets B1,B2,… of X, μ(⋃_{j=1}^∞ B_j)≤∑_{j=1}^∞ μ(B_j)."。Halmos と Folland による定義として）。可算選択公理：英語版 Wikipedia "Axiom of countable choice"（"states that every countable collection of non-empty sets must have a choice function"、Applications の節 "ACω is particularly useful for the development of mathematical analysis, where many results depend on having a choice function for a countable collection of sets of real numbers."、Relation to other axioms の節 "Paul Cohen showed that ACω is not provable in Zermelo–Fraenkel set theory (ZF) without the axiom of choice."）、日本語版 Wikipedia「可算選択公理」（「空でない集合からなる可算な集合族があったときに、それぞれの集合から一つずつ元を選び出して新しい集合を作ることができるという公理である。」「選択公理を可算集合族に限定したものになっている。」）。Claude が 2026-12-12 に確かめた。 -->
+
+**区間の外測度**：「外測度」の項目で、$[-1,1]$ の部分集合 $A$ の外測度 $\lambda^*(A)$ を、$A$ を覆う開区間の列の幅の和で実数のものを集めた集合 $\mathcal W(A)$ の下限として定め、空集合と列に並べられる集合の外測度が $0$ であることを示しました。区間の外測度は、まだ求めていません。この項目では、$[-1,1]$ に含まれる区間の外測度が、区間の幅に等しいことを示します。
+
+これが要る理由は、次のとおりです。方針の項目で、長さに求める性質の1つとして、区間では幅に等しいことを挙げ、外測度が区間の幅に等しいことを、この項目で示すと述べました。外測度は、$[-1,1]$ のどの部分集合にも決まる長さの候補なので、区間では、長さとしてふつう使う幅に一致していなければ、長さの候補になりません。
+
+方針は、次のとおりです。閉区間 $[a,b]$ について、外測度が $b-a$ 以下であることと、$b-a$ 以上であることを分けて示します。$b-a$ 以下であることは、$[a,b]$ を、幅の和が $b-a$ より少しだけ大きい開区間の列で覆って示します。$b-a$ 以上であることは、$[a,b]$ を覆うどの開区間の列でも、幅の和が $b-a$ 以上であること（$b-a$ が $\mathcal W([a,b])$ の下界であること）から示します。
+
+そのために、先に2つのことを示します。1つは、閉区間を覆う開区間の列では、最初の有限個だけで閉区間を覆えることで、一様連続性の証明の悪い区間と同じ形の背理法と、区間縮小法の原理で示します。もう1つは、有限個の開区間で閉区間を覆うと、幅の和が閉区間の幅より大きいことで、開区間の個数についての数学的帰納法で示します。開区間や、片方の端だけを含む区間は、閉区間との違いが端の点だけなので、「外測度」の項目の性質から導きます。
+
+まず、「外測度」の項目で2回、その場で行った議論を、主張にしておきます。どの $\varepsilon>0$ でも成り立つ不等式から、$\varepsilon$ を取り除く議論で、この項目でも使います。
+
+> 実数 $x,y$ について、どの $\varepsilon>0$ でも $x\le y+\varepsilon$ なら、$x\le y$ である。
+
+もし $x>y$ なら、$\varepsilon=\frac{x-y}2$ は正の数なので、仮定から $x\le y+\frac{x-y}2$ です。両辺から $\frac{x+y}2$ を引くと $\frac{x-y}2\le0$ となり、$x>y$ に反します。したがって、$x\le y$ です。
+
+次に、覆う列の最初の有限個で覆えることを示します。
+
+> 閉区間 $[a,b]$（$a\le b$）を、開区間の列 $(u_1,v_1),(u_2,v_2),\dots$ が覆うなら、ある正の整数 $N$ について、最初の $N$ 個の開区間 $(u_1,v_1),\dots,(u_N,v_N)$ が $[a,b]$ を覆う。
+
+この主張は、ハイネ・ボレルの被覆定理と呼ばれる定理の1つの形です。ボレルが 1895 年に最初に示した形も、覆う側の集合を可算個に限ったものでした。
+
+この証明の中では、閉区間 $J$ が、どの正の整数 $N$ についても、最初の $N$ 個の開区間では覆えないとき、$J$ を**悪い区間**と呼びます。一様連続性の証明でも悪い区間と呼びましたが、条件は違います。区間を2つに分けて悪い方を残し、区間縮小法の原理で得た点から矛盾を導く、という形が同じなので、同じ名前にしました。$[a,b]$ が悪い区間だとして、矛盾を導きます。
+
+$J_0=[a_0,b_0]$ を、$a_0=a$、$b_0=b$ で定めます。悪い区間 $J_j=[a_j,b_j]$（$a_j\le b_j$）から、$J_{j+1}$ を次のように作ります。中点を $d_j=\frac{a_j+b_j}2$ とおきます。$a_j\le b_j$ の両辺に $a_j$ を足して $2$ で割ると $a_j\le d_j$、$b_j$ を足して $2$ で割ると $d_j\le b_j$ です。
+
+$[a_j,d_j]$ と $[d_j,b_j]$ の少なくとも一方は、悪い区間です。2つとも悪い区間でないとすると、ある正の整数 $N_1$ について、最初の $N_1$ 個が $[a_j,d_j]$ を覆い、ある正の整数 $N_2$ について、最初の $N_2$ 個が $[d_j,b_j]$ を覆います。$N_1,N_2$ の大きい方を $N$ とすると、最初の $N$ 個は、最初の $N_1$ 個と最初の $N_2$ 個をどちらも含むので、$[a_j,d_j]$ と $[d_j,b_j]$ を両方とも覆います。
+
+$J_j$ の要素 $t$ は、$t\le d_j$ なら $[a_j,d_j]$ に、$t\ge d_j$ なら $[d_j,b_j]$ に属するので、最初の $N$ 個は $J_j$ を覆います。これは、$J_j$ が悪い区間であることに反します。
+
+そこで、$[a_j,d_j]$ が悪い区間なら、$J_{j+1}=[a_j,d_j]$ とします。$[a_j,d_j]$ が悪い区間でなければ、少なくとも一方は悪い区間なので、$[d_j,b_j]$ が悪い区間で、$J_{j+1}=[d_j,b_j]$ とします。どちらの場合も、$J_{j+1}$ は、左端が右端以下の閉区間で、悪い区間です。$a_j\le d_j\le b_j$ なので、$J_{j+1}$ は $J_j$ に含まれます。
+
+$J_j$ の幅を $\ell_j=b_j-a_j$ と書きます。$d_j-a_j$ と $b_j-d_j$ はどちらも $\frac{\ell_j}2$ なので、$\ell_{j+1}=\frac{\ell_j}2$ です。$\ell_0=b-a$ で、ある $j$ で $\ell_j=\frac{b-a}{2^j}$ なら $\ell_{j+1}=\frac{b-a}{2^{j+1}}$ なので、$j$ についての数学的帰納法で、$0$ 以上のすべての整数 $j$ について、次が成り立ちます。
+
+$$
+\ell_j=\frac{b-a}{2^j}
+$$
+
+こうして、悪い区間の入れ子の列 $J_0\supset J_1\supset J_2\supset\cdots$ ができます。一様連続性の証明で区間の書き方を述べたところで示したとおり、閉区間は空でなく、有界です。そのため、区間縮小法の原理（空でない有界な閉区間の入れ子の列には、すべての区間に入る点がある）から、すべての $J_j$ に入る点があります。その点を $s$ とします。
+
+$s$ は $J_0=[a,b]$ に入るので、列のある開区間 $(u_k,v_k)$ に属し、$u_k<s<v_k$ です。$s-u_k$ と $v_k-s$ の小さい方を $\delta$ とすると、$\delta>0$ です。「上限と下限」の項目でアルキメデスの性質から導いた主張（$L\ge0$ と $\varepsilon>0$ に対して、$\frac L{2^j}<\varepsilon$ となる $0$ 以上の整数 $j$ がある）を、$L=b-a$、$\varepsilon=\delta$ で使うと、$\ell_j<\delta$ となる $j$ があります。
+
+この $j$ について、$J_j$ が $(u_k,v_k)$ に含まれることを示します。$J_j$ の要素 $t$ をとります。$s$ と $t$ はどちらも $J_j=[a_j,b_j]$ に入るので、$a_j\le s\le b_j$、$a_j\le t\le b_j$ です。$t\ge a_j$ から始めて、$b_j\ge s$、$\ell_j<\delta$、$\delta\le s-u_k$ を順に使うと、次のとおりです。
+
+$$
+t\ge a_j=b_j-\ell_j\ge s-\ell_j>s-\delta\ge s-(s-u_k)=u_k
+$$
+
+右側では、$t\le b_j$ から始めて、$a_j\le s$、$\ell_j<\delta$、$\delta\le v_k-s$ を順に使うと、次のとおりです。
+
+$$
+t\le b_j=a_j+\ell_j\le s+\ell_j<s+\delta\le s+(v_k-s)=v_k
+$$
+
+$u_k<t<v_k$ なので、$t$ は $(u_k,v_k)$ に属します。したがって、$(u_k,v_k)$ を含む最初の $k$ 個の開区間は、$J_j$ を覆います。これは、$J_j$ が悪い区間であることに反します。したがって、$[a,b]$ は悪い区間ではなく、ある正の整数 $N$ について、最初の $N$ 個が $[a,b]$ を覆います。
+
+次に、有限個の開区間で覆うときの幅の和を調べます。
+
+> 閉区間 $[a,b]$（$a\le b$）を、$n$ 個の開区間 $(u_1,v_1),\dots,(u_n,v_n)$ が覆うなら、幅の和は $b-a$ より大きい。
+>
+> $$
+> \sum_{k=1}^n(v_k-u_k)>b-a
+> $$
+
+$n$ についての数学的帰納法で示します。$n$ ごとに確かめるのは、「どの閉区間と、それを覆うどの $n$ 個の開区間についても、幅の和は閉区間の幅より大きい」ことです。
+
+$n=1$ のとき：$(u_1,v_1)$ が $[a,b]$ を覆うので、$a$ と $b$ は $(u_1,v_1)$ に属し、$u_1<a$、$b<v_1$ です。2つの不等式を足すと $u_1+b<a+v_1$ で、両辺から $u_1+a$ を引くと $b-a<v_1-u_1$ となり、主張が成り立ちます。
+
+$n\ge2$ のとき：$n-1$ 個の場合に主張が成り立つとし、$n$ 個の開区間が $[a,b]$ を覆うとします。$b$ は $[a,b]$ の要素なので、少なくとも1つの開区間に属します。有限個の数の和は足す順序によらないので、開区間の順を入れ替えて、$b$ が属する開区間を $n$ 番目にしても、幅の和は変わりません。そこで、$u_n<b<v_n$ とします。$u_n$ と $a$ の大小で、2つの場合に分けます。
+
+$u_n<a$ の場合：$[a,b]$ の要素 $t$ は $u_n<a\le t\le b<v_n$ を満たすので、$(u_n,v_n)$ に属します。そのため、$(u_n,v_n)$ だけで $[a,b]$ を覆い、$n=1$ の場合から $v_n-u_n>b-a$ です。残りの $n-1$ 個の幅は正なので、幅の和は $v_n-u_n$ より大きく、$b-a$ より大きくなります。
+
+$a\le u_n$ の場合：$u_n<b$ なので、$[a,u_n]$ は $[a,b]$ に含まれる閉区間です。$[a,u_n]$ の要素 $t$ は、$t\le u_n$ なので、$(u_n,v_n)$ には属しません。$t$ は $[a,b]$ の要素で、$n$ 個のどれかに属するので、最初の $n-1$ 個のどれかに属します。したがって、最初の $n-1$ 個は $[a,u_n]$ を覆い、帰納法の仮定（$n-1$ 個の場合）から、次が成り立ちます。
+
+$$
+\sum_{k=1}^{n-1}(v_k-u_k)>u_n-a
+$$
+
+また、$b<v_n$ の両辺から $u_n$ を引くと、$b-u_n<v_n-u_n$ です。2つの不等式を足すと、次のとおりです。
+
+$$
+\sum_{k=1}^n(v_k-u_k)>(u_n-a)+(b-u_n)=b-a
+$$
+
+どちらの場合も $n$ 個で主張が成り立つので、数学的帰納法から、すべての正の整数 $n$ で主張が成り立ちます。
+
+これで、区間の外測度を求める準備ができました。
+
+> $-1\le a<b\le1$ なら、$\lambda^*([a,b])=b-a$ である。開区間 $(a,b)$、左端だけを含む区間 $[a,b)$、右端だけを含む区間 $(a,b]$ の外測度も、$b-a$ である。
+
+$[a,b]$ の要素 $t$ は $-1\le a\le t\le b\le1$ を満たすので、$[a,b]$ は $[-1,1]$ の部分集合で、外測度が決まります。ほかの3つの区間も $[a,b]$ に含まれるので、$[-1,1]$ の部分集合です。
+
+まず、$\lambda^*([a,b])\le b-a$ を示します。$\varepsilon>0$ をとります。覆う列は、「外測度」の項目で定めたとおり、開区間の列で、どの正の整数 $k$ にも $k$ 番目の開区間があります。そのため、$[a,b]$ を含む開区間を1つ置くだけでは足りません。そこで、そのあとに、幅の和が小さくなるように、短い開区間を並べます。
+
+次の開区間の列を考えます。1つ目は $\big(a-\frac\varepsilon4,\ b+\frac\varepsilon4\big)$ で、$k\ge2$ では、$k$ 番目を $\big(a-\frac\varepsilon{2^{k+1}},\ a+\frac\varepsilon{2^{k+1}}\big)$ とします。1つ目の開区間は $[a,b]$ を含むので、この列は $[a,b]$ を覆います。
+
+$k$ 番目の開区間の幅を $w_k$ と書くと、$w_1=\big(b+\frac\varepsilon4\big)-\big(a-\frac\varepsilon4\big)=b-a+\frac\varepsilon2$ で、$k\ge2$ では $w_k=\frac{2\varepsilon}{2^{k+1}}=\frac\varepsilon{2^k}$ です。$\frac\varepsilon2=\frac\varepsilon{2^1}$ なので、$w_1=(b-a)+\frac\varepsilon{2^1}$ と書けます。
+
+正の整数 $N$ について、部分和 $\sum_{k=1}^Nw_k$ は、$w_1$ に $w_2,\dots,w_N$ を足したものです（$N=1$ なら $w_1$ だけです）。$w_1$ を $b-a$ と $\frac\varepsilon{2^1}$ に分け、$k\ge2$ の $w_k$ に $\frac\varepsilon{2^k}$ を入れると、部分和は、$b-a$ に $\frac\varepsilon{2^1},\frac\varepsilon{2^2},\dots,\frac\varepsilon{2^N}$ を足したものになるので、次のとおりです。
+
+$$
+\sum_{k=1}^Nw_k=(b-a)+\sum_{k=1}^N\frac\varepsilon{2^k}
+$$
+
+右辺の和は、「外測度」の項目の最初の主張（$c\ge0$ に対して、$\sum_{k=1}^\infty\frac c{2^k}=c$）を $c=\varepsilon$ で使った和 $\varepsilon$ の部分和なので、「有理数と、列に並べられる集合」の項目の性質1（どの部分和も和以下）から、$\varepsilon$ 以下です。したがって、どの部分和も $b-a+\varepsilon$ 以下です。
+
+$b-a+\varepsilon$ は $N$ によらない実数なので、性質2（実数 $U$ がどの部分和以上でもあれば、和は $U$ 以下の実数）を、$U=b-a+\varepsilon$ として使うと、幅の和は実数で、次のとおりです。
+
+$$
+\sum_{k=1}^\infty w_k\le b-a+\varepsilon
+$$
+
+幅の和が実数なので、外測度について分かったことの1つ目（覆う開区間の列で幅の和が実数のものについて、外測度はその幅の和以下）から、$\lambda^*([a,b])$ はこの幅の和以下です。前の不等式と合わせると、次が成り立ちます。
+
+$$
+\lambda^*([a,b])\le\sum_{k=1}^\infty w_k\le b-a+\varepsilon
+$$
+
+これは、どの $\varepsilon>0$ でも成り立つので、この項目の最初の主張（どの $\varepsilon>0$ でも $x\le y+\varepsilon$ なら $x\le y$）を、$x=\lambda^*([a,b])$、$y=b-a$ で使うと、$\lambda^*([a,b])\le b-a$ です。
+
+次に、$\lambda^*([a,b])\ge b-a$ を示します。$[a,b]$ を覆う開区間の列で、幅の和が実数のものを1つとり、$(u_1,v_1),(u_2,v_2),\dots$ と書きます。最初の有限個で覆えるという主張から、ある正の整数 $N$ について、最初の $N$ 個が $[a,b]$ を覆います。有限個の開区間で覆うときの主張を、この $N$ 個に使うと、次が成り立ちます。
+
+$$
+\sum_{k=1}^N(v_k-u_k)>b-a
+$$
+
+左辺は、幅の和 $\sum_{k=1}^\infty(v_k-u_k)$ の部分和なので、性質1から、幅の和以下です。したがって、幅の和は $b-a$ より大きく、とくに $b-a$ 以上です。$[a,b]$ を覆う列で幅の和が実数のものは、どれもこうなるので、$b-a$ は $\mathcal W([a,b])$ の下界です。下限はどの下界以上でもあるので、$\lambda^*([a,b])\ge b-a$ です。$\lambda^*([a,b])\le b-a$ と合わせて、$\lambda^*([a,b])=b-a$ です。
+
+開区間 $(a,b)$、左端だけを含む区間 $[a,b)=\{\,t\in\mathbb R\mid a\le t<b\,\}$、右端だけを含む区間 $(a,b]=\{\,t\in\mathbb R\mid a<t\le b\,\}$（一様連続性の証明で、区間の書き方をまとめた表のとおり）のどれか1つを、$A$ と書きます。$A$ は $[a,b]$ に含まれるので、「外測度」の項目の単調性から、$\lambda^*(A)\le\lambda^*([a,b])=b-a$ です。
+
+一方、$[a,b]$ の要素で $A$ に属さないものは、端の点 $a$ か $b$ なので、$[a,b]$ は $A\cup\{a,b\}$ に含まれます。単調性と、2つの集合の和集合についての劣加法性を順に使い、要素が有限個の集合 $\{a,b\}$ の外測度が $0$ であることを使うと、次のとおりです。
+
+$$
+b-a=\lambda^*([a,b])\le\lambda^*(A\cup\{a,b\})\le\lambda^*(A)+\lambda^*(\{a,b\})=\lambda^*(A)
+$$
+
+2つを合わせて、$\lambda^*(A)=b-a$ です。
+
+なお、$a=b$ の閉区間 $[a,a]$ は、1点 $a$ だけの集合なので、「外測度」の項目で示したとおり、外測度は $0$ で、幅 $b-a=0$ に等しくなります。
+
+ここまでの主張に、例をはめます。まず、最初の有限個で覆えるという主張では、$[0,1]$ を、1つ目が $\big(-\frac1{10},\frac1{10}\big)$、$k\ge2$ で $k$ 番目が $\big(\frac1{k+1},2\big)$ の開区間の列で覆います。$[0,1]$ の点 $t$ は、$t<\frac1{10}$ なら、$-\frac1{10}<0\le t$ なので1つ目に属します。$t\ge\frac1{10}$ なら、$\frac1{11}<\frac1{10}\le t\le1<2$ なので、10番目の $\big(\frac1{11},2\big)$ に属します。
+
+$k\ge2$ の開区間は、$k$ が大きいほど左端が小さく、前の開区間を含むので、$N\ge2$ では、最初の $N$ 個の和集合は $\big(-\frac1{10},\frac1{10}\big)\cup\big(\frac1{N+1},2\big)$ です。$N=10$ では $[0,1]$ を覆いますが、$N=9$ では、点 $\frac1{10}$ がどちらにも属さないので、覆いません。
+
+この主張では、覆われる側が閉区間であることが欠かせません。$(0,1]$ を、$k$ 番目が $\big(\frac1{k+1},2\big)$ の開区間の列で覆います（$(0,1]$ の要素 $t$ には、アルキメデスの性質から $k>\frac1t$ となる正の整数 $k$ があり、$\frac1{k+1}<\frac1k<t$ なので、$t$ は $k$ 番目に属します）。最初の $N$ 個の和集合は $\big(\frac1{N+1},2\big)$ で、$(0,1]$ の要素 $\frac1{N+1}$ を含まないので、どの $N$ でも、最初の $N$ 個では覆えません。
+
+有限個の開区間で覆うときの主張では、$[0,1]$ を、$\big(-\frac1{10},\frac12\big)$ と $\big(\frac13,\frac{11}{10}\big)$ の2個で覆います。$b=1$ は2個目に属し、2個目の左端 $\frac13$ は $a=0$ 以上なので、$a\le u_n$ の場合です。$\big[0,\frac13\big]$ の点 $t$ は $-\frac1{10}<0\le t\le\frac13<\frac12$ を満たすので、$\big[0,\frac13\big]$ は1個目だけで覆われます。1個目の幅 $\frac35$ は $\frac13-0$ より大きくなっています。
+
+2個目の幅 $\frac{11}{10}-\frac13=\frac{23}{30}$ は、$1-\frac13=\frac23=\frac{20}{30}$ より大きくなっています。幅の和は $\frac35+\frac{23}{30}=\frac{41}{30}$ で、$1$ より大きくなっています。
+
+閉区間の外測度の主張では、$a=0$、$b=\frac12$、$\varepsilon=\frac1{10}$ とすると、$\lambda^*([a,b])\le b-a$ の証明の列は $\big(-\frac1{40},\frac{21}{40}\big)$、$\big(-\frac1{80},\frac1{80}\big)$、$\big(-\frac1{160},\frac1{160}\big),\dots$ で、幅は $w_1=\frac{11}{20}$、$w_2=\frac1{40}$、$w_3=\frac1{80},\dots$ です。
+
+$N=3$ の部分和は $\frac{11}{20}+\frac1{40}+\frac1{80}=\frac{47}{80}$ で、$\frac12+\big(\frac1{20}+\frac1{40}+\frac1{80}\big)=\frac{40}{80}+\frac7{80}$ に等しくなっています。幅の和は $\frac12+\frac1{10}=\frac35$ 以下で、$\lambda^*\big(\big[0,\frac12\big]\big)\le\frac35$ です。
+
+主張から、$\lambda^*\big(\big[0,\frac12\big]\big)=\frac12$ です。$\lambda^*([a,b])\ge b-a$ の証明から、$\big[0,\frac12\big]$ を覆う列で幅の和が実数のものは、どれも幅の和が $\frac12$ より大きく、幅の和がちょうど $\frac12$ になる列はありません。それでも、下限は $\frac12$ です。
+
+「外測度」の項目の単調性の例では、$\big[0,\frac12\big]$ と $[-1,1]$ の外測度の値を、この項目で求めることにしていました。主張から、$\lambda^*\big(\big[0,\frac12\big]\big)=\frac12$、$\lambda^*([-1,1])=1-(-1)=2$ で、$\frac12\le2$ なので、単調性の不等式を値で確かめられます。外測度の定義の例で得た $\lambda^*([-1,1])\le8$ も、実際の値は $2$ です。
+
+開区間などの外測度では、たとえば、右端だけを含む区間 $\big(0,\frac12\big]$ の外測度は $\frac12$ です。$\big[0,\frac12\big]$ は $\big(0,\frac12\big]\cup\big\{0,\frac12\big\}$ に含まれ、$\frac12=\lambda^*\big(\big[0,\frac12\big]\big)\le\lambda^*\big(\big(0,\frac12\big]\big)+0$ となっています。
+
+<!-- 出典（区間の外測度）：区間の測度が幅 b−a であること、開区間は端の点の測度が 0 なので同じ測度であること：英語版 Wikipedia "Lebesgue measure" の Examples の節（"Any closed interval [a,b] of real numbers is Lebesgue-measurable, and its Lebesgue measure is the length b−a."、"The open interval (a,b) has the same measure, since the difference between the two sets consists only of the end points a and b, which each have measure zero."）。最初の有限個で覆えること（ハイネ・ボレルの被覆定理）：英語版 Wikipedia "Heine–Borel theorem"（"S is compact, that is, every open cover of S has a finite subcover"。History の節 "Émile Borel in 1895 was the first to state and prove a form of what is now called the Heine–Borel theorem."、"His formulation was restricted to countable covers."。Proofs の節の Proof 1 は、二等分と入れ子の箱で示す（"Through bisection of each of the sides of T0, …"））。日本語の名前は、日本語版 Wikipedia「ハイネ・ボレルの被覆定理」。Claude が 2026-12-12 に確かめた。 -->
+
+**可測集合とルベーグ測度**：「外測度」と「区間の外測度」の項目で、$[-1,1]$ の部分集合 $A$ の外測度 $\lambda^*(A)$ を定め、集合の列の和集合の外測度が各集合の外測度の和以下であることと、区間の外測度が区間の幅に等しいことを示しました。この項目では、可測集合を選ぶ条件を述べ、次の4つを示します。1つ目は、外測度が $0$ の集合が可測集合であることです。2つ目は、可測集合の補集合と、可測集合の列の和集合が、また可測集合であることです。3つ目は、重なりのない可測集合の列では、和集合の外測度が、各集合の外測度の和に等しいことです。4つ目は、$[-1,1]$ に含まれる区間が可測集合であることです。最後に、可測集合の外測度を、ルベーグ測度と呼びます。
+
+これらが要る理由は、次のとおりです。方針の項目では、外測度は、重なりのない集合の列を合わせたときに、各集合の外測度の和になるとは限らないので、和になるように集合を選び出し、選んだ集合の外測度を長さにすると述べました（和にならない例は、このノートでは示しません。以下の証明でも、このことは使いません）。3つ目は、選んだ集合で、長さが和になることです。また、選んだ集合は、積分を定めるのに使う集合をすべて含んでいなければなりません。方針の項目の $\operatorname{sgn}(t)^2$ の例で使った区間と1点の集合は、4つ目と1つ目から、選んだ集合に入ります。2つ目は、可測関数の項目から先で、選んだ集合から補集合や和集合をとって作った集合にも、長さを使うために要ります。
+
+方針は、次のとおりです。可測集合を選ぶ条件は、$[-1,1]$ の部分集合を、ある集合に属する部分と属さない部分に分けると、外測度が2つの部分の外測度の和になること、という形にします。「外測度」の項目の和集合の不等式から、和以下であることはいつも成り立つので、条件を確かめるときは、和以上であることだけを示します。1つ目と、補集合、2つの集合の和集合は、条件を直接確かめて示します。可測集合の列の和集合は、重なりのない列に直したうえで、有限個の場合の結果と、「外測度」の項目の和集合の不等式を組み合わせて示し、同時に3つ目を示します。4つ目は、$[-1,c]$ の形の閉区間が条件を満たすことを、集合を覆う開区間を $c$ で2つに分けて示し、ほかの区間を、その差や和集合として表して示します。
+
+まず、集合の操作を記号で書きます。要素を1つも持たない集合（空集合）を、$\emptyset$ と書きます。2つの集合 $A,B$ の両方に属する要素をすべて集めた集合を、$A$ と $B$ の**共通部分**と呼び、$A\cap B$ と書きます。集合 $E$ の要素のうち、集合 $A$ に属さないものをすべて集めた集合を、$E$ から $A$ を除いた**差**と呼び、$E\setminus A$ と書きます。$[-1,1]$ の部分集合 $A$ について、$[-1,1]\setminus A$ を $A$ の**補集合**と呼び、$A^c$ と書きます。
+
+「外測度」の項目では、集合の列 $A_1,A_2,\dots$ と、2つの集合について、和集合を定めました。有限個の集合 $A_1,\dots,A_n$ についても、少なくとも1つの $A_k$ に属する要素をすべて集めた集合を、$A_1,\dots,A_n$ の和集合と呼び、$\bigcup_{k=1}^nA_k$ と書きます。
+
+2つの集合に共通の要素がない、つまり共通部分が空集合のとき、2つの集合には**重なりがない**といいます。集合の列 $A_1,A_2,\dots$ や、有限個の集合 $A_1,\dots,A_n$ について、$j\neq k$ となるどの $j,k$ でも $A_j$ と $A_k$ に重なりがないとき、これらの集合には重なりがないといいます（**互いに素**であるともいいます）。方針の項目の「重なりのない集合の列」は、この意味です。
+
+可測集合を選ぶ条件を考えます。出発点は、重なりのない2つの集合 $A,B\subseteq[-1,1]$ について、次の式が成り立ってほしいことです。
+
+$$
+\lambda^*(A\cup B)=\lambda^*(A)+\lambda^*(B)
+$$
+
+この式を、$A\cup B$ を2つに分ける形で読み直します。$E=A\cup B$ とおくと、$E$ の要素のうち $A$ に属するものを集めた集合 $E\cap A$ は、$A$ です。$E$ の要素のうち $A$ に属さないものを集めた集合 $E\setminus A$ は、$B$ です。$E$ の要素で $A$ に属さないものは $B$ に属し、$B$ の要素は、$E$ に属し、重なりがないので $A$ に属さないからです。
+
+そのため、この式は、$\lambda^*(E)=\lambda^*(E\cap A)+\lambda^*(E\setminus A)$ と書けます。つまり、$E$ を、$A$ に属する部分と属さない部分に分けると、外測度が2つの部分の外測度の和になる、ということです。
+
+そこで、$A$ で分けると外測度が和になることを、$A\cup B$ の形の集合に限らず、$[-1,1]$ のどの部分集合についても求めます。$[-1,1]$ の部分集合 $A$ が、$[-1,1]$ のどの部分集合 $E$ についても次の式を満たすとき、$A$ は**可測**である、または、$A$ は**可測集合**であるといいます。この条件を、**カラテオドリの条件**と呼びます（ギリシアの数学者コンスタンティン・カラテオドリ（Constantin Carathéodory）にちなむ名前です）。以下、この式を、$A$ についての条件の式と呼びます。
+
+$$
+\lambda^*(E)=\lambda^*(E\cap A)+\lambda^*(E\setminus A)
+$$
+
+$E\cap A$ と $E\setminus A$ は $E$ に含まれるので、$[-1,1]$ の部分集合で、外測度が決まります。$A\cup B$ の形の集合に限らないのは、可測集合の補集合や和集合が可測であることを示すときに、条件の式を、$E$ をいろいろな集合に替えて使うためです。
+
+条件の式の一方の向きの不等号は、どの集合 $A$ でも成り立ちます。
+
+> $A,E\subseteq[-1,1]$ なら、$\lambda^*(E)\le\lambda^*(E\cap A)+\lambda^*(E\setminus A)$ である。
+
+$E$ の要素は、$A$ に属するか属さないかのどちらかなので、$E\cap A$ か $E\setminus A$ に属します。逆に、$E\cap A$ と $E\setminus A$ の要素は、$E$ の要素です。したがって、$E$ は $E\cap A$ と $E\setminus A$ の和集合です。「外測度」の項目で示した、2つの集合の和集合についての不等式（2つの集合の和集合の外測度は、2つの外測度の和以下）を、$E\cap A$ と $E\setminus A$ に使うと、主張が成り立ちます。
+
+そのため、$A$ が可測であることを示すには、$[-1,1]$ のどの部分集合 $E$ についても、次の不等式を示せば足ります。この不等式と、いま示した主張の不等式から、条件の式が成り立つからです。以下、この不等式を、$A$ についての逆向きの不等式と呼びます。
+
+$$
+\lambda^*(E)\ge\lambda^*(E\cap A)+\lambda^*(E\setminus A)
+$$
+
+外測度が $0$ の集合が可測であることを示します。
+
+> $A\subseteq[-1,1]$ で $\lambda^*(A)=0$ なら、$A$ は可測である。とくに、空集合と、列に並べられる集合は可測である。
+
+$E\subseteq[-1,1]$ をとります。$E\cap A$ は $A$ に含まれるので、「外測度」の項目の単調性（集合を大きくしても、外測度は小さくならない）から、$\lambda^*(E\cap A)\le\lambda^*(A)=0$ です。外測度は $0$ 以上なので、$\lambda^*(E\cap A)=0$ です。また、$E\setminus A$ は $E$ に含まれるので、単調性から $\lambda^*(E\setminus A)\le\lambda^*(E)$ です。この2つから、次のとおりで、$A$ についての逆向きの不等式が成り立ちます。
+
+$$
+\lambda^*(E\cap A)+\lambda^*(E\setminus A)=0+\lambda^*(E\setminus A)\le\lambda^*(E)
+$$
+
+「外測度」の項目で、空集合と、列に並べられる集合の外測度が $0$ であることを示したので、これらは可測です。1点だけからなる集合と、要素が有限個の集合も、列に並べられるので、可測です。
+
+次に、補集合を考えます。
+
+> $A$ が可測なら、補集合 $A^c$ も可測である。また、$[-1,1]$ は可測である。
+
+$E\subseteq[-1,1]$ をとります。$E$ の要素は $[-1,1]$ に属するので、$E$ の要素が $A^c$ に属することは、$A$ に属さないことと同じで、$A^c$ に属さないことは、$A$ に属することと同じです。そのため、$E\cap A^c=E\setminus A$、$E\setminus A^c=E\cap A$ です。これらを代入し、$A$ についての条件の式（右辺の2つの項の順を入れ替えたもの）を使うと、次のとおりで、$A^c$ も条件の式を満たします。
+
+$$
+\lambda^*(E\cap A^c)+\lambda^*(E\setminus A^c)=\lambda^*(E\setminus A)+\lambda^*(E\cap A)=\lambda^*(E)
+$$
+
+$[-1,1]$ は、空集合の補集合 $[-1,1]\setminus\emptyset$ で、空集合は可測なので、可測です。
+
+次に、2つの集合の和集合を考えます。
+
+> $A,B$ が可測なら、$A\cup B$ も可測である。
+
+$E\subseteq[-1,1]$ をとり、$A\cup B$ についての逆向きの不等式を示します。$A$ についての条件の式を $E$ に使うと、次のとおりです。
+
+$$
+\lambda^*(E)=\lambda^*(E\cap A)+\lambda^*(E\setminus A)
+$$
+
+$E\setminus A$ も $[-1,1]$ の部分集合なので、$B$ についての条件の式を、$E$ を $E\setminus A$ に替えて使えます。
+
+$$
+\lambda^*(E\setminus A)=\lambda^*\big((E\setminus A)\cap B\big)+\lambda^*\big((E\setminus A)\setminus B\big)
+$$
+
+これを、前の式の $\lambda^*(E\setminus A)$ に代入すると、$\lambda^*(E)$ が次の3つの項に分かれます。
+
+$$
+\lambda^*(E)=\lambda^*(E\cap A)+\lambda^*\big((E\setminus A)\cap B\big)+\lambda^*\big((E\setminus A)\setminus B\big)
+$$
+
+右辺の集合を、$A\cup B$ を使って書き直します。$(E\setminus A)\setminus B$ は、$E$ の要素のうち、$A$ にも $B$ にも属さないもの、つまり $A\cup B$ に属さないものを集めた集合なので、$E\setminus(A\cup B)$ です。
+
+$E\cap A$ と $(E\setminus A)\cap B$ の和集合は、$E\cap(A\cup B)$ です。和集合の要素は、$E$ と $A$ に属するか、$E$ と $B$ に属するので、$E$ と $A\cup B$ に属します。逆に、$E\cap(A\cup B)$ の要素は、$A$ に属するなら $E\cap A$ に属し、$A$ に属さないなら、$A\cup B$ に属するので $B$ に属し、$(E\setminus A)\cap B$ に属します。2つの集合の和集合についての不等式から、次が成り立ちます。
+
+$$
+\lambda^*\big(E\cap(A\cup B)\big)\le\lambda^*(E\cap A)+\lambda^*\big((E\setminus A)\cap B\big)
+$$
+
+$\lambda^*(E)$ を3つの項に分けた式で、第3項の集合を $E\setminus(A\cup B)$ に書き換え、第1項と第2項の和を、この不等式で置き換えると、次のとおりで、$A\cup B$ についての逆向きの不等式が成り立ちます。
+
+$$
+\lambda^*(E)\ge\lambda^*\big(E\cap(A\cup B)\big)+\lambda^*\big(E\setminus(A\cup B)\big)
+$$
+
+補集合と和集合から、差と共通部分も可測であることが分かります。
+
+> $A,B$ が可測なら、$A\setminus B$ と $A\cap B$ も可測である。$A_1,\dots,A_n$ が可測なら、$\bigcup_{k=1}^nA_k$ も可測である。
+
+$A\setminus B$ は、$(A^c\cup B)^c$ に等しくなります。どちらも $[-1,1]$ の部分集合で、$[-1,1]$ の要素 $t$ が $(A^c\cup B)^c$ に属することは、$t$ が $A^c$ にも $B$ にも属さないことです。$t$ が $A^c$ に属さないことは、$A$ に属することと同じなので、これは、$t$ が $A$ に属し $B$ に属さないこと、つまり $A\setminus B$ に属することと同じです。補集合と、2つの集合の和集合についての主張を順に使うと、$A^c$、$A^c\cup B$、$(A^c\cup B)^c$ は可測です。
+
+$A\cap B$ は、$A\setminus B^c$ に等しくなります。$A$ の要素は $[-1,1]$ に属するので、$B^c$ に属さないことは、$B$ に属することと同じだからです。$B^c$ は可測なので、いま示したことから、$A\setminus B^c$ は可測です。
+
+有限個の和集合は、$n$ についての数学的帰納法で示します。$n=1$ では、和集合は $A_1$ で、可測です。$n\ge2$ では、$A_1,\dots,A_n$ の少なくとも1つに属する要素は、$A_1,\dots,A_{n-1}$ の少なくとも1つに属するか、$A_n$ に属します。逆に、そのどちらかに属する要素は、$A_1,\dots,A_n$ の少なくとも1つに属します。したがって、次のとおりです。
+
+$$
+\bigcup_{k=1}^nA_k=\Big(\bigcup_{k=1}^{n-1}A_k\Big)\cup A_n
+$$
+
+$n-1$ 個の和集合が可測なら、右辺は2つの可測集合の和集合なので、可測です。
+
+次に、重なりのない有限個の可測集合で、外測度が和になることを示します。可測集合の列の和集合についての証明で使うため、$[-1,1]$ の部分集合 $E$ との共通部分をとった形で示します。
+
+> $A_1,\dots,A_n$ が可測で、重なりがないなら、$[-1,1]$ のどの部分集合 $E$ についても、次の式が成り立つ。
+>
+> $$
+> \lambda^*\Big(E\cap\bigcup_{k=1}^nA_k\Big)=\sum_{k=1}^n\lambda^*(E\cap A_k)
+> $$
+
+$n$ についての数学的帰納法で示します。$n=1$ では、両辺とも $\lambda^*(E\cap A_1)$ です。$n\ge2$ とし、重なりのない $n-1$ 個の可測集合では主張が成り立つとします。$U_n=\bigcup_{k=1}^nA_k$、$U_{n-1}=\bigcup_{k=1}^{n-1}A_k$ とおきます。$A_n$ についての条件の式を、$E$ を $E\cap U_n$ に替えて使うと、次のとおりです。
+
+$$
+\lambda^*(E\cap U_n)=\lambda^*\big((E\cap U_n)\cap A_n\big)+\lambda^*\big((E\cap U_n)\setminus A_n\big)
+$$
+
+右辺の2つの集合を書き直します。$A_n$ は $U_n$ に含まれるので、$(E\cap U_n)\cap A_n=E\cap A_n$ です。
+
+$(E\cap U_n)\setminus A_n$ の要素は、$E$ に属し、$A_1,\dots,A_n$ のどれかに属し、$A_n$ に属さないので、$A_1,\dots,A_{n-1}$ のどれかに属し、$E\cap U_{n-1}$ に属します。逆に、$E\cap U_{n-1}$ の要素は、$k\le n-1$ となるある $A_k$ に属するので $U_n$ に属し、$A_k$ と $A_n$ には重なりがないので、$A_n$ に属しません。したがって、$(E\cap U_n)\setminus A_n=E\cap U_{n-1}$ です。
+
+これらを代入すると、次のとおりです。
+
+$$
+\lambda^*(E\cap U_n)=\lambda^*(E\cap A_n)+\lambda^*(E\cap U_{n-1})
+$$
+
+$A_1,\dots,A_{n-1}$ にも重なりがないので、右辺の第2項に帰納法の仮定を使えます。使うと、次のとおりです。
+
+$$
+\lambda^*(E\cap U_n)=\lambda^*(E\cap A_n)+\sum_{k=1}^{n-1}\lambda^*(E\cap A_k)
+$$
+
+有限個の数は足す順序を変えてよいので、$\lambda^*(E\cap A_n)$ を和の最後の項にまとめると、$n$ 個の場合の主張の式になります。
+
+$$
+\lambda^*(E\cap U_n)=\sum_{k=1}^n\lambda^*(E\cap A_k)
+$$
+
+$E=[-1,1]$ とすると、$U_n$ と $A_k$ は $[-1,1]$ に含まれるので、$E\cap U_n=U_n$、$E\cap A_k=A_k$ となり、$\lambda^*(U_n)=\sum_{k=1}^n\lambda^*(A_k)$ です。重なりのない有限個の可測集合では、和集合の外測度が、各集合の外測度の和に等しくなります。
+
+可測集合の列に進みます。
+
+> $A_1,A_2,\dots$ が可測なら、和集合 $\bigcup_{k=1}^\infty A_k$ も可測である。さらに、$A_1,A_2,\dots$ に重なりがなければ、次の式が成り立つ。
+>
+> $$
+> \lambda^*\Big(\bigcup_{k=1}^\infty A_k\Big)=\sum_{k=1}^\infty\lambda^*(A_k)
+> $$
+
+和集合を $A$ と書き、正の整数 $n$ について $U_n=\bigcup_{k=1}^nA_k$ とおきます。$U_n$ は、有限個の可測集合の和集合なので、可測です。まず、$A_1,A_2,\dots$ に重なりがない場合に、$A$ が可測であることと、和の式を示します。
+
+$E\subseteq[-1,1]$ と正の整数 $n$ をとります。$U_n$ についての条件の式を $E$ に使います（次の式の1つ目の等号）。$A_1,\dots,A_n$ は可測で重なりがないので、重なりのない有限個の可測集合についての主張から、$\lambda^*(E\cap U_n)=\lambda^*\big(E\cap\bigcup_{k=1}^nA_k\big)=\sum_{k=1}^n\lambda^*(E\cap A_k)$ です。これを右辺の第1項に入れます（2つ目の等号）。
+
+$$
+\lambda^*(E)=\lambda^*(E\cap U_n)+\lambda^*(E\setminus U_n)=\sum_{k=1}^n\lambda^*(E\cap A_k)+\lambda^*(E\setminus U_n)
+$$
+
+$U_n$ は $A$ に含まれるので、$E$ の要素で $A$ に属さないものは、$U_n$ にも属さず、$E\setminus A$ は $E\setminus U_n$ に含まれます。単調性から $\lambda^*(E\setminus A)\le\lambda^*(E\setminus U_n)$ なので、右端の式の第2項を $\lambda^*(E\setminus A)$ に置き換えると、次の不等式になります。
+
+$$
+\lambda^*(E)\ge\sum_{k=1}^n\lambda^*(E\cap A_k)+\lambda^*(E\setminus A)
+$$
+
+「外測度」の項目で示したとおり、外測度はいつも実数なので、$\lambda^*(E\setminus A)$ も実数です。両辺から $\lambda^*(E\setminus A)$ を引くと、次のとおりです。
+
+$$
+\sum_{k=1}^n\lambda^*(E\cap A_k)\le\lambda^*(E)-\lambda^*(E\setminus A)
+$$
+
+左辺は、$0$ 以上の実数を項とする数列 $\lambda^*(E\cap A_1),\lambda^*(E\cap A_2),\dots$ の部分和で、右辺は $n$ によらない実数です。「有理数と、列に並べられる集合」の項目の性質2（どの部分和以上でもある実数があれば、和はその実数以下の実数）を、この右辺に使うと、和は実数で、次のとおりです。
+
+$$
+\sum_{k=1}^\infty\lambda^*(E\cap A_k)\le\lambda^*(E)-\lambda^*(E\setminus A)
+$$
+
+一方、$E\cap A$ は、集合の列 $E\cap A_1,E\cap A_2,\dots$ の和集合です。$E\cap A$ の要素は、$E$ に属し、ある $A_k$ に属するので、$E\cap A_k$ に属し、逆に、$E\cap A_k$ の要素は $E\cap A$ に属するからです。「外測度」の項目の和集合の不等式（集合の列の和集合の外測度は、各集合の外測度の和以下）から、次が成り立ちます。
+
+$$
+\lambda^*(E\cap A)\le\sum_{k=1}^\infty\lambda^*(E\cap A_k)
+$$
+
+この不等式と前の不等式の両辺に $\lambda^*(E\setminus A)$ を足してつなぐと、次のとおりで、$A$ についての逆向きの不等式が成り立ちます。
+
+$$
+\lambda^*(E\cap A)+\lambda^*(E\setminus A)\le\sum_{k=1}^\infty\lambda^*(E\cap A_k)+\lambda^*(E\setminus A)\le\lambda^*(E)
+$$
+
+したがって、$A$ は可測です。和の式を示します。$A$ は $[-1,1]$ の部分集合なので、和を $\lambda^*(E)-\lambda^*(E\setminus A)$ 以下と押さえた不等式を、$E=A$ として使えます。$A_k$ は $A$ に含まれるので $A\cap A_k=A_k$ で、$A\setminus A$ は空集合なので外測度は $0$ です。そのため、次のとおりです。
+
+$$
+\sum_{k=1}^\infty\lambda^*(A_k)\le\lambda^*(A)-0=\lambda^*(A)
+$$
+
+逆向きの $\lambda^*(A)\le\sum_{k=1}^\infty\lambda^*(A_k)$ は、「外測度」の項目の和集合の不等式そのものです。2つの向きの不等式から、和の式が成り立ちます。
+
+一般の場合は、重なりのない列に直します。$B_1=A_1$ とし、$k\ge2$ では $B_k=A_k\setminus U_{k-1}$ とします。$B_k$ は、$A_k$ の要素のうち、$A_1,\dots,A_{k-1}$ のどれにも属さないものを集めた集合です。$A_k$ と $U_{k-1}$ は可測なので、差と共通部分についての主張から、$B_k$ は可測です。
+
+$B_1,B_2,\dots$ には重なりがありません。$j<k$ とすると、$B_j$ は $A_j$ に含まれ、$A_j$ は $U_{k-1}$ に含まれますが、$B_k$ の要素は $U_{k-1}$ に属さないので、$B_j$ と $B_k$ に共通の要素はないからです。
+
+$B_1,B_2,\dots$ の和集合は $A$ です。$B_k$ は $A_k$ に含まれるので、$B_1,B_2,\dots$ の和集合の要素は $A$ に属します。逆に、$A$ の要素 $t$ は、ある $A_{k_0}$ に属します。$1$ から $k_0$ までの整数 $k$ のうち、$t\in A_k$ となるもの（$k_0$ がそうです）の中で最も小さいものを $k_1$ とすると、$t$ は $A_{k_1}$ に属し、$k<k_1$ となる $A_k$ には属しません。そのため、$k_1=1$ なら $t\in A_1=B_1$ で、$k_1\ge2$ なら $t$ は $U_{k_1-1}$ に属さないので $t\in B_{k_1}$ です。
+
+したがって、$A$ は、重なりのない可測集合の列 $B_1,B_2,\dots$ の和集合で、重なりがない場合に示したことから、可測です。
+
+区間が可測であることを示すために、2つのことを用意します。1つ目は、2つの数列の和を、項ごとに足した数列の和と比べる性質です。
+
+> $0$ 以上の実数を項とする数列 $p_1,p_2,\dots$、$q_1,q_2,\dots$、$w_1,w_2,\dots$ について、どの $k$ でも $p_k+q_k\le w_k$ で、$\sum_{k=1}^\infty w_k$ が実数なら、$\sum_{k=1}^\infty p_k$ と $\sum_{k=1}^\infty q_k$ は実数で、次の式が成り立つ。
+>
+> $$
+> \sum_{k=1}^\infty p_k+\sum_{k=1}^\infty q_k\le\sum_{k=1}^\infty w_k
+> $$
+
+$\sum_{k=1}^\infty w_k$ を $W$ と書きます。正の整数 $N,M$ をとり、大きい方を $K$ とします。部分和の列は増加列なので、$\sum_{k=1}^Np_k\le\sum_{k=1}^Kp_k$、$\sum_{k=1}^Mq_k\le\sum_{k=1}^Kq_k$ です。有限個の数は足す順序を変えてよいので、右辺の2つの部分和の和は $\sum_{k=1}^K(p_k+q_k)$ で、仮定から $\sum_{k=1}^Kw_k$ 以下です。これは $W$ の部分和なので、性質1から $W$ 以下です。つなぐと、次のとおりです。
+
+$$
+\sum_{k=1}^Np_k+\sum_{k=1}^Mq_k\le\sum_{k=1}^K(p_k+q_k)\le\sum_{k=1}^Kw_k\le W
+$$
+
+$M$ を1つ決めると、どの $N$ でも $\sum_{k=1}^Np_k\le W-\sum_{k=1}^Mq_k$ です。右辺は $N$ によらない実数なので、性質2から、$\sum_{k=1}^\infty p_k$ は実数で、$W-\sum_{k=1}^Mq_k$ 以下です。
+
+移項すると、どの $M$ でも $\sum_{k=1}^Mq_k\le W-\sum_{k=1}^\infty p_k$ です。右辺は $M$ によらない実数なので、性質2から、$\sum_{k=1}^\infty q_k$ は実数で、$W-\sum_{k=1}^\infty p_k$ 以下です。移項すると、示す式になります。
+
+2つ目は、開区間と $[-1,1]$ の共通部分の外測度です。開区間は $[-1,1]$ からはみ出すことがあるので、$[-1,1]$ との共通部分をとってから、外測度を考えます。
+
+> 実数 $u<v$ について、$\lambda^*\big((u,v)\cap[-1,1]\big)\le v-u$ である。
+
+$I=(u,v)\cap[-1,1]$ とおきます。$I$ が空集合なら、外測度は $0$ で、$v-u$ より小さくなります。$I$ が空でないとし、$u$ と $-1$ の大きい方を $x$、$v$ と $1$ の小さい方を $y$ とします。$I$ の要素 $t$ は、$u<t$ と $-1\le t$ を満たすので $x\le t$ で、$t<v$ と $t\le1$ を満たすので $t\le y$ です。
+
+$I$ には要素があるので $x\le y$ で、$-1\le x$、$y\le1$ です。$I$ は閉区間 $[x,y]$ に含まれます。「区間の外測度」の項目から、$x<y$ なら $\lambda^*([x,y])=y-x$ で、$x=y$ なら $[x,y]$ は1点の集合なので $\lambda^*([x,y])=0=y-x$ です。単調性から $\lambda^*(I)\le y-x$ です。$y\le v$、$x\ge u$ なので $y-x\le v-u$ で、主張が成り立ちます。
+
+これで、区間が可測であることを示せます。
+
+> $-1\le a<b\le1$ なら、閉区間 $[a,b]$、開区間 $(a,b)$、左端だけを含む区間 $[a,b)$、右端だけを含む区間 $(a,b]$ は、どれも可測である。
+
+方針で述べたとおり、まず、$-1\le c\le1$ となる $c$ に対して、閉区間 $[-1,c]$ が可測であることを示します。$c$ を1つ決め、$E\subseteq[-1,1]$ をとります。$E$ の要素 $t$ は $-1\le t$ を満たすので、$t$ が $[-1,c]$ に属することは $t\le c$ と同じで、属さないことは $t>c$ と同じです。
+
+$E$ を覆う開区間の列で、幅の和が実数のものを1つとり、$(u_1,v_1),(u_2,v_2),\dots$ と書きます（「外測度」の項目で示したとおり、$\mathcal W(E)$ は空でないので、そのような列はあります）。正の整数 $k$ ごとに、$(u_k,v_k)\cap[-1,1]$ を $c$ で2つに分けた集合を、次のように定めます。
+
+$$
+G_k=\{\,t\in[-1,1]\mid u_k<t<v_k,\ t\le c\,\},\qquad H_k=\{\,t\in[-1,1]\mid u_k<t<v_k,\ t>c\,\}
+$$
+
+$G_k$ と $H_k$ の外測度の和が、$k$ 番目の開区間の幅 $v_k-u_k$ 以下であることを、$c$ の位置で3つの場合に分けて示します。
+
+$c\le u_k$ の場合：$G_k$ の要素 $t$ があれば、$t>u_k\ge c$ と $t\le c$ を両方満たすことになるので、$G_k$ は空集合で、外測度は $0$ です。$H_k$ は $(u_k,v_k)\cap[-1,1]$ に含まれるので、単調性と、開区間と $[-1,1]$ の共通部分についての主張から、$\lambda^*(H_k)\le v_k-u_k$ です。
+
+$v_k\le c$ の場合：$H_k$ の要素 $t$ があれば、$t<v_k\le c$ と $t>c$ を両方満たすことになるので、$H_k$ は空集合で、外測度は $0$ です。$G_k$ は $(u_k,v_k)\cap[-1,1]$ に含まれるので、単調性と、開区間と $[-1,1]$ の共通部分についての主張から、$\lambda^*(G_k)\le v_k-u_k$ です。
+
+$u_k<c<v_k$ の場合：$H_k$ の要素 $t$ は $c<t<v_k$ を満たし、逆に、$c<t<v_k$ を満たす $[-1,1]$ の要素 $t$ は、$u_k<c<t$ なので $H_k$ に属します。そのため、$H_k=(c,v_k)\cap[-1,1]$ で、開区間と $[-1,1]$ の共通部分についての主張から、$\lambda^*(H_k)\le v_k-c$ です。
+
+$G_k$ の要素 $t$ は、$t<c$ なら $(u_k,c)\cap[-1,1]$ に属し、$t=c$ なら $\{c\}$ に属します。$c\in[-1,1]$ なので、$\{c\}$ は $[-1,1]$ の部分集合で、外測度は $0$ です。単調性、2つの集合の和集合についての不等式、開区間と $[-1,1]$ の共通部分についての主張を順に使うと、次のとおりです。
+
+$$
+\lambda^*(G_k)\le\lambda^*\Big(\big((u_k,c)\cap[-1,1]\big)\cup\{c\}\Big)\le\lambda^*\big((u_k,c)\cap[-1,1]\big)+\lambda^*(\{c\})\le(c-u_k)+0
+$$
+
+2つを足すと、$\lambda^*(G_k)+\lambda^*(H_k)\le(c-u_k)+(v_k-c)=v_k-u_k$ です。前の2つの場合も、$\lambda^*(G_k)+\lambda^*(H_k)$ は、$0$ と、$v_k-u_k$ 以下の値の和なので、$v_k-u_k$ 以下です。そのため、どの場合も次が成り立ちます。
+
+$$
+\lambda^*(G_k)+\lambda^*(H_k)\le v_k-u_k
+$$
+
+次に、$E\cap[-1,c]$ の要素 $t$ は、ある $(u_k,v_k)$ に属し、$[-1,1]$ に属し、$t\le c$ を満たすので、$G_k$ に属します。そのため、$E\cap[-1,c]$ は $G_1,G_2,\dots$ の和集合に含まれます。$E\setminus[-1,c]$ の要素 $t$ は、ある $(u_k,v_k)$ に属し、$[-1,1]$ に属し、$t>c$ を満たすので、$H_k$ に属します。そのため、$E\setminus[-1,c]$ は $H_1,H_2,\dots$ の和集合に含まれます。単調性と、「外測度」の項目の和集合の不等式（集合の列の和集合の外測度は、各集合の外測度の和以下）を順に使うと、次のとおりです。
+
+$$
+\lambda^*(E\cap[-1,c])\le\lambda^*\Big(\bigcup_{k=1}^\infty G_k\Big)\le\sum_{k=1}^\infty\lambda^*(G_k),\qquad\lambda^*(E\setminus[-1,c])\le\lambda^*\Big(\bigcup_{k=1}^\infty H_k\Big)\le\sum_{k=1}^\infty\lambda^*(H_k)
+$$
+
+用意した1つ目の性質（どの $k$ でも $p_k+q_k\le w_k$ で、$\sum_{k=1}^\infty w_k$ が実数なら、$\sum_{k=1}^\infty p_k+\sum_{k=1}^\infty q_k\le\sum_{k=1}^\infty w_k$）を、$p_k=\lambda^*(G_k)$、$q_k=\lambda^*(H_k)$、$w_k=v_k-u_k$ として使います。どれも $0$ 以上の実数で、$p_k+q_k\le w_k$ で、幅の和 $\sum_{k=1}^\infty(v_k-u_k)$ は実数のものをとったので、性質が使えます。前の2つの不等式を足してつなぐと、次のとおりです。
+
+$$
+\lambda^*(E\cap[-1,c])+\lambda^*(E\setminus[-1,c])\le\sum_{k=1}^\infty\lambda^*(G_k)+\sum_{k=1}^\infty\lambda^*(H_k)\le\sum_{k=1}^\infty(v_k-u_k)
+$$
+
+$E$ を覆う開区間の列で幅の和が実数のものは、どれもこうなるので、左辺は $\mathcal W(E)$ の下界です。下限はどの下界以上でもあるので、$\lambda^*(E)$ は左辺以上で、$[-1,c]$ についての逆向きの不等式が成り立ちます。したがって、$[-1,c]$ は可測です。
+
+区間を、$[-1,c]$ の形の閉区間と1点の集合から、差と和集合で作ります。右端だけを含む区間 $(a,b]$ は、$[-1,b]\setminus[-1,a]$ です。$[-1,b]$ の要素 $t$ が $[-1,a]$ に属さないことは、$-1\le t$ なので $t>a$ と同じで、このとき $a<t\le b$ です。逆に、$a<t\le b$ なら、$-1\le a<t$ なので、$t$ は $[-1,b]$ に属し、$[-1,a]$ に属しません。2つの可測集合の差なので、$(a,b]$ は可測です。
+
+残りの3つは、$(a,b]$ と端の点で書けます。$[a,b]=(a,b]\cup\{a\}$、$(a,b)=(a,b]\setminus\{b\}$、$[a,b)=[a,b]\setminus\{b\}$ です。1点だけからなる集合は外測度が $0$ なので可測で、可測集合の和集合と差は可測なので、3つとも可測です。
+
+可測集合 $A$ の外測度を、$A$ の**ルベーグ測度**と呼び、$\lambda(A)$ と書きます。
+
+$$
+\lambda(A)=\lambda^*(A)
+$$
+
+方針の項目で述べたとおり、以下では、可測集合のルベーグ測度を、その集合の長さとして使います。「区間の外測度」の項目から、$[-1,1]$ に含まれる区間のルベーグ測度は、区間の幅に等しくなります。
+
+ルベーグ測度の「測度」は、次の意味の一般的な言葉です。集合 $X$ の部分集合の集まりで、空集合を含み、補集合（$X$ から除いた差）をとる操作と、列の和集合をとる操作で閉じているもの（集まりに属する集合から、これらの操作で作った集合が、また集まりに属するもの）を、**完全加法族**（σ-加法族とも呼びます）といいます。完全加法族に属する集合に、$0$ 以上の実数か $\infty$ を割り当てる関数で、空集合には $0$ を割り当て、重なりのない列の和集合には、各集合に割り当てた値の和（値に $\infty$ があれば、和は $\infty$ とします）を割り当てるものを、**測度**といいます。この項目で示したことから、$[-1,1]$ の可測集合の集まりは、$X=[-1,1]$ の完全加法族で、ルベーグ測度は、この完全加法族に属する集合に値を割り当てる測度です。
+
+ここまでの主張に、例をはめます。区間の外測度は、「区間の外測度」の項目の主張から、区間の幅です。まず、可測集合を選ぶ条件では、$A=[-1,0]$、$E=\big[-\frac12,\frac12\big]$ とすると、$E\cap A=\big[-\frac12,0\big]$、$E\setminus A=\big(0,\frac12\big]$ です。外測度は $\frac12$ と $\frac12$ で、和は $1=\lambda^*(E)$ なので、この $E$ では、条件の式が成り立っています。一方の向きの不等号についての主張も、この $E$ では等号で成り立っています。
+
+外測度が $0$ の集合の主張では、「外測度」の項目の $Q_1$（$[-1,1]$ に入る有理数の集合）は、外測度が $0$ なので可測です。$E=[0,1]$ として条件の式を使うと、$E\cap Q_1$ は $Q_1$ に含まれるので外測度が $0$ で、次のとおりです。
+
+$$
+1=\lambda^*([0,1])=0+\lambda^*([0,1]\setminus Q_1)
+$$
+
+$[0,1]\setminus Q_1$ は、$[0,1]$ に入る無理数（有理数でない実数）の集合で、外測度は $1$ です。2つの実数の間には有理数があるので、この集合は、幅が正のどの区間も含みませんが、外測度は $[0,1]$ と同じ $1$ です。
+
+補集合の主張では、$Q_1$ の補集合 $Q_1^c$、つまり $[-1,1]$ に入る無理数の集合は、可測です。
+
+2つの集合の和集合の主張では、$A=[-1,0]$、$B=\big[0,\frac12\big]$、$E=\big[-\frac12,1\big]$ とします。証明の手順の集合は、$E\cap A=\big[-\frac12,0\big]$、$E\setminus A=(0,1]$、$(E\setminus A)\cap B=\big(0,\frac12\big]$、$(E\setminus A)\setminus B=\big(\frac12,1\big]$ で、外測度は $\frac12,1,\frac12,\frac12$ です。$\lambda^*(E)=\frac32$ を3つの項に分けた式は、$\frac32=\frac12+\frac12+\frac12$ となっています。
+
+$A\cup B=\big[-1,\frac12\big]$ なので、$E\cap(A\cup B)=\big[-\frac12,\frac12\big]$ で、外測度は $1$ です。これは $\frac12+\frac12$ 以下です。$E\setminus(A\cup B)=\big(\frac12,1\big]$ は、$(E\setminus A)\setminus B$ と同じ集合です。
+
+差と共通部分の主張では、$A=\big[-1,\frac12\big]$、$B=[0,1]$ とすると、$A^c=\big(\frac12,1\big]$、$A^c\cup B=[0,1]$ で、その補集合は $[-1,0)$ です。これは $A\setminus B=[-1,0)$ と一致します。また、$B^c=[-1,0)$ で、$A\setminus B^c=\big[0,\frac12\big]$ は $A\cap B$ と一致します。
+
+重なりのない有限個の可測集合の主張では、$A_1=[-1,0)$、$A_2=\big[0,\frac12\big)$、$A_3=\big[\frac12,1\big]$、$E=\big[-\frac12,\frac34\big]$ とします。$E\cap A_1=\big[-\frac12,0\big)$、$E\cap A_2=\big[0,\frac12\big)$、$E\cap A_3=\big[\frac12,\frac34\big]$ の外測度は $\frac12,\frac12,\frac14$ で、和は $\frac54$ です。
+
+$U_3=[-1,1]$ なので $E\cap U_3=E$ で、その外測度は $\frac34-\big(-\frac12\big)=\frac54$ です。帰納法の段の集合 $(E\cap U_3)\setminus A_3$ は $\big[-\frac12,\frac12\big)=E\cap U_2$ で、外測度は $1=\frac12+\frac12$ です。
+
+$E=[-1,1]$ の場合として、$Q_1$ と $Q_1^c$ は重なりのない可測集合で、和集合は $[-1,1]$ なので、$2=\lambda^*(Q_1)+\lambda^*(Q_1^c)=0+\lambda^*(Q_1^c)$ です。$[-1,1]$ に入る無理数の集合の外測度は $2$ です。
+
+可測集合の列の主張では、$k=1,2,\dots$ に対して $A_k=\big[0,1-\frac1{k+1}\big]$ とします。$A_1=\big[0,\frac12\big]$、$A_2=\big[0,\frac23\big]$、$A_3=\big[0,\frac34\big]$ のように、$k$ が大きいほど右端が大きく、$A_1\subseteq A_2\subseteq A_3\subseteq\cdots$ なので、$U_{k-1}=A_{k-1}$ です。そのため、$B_1=\big[0,\frac12\big]$ で、$k\ge2$ では $B_k=\big(1-\frac1k,1-\frac1{k+1}\big]$ です（$B_2=\big(\frac12,\frac23\big]$、$B_3=\big(\frac23,\frac34\big]$）。
+
+和集合 $A$ は $[0,1)$ です。$A_k$ の要素は $0$ 以上 $1$ 未満です。逆に、$0\le t<1$ なら、アルキメデスの性質から $k>\frac1{1-t}$ となる正の整数 $k$ があり、$\frac1{k+1}<\frac1k<1-t$ なので $t<1-\frac1{k+1}$ で、$t\in A_k$ です。
+
+外測度は、$\lambda^*(B_1)=\frac12$、$k\ge2$ で $\lambda^*(B_k)=\big(1-\frac1{k+1}\big)-\big(1-\frac1k\big)=\frac1k-\frac1{k+1}$ です。$N\ge2$ での部分和は、$\frac12+\big(\frac12-\frac13\big)+\big(\frac13-\frac14\big)+\cdots+\big(\frac1N-\frac1{N+1}\big)$ で、$-\frac13$ と $+\frac13$ のように、隣り合う括弧の項が打ち消し合うので、$1-\frac1{N+1}$ です。$B_1,B_2,\dots$ は重なりのない可測集合の列で、和集合は $A=[0,1)$ なので、主張の和の式から、和は $\lambda^*([0,1))=1$ で、部分和 $1-\frac1{N+1}$ はどれも $1$ 以下です。
+
+項ごとに足した和と比べる性質では、$p_k=q_k=\frac1{2^{k+1}}$、$w_k=\frac1{2^k}$ とすると、$p_k+q_k=w_k$ です。「外測度」の項目の最初の主張（$c\ge0$ に対して、$\sum_{k=1}^\infty\frac c{2^k}=c$）を $c=\frac12$ と $c=1$ で使うと、$\sum_{k=1}^\infty p_k=\sum_{k=1}^\infty q_k=\frac12$、$\sum_{k=1}^\infty w_k=1$ で、$\frac12+\frac12\le1$ が等号で成り立ちます。
+
+開区間と $[-1,1]$ の共通部分の主張では、$u=\frac12$、$v=3$ とすると、$(u,v)\cap[-1,1]=\big(\frac12,1\big]$ で、$x=\frac12$、$y=1$ です。外測度は $\frac12$ で、$v-u=\frac52$ 以下です。
+
+区間が可測であることの主張では、$c=0$、$E=\big[-\frac12,\frac12\big]$ とし、$E$ を覆う開区間の列の最初の3つを、$\big(\frac15,\frac35\big)$、$\big(-\frac35,-\frac15\big)$、$\big(-\frac3{10},\frac3{10}\big)$ とします。$E$ の要素 $t$ は、$t>\frac15$ なら1つ目に、$t<-\frac15$ なら2つ目に、$-\frac15\le t\le\frac15$ なら3つ目に属します。$k\ge4$ では、$k$ 番目を $\big(-\frac1{2^k},\frac1{2^k}\big)$ とします。
+
+幅の和は実数です。$N\ge4$ のとき、4番目から $N$ 番目までの幅 $\frac2{2^k}$ の和は、$\sum_{k=1}^N\frac2{2^k}$ から $0$ 以上の3つの項を除いたものなので、$\sum_{k=1}^N\frac2{2^k}$ 以下です。「外測度」の項目の最初の主張から $\sum_{k=1}^\infty\frac2{2^k}=2$ なので、性質1から、$\sum_{k=1}^N\frac2{2^k}$ は $2$ 以下です。そのため、$N\ge4$ の部分和は、$\frac25+\frac25+\frac35+2$ 以下です。$N\le3$ の部分和は、最初の3つの幅のうち $N$ 個の和なので、残りの $0$ 以上の幅を足した $\frac25+\frac25+\frac35$ 以下で、これも $\frac25+\frac25+\frac35+2$ 以下です。どの部分和もこの値以下なので、性質2から、幅の和は実数です。
+
+$k=1$ では、$c=0\le\frac15=u_1$ なので、$G_1$ は空集合で、$H_1=\big(\frac15,\frac35\big)$ の外測度は $\frac25=v_1-u_1$ です。$k=2$ では、$v_2=-\frac15\le0=c$ なので、$H_2$ は空集合で、$G_2=\big(-\frac35,-\frac15\big)$ の外測度は $\frac25=v_2-u_2$ です。
+
+$k=3$ では、$u_3<0<v_3$ なので、$G_3=\big(-\frac3{10},0\big]$、$H_3=\big(0,\frac3{10}\big)$ で、外測度の和は $\frac3{10}+\frac3{10}=\frac35=v_3-u_3$ です。$k\ge4$ でも $u_k<0<v_k$ で、$G_k=\big(-\frac1{2^k},0\big]$ と $H_k=\big(0,\frac1{2^k}\big)$ の外測度の和は、幅 $\frac2{2^k}$ に等しくなります。
+
+$E\cap[-1,0]=\big[-\frac12,0\big]$ と $E\setminus[-1,0]=\big(0,\frac12\big]$ の外測度の和は $1$ です。この列の幅の和は、性質1から、最初の3つの幅の和 $\frac75$ 以上なので、$1$ はこの幅の和以下です。証明では、$E$ を覆う列で幅の和が実数のものは、どれもこうなることを示したので、$1$ は $\mathcal W(E)$ の下界で、$\lambda^*(E)\ge1$ です。実際、$\lambda^*(E)=1$ で、等号です。
+
+区間を作る段では、$\big(0,\frac12\big]=\big[-1,\frac12\big]\setminus[-1,0]$、$\big[0,\frac12\big]=\big(0,\frac12\big]\cup\{0\}$、$\big(0,\frac12\big)=\big(0,\frac12\big]\setminus\big\{\frac12\big\}$、$\big[0,\frac12\big)=\big[0,\frac12\big]\setminus\big\{\frac12\big\}$ です。
+
+ルベーグ測度では、たとえば $\lambda\big(\big[0,\frac12\big)\big)=\frac12$、$\lambda(Q_1)=0$、$\lambda(Q_1^c)=2$ です。
+
+<!-- 出典（可測集合とルベーグ測度）：カラテオドリの条件による可測集合の定義と、ルベーグ測度を可測集合の外測度とすること：英語版 Wikipedia "Lebesgue measure" の Carathéodory characterization の節（"A set E satisfies Carathéodory's criterion whenever, for every A⊆ℝn, we have: λ∗(A)=λ∗(A∩E)+λ∗(A∩E∁)."、"Sets E satisfying the Carathéodory criterion are said to be Lebesgue-measurable. The set of all such E forms a σ-algebra."、"The Lebesgue measure of such a set is defined as its Lebesgue outer measure:" λ(E)=λ∗(E)）。同じ記事の Construction of the Lebesgue measure の節は、差の形 λ∗(S)=λ∗(S∩A)+λ∗(S∖A) で書いている。同じ記事の Properties の節（"If A is Lebesgue-measurable, then so is its complement."、"Countable unions and intersections of Lebesgue-measurable sets are Lebesgue-measurable."、重なりのない可測集合の列の和集合は可測で、測度は各集合の測度の和になること）。条件の名前と、カラテオドリが最初に述べたこと：英語版 Wikipedia "Carathéodory's criterion"（"It was first formulated by Constantin Carathéodory."、"S is not required to be a measurable set."）、日本語版 Wikipedia「ルベーグ測度」（「カラテオドリの条件」）、日本語版 Wikipedia「コンスタンティン・カラテオドリ」（「ギリシアの数学者。測度論の研究で知られる。」）。外測度が 0 の集合は可測であること、可測集合の全体が σ-加法族をなし、外測度をそこに制限すると測度になること、可測性の証明では "≥" の向きだけを示せばよいこと：英語版 Wikipedia "Outer measure"（"Every subset A⊆X such that μ(A)=0 is μ-measurable."、"Given any outer measure μ on a set X, the collection of all μ-measurable subsets of X is a σ-algebra. The restriction of μ to this σ-algebra is a measure."、"So it is only necessary to prove the "≥" inequality."）。完全加法族の定義と名前：英語版 Wikipedia "σ-algebra"（全体を含み、補集合と可算個の和集合で閉じる）、日本語版 Wikipedia「完全加法族」（「空集合を元に持ち補演算と可算合併に関して閉じた集合の集合である」、別名「σ-加法族」）。測度の定義：英語版 Wikipedia "Measure (mathematics)"（"μ(∅)=0"、"Countable additivity (or σ-additivity): For all countable collections {Ek} of pairwise disjoint sets in Σ, μ(⋃Ek)=∑μ(Ek)"）、日本語版 Wikipedia「測度論」（「空集合の測度は 0 である。」、完全加法性）。重なりがないこと（互いに素）：英語版 Wikipedia "Disjoint sets"（"two sets are said to be disjoint sets if they have no element in common."、"A collection of two or more sets is called disjoint if any two distinct sets of the collection are disjoint."）、日本語版 Wikipedia「測度論」（「互いに素な集合」）。区間が可測であることの証明（覆う開区間を c で2つに分け、項ごとの和で押さえる）は、[-1,1] の部分集合に限るために、こちらで組んだもの。Claude が 2026-12-12 に確かめた。 -->
+
+**可測関数**：「可測集合とルベーグ測度」の項目で、$[-1,1]$ の部分集合のうち可測集合を選び出し、可測集合の補集合と、2つの可測集合の和集合、差、共通部分と、可測集合の列の和集合が、また可測集合であることと、$[-1,1]$ に含まれる区間と、外測度が $0$ の集合が、可測集合であることを示しました。この項目では、積分を定める対象にする関数（可測関数）を定め、次の4つを示します。1つ目は、可測関数の値がある数以上になる点の集合や、ある数に等しくなる点の集合なども、可測集合であることです。2つ目は、定数関数と連続関数が可測関数であることです。3つ目は、可測関数のスカラー倍、和、絶対値、2乗、積が、また可測関数であることです。4つ目は、可測関数の列が各点で収束するとき、極限の関数が可測関数であることです。
+
+これらが要る理由は、次のとおりです。方針の項目では、関数の値で点を分け、値が $c_i$ になる点の集合 $A_i$ の長さを $c_i$ に掛けて足した和を、積分にすると述べました。長さ（ルベーグ測度）は可測集合にだけ決まるので、値で分けた点の集合が可測集合になる関数でなければ、この和は作れません。また、方針の項目で予告したとおり、値が有限個でない関数には、値が有限個の関数で近づけて積分を定めます。そのときは、値の範囲を区切り、値がそれぞれの区切り（2つの数の間）に入る点ごとに、近づける関数の値を決めるので、値が2つの数の間に入る点の集合も、可測集合でなければなりません。1つ目は、このような集合が可測集合であることを、定義から導くものです。2つ目から4つ目は、積分したい関数が可測関数であることを確かめるためのものです。これまでの内積は、連続関数の積の積分だったので、連続関数（2つ目）と、可測関数の積（3つ目）が、可測関数であることが要ります。$L^2$ では関数の2乗を積分するので、2乗（3つ目）も要ります。また、方針の項目で述べた単調収束定理では、$0$ 以上の可測関数の増加列について、極限の関数の積分を考えるので、各点の極限としてできる関数が可測関数であること（4つ目）も要ります。
+
+方針は、次のとおりです。可測関数の定義は、方針の項目で述べたとおり、関数の値がある数より大きくなる点の集合が、どの数についても可測集合であること、とします。1つ目は、このような集合の補集合と、共通部分（2つの集合の共通部分と、列の共通部分）で表して示します。列の共通部分が可測集合であることは、補集合と列の和集合で書き直して、先に示します。2つ目の連続関数では、値がある数より大きい点のまわりに、同じ性質をもつ点だけからなる区間があることを使い、値がその数より大きい点の集合を、端が有理数の区間の列の和集合として書きます。3つ目の和では、2つの関数の値の和がある数より大きいとき、その数から一方の関数の値を引いた数と、もう一方の関数の値との間に、有理数をはさんで、2つの関数の条件に分けます。積は、和と2乗で書き直します。4つ目は、極限がある数より大きいことを、ある項から先のすべての項が、その数より一定の幅だけ大きいことに言い直して示します。
+
+まず、記号と定義を述べます。この項目の関数は、どれも、$[-1,1]$ の各点 $t$ に実数を1つずつ決めたもの（$[-1,1]$ で定義された実数値の関数）です。関数 $f$ と実数 $c$ について、$f(t)>c$ となる $[-1,1]$ の点 $t$ をすべて集めた集合を、$\{f>c\}$ と書きます。
+
+$$
+\{f>c\}=\{\,t\in[-1,1]\mid f(t)>c\,\}
+$$
+
+不等号を $\ge$、$<$、$\le$ に替えた集合と、等号にした集合も、$\{f\ge c\}$、$\{f<c\}$、$\{f\le c\}$、$\{f=c\}$ と書きます。また、実数 $c,d$ について、$c<f(t)\le d$ となる $[-1,1]$ の点 $t$ をすべて集めた集合を、$\{c<f\le d\}$ と書きます。
+
+どんな実数 $c$ についても $\{f>c\}$ が可測集合であるとき、$f$ を**可測関数**と呼びます。関数の和とスカラー倍は、これまでと同じく、各点の値の和と、各点の値に掛けたもので定めます。関数 $f,g$ の積 $fg$ は、各点で値の積 $f(t)g(t)$ をとった関数です。$f$ の2乗 $f^2$ は $ff$ で、絶対値 $|f|$ は、各点で値の絶対値 $|f(t)|$ をとった関数です。
+
+次に、可測集合の列の共通部分を考えます。集合の列 $A_1,A_2,\dots$ のすべてに属する要素をすべて集めた集合を、列の**共通部分**と呼び、$\bigcap_{k=1}^\infty A_k$ と書きます（2つの集合の共通部分 $A\cap B$ を、列に広げたものです）。
+
+> $A_1,A_2,\dots$ が可測なら、共通部分 $\bigcap_{k=1}^\infty A_k$ も可測である。
+
+補集合と和集合で書き直します。$[-1,1]$ の要素 $t$ について、$t$ が $A_k$ に属さないことは、$t$ が $A_k^c$ に属することと同じです。そのため、$t$ がすべての $A_k$ に属することは、$t$ がどの $A_k^c$ にも属さないこと、つまり、$t$ が和集合 $\bigcup_{k=1}^\infty A_k^c$ に属さないことと同じです。各 $A_k$ は $[-1,1]$ の部分集合なので、共通部分の要素も $[-1,1]$ の要素で、次の式が成り立ちます。
+
+$$
+\bigcap_{k=1}^\infty A_k=\Big(\bigcup_{k=1}^\infty A_k^c\Big)^c
+$$
+
+「可測集合とルベーグ測度」の項目の主張から、補集合 $A_k^c$ は可測で、可測集合の列の和集合は可測で、その補集合も可測です。したがって、共通部分は可測です。
+
+ここから、可測関数についての4つの主張を、順に示します。1つ目は、値の条件を替えた集合についての主張です。
+
+> $f$ が可測関数なら、どんな実数 $c,d$ についても、$\{f\le c\}$、$\{f\ge c\}$、$\{f<c\}$、$\{f=c\}$、$\{c<f\le d\}$ は可測集合である。
+
+$[-1,1]$ の点 $t$ で $f(t)\le c$ となることは、$f(t)>c$ とならないことと同じなので、$\{f\le c\}=\{f>c\}^c$ です。$\{f>c\}$ は可測なので、「可測集合とルベーグ測度」の項目の補集合の主張（可測集合の補集合は可測）から、$\{f\le c\}$ は可測です。
+
+$\{f\ge c\}$ は、正の整数 $m$ ごとに $\big\{f>c-\frac1m\big\}$ をとった列の共通部分です。
+
+$$
+\{f\ge c\}=\bigcap_{m=1}^\infty\Big\{f>c-\frac1m\Big\}
+$$
+
+$f(t)\ge c$ なら、どの正の整数 $m$ でも $f(t)\ge c>c-\frac1m$ なので、$t$ は右辺に属します。逆に、$f(t)<c$ なら、$c-f(t)>0$ です。方針の項目で出発点にしたアルキメデスの性質（どんな実数をとっても、それより大きい整数がある）から、$\frac1{c-f(t)}$ より大きい整数 $m$ があります。$\frac1{c-f(t)}>0$ なので $m$ は正の整数で、$m\big(c-f(t)\big)>1$ から $\frac1m<c-f(t)$、つまり $f(t)<c-\frac1m$ です。そのため、$t$ は $\big\{f>c-\frac1m\big\}$ に属さず、右辺に属しません。$f$ は可測関数なので、各 $\big\{f>c-\frac1m\big\}$ は可測で、列の共通部分の主張から、$\{f\ge c\}$ は可測です。
+
+$f(t)<c$ となることは、$f(t)\ge c$ とならないことと同じなので、$\{f<c\}=\{f\ge c\}^c$ で、補集合の主張から可測です。$f(t)=c$ となることは、$f(t)\ge c$ と $f(t)\le c$ が両方成り立つことと同じなので、$\{f=c\}=\{f\ge c\}\cap\{f\le c\}$ で、2つの可測集合の共通部分なので可測です。$c<f(t)\le d$ となることは、$f(t)>c$ と $f(t)\le d$ が両方成り立つことと同じなので、$\{c<f\le d\}=\{f>c\}\cap\{f\le d\}$ で、可測です。
+
+2つ目は、定数関数と連続関数についての主張です。
+
+> 定数関数（$[-1,1]$ のすべての点で同じ値をとる関数）と、$C([-1,1];\mathbb R)$ の関数（$[-1,1]$ で定義された実数値の連続関数）は、可測関数である。
+
+値 $a$ の定数関数では、実数 $c$ について、$a>c$ なら、すべての点で値が $c$ より大きいので、値が $c$ より大きい点の集合は $[-1,1]$ です。$a\le c$ なら、そのような点はないので、空集合です。「可測集合とルベーグ測度」の項目で示したとおり、$[-1,1]$ と空集合は可測なので、定数関数は可測関数です。
+
+連続関数に進む前に、「無限次元の場合」の項目の $\chi_k(t)=t^k$ の $k=1$ の関数 $\chi_1(t)=t$ が可測関数であることを、直接確かめます。連続関数の証明で、区間を可測集合として扱うのに使います。実数 $c$ について、$\{\chi_1>c\}$ は、$t>c$ となる $[-1,1]$ の点 $t$ の集合です。$c<-1$ なら、$[-1,1]$ のすべての点が $t\ge-1>c$ を満たすので、$[-1,1]$ です。$-1\le c<1$ なら、右端だけを含む区間 $(c,1]$ で、「可測集合とルベーグ測度」の項目の区間についての主張（$a=c$、$b=1$ とした場合）から、可測です。$c\ge1$ なら、$t\le1\le c$ なので、空集合です。どの場合も可測なので、$\chi_1$ は可測関数です。
+
+このことから、実数 $p<q$ について、$(p,q)\cap[-1,1]$ は可測です。$[-1,1]$ の点 $t$ が $(p,q)$ に属することは、$\chi_1(t)=t$ が $p$ より大きく $q$ より小さいことなので、$(p,q)\cap[-1,1]=\{\chi_1>p\}\cap\{\chi_1<q\}$ です。$\{\chi_1>p\}$ は可測で、$\{\chi_1<q\}$ は1つ目の主張から可測なので、2つの可測集合の共通部分として、可測です。
+
+ここから、$h\in C([-1,1];\mathbb R)$ と実数 $c$ をとり、$U=\{h>c\}$ とおきます。まず、$U$ のどの点のまわりにも、$U$ に含まれる区間があることを示します。$t_0\in U$ とすると、$h(t_0)-c>0$ です。連続であることの定義（どんな正の数を与えても、$t_0$ との距離がある正の数より小さい $[-1,1]$ の点 $t$ では、$h(t)$ と $h(t_0)$ の差の絶対値が、与えた数より小さくなること）を、与える数を $h(t_0)-c$ として使います。
+
+すると、ある $\delta>0$ があり、$|t-t_0|<\delta$ を満たす $[-1,1]$ の点 $t$ では、$|h(t)-h(t_0)|<h(t_0)-c$ です。このとき、$h(t)-h(t_0)>-\big(h(t_0)-c\big)$ なので、$h(t_0)$ を移項して、$h(t)>h(t_0)-\big(h(t_0)-c\big)=c$ で、$t$ は $U$ に属します。
+
+「有理数と、列に並べられる集合」の項目の最初の主張（実数 $a<b$ に対して、$a<r<b$ となる有理数 $r$ がある）から、$t_0-\delta<p<t_0$ となる有理数 $p$ と、$t_0<q<t_0+\delta$ となる有理数 $q$ があります。$(p,q)\cap[-1,1]$ の要素 $t$ は、$t_0-\delta<p<t<q<t_0+\delta$ を満たすので $|t-t_0|<\delta$ で、前の段落で示したとおり、$U$ に属します。したがって、$U$ のどの点 $t_0$ についても、$p<t_0<q$ と $(p,q)\cap[-1,1]\subseteq U$ を満たす有理数 $p,q$ があります。
+
+次に、このような区間を、列に集めます。「有理数と、列に並べられる集合」の項目で示したとおり、有理数の集合 $\mathbb Q$ は列に並べられ、正の整数の組 $(k,l)$ は、どの組もちょうど1回ずつ出てくる列に並べられます。有理数の列を $r_1,r_2,\dots$、組の列を $(k_1,l_1),(k_2,l_2),\dots$ とし、正の整数 $i$ について、$p_i=r_{k_i}$、$q_i=r_{l_i}$ とおきます。$p_i<q_i$ と $(p_i,q_i)\cap[-1,1]\subseteq U$ が両方成り立つとき、$C_i=(p_i,q_i)\cap[-1,1]$ とし、そうでないとき、$C_i=\emptyset$ とします。$\chi_1$ を使って、実数 $p<q$ について示したとおり、$(p_i,q_i)\cap[-1,1]$ は可測で、空集合も可測なので、どの $C_i$ も可測です。
+
+$U=\bigcup_{i=1}^\infty C_i$ を示します。どの $C_i$ も $U$ に含まれるので、和集合は $U$ に含まれます。逆に、$t_0\in U$ とすると、$p<t_0<q$ と $(p,q)\cap[-1,1]\subseteq U$ を満たす有理数 $p,q$ があります。有理数の列にはどの有理数も出てくるので、$p=r_k$、$q=r_l$ となる正の整数 $k,l$ があり、組 $(k,l)$ は組の列に出てくるので、$(k,l)=(k_i,l_i)$ となる $i$ があります。この $i$ では、$p_i=p<q=q_i$ で、$(p_i,q_i)\cap[-1,1]\subseteq U$ なので、$C_i=(p,q)\cap[-1,1]$ で、$t_0$ は $C_i$ に属します。そのため、$t_0$ は和集合に属します。
+
+「可測集合とルベーグ測度」の項目の主張から、可測集合の列の和集合は可測なので、$U=\{h>c\}$ は可測です。$c$ はどの実数でもよいので、$h$ は可測関数です。
+
+3つ目は、可測関数から作った関数についての主張です。
+
+> $f,g$ が可測関数で、$a$ が実数なら、$af$、$f+g$、$|f|$、$f^2$、$fg$ は可測関数である。
+
+スカラー倍、和、絶対値、2乗では、実数 $c$ を1つとり、値が $c$ より大きい点の集合が可測であることを示します。$c$ はどの実数でもよいので、それで可測関数であることが示せます。積は、それらを組み合わせて示します。
+
+スカラー倍 $af$ では、$a>0$ なら、$af(t)>c$ は、両辺を $a$ で割った $f(t)>\frac ca$ と同じなので、$\{af>c\}=\big\{f>\frac ca\big\}$ で、可測です。$a<0$ なら、負の数で割ると不等号の向きが変わるので、$af(t)>c$ は $f(t)<\frac ca$ と同じで、$\{af>c\}=\big\{f<\frac ca\big\}$ は、1つ目の主張から可測です。$a=0$ なら、$af$ はどの点でも値が $0$ なので、$\{af>c\}$ は、$c<0$ なら $[-1,1]$、$c\ge0$ なら空集合で、可測です。
+
+和 $f+g$ では、連続関数の証明と同じ有理数の列 $r_1,r_2,\dots$ を使って、次の式を示します。
+
+$$
+\{f+g>c\}=\bigcup_{j=1}^\infty\Big(\{f>r_j\}\cap\{g>c-r_j\}\Big)
+$$
+
+右辺の集合の要素 $t$ では、ある $j$ で $f(t)>r_j$ と $g(t)>c-r_j$ が成り立つので、辺ごとに足すと $f(t)+g(t)>c$ です。逆に、$f(t)+g(t)>c$ なら、$g(t)$ を移項して $c-g(t)<f(t)$ です。「有理数と、列に並べられる集合」の項目の最初の主張から、$c-g(t)<r<f(t)$ となる有理数 $r$ があり、有理数の列には $r$ が出てくるので、$r=r_j$ となる $j$ があります。この $j$ で $f(t)>r_j$ で、$c-g(t)<r_j$ を移項して $g(t)>c-r_j$ なので、$t$ は右辺の集合に属します。$f,g$ は可測関数なので、$\{f>r_j\}$ と $\{g>c-r_j\}$ は可測で、その共通部分も可測です。可測集合の列の和集合なので、$\{f+g>c\}$ は可測です。
+
+絶対値 $|f|$ では、$c<0$ なら、どの点でも $|f(t)|\ge0>c$ なので、$\{|f|>c\}=[-1,1]$ で、可測です。$c\ge0$ なら、$|f(t)|>c$ は、$f(t)>c$ または $f(t)<-c$ と同じなので、$\{|f|>c\}=\{f>c\}\cup\{f<-c\}$ です。$\{f<-c\}$ は1つ目の主張から可測なので、2つの可測集合の和集合として、可測です。
+
+2乗 $f^2$ では、$c<0$ なら、どの点でも $f(t)^2\ge0>c$ なので、$\{f^2>c\}=[-1,1]$ で、可測です。$c\ge0$ なら、$c=(\sqrt c)^2$、$f(t)^2=|f(t)|^2$ です。$0$ 以上の数どうしでは、2乗の大小ともとの数の大小は同じなので、$f(t)^2>c$、つまり $|f(t)|^2>(\sqrt c)^2$ は、$|f(t)|>\sqrt c$ と同じです。そのため、$\{f^2>c\}=\{|f|>\sqrt c\}$ で、前の段落で示したとおり $|f|$ は可測関数なので、可測です。
+
+積 $fg$ は、和と2乗で書き直します。各点 $t$ で、2つの2乗をそれぞれ展開します（1つ目の等号）。後ろの括弧を外すと、括弧の中の各項の符号が変わります（2つ目の等号）。$f(t)^2$ と $-f(t)^2$、$g(t)^2$ と $-g(t)^2$ が打ち消し合い、$2f(t)g(t)$ が2つ残ります（3つ目の等号）。残った2つを足します（4つ目の等号）。
+
+$$
+\begin{aligned}
+\big(f(t)+g(t)\big)^2-\big(f(t)-g(t)\big)^2&=\big(f(t)^2+2f(t)g(t)+g(t)^2\big)-\big(f(t)^2-2f(t)g(t)+g(t)^2\big)\\
+&=f(t)^2+2f(t)g(t)+g(t)^2-f(t)^2+2f(t)g(t)-g(t)^2\\
+&=2f(t)g(t)+2f(t)g(t)\\
+&=4f(t)g(t)
+\end{aligned}
+$$
+
+この式を使って、$f(t)g(t)$ を2乗で書きます。1つ目の等号では、$\frac14\cdot4=1$ なので、$f(t)g(t)$ を $\frac14\cdot4f(t)g(t)$ と書きます。2つ目の等号では、$4f(t)g(t)$ を、それに等しい展開の式の左辺に置き換えます。3つ目の等号では、$\frac14$ を括弧の中の2つの項に掛けます。
+
+$$
+f(t)g(t)=\frac14\cdot4f(t)g(t)=\frac14\Big(\big(f(t)+g(t)\big)^2-\big(f(t)-g(t)\big)^2\Big)=\frac14\big(f(t)+g(t)\big)^2-\frac14\big(f(t)-g(t)\big)^2
+$$
+
+各点でこの式が成り立ち、$\frac14\big(f(t)-g(t)\big)^2$ を引くことは、それに $-1$ を掛けたもの $\big(-\frac14\big)\big(f(t)-g(t)\big)^2$ を足すことと同じなので、関数として $fg=\frac14(f+g)^2+\big(-\frac14\big)(f-g)^2$ です。
+
+$f-g=f+(-1)g$ は、スカラー倍と和なので可測関数です。$f+g$ と $f-g$ の2乗、そのスカラー倍、その和も、ここまでで示したことから可測関数なので、$fg$ は可測関数です。
+
+4つ目は、関数の列の極限についての主張です。数列が収束することは、「上限と下限」の項目で、次のように定めました。数列 $a_1,a_2,\dots$ と実数 $\alpha$ について、どんな $\varepsilon>0$ に対しても、ある正の整数 $N$ があり、$k\ge N$ を満たすどの整数 $k$ でも $|a_k-\alpha|<\varepsilon$ となるとき、数列は $\alpha$ に収束するといい、$\alpha$ を極限と呼びます。
+
+> 可測関数の列 $f_1,f_2,\dots$ について、$[-1,1]$ のどの点 $t$ でも、数列 $f_1(t),f_2(t),\dots$ が収束するとし、その極限を $f(t)$ とする。このとき、関数 $f$ は可測関数である。
+
+実数 $c$ をとります。正の整数 $m,N$ について、$\big\{f_N>c+\frac1m\big\},\big\{f_{N+1}>c+\frac1m\big\},\dots$ の共通部分を、$B_{m,N}$ と書きます。
+
+$$
+B_{m,N}=\bigcap_{n=N}^\infty\Big\{f_n>c+\frac1m\Big\}
+$$
+
+$B_{m,N}$ は、$n\ge N$ を満たすすべての整数 $n$ で $f_n(t)>c+\frac1m$ となる $[-1,1]$ の点 $t$ の集合です。各 $f_n$ は可測関数なので、列の共通部分の主張から、$B_{m,N}$ は可測です。次の式を示します。
+
+$$
+\{f>c\}=\bigcup_{m=1}^\infty\bigcup_{N=1}^\infty B_{m,N}
+$$
+
+まず、$f(t)>c$ とします。アルキメデスの性質から、$\frac2{f(t)-c}$ より大きい整数 $m$ があります。$\frac2{f(t)-c}>0$ なので $m$ は正の整数で、$m\big(f(t)-c\big)>2$ から $\frac2m<f(t)-c$ です。数列 $f_1(t),f_2(t),\dots$ は $f(t)$ に収束するので、$\varepsilon=\frac1m$ に対して、ある正の整数 $N$ があり、$n\ge N$ なら $|f_n(t)-f(t)|<\frac1m$ です。このとき、$f_n(t)>f(t)-\frac1m$ で、$f(t)>c+\frac2m$ なので、$f_n(t)>c+\frac2m-\frac1m=c+\frac1m$ です。そのため、$t$ は $B_{m,N}$ に属し、右辺に属します。
+
+逆に、$t$ がある $B_{m,N}$ に属するとし、$f(t)\ge c+\frac1m$ を示します。$f(t)<c+\frac1m$ だとすると、$\varepsilon=c+\frac1m-f(t)>0$ です。収束の定義から、ある正の整数 $N'$ があり、$n\ge N'$ なら $|f_n(t)-f(t)|<\varepsilon$ です。$n$ を $N$ と $N'$ の大きい方にとると、$f_n(t)<f(t)+\varepsilon=c+\frac1m$ ですが、$n\ge N$ なので $f_n(t)>c+\frac1m$ でもあり、矛盾です。したがって、$f(t)\ge c+\frac1m>c$ で、$t$ は $\{f>c\}$ に属します。
+
+正の整数 $m$ ごとに、$B_{m,1},B_{m,2},\dots$ の和集合 $\bigcup_{N=1}^\infty B_{m,N}$ は、可測集合の列の和集合なので可測です。その $m=1,2,\dots$ についての和集合も、可測集合の列の和集合なので可測で、それが $\{f>c\}$ です。$c$ はどの実数でもよいので、$f$ は可測関数です。
+
+ここまでの主張に、例をはめます。まず、列の共通部分では、正の整数 $k$ について $A_k=\big[0,\frac1k\big]$ とすると、どれも区間なので可測で、共通部分は $\{0\}$ です。$0$ はすべての $A_k$ に属します。$t>0$ なら、アルキメデスの性質から $k>\frac1t$ となる正の整数 $k$ があり、$\frac1k<t$ なので、$t$ は $A_k$ に属しません。$t<0$ なら、どの $A_k$ にも属しません。補集合で書き直すと、$A_k^c=[-1,0)\cup\big(\frac1k,1\big]$（$k=1$ では、$1<t\le1$ となる $t$ はないので、$\big(\frac1k,1\big]$ の部分は空集合です）、$\bigcup_{k=1}^\infty A_k^c=[-1,0)\cup(0,1]$ で、その補集合は $\{0\}$ です。
+
+可測関数の定義と、値の条件を替えた集合の主張では、「不連続な関数に近づく列と、$L^2$」の項目の符号関数を使います。
+
+$$
+\operatorname{sgn}(t)=\begin{cases}-1&(-1\le t<0)\\ 0&(t=0)\\ 1&(0<t\le1)\end{cases}\qquad(\text{不連続な関数に近づく列と、}L^2\text{ の項目の式：再掲})
+$$
+
+$\operatorname{sgn}$ の値が $c$ より大きい点の集合は、$c$ の範囲ごとに、次のとおりです。
+
+$$
+\{\operatorname{sgn}>c\}=\begin{cases}[-1,1]&(c<-1)\\ [0,1]&(-1\le c<0)\\ (0,1]&(0\le c<1)\\ \emptyset&(c\ge1)\end{cases}
+$$
+
+どれも可測なので、$\operatorname{sgn}$ は可測関数です。$\operatorname{sgn}$ は $t=0$ で連続ではない（連続であることの定義で与える数を $\frac12$ とすると、どんな正の数 $\delta$ をとっても、$0<t<\delta$ を満たす $(0,1]$ の点 $t$（たとえば、$\delta$ と $1$ の小さい方の半分）では $|\operatorname{sgn}(t)-\operatorname{sgn}(0)|=1$ で、$\frac12$ より小さくならない）ので、連続でない関数にも可測関数があります。
+
+値の条件を替えた集合では、$\{\operatorname{sgn}\le0\}=(0,1]^c=[-1,0]$ です。どの正の整数 $m$ でも $-1\le-\frac1m<0$ なので $\big\{\operatorname{sgn}>-\frac1m\big\}=[0,1]$ で、その共通部分 $\{\operatorname{sgn}\ge0\}$ は $[0,1]$ です。$\{\operatorname{sgn}=0\}=[0,1]\cap[-1,0]=\{0\}$、$\{0<\operatorname{sgn}\le1\}=(0,1]\cap[-1,1]=(0,1]$ です。
+
+定数関数と連続関数の主張では、$\{\chi_1>\frac12\}=\big(\frac12,1\big]$ です。$(p,q)\cap[-1,1]$ を $\chi_1$ の集合で書く段で、$p=-2$、$q=0$ とすると、$(-2,0)\cap[-1,1]=\{\chi_1>-2\}\cap\{\chi_1<0\}=[-1,1]\cap[-1,0)=[-1,0)$ です。
+
+連続関数 $h(t)=t^2$（$h=\chi_2$ です。$\chi_k$ を定めた所で、微分できるので連続、と述べました）と $c=\frac14$ では、$U=\big[-1,-\frac12\big)\cup\big(\frac12,1\big]$ です。$t_0=\frac34$ とすると、$h(t_0)-c=\frac9{16}-\frac4{16}=\frac5{16}$ です。
+
+$\delta=\frac18$ とすると、$|t-\frac34|<\frac18$ を満たす $[-1,1]$ の点 $t$ は $\frac58<t<\frac78$ を満たし、どれも正の数なので、2乗しても大小は変わらず、$\frac{25}{64}<t^2<\frac{49}{64}$ です。$h(t_0)=\frac{36}{64}$ を引くと、$-\frac{11}{64}<h(t)-h(t_0)<\frac{13}{64}$ で、$\frac{11}{64}<\frac{13}{64}$ なので、$|h(t)-h(t_0)|<\frac{13}{64}<\frac{20}{64}=\frac5{16}$ です。このとき、$h(t)-h(t_0)>-\frac5{16}$ から、$h(t)>\frac{36}{64}-\frac{20}{64}=\frac{16}{64}=\frac14$ で、$t$ は $U$ に属します。
+
+$\frac58<\frac23<\frac34$ と $\frac34<\frac45<\frac78$ から、$p=\frac23$、$q=\frac45$ がとれます。$\big(\frac23,\frac45\big)$ の点 $t$ は $\frac58<\frac23<t<\frac45<\frac78$ を満たすので $|t-\frac34|<\frac18$ で、前の段落で確かめたとおり、$U$ に属します。
+
+組の列に集める段では、$p=\frac23$、$q=\frac45$ が有理数の列のどこに出てくるかを、「有理数と、列に並べられる集合」の項目の並べ方で求めます。そこで示したとおり、組 $(k,l)$ は、$n=k+l$ として $T_n+k$ 番目に来ます（$T_n=\frac{(n-2)(n-1)}2$）。有理数の列では、正の整数 $m$ について、$m$ 番目の組 $(k_m,l_m)$ から、正の有理数の項 $r_{2m}=\frac{k_m}{l_m}$ を作りました（ほかの項は、$r_1=0$ と $r_{2m+1}=-\frac{k_m}{l_m}$ です）。
+
+組 $(2,3)$ は $T_5+2=6+2=8$ 番目なので、$r_{16}=\frac23$ です。組 $(4,5)$ は $T_9+4=28+4=32$ 番目なので、$r_{64}=\frac45$ です。
+
+組 $(16,64)$ は $T_{80}+16=3081+16=3097$ 番目なので、$i=3097$ では、$p_i=r_{16}=\frac23$、$q_i=r_{64}=\frac45$ です。$p_i<q_i$ で、$\big(\frac23,\frac45\big)\cap[-1,1]=\big(\frac23,\frac45\big)$ は、$p=\frac23$、$q=\frac45$ をとった段落で確かめたとおり $U$ に含まれるので、$C_{3097}=\big(\frac23,\frac45\big)$ で、$t_0=\frac34$ はこれに属します。
+
+可測関数から作った関数の主張では、$c=1$ のとき $\{(-2)\operatorname{sgn}>1\}=\big\{\operatorname{sgn}<-\frac12\big\}=[-1,0)$ です。和 $\chi_1+\operatorname{sgn}$ と $c=\frac12$ では、$t>0$ なら $t+1>\frac12$、$t=0$ なら値は $0$、$t<0$ なら $t-1<-1$ なので、$\{\chi_1+\operatorname{sgn}>\frac12\}=(0,1]$ です。有理数の列は $r_1=0$ から始まるので、$j=1$ の項は $\{\chi_1>0\}\cap\{\operatorname{sgn}>\frac12\}=(0,1]\cap(0,1]=(0,1]$ で、和集合のどの項も $\{\chi_1+\operatorname{sgn}>\frac12\}$ に含まれるので、和集合は $(0,1]$ です。
+
+絶対値では、$\{|\chi_1|>\frac12\}=\big\{\chi_1>\frac12\big\}\cup\big\{\chi_1<-\frac12\big\}=\big(\frac12,1\big]\cup\big[-1,-\frac12\big)$ です。2乗では、$c=\frac12$ として、2乗の段の式を使い（1つ目の等号）、絶対値の段の式を $c=\sqrt{\frac12}$ で使います（2つ目の等号）。最後に、$\operatorname{sgn}$ の値は $-1,0,1$ のどれかで、$0<\sqrt{\frac12}<1$ なので、$\sqrt{\frac12}$ より大きい値は $1$ だけ、$-\sqrt{\frac12}$ より小さい値は $-1$ だけであることを使います（3つ目の等号）。
+
+$$
+\Big\{\operatorname{sgn}^2>\frac12\Big\}=\Big\{|\operatorname{sgn}|>\sqrt{\tfrac12}\Big\}=\Big\{\operatorname{sgn}>\sqrt{\tfrac12}\Big\}\cup\Big\{\operatorname{sgn}<-\sqrt{\tfrac12}\Big\}=(0,1]\cup[-1,0)
+$$
+
+これは、方針の項目の $\operatorname{sgn}(t)^2$ の例で、値 $1$ をとる点の集合です。
+
+積 $\chi_1\operatorname{sgn}$ を和と2乗で書いた式を、$t=-\frac12$ で確かめます。$\chi_1\big(-\frac12\big)+\operatorname{sgn}\big(-\frac12\big)=-\frac32$、$\chi_1\big(-\frac12\big)-\operatorname{sgn}\big(-\frac12\big)=\frac12$ なので、次のとおりです。
+
+$$
+\frac14\Big(-\frac32\Big)^2-\frac14\Big(\frac12\Big)^2=\frac14\cdot\frac94-\frac14\cdot\frac14=\frac9{16}-\frac1{16}=\frac12
+$$
+
+これは、$\chi_1\big(-\frac12\big)\operatorname{sgn}\big(-\frac12\big)=\big(-\frac12\big)(-1)=\frac12$ と一致します。
+
+列の極限の主張では、「不連続な関数に近づく列と、$L^2$」の項目の連続関数の列を使います。
+
+$$
+f_j(t)=\begin{cases}-1&(-1\le t\le-\frac1j)\\ jt&(-\frac1j<t<\frac1j)\\ 1&(\frac1j\le t\le1)\end{cases}\qquad(\text{不連続な関数に近づく列と、}L^2\text{ の項目の式：再掲})
+$$
+
+各 $f_j$ は連続なので、2つ目の主張から可測関数です。$t=0$ ではどの $j$ でも $f_j(0)=0=\operatorname{sgn}(0)$ です。$t>0$ では、アルキメデスの性質から $N>\frac1t$ となる正の整数 $N$ があり、$j\ge N$ なら $\frac1j<t$ なので $f_j(t)=1=\operatorname{sgn}(t)$ です。$t<0$ でも、$N>-\frac1t$ となる $N$ をとると、$j\ge N$ なら $\frac1j<-t$、つまり $t<-\frac1j$ なので、$f_j(t)=-1=\operatorname{sgn}(t)$ です。
+
+どの点 $t$ でも、ある $N$ から先のすべての $j$ で $|f_j(t)-\operatorname{sgn}(t)|=0$ なので、どんな $\varepsilon>0$ に対しても、収束の定義の $N$ として、この $N$ がとれます。そのため、どの点でも $f_j(t)$ は $\operatorname{sgn}(t)$ に収束し、主張から $\operatorname{sgn}$ は可測関数で、直接求めた結果と合います。
+
+主張の $f_n$ は、この $f_j$ の $j$ を $n$ と書いたもので、極限 $f$ は $\operatorname{sgn}$ です。$c=\frac12$ で、主張の証明の右辺の集合を求めます。正の整数 $m$ について、$c+\frac1m=\frac12+\frac1m$ です。$m=1,2$ では $\frac12+\frac1m\ge1$ で、$f_n$ の値は $1$ 以下なので、$\big\{f_n>\frac12+\frac1m\big\}$ は空集合で、$B_{m,N}$ も空集合です。
+
+$m\ge3$ では、$\beta=\frac12+\frac1m$ とおくと、$\frac12<\beta\le\frac56<1$ です。$t\le0$ では $f_n(t)\le0<\beta$ なので、$f_n(t)>\beta$ となるのは、$t>0$ のうち、$\frac1n\le t$ のとき（値は $1$）と、$\frac\beta n<t<\frac1n$ のとき（値 $nt$ が $\beta$ より大きい）です。$\beta<1$ から $\frac\beta n<\frac1n$ なので、2つを合わせて、$\{f_n>\beta\}=\big(\frac\beta n,1\big]$ です。
+
+$n\ge N$ では $\frac\beta n\le\frac\beta N$ なので、$\big(\frac\beta n,1\big]$ は $\big(\frac\beta N,1\big]$ を含みます。$n=N$ の区間が $\big(\frac\beta N,1\big]$ なので、共通部分 $B_{m,N}$ は $\big(\frac\beta N,1\big]$ です。
+
+どの $B_{m,N}$ も $(0,1]$ に含まれます。また、$(0,1]$ の点 $t$ では、アルキメデスの性質から $N>\frac\beta t$ となる正の整数 $N$ があり、$\frac\beta N<t$ なので $t$ は $B_{m,N}$ に属します。そのため、$m\ge3$ では、$N=1,2,\dots$ についての和集合は $(0,1]$ です。$m=1,2$ では $B_{m,N}$ は空集合なので、$m$ についての和集合もとった右辺は、$(0,1]=\big\{\operatorname{sgn}>\frac12\big\}$ です。
+
+$t=\frac1{10}$ では、$f(t)-c=\operatorname{sgn}\big(\frac1{10}\big)-\frac12=\frac12$ で、$\frac2{f(t)-c}=4$ より大きい整数 $m$ として、$m=5$ がとれます。$n\ge10$ では $\frac1n\le\frac1{10}$ なので $f_n\big(\frac1{10}\big)=1=f\big(\frac1{10}\big)$ です。$N=10$ とすると、$n\ge N$ で $|f_n(t)-f(t)|=0<\frac15$ で、$f_n(t)=1>\frac12+\frac15$ です。
+
+<!-- 出典（可測関数）：実数値の関数 f が（ルベーグ）可測であることは、どの実数 α についても {f>α} が可測であることと同じで、不等号を ≥・<・≤ に替えても同じであること、連続関数はルベーグ可測であること：英語版 Wikipedia "Measurable function" の Notable classes of measurable functions の節、日本語版 Wikipedia「可測関数」の「ルベーグ可測関数」の節。2つの複素数値可測関数の和と積は可測であること、実数値可測関数の列の各点の上限・下限・上極限・下極限は可測であること、距離空間に値をとる可測関数の列が各点で収束すれば極限も可測であること：同じ2つの記事の Properties of measurable functions（「性質」）の節。スカラー倍・2乗・絶対値が可測であることは、2つの記事には書かれておらず、この項目で示した。この項目の証明（列の共通部分を補集合と和集合で書くこと、{f≥c} を {f>c−1/m} の共通部分で書くこと、連続関数で端が有理数の区間を集めること、和で間に有理数をはさむこと、積を和と2乗で書くこと、極限で 1/m の幅をとること）は、2つの記事には書かれておらず、こちらで組んだもの。Claude が 2026-12-12 に確かめた。 -->
+
+**単関数とその積分**：「可測関数」の項目で、どの実数 $c$ についても $\{f>c\}$ が可測集合になる関数 $f$ を可測関数と呼び、可測関数の値がある数に等しくなる点の集合 $\{f=c\}$ も可測集合であることと、可測関数のスカラー倍と和が、また可測関数であることなどを示しました。この項目では、可測関数のうち、とる値が有限個のもの（単関数）について、方針の項目で述べた形で積分を定め、次の3つを示します。1つ目は、単関数を、重なりのない可測集合のそれぞれの上で一定の値をとる関数として、どう書き表しても、値と集合の長さの積の和が、積分に等しくなることです。2つ目は、スカラー倍の積分が積分のスカラー倍になり、和の積分が積分の和になること（積分の線形性）です。3つ目は、2つの単関数で、どの点でも一方の値が他方の値以下なら、一方の積分は他方の積分以下になること（積分の単調性）です。最後に、指示関数の積分が集合の長さに等しいことと、重なりがあってもよい可測集合の指示関数のスカラー倍の和の積分を求めます。
+
+これらが要る理由は、次のとおりです。方針の項目では、関数が有限個の値 $c_1,\dots,c_m$ だけをとるとき、値が $c_i$ になる点の集合 $A_i$ の長さを $c_i$ に掛けて足した和を積分にすると述べ、$0$ 以上の可測関数には、単関数で下から近づけて積分を広げると予告しました。この項目の積分は、その出発点です。この和を作るには、$A_i$ が可測集合で、長さ（ルベーグ測度）が決まっていなければなりません。単関数を可測関数に限るのは、そのためです。積分を広げる「$0$ 以上の関数の積分と、単調収束定理」と「積分の線形性」の項目では、和の積分と、積分の大小を、単関数の積分に戻して調べるので、2つ目と3つ目が要ります。
+
+また、2つの単関数の和は、もとの2つの関数の、値が一定になる集合どうしの共通部分のそれぞれの上で一定の値をとり、異なる共通部分の上で和の値が等しいこともあります。そのような書き表し方のままで積分を計算できること（1つ目）が、2つ目の証明に要ります。最後の2つは、単関数を指示関数のスカラー倍の和で書いたとき、集合に重なりがあっても、値ごとの集合に分け直さずに積分を求められるようにするためのものです。
+
+方針は、次のとおりです。まず、方針の項目の例に出てきた、集合の点で $1$、それ以外の点で $0$ をとる関数（指示関数）を記号で書き、それが可測関数であることと、集合が可測集合であることが同じであることを確かめます。次に、単関数が指示関数のスカラー倍の和で書けることと、逆に、可測集合の指示関数のスカラー倍の和が単関数であることを示します。積分は、単関数がとる値ごとに、その値をとる点の集合の長さを掛けて足した和で定めます。1つ目は、書き表した集合を、とる値ごとにまとめ直し、「可測集合とルベーグ測度」の項目で示した、重なりのない有限個の可測集合の和集合の長さは各集合の長さの和である、という性質を使って示します。2つ目の和は、2つの単関数の、値が一定になる集合どうしの共通部分をとって、両方の関数が一定の値をとる集合に分け、1つ目を使って示します。3つ目は、大きい方から小さい方を引いた関数の積分が $0$ 以上であることを、2つ目と合わせて示します。最後の2つは、1つ目と2つ目から求めます。
+
+まず、記号を決めます。$[-1,1]$ の部分集合 $A$ について、$A$ の点で $1$、$[-1,1]$ のそれ以外の点で $0$ をとる関数を、$A$ の**指示関数**と呼び、$\mathbf 1_A$ と書きます。
+
+$$
+\mathbf 1_A(t)=\begin{cases}1&(t\in A)\\ 0&(t\in[-1,1],\ t\notin A)\end{cases}
+$$
+
+方針の項目で、区間でない集合にも長さが要る理由として挙げた関数（$A$ の点で $1$、それ以外の点で $0$ をとる関数）は、この $\mathbf 1_A$ です。指示関数は $\chi_A$ と書かれることも多いのですが、このノートでは $\chi_k$ を $\chi_k(t)=t^k$ に使っているので、$\mathbf 1_A$ と書きます。
+
+$\mathbf 1_A$ が可測関数であることは、$A$ が可測集合であることと同じです。実数 $c$ について、$\{\mathbf 1_A>c\}$ を求めます。$c<0$ なら、$\mathbf 1_A$ の値 $0$ と $1$ はどちらも $c$ より大きいので、$\{\mathbf 1_A>c\}=[-1,1]$ です。$0\le c<1$ なら、値が $c$ より大きいのは値が $1$ の点、つまり $A$ の点だけなので、$\{\mathbf 1_A>c\}=A$ です。$c\ge1$ なら、どちらの値も $c$ 以下なので、$\{\mathbf 1_A>c\}=\emptyset$ です。
+
+「可測集合とルベーグ測度」の項目で示したとおり、$[-1,1]$ と空集合は可測なので、$A$ が可測なら、どの $c$ でも $\{\mathbf 1_A>c\}$ は可測で、$\mathbf 1_A$ は可測関数です。逆に、$\mathbf 1_A$ が可測関数なら、$c=\frac12$ の場合の $\{\mathbf 1_A>\frac12\}=A$ が可測です。
+
+可測関数で、とる値が有限個のものを、**単関数**と呼びます。単関数を $s$ と書き、$s$ がとる値を、互いに異なる実数 $c_1,\dots,c_m$ とします（$m$ は正の整数です）。$i=1,\dots,m$ に対して、値が $c_i$ になる点の集合を $A_i$ とします。
+
+$$
+A_i=\{s=c_i\}\qquad(i=1,\dots,m)
+$$
+
+$A_1,\dots,A_m$ の性質を確かめます。「可測関数」の項目の1つ目の主張から、$\{s=c_i\}$ は可測集合です。$c_i$ は $s$ がとる値なので、$A_i$ は空集合ではありません。$[-1,1]$ の各点 $t$ で、$s(t)$ は $c_1,\dots,c_m$ のどれか1つだけに等しいので、$t$ はちょうど1つの $A_i$ に属します。そのため、$A_1,\dots,A_m$ には重なりがなく、和集合は $[-1,1]$ です。
+
+各点 $t$ で、$t$ が属する $A_i$ をとると、$\mathbf 1_{A_i}(t)=1$ で、$i'\neq i$ となる $i'$ では $\mathbf 1_{A_{i'}}(t)=0$ なので、$\sum_{i'=1}^mc_{i'}\mathbf 1_{A_{i'}}(t)=c_i=s(t)$ です。したがって、$s$ は、指示関数のスカラー倍の和で書けます。
+
+$$
+s=\sum_{i=1}^mc_i\mathbf 1_{A_i}
+$$
+
+逆に、可測集合 $B_1,\dots,B_n$（$n$ は正の整数で、重なりがあってもよい）と実数 $d_1,\dots,d_n$ について、$\sum_{j=1}^nd_j\mathbf 1_{B_j}$ は単関数です。各 $\mathbf 1_{B_j}$ は可測関数なので、「可測関数」の項目の3つ目の主張（スカラー倍と和）を、項の数だけくり返し使うと、可測関数です。各点 $t$ での値は、$t$ が属する $B_j$ の $d_j$ をすべて足した数（どの $B_j$ にも属さなければ $0$）で、$t$ がどの $B_j$ に属するかで決まります。各 $j$ について、属するか属さないかの2通りなので、組み合わせは $2^n$ 通りで、とる値は $2^n$ 個以下です。
+
+単関数の積分を、方針の項目で述べたとおり、値と、その値をとる点の集合の長さの積の和で定めます。$s$ がとる互いに異なる値を $c_1,\dots,c_m$、$A_i=\{s=c_i\}$ として、次の和を $s$ の**積分**と呼び、$\int s\,d\lambda$ と書きます。
+
+$$
+\int s\,d\lambda=\sum_{i=1}^mc_i\lambda(A_i)
+$$
+
+ここで $\lambda(A_i)$ は、$A_i$ のルベーグ測度（「可測集合とルベーグ測度」の項目で、可測集合の外測度として定めた長さ）です。$d\lambda$ は、長さにルベーグ測度 $\lambda$ を使うことを表します。これまでの積分 $\int_{-1}^1f(t)\,dt$（リーマン和の極限）と区別するために、この記号を使います。連続関数では2つが一致することを、「連続関数の積分との一致」の項目で示します。
+
+$c_1,\dots,c_m$ を並べる順を替えても、有限個の和は足す順によらないので、和は変わりません。そのため、積分は、値に添え字を付ける順によらずに決まります。また、$\lambda(A_i)=\lambda^*(A_i)$ で、「外測度」の項目で示したとおり、外測度は、どの集合でも $0$ 以上の実数です。そのため、この和は実数です。
+
+1つ目の主張は、次のとおりです。
+
+> $s$ が単関数で、$B_1,\dots,B_n$ が重なりのない可測集合で、和集合が $[-1,1]$ であるとする。実数 $d_1,\dots,d_n$ について、各 $j=1,\dots,n$ で、$B_j$ のどの点でも $s$ の値が $d_j$ であるなら（$B_j$ が空集合なら、$d_j$ はどんな実数でもよい）、次の式が成り立つ。
+>
+> $$
+> \int s\,d\lambda=\sum_{j=1}^nd_j\lambda(B_j)
+> $$
+
+$s$ がとる互いに異なる値を $c_1,\dots,c_m$、$A_i=\{s=c_i\}$ とします。示すことは、右辺の和から空集合の $B_j$ の項を除き、$d_j$ が等しい項ごとにまとめると、積分の定義の和 $\sum_{i=1}^mc_i\lambda(A_i)$ になることです。
+
+空集合の $B_j$ の項は、「外測度」の項目で示したとおり、空集合の外測度は $0$ なので、$d_j\lambda(\emptyset)=d_j\cdot0=0$ で、右辺の和から除いても、和は変わりません。空集合でない $B_j$ では、その点 $t$ を1つとると $s(t)=d_j$ なので、$d_j$ は $s$ がとる値で、$c_1,\dots,c_m$ のちょうど1つに等しくなります（$c_1,\dots,c_m$ は互いに異なるため）。$i=1,\dots,m$ に対して、$B_j$ が空集合でなく $d_j=c_i$ となる $j$ をすべて集めた集合を、$J_i$ とします。また、$B_j$ が空集合でない $j$ をすべて集めた集合を、$J$ とします。$J$ の各要素は、ちょうど1つの $J_i$ に属し、$J_1,\dots,J_m$ は $J$ に含まれます。
+
+$A_i$ が、$j\in J_i$ となる $B_j$ すべての和集合であることを示します。$A_i$ の点 $t$ は、$B_1,\dots,B_n$ の和集合が $[-1,1]$ なので、ある $B_j$ に属します。その $B_j$ は $t$ を含むので空集合でなく、$d_j=s(t)=c_i$ なので、$j\in J_i$ です。逆に、$j\in J_i$ となる $B_j$ の点 $t$ では、$s(t)=d_j=c_i$ なので、$t\in A_i$ です。
+
+「可測集合とルベーグ測度」の項目で、重なりのない有限個の可測集合の和集合の外測度は、各集合の外測度の和に等しいことを示しました（同じ項目で示したとおり、有限個の可測集合の和集合も可測です）。その項目では集合を $A_1,\dots,A_n$ と書きましたが、この項目では $A_i$ を別の意味に使うので、重なりのない可測集合を $D_1,\dots,D_q$ と書くと、次の式です。
+
+$$
+\lambda^*\Big(\bigcup_{k=1}^qD_k\Big)=\sum_{k=1}^q\lambda^*(D_k)
+$$
+
+可測集合では、ルベーグ測度 $\lambda$ は外測度 $\lambda^*$ に等しいので、重なりのない有限個の可測集合の和集合の長さは、各集合の長さの和です。$j\in J_i$ となる $B_j$ は、重なりのない可測集合です。$A_i$ は空集合でなく、$j\in J_i$ となる $B_j$ の和集合なので、$J_i$ は空集合ではありません。$J_i$ の要素の個数を $q$（$q\ge1$）とし、これらの $B_j$ を $D_1,\dots,D_q$ と並べてこの性質を使うと、次の式が成り立ちます。ここで、$\sum_{j\in J_i}$ は、$J_i$ に属するすべての $j$ についての和です。
+
+$$
+\lambda(A_i)=\sum_{j\in J_i}\lambda(B_j)
+$$
+
+この式の両辺に $c_i$ を掛け、右辺では $c_i$ を和の各項に掛けて、$j\in J_i$ では $c_i=d_j$ であることを使うと、$c_i\lambda(A_i)=\sum_{j\in J_i}d_j\lambda(B_j)$ です。次の式の1つ目の等号は、積分の定義です。2つ目の等号は、この式を $i=1,\dots,m$ について足したものです。3つ目の等号は、$J$ の各要素がちょうど1つの $J_i$ に属し、$J_1,\dots,J_m$ は $J$ に含まれるので、2重の和は、$J$ に属するすべての $j$ についての和を、足す順を替えて書いたものであることからです（$\sum_{j\in J}$ も、$J$ に属するすべての $j$ についての和です）。4つ目の等号は、$J$ に属さない $j$ では $B_j$ が空集合で、項 $d_j\lambda(B_j)$ が $0$ なので、その項を足しても和が変わらないことからです。
+
+$$
+\int s\,d\lambda=\sum_{i=1}^mc_i\lambda(A_i)=\sum_{i=1}^m\sum_{j\in J_i}d_j\lambda(B_j)=\sum_{j\in J}d_j\lambda(B_j)=\sum_{j=1}^nd_j\lambda(B_j)
+$$
+
+2つ目の主張は、次のとおりです。
+
+> $s,u$ が単関数で、$a$ が実数なら、$as$ と $s+u$ は単関数で、次の2つの式が成り立つ。
+>
+> $$
+> \int(as)\,d\lambda=a\int s\,d\lambda,\qquad\int(s+u)\,d\lambda=\int s\,d\lambda+\int u\,d\lambda
+> $$
+
+$s$ がとる互いに異なる値を $c_1,\dots,c_m$、$A_i=\{s=c_i\}$ とし、$u$ がとる互いに異なる値を $c'_1,\dots,c'_{m'}$、$A'_k=\{u=c'_k\}$ とします（$m'$ は正の整数です）。
+
+スカラー倍 $as$ は、「可測関数」の項目の3つ目の主張から可測関数で、各点の値は $ac_1,\dots,ac_m$ のどれかなので、とる値は有限個で、単関数です。$A_i$ の点では、$as$ の値は $ac_i$ です。$A_1,\dots,A_m$ は重なりのない可測集合で、和集合は $[-1,1]$ なので、1つ目の主張を、主張の $s$ を $as$ に替え、$n=m$ とし、$j=1,\dots,m$ で $B_j=A_j$、$d_j=ac_j$ として使えます（$a=0$ のときのように、$ac_1,\dots,ac_m$ の中に等しいものがあっても使えます）。次の式の1つ目の等号は1つ目の主張、2つ目の等号は $a$ を和の外に出したもの、3つ目の等号は積分の定義です。
+
+$$
+\int(as)\,d\lambda=\sum_{i=1}^mac_i\lambda(A_i)=a\sum_{i=1}^mc_i\lambda(A_i)=a\int s\,d\lambda
+$$
+
+和 $s+u$ は、「可測関数」の項目の3つ目の主張から可測関数で、各点の値は $c_i+c'_k$ の形の数のどれかなので、とる値は $mm'$ 個以下で、単関数です。
+
+$s+u$ が一定の値をとる集合に分けます。$i=1,\dots,m$、$k=1,\dots,m'$ の組ごとに、共通部分 $A_i\cap A'_k$ を考えます。「可測集合とルベーグ測度」の項目で示したとおり、2つの可測集合の共通部分なので、可測集合です。$A_i\cap A'_k$ の点 $t$ では、$s(t)=c_i$、$u(t)=c'_k$ なので、$s+u$ の値は $c_i+c'_k$ です。$[-1,1]$ の各点は、ちょうど1つの $A_i$ と、ちょうど1つの $A'_k$ に属するので、ちょうど1つの $A_i\cap A'_k$ に属します。そのため、これらの $mm'$ 個の集合には重なりがなく、和集合は $[-1,1]$ です（空集合のものがあってもかまいません）。
+
+1つ目の主張は、集合に1列の添え字 $j$ を付けて述べたので、組 $(i,k)$ を1列に並べて使います。たとえば $j=(i-1)m'+k$ とすると、$i$ を1つ決めたとき、$k=1,\dots,m'$ で $j$ は $(i-1)m'+1$ から $im'$ までを動くので、$j=1,\dots,mm'$ に組がちょうど1回ずつ対応します。
+
+1つ目の主張は、$s$ が単関数で、$B_1,\dots,B_n$ が重なりのない可測集合で、和集合が $[-1,1]$ で、各 $B_j$ のどの点でも $s$ の値が $d_j$ なら、$\int s\,d\lambda=\sum_{j=1}^nd_j\lambda(B_j)$ となることでした。これを、主張の $s$ を $s+u$ に替え、$n=mm'$ とし、組 $(i,k)$ に対応する $j$ で $B_j=A_i\cap A'_k$、$d_j=c_i+c'_k$ として使います。次の式の1つ目の等号は、1つ目の主張です。2つ目の等号では、$j=(i-1)m'+k$ によって、$j$ についての和を、組 $(i,k)$ についての2重の和に書き直します。$i$ が同じ $m'$ 個の項（$j=(i-1)m'+1,\dots,im'$）を、$k$ についての和にまとめたもので、有限個の和は、足す順と、まとめ方によりません。
+
+$$
+\int(s+u)\,d\lambda=\sum_{j=1}^{mm'}d_j\lambda(B_j)=\sum_{i=1}^m\sum_{k=1}^{m'}(c_i+c'_k)\lambda(A_i\cap A'_k)
+$$
+
+右辺の2重の和を、$c_i$ の項と $c'_k$ の項に分けます。次の式の1つ目の等号では、括弧を分配します。2つ目の等号では、$2mm'$ 個の項を、$c_i\lambda(A_i\cap A'_k)$ の形の $mm'$ 個と、$c'_k\lambda(A_i\cap A'_k)$ の形の $mm'$ 個に分け、それぞれを2重の和にします（有限個の和は、足す順と、まとめ方によりません）。3つ目の等号では、後ろの2重の和の、$i$ と $k$ についての和の順を入れ替えます（同じく、足す順によりません）。4つ目の等号では、前の和で、$c_i$ を $k$ についての和の外に出します。5つ目の等号では、後ろの和で、$c'_k$ を $i$ についての和の外に出します。
+
+$$
+\begin{aligned}
+\sum_{i=1}^m\sum_{k=1}^{m'}(c_i+c'_k)\lambda(A_i\cap A'_k)&=\sum_{i=1}^m\sum_{k=1}^{m'}\big(c_i\lambda(A_i\cap A'_k)+c'_k\lambda(A_i\cap A'_k)\big)\\
+&=\sum_{i=1}^m\sum_{k=1}^{m'}c_i\lambda(A_i\cap A'_k)+\sum_{i=1}^m\sum_{k=1}^{m'}c'_k\lambda(A_i\cap A'_k)\\
+&=\sum_{i=1}^m\sum_{k=1}^{m'}c_i\lambda(A_i\cap A'_k)+\sum_{k=1}^{m'}\sum_{i=1}^mc'_k\lambda(A_i\cap A'_k)\\
+&=\sum_{i=1}^mc_i\sum_{k=1}^{m'}\lambda(A_i\cap A'_k)+\sum_{k=1}^{m'}\sum_{i=1}^mc'_k\lambda(A_i\cap A'_k)\\
+&=\sum_{i=1}^mc_i\sum_{k=1}^{m'}\lambda(A_i\cap A'_k)+\sum_{k=1}^{m'}c'_k\sum_{i=1}^m\lambda(A_i\cap A'_k)
+\end{aligned}
+$$
+
+$i$ を1つ決めると、$A_i$ は、$k=1,\dots,m'$ の $A_i\cap A'_k$ の和集合です。$A_i$ の点は、ちょうど1つの $A'_k$ に属し、逆に、$A_i\cap A'_k$ は $A_i$ に含まれるためです。これらには重なりがないので、重なりのない有限個の可測集合の和集合の長さの性質から、$\sum_{k=1}^{m'}\lambda(A_i\cap A'_k)=\lambda(A_i)$ です。
+
+$k$ を1つ決めると、$A'_k$ は、$i=1,\dots,m$ の $A_i\cap A'_k$ の和集合です。$A'_k$ の点は、ちょうど1つの $A_i$ に属し、逆に、$A_i\cap A'_k$ は $A'_k$ に含まれるためです。これらにも重なりがないので、$\sum_{i=1}^m\lambda(A_i\cap A'_k)=\lambda(A'_k)$ です。
+
+$\int(s+u)\,d\lambda$ は、2重の和で書いた式と、その2重の和を5つの等号で変形した式から、最後の辺 $\sum_{i=1}^mc_i\sum_{k=1}^{m'}\lambda(A_i\cap A'_k)+\sum_{k=1}^{m'}c'_k\sum_{i=1}^m\lambda(A_i\cap A'_k)$ に等しくなります。この最後の辺の、$k$ についての和に $\sum_{k=1}^{m'}\lambda(A_i\cap A'_k)=\lambda(A_i)$ を入れると、次の式の1つ目の等号になり、$i$ についての和に $\sum_{i=1}^m\lambda(A_i\cap A'_k)=\lambda(A'_k)$ を入れると、2つ目の等号になります。3つ目の等号は、積分の定義です。
+
+$$
+\int(s+u)\,d\lambda=\sum_{i=1}^mc_i\lambda(A_i)+\sum_{k=1}^{m'}c'_k\sum_{i=1}^m\lambda(A_i\cap A'_k)=\sum_{i=1}^mc_i\lambda(A_i)+\sum_{k=1}^{m'}c'_k\lambda(A'_k)=\int s\,d\lambda+\int u\,d\lambda
+$$
+
+3つ目の主張は、次のとおりです。
+
+> $s,u$ が単関数で、$[-1,1]$ のどの点 $t$ でも $s(t)\le u(t)$ なら、$\int s\,d\lambda\le\int u\,d\lambda$ である。
+
+$(-1)s$ は、2つ目の主張の $as$ で $a=-1$ としたものなので、単関数です。$u-s=u+(-1)s$ は、2つ目の主張の $s+u$ で、$s$ を $u$ に、$u$ を $(-1)s$ に替えたものなので、単関数です。次の式の1つ目の等号は、2つ目の主張の和の式で、$s$ を $u$ に、$u$ を $(-1)s$ に替えたもの、2つ目の等号は、スカラー倍の式で $a=-1$ としたものです。
+
+$$
+\int(u-s)\,d\lambda=\int u\,d\lambda+\int(-1)s\,d\lambda=\int u\,d\lambda-\int s\,d\lambda
+$$
+
+一方、どの点でも $u(t)-s(t)\ge0$ なので、$u-s$ がとる値は、どれも $0$ 以上です。$\int(u-s)\,d\lambda$ は、積分の定義から、$0$ 以上の値と $0$ 以上の長さの積の和なので、$0$ 以上です。したがって、$\int u\,d\lambda-\int s\,d\lambda\ge0$ で、$\int s\,d\lambda\le\int u\,d\lambda$ です。
+
+最後に、指示関数と、指示関数のスカラー倍の和の積分を求めます。可測集合 $A$ の指示関数 $\mathbf 1_A$ は、可測関数で（$\mathbf 1_A$ が可測関数であることは、$A$ が可測集合であることと同じでした）、とる値は $0$ と $1$ のうちにあるので、単関数です。
+
+$\mathbf 1_A$ は、$A$ の点で $1$、補集合 $A^c$ の点で $0$ をとり、$A$ と $A^c$ は重なりのない可測集合で（「可測集合とルベーグ測度」の項目で示したとおり、可測集合の補集合は可測です）、和集合は $[-1,1]$ です。1つ目の主張（$s$ が単関数で、$B_1,\dots,B_n$ が重なりのない可測集合で、和集合が $[-1,1]$ で、各 $B_j$ のどの点でも $s$ の値が $d_j$ なら、$\int s\,d\lambda=\sum_{j=1}^nd_j\lambda(B_j)$）を、主張の $s$ を $\mathbf 1_A$ に替え、$n=2$、$B_1=A$、$d_1=1$、$B_2=A^c$、$d_2=0$ として使うと（$A$ や $A^c$ が空集合でも使えます）、次の式が成り立ちます。
+
+$$
+\int\mathbf 1_A\,d\lambda=1\cdot\lambda(A)+0\cdot\lambda(A^c)=\lambda(A)
+$$
+
+可測集合 $B_1,\dots,B_n$（重なりがあってもよい）と実数 $d_1,\dots,d_n$ について、$\sum_{j=1}^nd_j\mathbf 1_{B_j}$ は単関数でした。$n=1$ なら、和の項は1つなので、次の式の1つ目の等号はそのまま成り立ちます。$n\ge2$ なら、$l=1,\dots,n-1$ のそれぞれで、$\sum_{j=1}^{l+1}d_j\mathbf 1_{B_j}$ を、単関数 $\sum_{j=1}^ld_j\mathbf 1_{B_j}$ と単関数 $d_{l+1}\mathbf 1_{B_{l+1}}$ の和と見て、2つ目の主張の和の式を使うと、$\int\sum_{j=1}^{l+1}d_j\mathbf 1_{B_j}\,d\lambda=\int\sum_{j=1}^ld_j\mathbf 1_{B_j}\,d\lambda+\int d_{l+1}\mathbf 1_{B_{l+1}}\,d\lambda$ です。
+
+$n=2$ なら、$l=1$ のこの式が、次の式の1つ目の等号です。$n\ge3$ なら、$l=n-1$ のこの式の右辺の初めの積分に、$l=n-2$ の式を入れ、同じように $l=1$ の式まで順に入れると、次の式の1つ目の等号になります。2つ目の等号は、スカラー倍の式、3つ目の等号は、$\int\mathbf 1_{B_j}\,d\lambda=\lambda(B_j)$ です。
+
+$$
+\int\Big(\sum_{j=1}^nd_j\mathbf 1_{B_j}\Big)\,d\lambda=\sum_{j=1}^n\int(d_j\mathbf 1_{B_j})\,d\lambda=\sum_{j=1}^nd_j\int\mathbf 1_{B_j}\,d\lambda=\sum_{j=1}^nd_j\lambda(B_j)
+$$
+
+そのため、単関数を指示関数のスカラー倍の和で書けば、集合に重なりがあっても、各係数に集合の長さを掛けて足した和が、積分になります。
+
+ここまでの主張に、例をはめます。まず、指示関数の可測性では、$A=\big[0,\frac12\big)$ とし、証明の3つの場合（$c<0$、$0\le c<1$、$c\ge1$）から $c$ を1つずつ選ぶと、$c=-\frac12$ では $\{\mathbf 1_A>-\frac12\}=[-1,1]$、$c=\frac12$ では $\{\mathbf 1_A>\frac12\}=\big[0,\frac12\big)$、$c=1$ では $\{\mathbf 1_A>1\}=\emptyset$ です。$[-1,1]$ と $\big[0,\frac12\big)$ は区間、もう1つは空集合なので、「可測集合とルベーグ測度」の項目で示したとおり、どれも可測です。
+
+単関数の例として、「不連続な関数に近づく列と、$L^2$」の項目の $\operatorname{sgn}$ をとります。
+
+$$
+\operatorname{sgn}(t)=\begin{cases}-1&(-1\le t<0)\\ 0&(t=0)\\ 1&(0<t\le1)\end{cases}\qquad(\text{不連続な関数に近づく列と、}L^2\text{ の項目の式：再掲})
+$$
+
+$\operatorname{sgn}$ は、「可測関数」の項目の例で可測関数であることを確かめ、とる値は $-1,0,1$ の3つなので、単関数です。$c_1=-1$、$c_2=0$、$c_3=1$ とすると、$A_1=[-1,0)$、$A_2=\{0\}$、$A_3=(0,1]$ で、重なりがなく、和集合は $[-1,1]$ です。指示関数の和で書くと $\operatorname{sgn}=(-1)\mathbf 1_{[-1,0)}+0\cdot\mathbf 1_{\{0\}}+1\cdot\mathbf 1_{(0,1]}$ で、たとえば $t=-\frac12$ では、右辺は $(-1)\cdot1+0\cdot0+1\cdot0=-1=\operatorname{sgn}\big(-\frac12\big)$ です。
+
+逆向きの例として、$B_1=\big[-1,\frac12\big]$、$B_2=[0,1]$（どちらも区間なので、「可測集合とルベーグ測度」の項目で示したとおり可測で、重なりがあります）、$d_1=d_2=1$ とすると、$\mathbf 1_{B_1}+\mathbf 1_{B_2}$ の値は、$[-1,0)$ で $1$、$\big[0,\frac12\big]$ で $2$、$\big(\frac12,1\big]$ で $1$ です。とる値は $1,2$ の2つで、$2^2=4$ 個以下です。
+
+積分の定義では、区間と1点だけからなる集合は可測なので（「可測集合とルベーグ測度」の項目）、長さは外測度に等しく、区間の外測度は幅（「区間の外測度」の項目）、1点だけからなる集合の外測度は $0$ です（「外測度」の項目）。これらを定義の和に入れると、次のとおりです。
+
+$$
+\int\operatorname{sgn}\,d\lambda=(-1)\cdot\lambda([-1,0))+0\cdot\lambda(\{0\})+1\cdot\lambda((0,1])=(-1)\cdot1+0\cdot0+1\cdot1=0
+$$
+
+方針の項目の $\operatorname{sgn}(t)^2$ は、$\operatorname{sgn}$ の2乗なので、「可測関数」の項目の3つ目の主張から可測関数です。値 $1$ を $[-1,0)\cup(0,1]$ で、値 $0$ を $\{0\}$ でとる単関数で、$[-1,0)$ と $(0,1]$ は重なりのない可測集合なので、$\lambda\big([-1,0)\cup(0,1]\big)=1+1=2$ です。積分は $1\cdot2+0\cdot0=2$ で、方針の項目で計算した値と一致します。
+
+1つ目の主張では、$s=\operatorname{sgn}^2$ を、$B_1=[-1,0)$、$B_2=\{0\}$、$B_3=\big(0,\frac12\big]$、$B_4=\big(\frac12,1\big]$、$B_5=\emptyset$、$d_1=1$、$d_2=0$、$d_3=d_4=1$、$d_5=7$ と書き表します。$B_1,\dots,B_5$ は重なりのない可測集合で、和集合は $[-1,1]$ です。空集合の $B_5$ の $d_5$ はどんな実数でもよいので、$7$ としました。
+
+証明の手順では、まず、空集合の $B_5$ の項 $7\cdot0=0$ を除きます。$c_1=1$、$c_2=0$ とすると、$J_1=\{1,3,4\}$、$J_2=\{2\}$、$J=\{1,2,3,4\}$ です。$\{s=1\}=B_1\cup B_3\cup B_4$ なので $\lambda(\{s=1\})=\lambda(B_1)+\lambda(B_3)+\lambda(B_4)=1+\frac12+\frac12=2$ で、$\{s=0\}=B_2$ なので $\lambda(\{s=0\})=\lambda(B_2)=0$ です。
+
+これらの値を、証明の最後の式に、等号の順に入れます。1つ目の等号は積分の定義、2つ目の等号は $J_1$、$J_2$ ごとの和、3つ目の等号は $J$ の要素 $1,2,3,4$ の順に並べ直したもの、4つ目の等号は $B_5$ の項 $7\cdot0$ を足したものです。
+
+$$
+\int s\,d\lambda=1\cdot2+0\cdot0=\Big(1\cdot1+1\cdot\frac12+1\cdot\frac12\Big)+0\cdot0=1\cdot1+0\cdot0+1\cdot\frac12+1\cdot\frac12=1\cdot1+0\cdot0+1\cdot\frac12+1\cdot\frac12+7\cdot0
+$$
+
+どの辺も $2$ で、右辺の和 $\sum_{j=1}^5d_j\lambda(B_j)$ は、積分に一致します。
+
+2つ目の主張のスカラー倍では、$a=-2$、$s=\operatorname{sgn}$ とすると、単関数の例のとおり $A_1=[-1,0)$、$A_2=\{0\}$、$A_3=(0,1]$ で、$(-2)\operatorname{sgn}$ の値は $A_1,A_2,A_3$ の上で $2,0,-2$ です。スカラー倍の式の3つの等号の順に値を入れると、$\int\big((-2)\operatorname{sgn}\big)\,d\lambda=2\cdot1+0\cdot0+(-2)\cdot1=(-2)\big((-1)\cdot1+0\cdot0+1\cdot1\big)=(-2)\cdot0$ で、どの辺も $0$ です。
+
+和では、$s=\operatorname{sgn}$（$c_1=-1$、$c_2=0$、$c_3=1$、$A_1=[-1,0)$、$A_2=\{0\}$、$A_3=(0,1]$）、$u=\operatorname{sgn}^2$ とし、$c'_1=1$、$c'_2=0$、$A'_1=[-1,0)\cup(0,1]$、$A'_2=\{0\}$ とします（$m=3$、$m'=2$）。共通部分は、$A_1\cap A'_1=[-1,0)$、$A_2\cap A'_2=\{0\}$、$A_3\cap A'_1=(0,1]$ で、残りの $A_1\cap A'_2$、$A_2\cap A'_1$、$A_3\cap A'_2$ は空集合です。組 $(1,1),(1,2),(2,1),(2,2),(3,1),(3,2)$ には、$j=(i-1)\cdot2+k$ で $j=1,2,3,4,5,6$ が対応します。
+
+$s+u$ の値は、$[-1,0)$ で $-1+1=0$、$\{0\}$ で $0+0=0$、$(0,1]$ で $1+1=2$ です。値 $0$ をとる点の集合 $[-1,0]$ は、2つの共通部分 $A_1\cap A'_1=[-1,0)$ と $A_2\cap A'_2=\{0\}$ に分かれていて、この項目の初めで1つ目が要る理由に挙げた、異なる共通部分の上で和の値が等しい場合です。積分の定義では、$\int(s+u)\,d\lambda=0\cdot\lambda([-1,0])+2\cdot\lambda((0,1])=0\cdot1+2\cdot1=2$ です。
+
+1つ目の主張の和では、$j=1,\dots,6$ の $d_j=c_i+c'_k$ は $0,-1,1,0,2,1$、$\lambda(B_j)$ は $1,0,0,0,1,0$ なので、和は $0\cdot1+(-1)\cdot0+1\cdot0+0\cdot0+2\cdot1+1\cdot0=2$ です。2重の和は、同じ項を $i$ ごとにまとめた $\big(0\cdot1+(-1)\cdot0\big)+\big(1\cdot0+0\cdot0\big)+\big(2\cdot1+1\cdot0\big)$ で、値は $2$ です。
+
+長さの和の性質では、$i=1,2,3$ について、$\lambda(A_i\cap A'_1)+\lambda(A_i\cap A'_2)$ は $1+0=1$、$0+0=0$、$1+0=1$ で、それぞれ $\lambda(A_1),\lambda(A_2),\lambda(A_3)$ に等しくなります。$k=1,2$ について、$\lambda(A_1\cap A'_k)+\lambda(A_2\cap A'_k)+\lambda(A_3\cap A'_k)$ は $1+0+1=2$、$0+0+0=0$ で、それぞれ $\lambda(A'_1),\lambda(A'_2)$ に等しくなります。
+
+そのため、$\sum_{i=1}^3c_i\lambda(A_i)+\sum_{k=1}^2c'_k\lambda(A'_k)$ は $(-1)\cdot1+0\cdot0+1\cdot1+1\cdot2+0\cdot0=2$ で、2重の和の値 $2$ と、$\int\operatorname{sgn}\,d\lambda+\int\operatorname{sgn}^2\,d\lambda=0+2$ に一致します。
+
+3つ目の主張では、$s=\operatorname{sgn}$、$u=\operatorname{sgn}^2$ とすると、$[-1,0)$ で $-1\le1$、$t=0$ で $0\le0$、$(0,1]$ で $1\le1$ なので、どの点でも $s(t)\le u(t)$ です。2つ目の主張から、$\int(u-s)\,d\lambda=\int u\,d\lambda-\int s\,d\lambda=2-0=2$ です。一方、$u-s$ の値は、$[-1,0)$ で $2$、$[0,1]$ で $0$ で、どれも $0$ 以上なので、積分の定義から $\int(u-s)\,d\lambda=2\cdot1+0\cdot1$ は $0$ 以上です。この値も $2$ で、2つ目の主張から求めた値と一致します。したがって、$\int s\,d\lambda=0\le2=\int u\,d\lambda$ です。
+
+指示関数の積分では、$\int\mathbf 1_{[0,\frac12)}\,d\lambda=\lambda\big(\big[0,\frac12\big)\big)=\frac12$ です。「外測度」の項目の $Q_1$（$[-1,1]$ に入る有理数の集合）では、「可測集合とルベーグ測度」の項目の例で $\lambda(Q_1)=0$、$\lambda(Q_1^c)=2$ を求めたので、$\int\mathbf 1_{Q_1}\,d\lambda=0$、$\int\mathbf 1_{Q_1^c}\,d\lambda=2$ です。
+
+重なりのある和では、逆向きの例の $\mathbf 1_{[-1,\frac12]}+\mathbf 1_{[0,1]}$ の積分を、まず積分の定義に当てはめます。値 $1$ をとる点の集合は $[-1,0)\cup\big(\frac12,1\big]$ で、長さは $1+\frac12=\frac32$、値 $2$ をとる点の集合は $\big[0,\frac12\big]$ で、長さは $\frac12$ なので、積分は $1\cdot\frac32+2\cdot\frac12=\frac52$ です。係数に長さを掛けた和は $\lambda\big(\big[-1,\frac12\big]\big)+\lambda([0,1])=\frac32+1=\frac52$ で、一致します。
+
+<!-- 出典（単関数とその積分）：指示関数の定義（A の点で 1、それ以外で 0）と、記号 1_A のほかに χ_A も使われること、characteristic function とも呼ばれること：英語版 Wikipedia "Indicator function"（"the indicator function of A is the function 𝟏A defined by 𝟏A(x)=1 if x∈A, and 𝟏A(x)=0 otherwise."、"Other common notations are 𝟙_A and χA."）、日本語版 Wikipedia「指示関数」（記号として χA(x)、1A(x) などが用いられる。特性関数ともよぶ）。単関数を、有限個の値をとる（可測な）関数とする言い方と、可測集合の指示関数の有限個の線形結合とする言い方があること、単関数の積分を Σ a_k μ(A_k) で定めること、単関数の和・差・積・スカラー倍が単関数であること：英語版 Wikipedia "Simple function"（"Formally, a simple function is a finite linear combination of indicator functions of measurable sets."、"simple functions attain only a finite number of values. Some authors also require simple functions to be measurable"、"The sum, difference, and product of two simple functions are again simple functions, and multiplication by constant keeps a simple function simple"）、日本語版 Wikipedia「単関数」（「有限個の値しか取らないものをいう」「単関数は可測であることが要求されることもある」「可測集合の指示関数の有限な線型結合」）。積分が書き表し方によらないこと、線形性、単調性は、2つの記事には書かれておらず、この項目の証明（とる値ごとにまとめ直す、共通部分で分ける、差の積分が 0 以上）は、こちらで組んだもの。Claude が 2026-12-12 に確かめた。 -->
+
+**パーセバルの等式**：完全性を、係数の言葉で書き直します。$C([-1,1];\mathbb R)$ の関数 $f$ と $s_N$ の離れ具合は、係数で次のように書けました。
 
 $$
 \langle f-s_N,f-s_N\rangle=\langle f,f\rangle-\sum_{k=0}^N\langle e_k,f\rangle^2
@@ -8588,15 +10646,27 @@ $$
 \sum_{k=0}^\infty\langle e_k,f\rangle^2=\langle f,f\rangle
 $$
 
-「正規直交基底と、展開の係数」の項目では、$\mathbb C^n$ の部分空間のベクトルを正規直交基底で展開すると、ノルムの2乗は、係数の絶対値の2乗の和になりました。パーセバルの等式は、その無限次元版です。有限次元で、組が基底として空間を張っていたことにあたる条件が、無限次元では、組が完全であることです。完全でない組では、等式が成り立たない関数があります。偶数次の $\chi_0,\chi_2,\chi_4,\dots$ だけから作った組では、$\chi_1$ を規格化した $\sqrt{3/2}\,\chi_1$（ノルムの2乗が $1$）でも、組との内積はどれも $0$ なので、係数の2乗の和は $0$ で、ノルムの2乗 $1$ に届きません。
+「正規直交基底と、展開の係数」の項目では、$\mathbb C^n$ の部分空間のベクトルを正規直交基底で展開すると、ノルムの2乗は、係数の絶対値の2乗の和になりました。パーセバルの等式は、その無限次元版です。有限次元で、組が基底として空間を張っていたことにあたる条件が、無限次元では、組が完全であることです。
+
+完全でない組では、等式が成り立たない関数があります。偶数次の $\chi_0,\chi_2,\chi_4,\dots$ だけから作った組の関数は、どれも偶関数です（偶関数の組から作る $r$ は偶関数で、$y=\chi_k-r$ も偶関数だからです）。$\chi_1$ を規格化した $\sqrt{3/2}\,\chi_1$（$\langle\chi_1,\chi_1\rangle=\int_{-1}^1t^2\,dt=\frac23$ なので、ノルムの2乗は $\frac32\cdot\frac23=1$）は奇関数なので、組の各関数との積は奇関数で、その $[-1,1]$ での積分、つまり内積はどれも $0$ です。そのため、係数の2乗の和は $0$ で、ノルムの2乗 $1$ に届きません。
 
 このことは、[Part IV §2](#p4-2) のボルン則と関係します。ボルン則では、計算基底で測ったときに、ある結果が出る確率は、状態をその基底で展開した係数の絶対値の2乗です。その確率の和が $1$ になることは、[付録 A-2](#A-2) で、射影演算子の和が恒等演算子になること (A-3) と、状態が規格化されていることから示しました。有限次元では、正規直交基底は空間全体を張るので、係数の絶対値の2乗の和は、いつも状態のノルムの2乗 $1$ に等しくなります。
 
-正規直交な組の要素を1つずつ測定の結果に対応させ、その組が無限個の要素を持つ場合は、組が完全でなければ、係数の絶対値の2乗の和が $1$ に届かない状態があります（上の $\sqrt{3/2}\,\chi_1$ では $0$ です）。その状態では、組の要素に対応させた結果だけでは、確率の和が $1$ にならず、測定の結果を尽くしていません。どの規格化された状態についても、組の要素に対応させた結果の確率の和が $1$ になるには、組が完全で、パーセバルの等式が成り立つことが要ります。
+正規直交な組の要素を1つずつ測定の結果に対応させ、その組が無限個の要素を持つ場合は、組が完全でなければ、係数の絶対値の2乗の和が $1$ に届かない状態があります（上の $\sqrt{3/2}\,\chi_1$ では $0$ です）。一般の正規直交な組 $\varphi_0,\varphi_1,\varphi_2,\dots$ で、このことを確かめます。この項目の初めの式で、$e_k$ を $\varphi_k$ に、$s_N$ を $p_N$（組の最初の $N+1$ 本と $f$ との内積を係数にして足した和）に替えると（完全性を定めたところで述べたとおり、使うのは、組が正規直交であることと内積の性質だけです）、次の式になります。
 
-付録 A-2 の題の「完全性」（射影演算子の和が恒等演算子になること）は、組の要素への射影演算子でいえば、組の完全性にあたることが知られています。なお、この項目で示したのは、連続な実数値の関数についてのパーセバルの等式です。量子の状態に使う複素数値の関数や、$L^2$ の関数でも、内積を $\int_{-1}^1f^\ast g\,dt$ にして、同じ結果が成り立つことが知られています（ここでは証明しません）。
+$$
+\langle f-p_N,f-p_N\rangle=\langle f,f\rangle-\sum_{k=0}^N\langle\varphi_k,f\rangle^2
+$$
 
-話をグラム・シュミットの直交化に戻します。得られる $e_0,e_1,e_2,\dots$ を、ルジャンドル多項式と呼ばれる多項式と比べます。
+組が完全でなければ、完全性を定めたところで述べた条件（どんな正の数に対しても、ある $N$ で離れ具合がその数より小さくなる）が成り立たない $f$ と正の数があります。その $f$ では、どの $N$ でも、左辺はその正の数以上です。そのため、係数の2乗の和は、どの $N$ でも $\langle f,f\rangle$ からその正の数を引いた値以下で、無限個の和も $\langle f,f\rangle$ に届きません。
+
+左辺が正なので、$f$ は $0$ ではなく、$\langle f,f\rangle>0$ です。$f$ を $\sqrt{\langle f,f\rangle}$ で割って規格化すると、係数の2乗の和も $\langle f,f\rangle$ も $\frac1{\langle f,f\rangle}$ 倍になるので、規格化した状態では、係数の2乗の和は $1$ に届きません。その状態では、組の要素に対応させた結果だけでは、確率の和が $1$ にならず、測定の結果を尽くしていません。どの規格化された状態についても、組の要素に対応させた結果の確率の和が $1$ になるには、組が完全で、パーセバルの等式が成り立つことが要ります。
+
+付録 A-2 の題の「完全性」（射影演算子の和が恒等演算子になること）は、組の要素への射影演算子でいえば、組の完全性にあたります。$\mathbb C^n$ で $|u\rangle\langle u|$ が $|x\rangle$ を $\langle u|x\rangle\,|u\rangle$ に移すのと同じく、$e_k$ への射影演算子は $f$ を $\langle e_k,f\rangle\,e_k$ に移すので、$k=0,\dots,N$ の和は $f$ を $s_N$ に移します。組が完全なら、どの $f$ でも、$s_N$ は $N\to\infty$ で $f$ に近づく（離れ具合が $0$ に近づく）ので、この和は、関数ごとに作用させた結果で見ると、$f$ を $f$ に移す恒等演算子に近づきます。
+
+なお、この項目で示したのは、連続な実数値の関数についてのパーセバルの等式です。量子の状態に使う複素数値の関数や、$L^2$ の関数でも、内積を $\int_{-1}^1f^\ast g\,dt$ にし、係数の2乗を絶対値の2乗 $|\langle e_k,f\rangle|^2$ にして、同じ結果が成り立つことが知られています（ここでは証明しません）。
+
+**ルジャンドル多項式との比較**：話をグラム・シュミットの直交化に戻します。得られる $e_0,e_1,e_2,\dots$ を、ルジャンドル多項式と呼ばれる多項式と比べます。
 
 ルジャンドル多項式 $P_k$（$k=0,1,2,\dots$）は、次の公式（ロドリゲスの公式）で定まる $k$ 次の多項式です。
 
@@ -8634,7 +10704,9 @@ $k\ge3$ でも、$e_k$ は $P_k$ に $\sqrt{\frac{2k+1}2}$ を掛けたもので
 
 <!-- 出典（ルジャンドル多項式）：P_0=1, P_1=t, P_2=(3t^2-1)/2、直交性 ∫_{-1}^1 P_j P_k dt = 2/(2k+1)・δ_jk（したがって √((2k+1)/2) P_k が正規直交）、1, t, t^2, ... を直交化すると √((2k+1)/2) P_k になること：Wikipedia "Legendre polynomials"。k≤3 の一致は Claude が SymPy で確かめた（2026-11-23。関数のノートの出典コメントと同じ）。 -->
 
-この項目の例をまとめると、$C([-1,1];\mathbb R)$ で、$t$ のべき $\chi_0,\chi_1,\chi_2,\dots$ に順にグラム・シュミットの直交化を行うと、どの回でも $y\neq0$ になり、正規直交な組 $e_0,e_1,e_2,\dots$ は限りなく伸びます。$\mathbb C^n$ では、組は $n$ 本で止まりました（$n$ 本で $\mathbb C^n$ を張ると、どの $|x\rangle$ も組の線形結合になり、$|y\rangle=0$ になるからです）。
+**無限次元の場合のまとめ**：「無限次元の場合」の項目からここまでの結果を、まとめます。$C([-1,1];\mathbb R)$ で、$t$ のべき $\chi_0,\chi_1,\chi_2,\dots$ に順にグラム・シュミットの直交化を行うと、どの回でも $y\neq0$ になり、正規直交な組 $e_0,e_1,e_2,\dots$ は限りなく伸びます。$\mathbb C^n$ では、組は $n$ 本で止まりました（$n$ 本で $\mathbb C^n$ を張ると、どの $|x\rangle$ も組の線形結合になり、$|y\rangle=0$ になるからです）。
+
+伸びた組は、ワイエルシュトラスの近似定理を使って示したとおり完全で、どの $f\in C([-1,1];\mathbb R)$ についても、パーセバルの等式が成り立ちます。連続関数の列の近づく先は、不連続な関数になることがあり、それも含めて扱うには $L^2$ を使います。$k=0,1,2$ では、$e_k$ が、ルジャンドル多項式 $P_k$ に $\sqrt{\frac{2k+1}2}$ を掛けたものと一致することを確かめました。$k\ge3$ でも同じであることは、知られている事実として引きました。
 
 **計算機での誤差（グラム・シュミットの直交化）**：この項目は、性質 (a)・(b) の導出には使いません。実験やシミュレーションで、グラム・シュミットの直交化を計算機で行うときに起きることを示します。
 
@@ -9620,7 +11692,7 @@ $\|Q_0\Phi\|^2=1$ となる $|\Phi\rangle=|0\rangle$ を選ぶと、$|c_{1,2}|^2
 経路 $(0,1)$ と同じく、3つの経路でも、決めた $|c_{m\alpha}|^2$ ですべての $|\Phi\rangle$ で両辺が等しくなり、位相は消えるので、どれも $0$ 以上の実数を選びます。4つの経路の演算子は、次のとおりです。
 
 $$
-K_{0,1}=\sqrt{1-\epsilon}\,Q_0,\qquad K_{0,2}=\sqrt\epsilon\,Q_1,\qquad K_{1,1}=\sqrt{1-\epsilon}\,Q_1,\qquad K_{1,2}=\sqrt\epsilon\,Q_0\tag{A-71}
+K_{0,1}=\sqrt{1-\epsilon}\,Q_0,\qquad K_{0,2}=\sqrt\epsilon\,Q_1,\qquad K_{1,1}=\sqrt{1-\epsilon}\,Q_1,\qquad K_{1,2}=\sqrt\epsilon\,Q_0\tag{A-76}
 $$
 
 結果 $0$ の確率と測定後の状態は、主張 6 の (A-53) で求めます。(A-53) を使うには、組が完全性の条件を満たすことが要ります。満たせば、主張 5 の後半から、ある環境と $U$ で作れます。$Q_x^\dagger=Q_x$、$Q_x^2=Q_x$ なので $Q_x^\dagger Q_x=Q_x$ で、$Q_0+Q_1=I$ です。
@@ -9638,7 +11710,7 @@ $$
 結果 $0$ の $E_0$ を、(A-51) で求めると、誤差のある $Z$ 測定の $E_0$ と同じです。
 
 $$
-E_0=K_{0,1}^\dagger K_{0,1}+K_{0,2}^\dagger K_{0,2}=(1-\epsilon)Q_0+\epsilon Q_1=\mathrm{diag}(1-\epsilon,\ \epsilon)\tag{A-72}
+E_0=K_{0,1}^\dagger K_{0,1}+K_{0,2}^\dagger K_{0,2}=(1-\epsilon)Q_0+\epsilon Q_1=\mathrm{diag}(1-\epsilon,\ \epsilon)\tag{A-77}
 $$
 
 $E_0$ が同じなので、(A-51) の確率 $P(0)=\langle+|E_0|+\rangle$ も、誤差のある $Z$ 測定と同じです。
@@ -9647,17 +11719,17 @@ $$
 P(0)=\langle+|E_0|+\rangle=\frac12(1-\epsilon)+\frac12\epsilon=\frac12
 $$
 
-測定後の状態を求めます。主張 6 の (A-53) と、読み出し誤差の模型の演算子 (A-71) を、再掲します。
+測定後の状態を求めます。主張 6 の (A-53) と、読み出し誤差の模型の演算子 (A-76) を、再掲します。
 
 $$
 P(m)=\operatorname{tr}\Big(\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger\Big),\qquad\rho_m=\frac{\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger}{P(m)}\qquad(\text{A-53：再掲})
 $$
 
 $$
-K_{0,1}=\sqrt{1-\epsilon}\,Q_0,\qquad K_{0,2}=\sqrt\epsilon\,Q_1,\qquad K_{1,1}=\sqrt{1-\epsilon}\,Q_1,\qquad K_{1,2}=\sqrt\epsilon\,Q_0\qquad(\text{A-71：再掲})
+K_{0,1}=\sqrt{1-\epsilon}\,Q_0,\qquad K_{0,2}=\sqrt\epsilon\,Q_1,\qquad K_{1,1}=\sqrt{1-\epsilon}\,Q_1,\qquad K_{1,2}=\sqrt\epsilon\,Q_0\qquad(\text{A-76：再掲})
 $$
 
-(A-53) の $\rho_0$ の分子に、(A-71) の $K_{0,1}$、$K_{0,2}$ を入れます。$Q_x^\dagger=Q_x$ なので、次の式です。
+(A-53) の $\rho_0$ の分子に、(A-76) の $K_{0,1}$、$K_{0,2}$ を入れます。$Q_x^\dagger=Q_x$ なので、次の式です。
 
 $$
 \sum_\alpha K_{0\alpha}\rho K_{0\alpha}^\dagger=(1-\epsilon)\,Q_0\rho Q_0+\epsilon\,Q_1\rho Q_1
@@ -9672,7 +11744,7 @@ $$
 分子のトレースは $\frac12(0.9+0.1)=\frac12=P(0)$ です。分子を $P(0)$ で割ります。
 
 $$
-\rho_0=\frac{\frac12\mathrm{diag}(0.9,\ 0.1)}{\frac12}=\mathrm{diag}(0.9,\ 0.1)\tag{A-73}
+\rho_0=\frac{\frac12\mathrm{diag}(0.9,\ 0.1)}{\frac12}=\mathrm{diag}(0.9,\ 0.1)\tag{A-78}
 $$
 
 非対角成分は $0$ で、階数 $2$ の混合状態です。
