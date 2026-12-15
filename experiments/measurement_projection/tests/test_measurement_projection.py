@@ -1001,3 +1001,40 @@ def test_pairwise_probabilities_determine_hermitian_entries():
     # (X-6) の二つの準備。
     plus, minus = (sp.Matrix([1, k]) / sp.sqrt(2) for k in (1, -1))
     assert (plus * plus.H + minus * minus.H) / 2 == sp.eye(2) / 2
+
+
+def test_nested_indicator_tails_exact():
+    """Part XVI §11。原点を除き、何個の区間に入るかで積分を分けて照合する。"""
+    import sympy as sp
+
+    q = sp.Rational(1, 4)
+    for j in range(1, 6):
+        for m in range(j, j + 6):
+            # 最も小さい区間 [0, a_m] では m-j+1 項がすべて 1。
+            layers = sum((k - j + 1) ** 2 * (1 - q) * q ** (k + 1) for k in range(j, m))
+            layers += (m - j + 1) ** 2 * q ** (m + 1)
+            # 二乗を展開した各積分は、二つの区間の共通部分の長さ。
+            overlaps = sum(q ** (max(k, l) + 1) for k in range(j, m + 1) for l in range(j, m + 1))
+            assert layers == overlaps < q**j
+    # 各点での項数が有限な層の和。原点は測度零で寄与しない。
+    n = sp.Symbol("n", integer=True, nonnegative=True)
+    factor = sp.summation((n + 1) ** 2 * (1 - q) * q ** (n + 1), (n, 0, sp.oo))
+    assert factor == sp.Rational(5, 9)
+    assert factor * q == sp.Rational(5, 36)
+
+
+def test_continuous_ramp_error_exact():
+    """Part XVI §12。段差の両側を別々に積分し、原点の値も確認する。"""
+    import sympy as sp
+
+    delta = sp.Symbol("delta", positive=True)
+    t = sp.Symbol("t", real=True)
+    ramp = (t + delta) / (2 * delta)
+    assert [ramp.subs(t, s) for s in (-delta, 0, delta)] == [0, sp.Rational(1, 2), 1]
+    left = sp.integrate(ramp**2, (t, -delta, 0))
+    right = sp.integrate((1 - ramp) ** 2, (t, 0, delta))
+    assert left == right == delta / 12
+    assert left + right == delta / 6
+    # 複素関数 i を実数値の連続関数だけで近似することはできない。
+    h = sp.Symbol("h", real=True)
+    assert sp.expand((sp.I - h) * sp.conjugate(sp.I - h)) == 1 + h**2
