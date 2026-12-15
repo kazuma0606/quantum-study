@@ -922,3 +922,67 @@ def test_subnormal_probability_does_not_set_state_norm():
         assert probability(mp.ket(0, 4), 1, 2, 2) == 0
         with pytest.raises(FloatingPointError, match="表現範囲"):
             probability(mp.ket(0, 4) + 1e-200 * mp.ket(3, 4), 1, 2, 2)
+
+
+def test_repeatable_instruments_on_rank_two_projectors_exact():
+    """Part XII。一つの結果に複数の行列が対応する場合も、像と効果を確かめる。"""
+    import sympy as sp
+
+    I = sp.eye(2)
+    Z = sp.diag(1, -1)
+    P = [sp.diag(1, 0), sp.diag(0, 1)]
+    tensor = sp.kronecker_product
+    # 行列要素は互いに独立な記号。物理的な入力への制限より強い線形写像の等式を検査。
+    rho = sp.Matrix(4, 4, sp.symbols("r:16"))
+    for x in range(2):
+        M = tensor(P[x], I)
+        S = rho[2 * x : 2 * x + 2, 2 * x : 2 * x + 2]
+        for operators, expected in [
+            ([M], S),
+            ([tensor(P[x], Z)], Z * S * Z),
+            ([tensor(P[x], q) for q in P], sp.diag(S[0, 0], S[1, 1])),
+        ]:
+            assert sum((k.H * k for k in operators), sp.zeros(4)) == M
+            assert all(M * k == k for k in operators)
+            output = sum((k * rho * k.H for k in operators), sp.zeros(4))
+            assert output == tensor(P[x], expected)
+            assert sp.trace(output) == sp.trace(rho * M)
+            assert sp.trace(output * (sp.eye(4) - M)) == 0
+
+        # (XII-5) の反転を A に掛けると効果だけが一致し、再現性が失われる。
+        flipped = tensor(sp.Matrix([[0, 1], [1, 0]]), I) * M
+        assert flipped.H * flipped == M
+        assert M * flipped == sp.zeros(4) and flipped != sp.zeros(4)
+
+
+def test_repeatable_instruments_with_record_qubits():
+    """上位から A,B,記録 x,記録 y。x だけで条件付けて、記録を部分トレースする。"""
+    from qiskit import QuantumCircuit
+    from qiskit.quantum_info import Statevector, partial_trace
+
+    plus, minus = mp.hadamard_all(1).T
+    for operation, state_b, p_plus in [
+        ("keep", mp.density(plus), 1),
+        ("phase", mp.density(minus), 0),
+        ("record", mp.I2 / 2, 0.5),
+    ]:
+        circuit = QuantumCircuit(4)
+        circuit.h([3, 2])
+        circuit.cx(3, 1)
+        if operation == "phase":
+            circuit.z(2)
+        if operation == "record":
+            circuit.cx(2, 0)
+        omega = Statevector.from_instruction(circuit)
+        for x in range(2):
+            # x 以外を射影で落とし、y への条件付けは行わない。
+            selected = omega.data.reshape(4, 2, 2)[:, x, :].reshape(-1)
+            p = np.vdot(selected, selected).real
+            assert np.isclose(p, 0.5)
+            rho_ab = partial_trace(Statevector(selected / np.sqrt(p)), [0])
+            np.testing.assert_allclose(rho_ab.data, np.kron(mp.proj(x, 2), state_b), atol=1e-14)
+            np.testing.assert_allclose(rho_ab.probabilities([1]), mp.ket(x, 2), atol=1e-14)
+            # B の |+⟩ への射影を、基底を回して計算基底確率として読む。
+            readout = QuantumCircuit(2)
+            readout.h(0)
+            assert np.isclose(rho_ab.evolve(readout).probabilities([0])[0], p_plus, atol=1e-14)
