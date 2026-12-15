@@ -66,6 +66,8 @@
   - [1. 片方だけの測定を再現する行列](#p11-1)
   - [2. 積状態になるための必要十分条件](#p11-2)
   - [3. 結果を読んでから忘れる場合](#p11-3)
+  - [4. 同じ結果を与える入力をまとめる](#p11-4)
+  - [5. 入力を準備した方向で測り直す](#p11-5)
 - [Part XII：POVM で決まる確率と、装置ごとに異なる状態更新](#p12)
   - [1. 結果を出す行列と効果](#p12-1)
   - [2. 状態更新に残る情報](#p12-2)
@@ -1501,6 +1503,8 @@ $$
 - [1. 片方だけの測定を再現する行列](#p11-1)
 - [2. 積状態になるための必要十分条件](#p11-2)
 - [3. 結果を読んでから忘れる場合](#p11-3)
+- [4. 同じ結果を与える入力をまとめる](#p11-4)
+- [5. 入力を準備した方向で測り直す](#p11-5)
 
 <!-- part-toc:end -->
 
@@ -1555,6 +1559,91 @@ $$
 ## 3. 結果を読んでから忘れる場合
 
 結果レジスタを計算基底で測って記録を捨てると、(X-2) の $M_x$ を $R_y$ に換えた和になります。成分 $(x,v),(x',v')$ に掛かる係数は $\sum_y\delta_{v,y}\delta_{v',y}=\delta_{v,v'}$ です。(XI-2) が使うのは $v=v'$ の成分だけなので、入力の縮約密度行列は変わりません。結果を選んだ試行だけを見る (IX-5) とは標本の取り方が違います。
+
+<a id="p11-4"></a>
+
+## 4. 同じ結果を与える入力をまとめる
+
+ここからは (VII-1) に限ります。(XI-3) で使った振幅 $a_x$ とその台 $T$ を使い、結果レジスタの値 $y$ ごとに入力を分けます。$T_y=\{x\in T:f(x)=y\}$ とします。結果側を計算基底で測る確率を $p_y$ と書きます。$R_y$ は $T_y$ の項だけを残し、異なる入力の基底は直交するので、
+
+$$
+R_y|\Psi\rangle=\Big(\sum_{x\in T_y}a_x|x\rangle\Big)\otimes|y\rangle,
+\qquad p_y=\|R_y|\Psi\rangle\|^2=\sum_{x\in T_y}|a_x|^2.\tag{XI-5}
+$$
+
+空の $T_y$ では $p_y=0$ です。空でなければ、台の定義から各項が正なので $p_y>0$ です。後者だけについて、(IX-3) を結果レジスタに適用した後の入力の状態ベクトルを
+
+$$
+|u_y\rangle=\frac{1}{\sqrt{p_y}}\sum_{x\in T_y}a_x|x\rangle\qquad(p_y>0)\tag{XI-6}
+$$
+
+と書きます。ノルムの2乗は (XI-5) より $p_y/p_y=1$ です。異なる結果 $y,z$ では $T_y\cap T_z=\varnothing$ なので、$\langle u_y|u_z\rangle$ の和に同じ入力どうしの項がなく、内積は零です。
+
+入力 $x\in T$ はちょうど一つの $T_y$ に入ります。従って (VII-1) を $y$ ごとにまとめ、(XI-6) の分母を戻すと、
+
+$$
+|\Psi\rangle
+=\sum_{y:p_y>0}\Big(\sum_{x\in T_y}a_x|x\rangle\Big)\otimes|y\rangle
+=\sum_{y:p_y>0}\sqrt{p_y}\,|u_y\rangle\otimes|y\rangle .\tag{XI-7}
+$$
+
+両レジスタでそれぞれ正規直交する組を用い、同じ添字の組を非負の係数で足すこの形を、純粋状態の**シュミット分解**と呼びます。この場合の正のシュミット係数は $\sqrt{p_y}$ です。一般の状態で、結果の計算基底がこの分解に使えるとは限りません。例えば $|+\rangle|+\rangle$ は積状態ですが、右のレジスタの計算基底の確率はどちらも $1/2$ です。二つの結果で左のベクトルはともに $|+\rangle$ となり、直交しません。
+
+(XI-7) の外積を取ると、$y,z$ の項の結果側は $|y\rangle\langle z|$ です。(X-1a) でそのトレースは $\delta_{zy}$ です。(XI-2) に従ってこの部分のトレースを取ると、重みは $\sqrt{p_y}\sqrt{p_y}=p_y$ となり、
+
+$$
+\rho_A=\sum_{y:p_y>0}p_y|u_y\rangle\langle u_y|.\tag{XI-8}
+$$
+
+これは (XI-6) の条件付き状態を、結果を読まずに平均した式でもあります。
+
+<a id="p11-5"></a>
+
+## 5. 入力を準備した方向で測り直す
+
+(VII-3) で変わらなかったのは入力を計算基底で測る確率でした。そこで、$U_f$ を掛ける前の入力を $|a\rangle=\sum_x a_x|x\rangle$ とし、今度は $|a\rangle$ への射影を測ります。準備した直後なら、この結果の確率は $|\langle a|a\rangle|^2=1$ です。
+
+$U_f$ を掛けた後は、結果レジスタを使わずに入力だけを測ります。$p_y>0$ について (XI-6) の内積を取り、正規直交性と (XI-5) を使うと、
+
+$$
+\langle a|u_y\rangle
+=\frac1{\sqrt{p_y}}\sum_{x\in T_y}a_x^\ast a_x
+=\frac{p_y}{\sqrt{p_y}}=\sqrt{p_y}.
+$$
+
+従って (X-1b) と (XI-8) から
+
+$$
+\langle a|\rho_A|a\rangle
+=\sum_{y:p_y>0}p_y|\langle a|u_y\rangle|^2
+=\sum_y p_y^2 .\tag{XI-9}
+$$
+
+最後に確率零の項を足しました。この値を $1$ と比べます。$\sum_y p_y=1$ を二乗し、異なるラベルを小さい順に組にすると、
+
+$$
+1-\sum_y p_y^2
+=\left(\sum_y p_y\right)^2-\sum_y p_y^2
+=2\sum_{y<z}p_y p_z .\tag{XI-10}
+$$
+
+右辺が零になるのは、正の確率を持つラベルが一つのときに限ります。これは (XI-4) の積状態の条件です。(XI-8) を二乗すると $\langle u_y|u_z\rangle=\delta_{yz}$ で対角の項だけが残り、(X-1a) から $\operatorname{tr}(\rho_A^2)=\sum_y p_y^2$ です。密度行列の二乗のトレースを**純度**と呼びます。この設定では (XI-9) が $\rho_A$ の純度とも一致します。
+
+**候補の外でだけ値が違う例**。入力は2量子ビット、結果は1量子ビットとし、$f(00)=f(01)=f(11)=1$、$f(10)=0$ とします。$S=\{00,01,11\}$ の3候補に同じ振幅を割り当てると、(XI-7) で $p_1=1$ なので
+
+$$
+|\Psi\rangle
+=\frac{|00\rangle+|01\rangle+|11\rangle}{\sqrt3}\otimes|1\rangle .\tag{XI-11}
+$$
+
+全入力で見れば $f$ は定数ではありません。それでも $T=S$ 上では一定です。次に候補だけを変え、4入力をすべて使う場合と比べます。
+
+| 入力の準備 | $(p_0,p_1)$ | 正のシュミット係数 | (XI-9) の確率 |
+|---|---|---|---|
+| 3候補の均等な重ね合わせ | $(0,1)$ | $1$ | $1$ |
+| 全4入力の均等な重ね合わせ | $(1/4,3/4)$ | $1/2,\sqrt3/2$ | $(1/4)^2+(3/4)^2=5/8$ |
+
+各行で $|a\rangle$ はその行で準備した入力です。Part VIII の関数は値の割り当てが異なりますが、4入力を1個と3個に分けるので、同じく確率は $5/8$ です。
 
 ---
 
@@ -13802,7 +13891,7 @@ $$|\Phi\rangle=\sum_{x,y}u_xv_y|x\rangle|y\rangle=|u\rangle\otimes|v\rangle$$
 
 $m=n=2$ では、$C=\begin{pmatrix}c_{00}&c_{01}\\c_{10}&c_{11}\end{pmatrix}$ の階数が $1$ であることは、$c_{00}c_{11}-c_{01}c_{10}=0$（$\det C=0$）と同値です。$2\times2$ 行列では、2つの列が一次従属であることと $\det C=0$ が同値で、規格化から $C\neq0$ なので、$\det C=0$ なら階数は $1$ です。Part III §2-f-5 の $|\Phi^+\rangle=\frac1{\sqrt2}(|00\rangle+|11\rangle)$ は、$C=\frac1{\sqrt2}I_2$ で $\det C=\frac12\neq0$ なので、積状態ではありません。
 
-**$|\Psi\rangle$ の場合**（振幅 $\alpha_x$ がすべて $0$ でないとき。表の例は均等な重ね合わせ）：
+**$|\Psi\rangle$ の場合**。この表に限り、すべての入力基底 $x$ で $\alpha_x\ne0$ とします。表の例ではその全体を均等に重ね合わせます。
 
 | 関数 | 係数行列 | 階数 | 状態 |
 |---|---|---|---|
@@ -13974,7 +14063,9 @@ $$
 
 階数が大きくても、エントロピーは小さくなりえます。階数は積状態かどうかの判定で、エンタングルメントの**量**は、$p_k$ の偏り（エントロピー）が表します。
 
-**関数を計算することは、入力と結果をエンタングルさせる**：$U_f$ を均等な重ね合わせに作用させると、$f$ が定数でない限り、入力レジスタと結果レジスタは積状態でなくなります。本編 Part VII の「$U_f$ は振幅を変えない」ことと矛盾しません。入力レジスタを**単独で**測る確率は $|\alpha_x|^2$ のままですが、結果レジスタの情報が入力レジスタと相関を持つので、結果レジスタを測ると、入力レジスタの状態が (B-3) のように変わります。入力レジスタだけを見るための記述（部分トレースと密度行列。$CC^\dagger$ の $(x,x)$ 成分は、$\sum_y|c_{x,y}|^2=P(x)$ です）は、別のノート（[部分トレースと縮約密度行列](partial_trace_reduced_density_matrix.md)）で扱います。
+**関数の計算でエンタングルメントが生じる条件**。(VII-1) では、振幅が零でない入力に限って $f$ の値を比べます。値が一つなら (XI-4) の積状態で、二つ以上なら (XI-7) の正のシュミット係数が二つ以上あります。候補を均等に重ね合わせた場合にも、候補外の $f$ の値には依存しません。(XI-11) がその例です。
+
+入力だけを**計算基底で**測る確率は (VII-3) のとおり $|\alpha_x|^2$ です。別の基底では (XI-9) のように変わる場合があります。結果側も測るとき、正の確率で得た値 $y$ に条件付ければ (B-3) の状態です。測定しても記録を捨てれば、入力の縮約密度行列は (XI-8) のままです。この違いを [部分トレースと縮約密度行列](partial_trace_reduced_density_matrix.md) ではアダマールゲートを使って調べています。
 
 ---
 
@@ -14149,6 +14240,7 @@ Qiskit のコードと教科書の式を突き合わせるときは、最初に�
 | Part IX | 確率零の結果と微小な正の確率の区別 | `test_conditioning_requires_positive_probability` |
 | Part IX | 二乗後の丸めと規格化の分離 | `test_subnormal_probability_does_not_set_state_norm` |
 | Part IX・XI | 候補外・零振幅・測定順・部分トレース（全16関数） | `test_candidates_support_and_commuting_registers` |
+| (XI-5)〜(XI-11) | 同じ関数で候補を替えた反例、複素振幅での逆像とシュミット係数、入力の準備方向への射影 | `test_uniform_candidates_and_schmidt_weights_by_result` |
 | Part X | 位相を変えた射影確率（SymPy） | `test_phase_and_discarded_record_exact` |
 | (X-5)、(X-6) | 非対角成分の虚部の符号・異なる準備で同じ密度行列（SymPy） | `test_pairwise_probabilities_determine_hermitian_entries` |
 | Part XII〜XIV | 同じ効果を持つ装置とユニタリ拡張 | `test_same_effects_different_updates_and_dilation` |
@@ -14174,6 +14266,7 @@ Qiskit のコードと教科書の式を突き合わせるときは、最初に�
 | 付録B-3 | 係数行列の階数（定数 $1$、例 $2$、1対1 $4$）、階数 $1$ ⇔ 積状態、特異値とエントロピー | `test_rank_of_coefficient_matrix_decides_product_form`、`test_schmidt_numbers_of_example_and_entropy` |
 | 付録B-3 | 階数はエンタングルメントの量でない（偏った振幅の1対1は階数2・約 $0.469$ bit。階数3でも $p=(0.999,\ldots)$ は階数2の $p=(0.5,0.5)$ よりエントロピーが小さい） | `test_rank_is_not_a_measure_of_entanglement` |
 | 付録B-3 | 1対1では階数 $=$ 振幅が零でない入力の個数（$\alpha=(\sqrt{0.4},\ldots)$ は階数 $4$ でエントロピーは $2$ bit 未満）。入力が $\lvert0\rangle$ だけなら、非定数の $f$ でも積状態 | `test_injective_function_rank_counts_nonzero_amplitudes` |
+| 付録B-3 | $2^{-50}$ の正の確率を含むエントロピーと確率零の規約 | `test_entropy_keeps_small_positive_schmidt_probabilities` |
 | 付録B | $CC^\dagger$ の対角成分が $P(x)$ | `test_reduced_state_diagonal_is_input_probability` |
 | 付録C-1 | Qiskit の並び順、cx(1, 0) の行列、Part VIII の回路の状態ベクトルと確率。$q_0$ に $X$ は $I\otimes X$、$q_1$ に $X$ は $X\otimes I$ | `test_qiskit_ordering_matches_the_note`、`test_qiskit_single_qubit_gate_positions` |
 | 図 | 各図の値を本文の式と `assert` で照合 | `figures/make_measurement_projection_figures.py` |
