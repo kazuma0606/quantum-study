@@ -7632,13 +7632,67 @@ $$
 
 #### A-5-1-1. ① 純粋状態の期待値とスペクトル分解
 
-この項目では、定義から出た $\sum_ja_j\,p_j$ が、$\langle\varphi|A|\varphi\rangle$ に等しいことを示します。$A=A^\dagger\in\mathbb C^{d\times d}$ に、スペクトル定理（証明なしで使う）を使います。$a_j\in\mathbb R$（$j=1,\dots,d$。重なってもよい）と、$\langle a_k|a_j\rangle=\delta_{kj}$ を満たす $|a_j\rangle\in\mathbb C^d$ からなる基底 $\{|a_j\rangle\}$ がとれます（固有値が重なる場合も、その固有空間の中で正規直交基底をとる）。固有値 $a_j$ と固有ベクトル $|a_j\rangle$ は、次の式で定義されます。
+この項目では、測定値の平均 $\sum_j a_j p_j$ が $\langle\varphi|A|\varphi\rangle$ になる理由を調べます。測定の基底を選べることと、その基底での確率を与える規則を分けて考えます。
+
+**エルミート行列の固有ベクトルを1本見つける**。ここでは $d\ge1$、$A=A^\dagger\in\mathbb C^{d\times d}$ とし、列ベクトルを $v$ のように書きます。$v\ne0$ に対して $Av=\lambda v$ のとき、$v$ を固有ベクトル、$\lambda$ を固有値と呼びます。零ベクトルではどんな $\lambda$ に対しても等式が成り立つので除きます。
+
+単位ベクトル $v$ が固有ベクトルなら、左から $v^\dagger$ を掛けると $v^\dagger Av=\lambda v^\dagger v=\lambda$ です。そこで、固有ベクトルかどうかを問わず $q(v):=v^\dagger Av$ を調べます。$q(v)^\ast=v^\dagger A^\dagger v=q(v)$ なので実数です。単位ベクトルでは各成分の絶対値が $1$ 以下なので、三角不等式から
 
 $$
-A|a_j\rangle=a_j\,|a_j\rangle
+|q(v)|=\left|\sum_{i,j=1}^d v_i^\ast A_{ij}v_j\right|
+\le\sum_{i,j=1}^d |v_i|\,|A_{ij}|\,|v_j|
+\le\sum_{i,j=1}^d |A_{ij}|.
 $$
 
-$A$ を作用させても、ベクトルの向きが変わらず、$a_j$ 倍になる、という意味です。たとえば、$A=\begin{pmatrix}2&0\\0&3\end{pmatrix}$、$|a_1\rangle=\begin{pmatrix}1\\0\end{pmatrix}$ なら、$A|a_1\rangle=\begin{pmatrix}2\\0\end{pmatrix}=2\,|a_1\rangle$ で、固有値は $a_1=2$ です。
+**1. 上限を達成する単位ベクトルを選ぶ**。計算基底の最初のベクトルが単位ベクトルなので、値の集合は空でなく、上の有限和は $v$ によりません。Part XVI §2 で示した実数の上限の性質を使い、$\lambda:=\sup_{\|v\|=1}q(v)$ とします。正の整数 $n$ ごとに、$\lambda-1/n$ は上界ではないので $\lambda-1/n<q(v_n)\le\lambda$ となる単位ベクトル $v_n$ を選べます。
+
+第1成分の実部はすべて $[-1,1]$ に入ります。区間を半分に分け、無限個の添字に対する実部が入る方を残します。両方なら左を選びます。これを繰り返すと、区間縮小法の原理からすべての閉区間に入る実数があります。$j$ 回目の区間から前より大きい添字を一つずつ選ぶと、その実数との差は幅 $2/2^j$ 以下です。したがって、この実部が収束する部分列が得られます。
+
+この部分列から第1成分の虚部が収束する部分列を取り、残りの成分にも順に同じ操作をします。一度収束した成分は、さらに部分列を取っても同じ値に収束します。実部・虚部を合わせて $2d$ 回で、全成分が収束する部分列 $v_{n_j}$ が得られます。その極限を成分に持つ列を $u$ とします。有限個の和・積と複素共役は極限と交換でき、$1/n_j$ は $0$ に近づくので、
+
+$$
+u^\dagger u=\lim_{j\to\infty}v_{n_j}^\dagger v_{n_j}=1,\qquad
+q(u)=\lim_{j\to\infty}q(v_{n_j})=\lambda .\tag{A-8a}
+$$
+
+**2. $Au$ のうち $u$ に直交する成分を調べる**。$z\ne0$ なら $q(z/\|z\|)=q(z)/\|z\|^2\le\lambda$ です。したがって $q(z)-\lambda\|z\|^2\le0$ で、$z=0$ でも成り立ちます。
+
+$r:=Au-\lambda u$ とすると (A-8a) から $u^\dagger r=q(u)-\lambda=0$ です。エルミート性と $Au=\lambda u+r$ を使うと、$u^\dagger Ar=(Au)^\dagger r=\lambda u^\dagger r+r^\dagger r=\|r\|^2$ です。逆の順の $r^\dagger Au$ もその複素共役なので同じ値です。そこで実数 $t>0$ について $z=u+tr$ を代入します。
+
+$$
+\begin{aligned}
+0&\ge q(u+tr)-\lambda\|u+tr\|^2\\
+ &=q(u)+t(u^\dagger Ar+r^\dagger Au)+t^2q(r)
+   -\lambda(1+t^2\|r\|^2)\\
+ &=2t\|r\|^2+t^2\big(q(r)-\lambda\|r\|^2\big).
+\end{aligned}\tag{A-8b}
+$$
+
+$t$ で割って $t$ を正の側から $0$ に近づけると $0\ge2\|r\|^2$ です。ノルムの2乗は非負なので $r=0$、すなわち $Au=\lambda u$ です。
+
+**3. 残りの方向に同じ議論を使う**。$d=1$ なら $u$ だけで基底です。$d\ge2$ では (XIV-3) の手順で $u$ を先頭とする正規直交基底に延長し、列に並べたユニタリ行列を $W$ とします。$W^\dagger AW$ の第1列は $W^\dagger Au=\lambda W^\dagger u$ で、最初の成分が $\lambda$、残りは $0$ です。行列全体がエルミートなので、第1行も実数 $\lambda$ のほかは $0$ です。残る $(d-1)\times(d-1)$ 行列を $B$ とすれば
+
+$$
+W^\dagger AW=\begin{pmatrix}\lambda&0\\0&B\end{pmatrix},
+\qquad B^\dagger=B .
+$$
+
+次元 $d-1$ で正規直交固有基底が取れると仮定します。$B$ のそのような基底の1本を $b$、対応する固有値を $\mu$ とし、先頭に $0$ を加えた列を $b'=\begin{pmatrix}0\\b\end{pmatrix}$ とします。上のブロック行列に $b'$ を掛けると、$Bb=\mu b$ より $W^\dagger AWb'=\mu b'$ です。左から $W$ を掛けて $WW^\dagger=I$ を使うと、
+
+$$
+A(Wb')=\mu(Wb').
+$$
+
+$W$ は内積を保つので、こうして得た $d-1$ 本は正規直交し、先頭成分だけが $1$ の計算基底ベクトルを $W$ で移した $u$ にも直交します。
+
+これで次元についての帰納法が完了しました。これが有限次元の**スペクトル定理**です。ケットの記法に戻し、各段階で得た実数の固有値を $a_j$、対応する正規直交基底を $|a_j\rangle$（$j=1,\dots,d$）と書きます。同じ固有値が複数回現れるときも、添字 $j$ で別々の基底ベクトルを区別します。
+
+$$
+A|a_j\rangle=a_j\,|a_j\rangle,\qquad
+\langle a_k|a_j\rangle=\delta_{kj},\quad a_j\in\mathbb R.\tag{A-8c}
+$$
+
+$A$ を作用させた結果は同じ1次元部分空間に入ります。$a_j<0$ なら符号が反転し、$a_j=0$ なら零ベクトルになります。たとえば、$A=\begin{pmatrix}2&0\\0&3\end{pmatrix}$、$|a_1\rangle=\begin{pmatrix}1\\0\end{pmatrix}$ なら、$A|a_1\rangle=\begin{pmatrix}2\\0\end{pmatrix}=2\,|a_1\rangle$ で、固有値は $a_1=2$ です。
 
 $|\varphi\rangle\in\mathbb C^d$（$\langle\varphi|\varphi\rangle=1$）を、この基底で展開し、係数を $c_j\in\mathbb C$ とします。
 
@@ -7660,7 +7714,7 @@ $$
 
 $k$ は、この式で自由に選べる名前なので、$k$ を $j$ と書き換えると、$c_j=\langle a_j|\varphi\rangle$ です。
 
-Part IV §2 のボルン則は、計算基底で測ると、結果の確率が、係数の絶対値の2乗になる、というものです。同じ規則を、選んだ正規直交基底 $\{|a_j\rangle\}$ に当てはめます。結果 $j$ の確率 $p_j$ は、この基底での係数 $c_j$ の絶対値の2乗です。
+**固有基底での測定確率と期待値**。この基底の各 $j$ を区別できる射影測定を考えます。ここで物理的な仮定として、選んだ正規直交基底にボルン則を適用します。結果 $j$ の確率 $p_j$ は、係数 $c_j$ の絶対値の2乗です。
 
 $$
 p_j=\big|c_j\big|^2=\big|\langle a_j|\varphi\rangle\big|^2
@@ -7678,9 +7732,47 @@ $$
 \langle\varphi|A|\varphi\rangle=\sum_k\sum_jc_k^\ast c_j\,\langle a_k|A|a_j\rangle
 $$
 
-ここで、$\langle a_k|A|a_j\rangle$ を計算するために、$A|a_j\rangle$ が何になるかを、固有値と固有ベクトルの定義から、成分で確かめます。
+(A-8c) で $A|a_j\rangle$ を置き換え、ケットについての線形性と正規直交性を順に使います。
 
-$S\setminus\{0\}$ は、集合 $S$ から $0$（零ベクトル）を除いた集合です。$|v\rangle\in\mathbb C^d\setminus\{0\}$ と $\lambda\in\mathbb C$ が、次の式を満たすとき、$|v\rangle$ を固有ベクトル、$\lambda$ を固有値と呼びます（$|v\rangle$ が零ベクトルなら、どんな $\lambda$ でも成り立ってしまうので、$|v\rangle\neq0$ を条件にします）。
+$$
+\langle a_k|A|a_j\rangle=a_j\,\langle a_k|a_j\rangle=a_j\,\delta_{kj}
+$$
+
+$\delta_{kj}$ により、二重和は $k=j$ の項だけが残ります。
+
+$$
+\sum_k\sum_jc_k^\ast c_j\,a_j\,\delta_{kj}=\sum_ja_j\,c_j^\ast c_j
+$$
+
+$c_j^\ast c_j=|c_j|^2=p_j$ を使うと、
+
+$$
+\langle\varphi|A|\varphi\rangle=\sum_ja_j\,c_j^\ast c_j=\sum_ja_j\,|c_j|^2=\sum_ja_j\,p_j .\tag{A-8d}
+$$
+
+これが固有値を測定値とする場合の期待値です。(A-8d) の左辺には基底の選び方が現れません。
+
+**同じ固有値をまとめて読むとき**。同じ測定値 $a$ を与える添字の集合を $J_a:=\{j:a_j=a\}$ とします。固有値 $a$ を持つベクトルを展開し、固有方程式の左から $\langle a_j|$ を掛けると、(A-8c) から $(a_j-a)\langle a_j|v\rangle=0$ です。したがって $J_a$ 以外の成分は零です。逆に $J_a$ の基底の線形結合はすべて $A|v\rangle=a|v\rangle$ を満たします。零ベクトルも含めたこの空間を固有空間と呼びます。
+
+$|\varphi\rangle$ の展開で $J_a$ の項だけを残したベクトルを $|w_a\rangle$ とします。残りの $|\varphi\rangle-|w_a\rangle$ は固有空間全体と直交します。この条件を満たす固有空間内のベクトルが二つあれば、その差は固有空間に属し、同時にそこに直交するので、差のノルムは零です。したがって $|w_a\rangle$ は固有空間内の基底を変えても同じです。互いに排反な結果の確率を足し、正規直交性を使うと、
+
+$$
+P(a)=\sum_{j\in J_a} p_j=\sum_{j\in J_a}|c_j|^2
+=\left\|\sum_{j\in J_a} c_j |a_j\rangle\right\|^2
+=\|w_a\|^2 .\tag{A-8e}
+$$
+
+たとえば $A=I_2$、$|\varphi\rangle=|0\rangle$ では、計算基底なら個別の確率は $(1,0)$、$\pm$ 基底なら $(1/2,1/2)$ です。どちらも測定値 $1$ の確率は $1$ です。(A-8e) は確率の比較です。個別の結果を装置に残すかどうかによる状態の違いは (XII-7)〜(XII-11) で扱いました。
+
+数値例で確かめます。$A=\begin{pmatrix}2&0\\0&3\end{pmatrix}$、$|\varphi\rangle=\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}$、基底 $|a_1\rangle=\begin{pmatrix}1\\0\end{pmatrix}$、$|a_2\rangle=\begin{pmatrix}0\\1\end{pmatrix}$ なら、$p_1=p_2=\frac12$ で、次のようになります。
+
+$$
+\sum_ja_j\,p_j=2\cdot\frac12+3\cdot\frac12=\frac52,\qquad\langle\varphi|A|\varphi\rangle=\frac12\begin{pmatrix}1&1\end{pmatrix}\begin{pmatrix}2\\3\end{pmatrix}=\frac52
+$$
+
+**固有値の計算を行列式で確かめる**。固有基底を選べば、(A-8c) とボルン則から期待値 (A-8d) が求まります。具体的な行列が与えられたときに、基底を実際に求める方法も確かめます。ここからは $\lambda$ を未知数として使います。
+
+零でない $|v\rangle$ を探す条件は、固有ベクトルの定義から
 
 $$
 A|v\rangle=\lambda\,|v\rangle
@@ -7712,9 +7804,16 @@ $$
 |v\rangle=(A-\lambda I)^{-1}(A-\lambda I)|v\rangle=(A-\lambda I)^{-1}\,0=0
 $$
 
-これは $|v\rangle\neq0$ に反します。したがって、零でない $|v\rangle$ が存在するには、$A-\lambda I$ が逆行列を持たない必要があります。正方行列が逆行列を持たないことは、行列式が $0$ であることと同じです。
+これは $|v\rangle\neq0$ に反します。したがって、零でない解があれば $A-\lambda I$ は逆行列を持ちません。
 
-逆に、$\det(A-\lambda I)=0$ のとき、零でない解 $|v\rangle$ が存在することを示します。
+行列式の条件を両方向で確かめます。(A-8c) の列を並べたユニタリ行列を $W$、対角成分が $a_1,\dots,a_d$ の対角行列を $D$ とすると、列ごとに $AW=WD$ です。よって $A-\lambda I=W(D-\lambda I)W^\dagger$ です。付録A-1 の補題7でも用いた行列式の積の公式と $\det W\det W^\dagger=\det I=1$ から
+
+$$
+\det(A-\lambda I)=\det W\det(D-\lambda I)\det W^\dagger
+=\prod_{j=1}^d(a_j-\lambda).\tag{A-10a}
+$$
+
+最後は対角行列の行列式です。$|v\rangle$ を基底 $|a_j\rangle$ で展開し、$(A-\lambda I)|v\rangle=0$ の左から $\langle a_j|$ を掛けると $(a_j-\lambda)\langle a_j|v\rangle=0$ です。零でない解なら少なくとも一つの係数が零でないので $\lambda=a_j$ となり、(A-10a) は零です。逆に積が零ならどれかの $a_j$ が $\lambda$ に等しく、その $|a_j\rangle$ が零でない解です。固有値の重複も、同じ因子が現れる回数として読み取れます。
 
 (A-10) は、$i=1,\dots,d$ の $d$ 個の式です。
 
@@ -7743,9 +7842,9 @@ $$
 - $d=2$ なら、$b_2=c\,b_1$（$c\in\mathbb R$、向きが逆でもよい。つまり平行）。
 - $d=3$ なら、$b_1,b_2,b_3$ が、原点を通る1つの平面に含まれる。
 
-逆に、$\sum_kv_kb_k=0$ ならすべての $v_k=0$ となるとき、**一次独立**で、$b_1,\dots,b_d$ は $\mathbb C^d$ を張ります。
+一方、$\sum_kv_kb_k=0$ ならすべての $v_k=0$ となるとき、列は**一次独立**です。
 
-$M\in\mathbb R^{d\times d}$ の場合、$\det M$ は、列ベクトルが張る平行多面体（$d=2$ なら平行四辺形、$d=3$ なら平行六面体）の、符号つきの体積です。$M\in\mathbb C^{d\times d}$ でも、$\det M=0$ と、列ベクトルが一次従属であることは、同じです。つまり、$\det(A-\lambda I)=0$ と、$b_1,\dots,b_d$ が一次従属であることは、同じです（一般の次元では、線形代数の定理です。次の例で、$2\times2$ の場合を確かめます）。
+$M\in\mathbb R^{d\times d}$ の場合、$\det M$ は列ベクトルが張る平行多面体の符号つき体積です。列が一次従属なら、この体積は零です。ここで必要な複素行列 $M=A-\lambda I$ については、(A-10a) で示した零でない解の存在条件と (A-11) を合わせると、$\det M=0$ と列の一次従属が同値だと分かります。
 
 次の2つの $M\in\mathbb R^{2\times2}$（実数の例。複素行列でも、同じ関係が成り立つ）で、行列式と一次従属の関係を、計算で確かめます（一般の証明ではなく、確認です）。
 
@@ -7795,7 +7894,7 @@ $$
 \det\big(A-\lambda I\big)=0
 $$
 
-この式の解 $\lambda$ が固有値 $a_j$ で、各 $a_j$ について、$(A-a_jI)|v\rangle=0$ の零でない解のうち、ノルムを $1$ に規格化し（$\|v\|=1$）、固有値が重なる場合は、互いに直交するように選んだものが、正規直交な固有ベクトルの基底 $\{|a_j\rangle\}$ です（そのような選び方ができることが、① の冒頭で使うスペクトル定理です）。
+(A-10a) で見たとおり、この式の解 $\lambda$ が固有値です。各固有値に対して $(A-\lambda I)|v\rangle=0$ の解の空間に正規直交基底を取ります。固有値が重なる場合にもこうできることは (A-8c) で示しました。
 
 **(0) 記号の対応**
 
@@ -7919,33 +8018,7 @@ $$
 
 (A-12) は、固有値 $a_j$ を、$\det(A-\lambda I)=0$ の解として求め、対応するベクトル $|a_j\rangle$ を、$(A-a_jI)|v\rangle=0$ の解として選んだ結果として、成り立ちます（具体例の $A|a_1\rangle=2|a_1\rangle$、$A|a_2\rangle=3|a_2\rangle$ などは、その場合です）。
 
-以上で、行列式の条件から求めた $a_j$ と $|a_j\rangle$ が、定義の式を満たすことが示せました。次の計算では、(A-12) を使って、$\langle a_k|A|a_j\rangle$ の $A|a_j\rangle$ を $a_j|a_j\rangle$ に置き換えます。
-
-係数 $c_k^\ast$ と $c_j$ は数なので、$\langle a_k|A|a_j\rangle$ の外に出せます。そこで、(A-12) から、$\langle a_k|A|a_j\rangle$ の $A|a_j\rangle$ を $a_j|a_j\rangle$ に置き換えます。$a_j$ は数なので、内積のケットについての線形性から、前に出せます。次のようになります。
-
-$$
-\langle a_k|A|a_j\rangle=a_j\,\langle a_k|a_j\rangle=a_j\,\delta_{kj}
-$$
-
-$\delta_{kj}$ により、二重和は $k=j$ の項だけが残ります。
-
-$$
-\sum_k\sum_jc_k^\ast c_j\,a_j\,\delta_{kj}=\sum_ja_j\,c_j^\ast c_j
-$$
-
-したがって、次のようになります。
-
-$$
-\langle\varphi|A|\varphi\rangle=\sum_ja_j\,c_j^\ast c_j=\sum_ja_j\,|c_j|^2=\sum_ja_j\,p_j
-$$
-
-したがって、定義から出た $\sum_ja_j\,p_j$ は、$\langle\varphi|A|\varphi\rangle$ に等しく、$\langle\varphi|A|\varphi\rangle$ は、状態 $|\varphi\rangle$ での $A$ の期待値です。右辺 $\langle\varphi|A|\varphi\rangle$ は、固有ベクトルの基底の選び方を含まないので、固有値が重なる場合でも、期待値は、選んだ基底によらず同じ値になります。なお、$p_j$ 自体は、基底の選び方に依存します。同じ固有値 $a$ をもつ $j$ をまとめた確率 $\sum_{j:\,a_j=a}p_j$ は、基底によらず、$A$ の測定値 $a$ の確率に一致します。ここで言えているのは、$\sum_ja_jp_j$ が基底によらないことです。
-
-数値例で確かめます。$A=\begin{pmatrix}2&0\\0&3\end{pmatrix}$、$|\varphi\rangle=\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}$、基底 $|a_1\rangle=\begin{pmatrix}1\\0\end{pmatrix}$、$|a_2\rangle=\begin{pmatrix}0\\1\end{pmatrix}$ なら、$p_1=p_2=\frac12$ で、次のようになります。
-
-$$
-\sum_ja_j\,p_j=2\cdot\frac12+3\cdot\frac12=\frac52,\qquad\langle\varphi|A|\varphi\rangle=\frac12\begin{pmatrix}1&1\end{pmatrix}\begin{pmatrix}2\\3\end{pmatrix}=\frac52
-$$
+以上で、行列式の条件から求めた固有値と固有ベクトルが (A-8c) の固有方程式を満たすことを確認しました。
 
 **① の補足：スペクトル分解（$A$ をケットとブラの積の和で書く）**
 
@@ -8066,7 +8139,7 @@ $$
 これがすべての $|\varphi\rangle$ について成り立ちます。$M,N\in\mathbb C^{d\times d}$ で、すべての $|\varphi\rangle\in\mathbb C^d$ について $M|\varphi\rangle=N|\varphi\rangle$ なら、$|\varphi\rangle$ を基底ベクトルにとることで、$M$ と $N$ の各列が等しいので、$M=N$ です。したがって、行列として、次の式が成り立ちます。
 
 $$
-A=\sum_ja_j\,|a_j\rangle\langle a_j|
+A=\sum_ja_j\,|a_j\rangle\langle a_j|.\tag{A-12a}
 $$
 
 固有ベクトルの成分を取り出して、固有値倍して戻す、という $A$ の働きが、ケットとブラの積の和で表されます。
@@ -8126,7 +8199,7 @@ $$
 
 この項目では、① の $|\varphi\rangle$ を $|\Phi_m\rangle$ に取り替えた量 $\langle\Phi_m|A|\Phi_m\rangle$ を、$P(m)$ で重みづけて平均します。これが (A-8) です。
 
-(A-8) を、① の結果を使って、$a_j$ を使った形に書き直します。(A-8) の右辺の各項 $\langle\Phi_m|A|\Phi_m\rangle$ は、状態ベクトル $|\Phi_m\rangle$ での $A$ の期待値です。① の結果を、$|\varphi\rangle=|\Phi_m\rangle$ として使うと、次のようになります（$P(m)>0$ の $m$ について）。
+(A-8) を、(A-8d) を使って、$a_j$ を使った形に書き直します。(A-8) の右辺の各項 $\langle\Phi_m|A|\Phi_m\rangle$ は、状態ベクトル $|\Phi_m\rangle$ での $A$ の期待値です。① の結果を、$|\varphi\rangle=|\Phi_m\rangle$ として使うと、次のようになります（$P(m)>0$ の $m$ について）。
 
 $$
 \langle\Phi_m|A|\Phi_m\rangle=\sum_ja_j\,\big|\langle a_j|\Phi_m\rangle\big|^2
@@ -10648,7 +10721,7 @@ $$
 **前提**：
 
 - 各 $E_m$ は $d\times d$ のエルミート行列で、固有値が $0$ 以上です。$\sum_mE_m=I$ です。
-- スペクトル分解（① の補足。スペクトル定理は証明なしで使います）：エルミート行列 $E_m$ は、固有値 $\lambda_j\in\mathbb R$ と、正規直交な固有ベクトル $|u_j\rangle$（$j,k=1,\dots,d$ で $\langle u_j|u_k\rangle=\delta_{jk}$。$\delta_{jk}$ は $j=k$ で $1$、それ以外で $0$）で、$E_m=\sum_j\lambda_j|u_j\rangle\langle u_j|$ と書けます。$\lambda_j$ と $|u_j\rangle$ は、$m$ ごとに違います。
+- スペクトル分解 (A-8c)、(A-12a)：エルミート行列 $E_m$ は、固有値 $\lambda_j\in\mathbb R$ と、正規直交な固有ベクトル $|u_j\rangle$（$j,k=1,\dots,d$ で $\langle u_j|u_k\rangle=\delta_{jk}$。$\delta_{jk}$ は $j=k$ で $1$、それ以外で $0$）で、$E_m=\sum_j\lambda_j|u_j\rangle\langle u_j|$ と書けます。$\lambda_j$ と $|u_j\rangle$ は $m$ に依存し得ます。
 - 共役転置は、和を和に移し、数倍を、複素共役の数倍に移します（$(cS)^\dagger=c^\ast S^\dagger$）。
 - (P1)：$(ST)^\dagger=T^\dagger S^\dagger$ です。
 
@@ -13323,7 +13396,7 @@ $$
 \operatorname{tr}(M\rho)=\operatorname{tr}(I\rho)
 $$
 
-任意のエルミート行列 $A$ は、スペクトル分解（A-5-2）で次のように書けます。$\lambda_l$ は実数の固有値、$|e_l\rangle$ は規格化された固有ベクトルです。
+任意のエルミート行列 $A$ は、スペクトル分解 (A-12a)で次のように書けます。$\lambda_l$ は実数の固有値、$|e_l\rangle$ は規格化された固有ベクトルです。
 
 $$
 A=\sum_l\lambda_l|e_l\rangle\langle e_l|
