@@ -1070,3 +1070,18 @@ def test_legendre_rodrigues_and_gram_schmidt_exact():
         e = sp.expand(residual / sp.sqrt(inner(residual, residual)))
         assert sp.expand(e - sp.sqrt(sp.Rational(2 * k + 1, 2)) * p) == 0
         basis.append(e)
+
+
+def test_entropy_keeps_small_positive_schmidt_probabilities():
+    import math
+    import sympy as sp
+
+    # 二進数で正確に表せる確率。差が 10^-14 bit 程度なので絶対許容誤差は使わない。
+    q = sp.Rational(1, 2**50)
+    exact = -(1 - q) * sp.log(1 - q, 2) + 50 * q
+    p = [float(1 - q), float(q), 0.0]
+    assert math.isclose(mp.entropy_bits(p), float(exact.evalf(50)), rel_tol=1e-14, abs_tol=0)
+    assert mp.entropy_bits([1, 0]) == 0
+    for invalid in (-1e-16, math.nan, math.inf):
+        with pytest.raises(ValueError):
+            mp.entropy_bits([1, invalid])
