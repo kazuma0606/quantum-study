@@ -74,6 +74,7 @@
   - [3. 同じ POVM を持つ二つの装置](#p12-3)
   - [4. 再現性を要求すると、状態はどこまで決まるか](#p12-4)
   - [5. 同じ結果を再現する三つの装置](#p12-5)
+  - [6. 射影でない効果でも、同じ結果を再現できるか](#p12-6)
 - [Part XIII：環境を測る場合と記録を捨てる場合](#p13)
   - [1. 環境の記録を成分として取り出す](#p13-1)
   - [2. 残す記録で和の範囲が変わる](#p13-2)
@@ -1661,6 +1662,11 @@ $$
 - [3. 同じ POVM を持つ二つの装置](#p12-3)
 - [4. 再現性を要求すると、状態はどこまで決まるか](#p12-4)
 - [5. 同じ結果を再現する三つの装置](#p12-5)
+- [6. 射影でない効果でも、同じ結果を再現できるか](#p12-6)
+  - [6-a. 測定後のベクトルが入る場所](#p12-6a)
+  - [6-b. 効果だけが与えられたときの存在条件](#p12-6b)
+  - [6-c. 3次元で、同じ効果のまま再現性を変える](#p12-6c)
+  - [6-d. 一つの表示につき行列が一つの場合](#p12-6d)
 
 <!-- part-toc:end -->
 
@@ -1878,6 +1884,132 @@ $B$ を $|+\rangle,|-\rangle$ の基底で測ります。$|+\rangle$ への射�
 表の最後の2列は、$x$ に条件付けた後でどちらか一方の測定を選ぶ場合です。位相反転の手順は $y$ の値を一切記録しません。それでも相対位相が変わります。これで、縮退があると、同じ射影からなる POVM と再現性を指定しても、(IX-3) の相対振幅の保存までは導けないことが分かります。
 
 **照合先**。IBM Quantum の教材 *General formulation of quantum information* の [Projective measurements](https://github.com/Qiskit/documentation/blob/2db4b69bc63ae937e9649973b9d9d46b92c17262/learning/courses/general-formulation-of-quantum-information/general-measurements/formulations-of-measurements.ipynb) で射影したベクトルの規格化を、[From a Kraus representation](https://github.com/Qiskit/documentation/blob/2db4b69bc63ae937e9649973b9d9d46b92c17262/learning/courses/general-formulation-of-quantum-information/general-measurements/naimark-theorem.ipynb) でユニタリを追加しても結果の確率が変わらないことを確認しました。(XII-6)〜(XII-11) は本節までの式から導きました。
+
+<a id="p12-6"></a>
+
+## 6. 射影でない効果でも、同じ結果を再現できるか
+
+§4 では効果が射影であることを仮定しました。今度は (XII-1)〜(XII-4) の一般の測定に戻ります。再現したいのは表示 $m$ です。その内部の記録 $\alpha$ まで同じになることは求めません。2回目も同じ装置を初期状態から使い、間に系を変化させないとします。
+
+<a id="p12-6a"></a>
+
+### 6-a. 測定後のベクトルが入る場所
+
+最初が $m$、次が別の結果になる同時確率を調べます。(XII-6) の最後の等号は、$I_d-E_m$ が射影のときに使えた等式です。一般にはそのまま二乗できません。そこで、違う表示 $n$ とその内部の記録 $\beta$ を一つずつ考えます。初回の細かい記録の確率を $p_{m\alpha}=\|K_{m\alpha}|\psi\rangle\|^2$ とします。正なら、同時確率は
+
+$$
+p_{m\alpha}
+\left\|K_{n\beta}\frac{K_{m\alpha}|\psi\rangle}{\sqrt{p_{m\alpha}}}\right\|^2
+=\|K_{n\beta}K_{m\alpha}|\psi\rangle\|^2 .
+$$
+
+$p_{m\alpha}=0$ なら、その枝の同時確率は零で、右辺も零です。したがって両方の場合を含めて
+
+$$
+P(\text{最初が }m,\ \text{次が }m\text{ 以外})
+=\sum_\alpha\sum_{n\ne m}\sum_\beta
+\|K_{n\beta}K_{m\alpha}|\psi\rangle\|^2 .\tag{XII-12}
+$$
+
+どの入力でもこれが零なら、各項が非負なので、$n\ne m$ で $K_{n\beta}K_{m\alpha}=0$ です。各計算基底ベクトルに作用させればすべての列が零だと分かります。(XII-1) と (XII-2) から
+
+$$
+(I_d-E_m)K_{m\alpha}
+=\sum_{n\ne m}\sum_\beta K_{n\beta}^\dagger(K_{n\beta}K_{m\alpha})=0 .
+$$
+
+逆に、この左辺が零なら、$v=K_{m\alpha}|\psi\rangle$ に対して $\sum_{n\ne m}\sum_\beta\|K_{n\beta}v\|^2=v^\dagger(I_d-E_m)v=0$ です。$\alpha$ について足せば (XII-12) は零で、混合入力でも同時確率の加重平均が零です。こうして、**(XII-7) の条件 $E_mK_{m\alpha}=K_{m\alpha}$ は、効果が射影とは限らない場合にも必要十分**だと分かりました。
+
+<a id="p12-6b"></a>
+
+### 6-b. 効果だけが与えられたときの存在条件
+
+特定の装置の判定から、装置を選べる場合に移ります。$E_m\ne0$ なら (XII-2) から少なくとも一つの $K_{m\alpha}$ に零でない列があります。再現性があれば、(XII-7) によりその列を規格化した $|u_m\rangle$ は $E_m|u_m\rangle=|u_m\rangle$ を満たします。この方向を準備すれば次の表示は確率 $1$ で $m$ になります。
+
+逆に、零でない効果ごとにこのような単位ベクトルがあるとします。(XII-2a)〜(XII-2c) の構成で $K_m^\dagger K_m=E_m$ となる行列を一つ取り、計算基底 $|j\rangle$（$j=0,\ldots,d-1$）を使って、出力を $|u_m\rangle$ の方向にそろえます。
+
+$$
+L_{mj}=|u_m\rangle\langle j|K_m,\qquad
+\sum_j L_{mj}^\dagger L_{mj}
+=K_m^\dagger\Big(\sum_j |j\rangle\langle j|\Big)K_m
+=E_m .\tag{XII-13}
+$$
+
+各 $L_{mj}^\dagger L_{mj}$ では、中央の $\langle u_m|u_m\rangle$ が $1$ です。和の最後の等号では計算基底の完全性と $K_m^\dagger K_m=E_m$ を使いました。さらに $E_m L_{mj}=L_{mj}$ です。$E_m=0$ の場合はすべての $L_{mj}$ を零にします。すべての効果の和が $I_d$ なので (XII-1) も満たします。これで
+
+$$
+\boxed{\begin{gathered}
+\text{与えられた POVM で表示を再現する装置が存在する}\\
+\Longleftrightarrow\
+\text{各 }E_m\ne0\text{ に対し、}E_m|u_m\rangle=|u_m\rangle
+\text{ を満たす単位ベクトルがある}
+\end{gathered}}\tag{XII-14}
+$$
+
+と分かりました。たとえば $E_0=E_1=I_d/2$ は POVM ですが、$E_m|u\rangle=|u\rangle$ を満たすのは零ベクトルだけです。どの状態を用意しても次の表示は半々になるので、更新を選んでも再現できません。
+
+<a id="p12-6c"></a>
+
+### 6-c. 3次元で、同じ効果のまま再現性を変える
+
+計算基底を $|0\rangle,|1\rangle,|2\rangle$ とし、$0\le p\le1$、$p_0=p$、$p_1=1-p$ と置きます。この小節の $p_m$ は入力を $|2\rangle$ にしたときの表示確率です。$m=0,1$ に対し
+
+$$
+E_m=|m\rangle\langle m|+p_m|2\rangle\langle2|,\qquad
+E_m^2=|m\rangle\langle m|+p_m^2|2\rangle\langle2| .\tag{XII-15}
+$$
+
+各行列は非負の対角成分を持つ対角行列なので、二次形式は成分の絶対値の2乗の非負な重み付き和です。和は $I_3$ です。$0<p<1$ では $p_m^2\ne p_m$ なので射影ではありません。それでも $E_m|m\rangle=|m\rangle$ で (XII-14) を満たします。
+
+同じ効果に対して、次の二組を比べます。装置 A は表示ごとに一つ、装置 B は表示ごとに二つの行列を使います。
+
+$$
+\begin{aligned}
+G_m&=|m\rangle\langle m|+\sqrt{p_m}\,|2\rangle\langle2|,\\
+L_{m0}&=|m\rangle\langle m|,\qquad
+L_{m1}=\sqrt{p_m}\,|m\rangle\langle2|.
+\end{aligned}\tag{XII-16}
+$$
+
+装置 A では $\langle m|2\rangle=0$ で交差項が消え、$G_m^\dagger G_m=E_m$ です。装置 B では $L_{m0}^\dagger L_{m0}=|m\rangle\langle m|$、$L_{m1}^\dagger L_{m1}=p_m|2\rangle\langle2|$ なので、足すと同じ $E_m$ です。これは (XII-13) で $K_m=G_m$、$|u_m\rangle=|m\rangle$ とし、使わない行を省いた構成です。
+
+入力 $|2\rangle$ で $p_m>0$ の表示 $m$ を得たとします。装置 A では $G_m|2\rangle=\sqrt{p_m}|2\rangle$ なので、規格化すれば $|2\rangle$ に戻ります。装置 B では $L_{m0}|2\rangle=0$、$L_{m1}|2\rangle=\sqrt{p_m}|m\rangle$ なので、規格化後は $|m\rangle$ です。
+
+| $\lvert2\rangle$ を準備 | 最初が $m$ | 次も $m$ となる条件付き確率 | 2回とも $m$ の同時確率 |
+|---|---|---|---|
+| 装置 A | $p_m$ | $p_m$ | $p_m^2$ |
+| 装置 B | $p_m$ | $1$ | $p_m$ |
+
+$p=1/2$ なら2回の表示が一致する確率は、装置 A で $1/4+1/4=1/2$、装置 B で $1/2+1/2=1$ です。装置 B は任意の入力についても、表示 $m$ の後の出力がすべて $|m\rangle$ の方向なので、(XII-7) を満たします。$p=0,1$ では (XII-15) は射影になり、装置 A も全入力で再現性を持ちます。この表の条件付き確率は $p_m>0$ の場合に限ります。$p_m=0$ なら2回とも $m$ となる同時確率はどちらも零です。
+
+<a id="p12-6d"></a>
+
+### 6-d. 一つの表示につき行列が一つの場合
+
+有限次元でこの制限を加えると、再現性から効果が射影であることまで従います。一つの表示 $m$ を固定し、測定演算子を $K$、効果を $E=K^\dagger K$、積を逆にした行列を $F=KK^\dagger$ とします。再現性 (XII-7) は $EK=K$ です。これを使って $E$ と $F$ が一致することを示します。
+
+$d\times d$ 行列 $X,Y$ のトレースを成分で書けば、有限和と数の積の順序を替えて
+
+$$
+\operatorname{tr}(XY)=\sum_{i,j=1}^d X_{ij}Y_{ji}
+=\sum_{j,i=1}^d Y_{ji}X_{ij}=\operatorname{tr}(YX).\tag{XII-17}
+$$
+
+したがって $\operatorname{tr}E=\operatorname{tr}F$ です。また $E^2=K^\dagger(KK^\dagger K)$ に (XII-17) を使うと $\operatorname{tr}E^2=\operatorname{tr}F^2$ です。$E,F$ は自己共役です。$E-F$ の各成分の絶対値の2乗を足したものは、各列の二乗ノルムの和です。$EK=K$ の右から $K^\dagger$ を掛けると $EF=F$ で、共役転置を取れば $FE=F$ です。したがって
+
+$$
+\begin{aligned}
+\sum_{i,j}|(E-F)_{ij}|^2
+&=\operatorname{tr}\big((E-F)^\dagger(E-F)\big)\\
+&=\operatorname{tr}(E^2-EF-FE+F^2)\\
+&=2\operatorname{tr}(F^2-F)
+=-2\operatorname{tr}\big(K(I_d-E)K^\dagger\big).
+\end{aligned}\tag{XII-18}
+$$
+
+最後は $F^2=K(K^\dagger K)K^\dagger=KEK^\dagger$ です。$I_d-E$ はほかの効果の和なので半正定値です。したがって $K(I_d-E)K^\dagger$ の各対角成分は、対応する基底ベクトルを $|j\rangle$、$v=K^\dagger|j\rangle$ として $v^\dagger(I_d-E)v\ge0$ です。(XII-18) の右辺は非正、左辺は非負なので両辺は零です。各成分の差が零となり、$E=F$ です。よって $E^2=EF=F=E$ です。
+
+逆に、どの効果も射影なら $K_m=E_m$ という選び方で $K_m^\dagger K_m=E_m$ と $E_mK_m=K_m$ をともに満たします。**再現性を持つ装置が存在すること**と、指定された装置が再現性を持つことは別の問いです。(XII-5) の装置 B は効果が射影でも再現性を持ちません。また (XII-16) の装置 B で一つの $L_{m\alpha}$ を $K$ に選ぶと、一般に $K^\dagger K$ は効果の一部分にしかなりません。再現性を保ったまま (XII-18) を適用できないのはこのためです。
 
 ---
 
@@ -6834,7 +6966,7 @@ $C([-1,1];\mathbb R)$ で、$t$ のべき $\chi_0,\chi_1,\chi_2,\dots$ に順に
 6. Part VII：一般の入力では$P(x^\ast)=|\alpha_{x^\ast}|^2$で、$U_f$は入力の計算基底での確率を変えない。
 7. Part VIII：4候補の例で、行列$P_{11}\otimes I_2$（第7・第8対角成分だけが1）を使って$\frac14$になることを確認。
 8. Part IX〜XI：確率が正の結果に条件付けた測定後の状態を決めるには、更新の仮定が要ります。測定結果を区別せずに次の測定を予測するときは、条件付き状態の密度行列を確率で平均します。
-9. Part XII〜XIV：同じ POVM に複数の状態更新が対応します。縮退があると、再現性を課しても測定後の状態が異なる例があります。環境の記録を含めると、(XII-1) を満たす測定演算子をユニタリと射影測定で実現できます。
+9. Part XII〜XIV：同じ POVM に複数の状態更新が対応します。表示の再現性は (XII-7) で判定できます。(XII-14) は再現する装置が存在するための条件です。縮退があると、再現性を課しても測定後の状態が異なる例があります。環境の記録を含めると、(XII-1) を満たす測定演算子をユニタリと射影測定で実現できます。
 10. Part XV〜XVI では、組の完全性 (XV-7b) と、空間内のコーシー列がその空間の元に収束する完備性を区別しました。組の完全性から (XVI-20) が得られ、ボルン則を適用した測定確率の和が $1$ になります。
 11. 位置の区間を測る例では、表示される確率が同じでも、区間を細分した記録の有無で次の射影確率が変わります。(XVI-21d) と (XVI-21e) でその差を調べました。幅を零に近づけると、(XVI-21f) のように規格化した状態がノルムで収束しない場合もあります。
 
@@ -14683,6 +14815,7 @@ Qiskit のコードと教科書の式を突き合わせるときは、最初に�
 | Part X | 位相を変えた射影確率（SymPy） | `test_phase_and_discarded_record_exact` |
 | (X-5)、(X-6) | 非対角成分の虚部の符号・異なる準備で同じ密度行列（SymPy） | `test_pairwise_probabilities_determine_hermitian_entries` |
 | (XII-2a)〜(XII-2d) | 平方完成で効果を因数分解。零の対角、複素非対角成分、半正定値でない反例（SymPy） | `test_construct_effects_by_completing_the_square` |
+| (XII-12)〜(XII-18)、(A-44a)、(A-44b) | 非射影の効果と表示の再現性、行列一つの場合のトレース恒等式、同じ射影に対する二つの更新（SymPy） | `test_repeatability_for_effects_with_and_without_hidden_records` |
 | Part XII〜XIV | 同じ効果を持つ装置とユニタリ拡張 | `test_same_effects_different_updates_and_dilation` |
 | (XII-7)〜(XII-11)、(XIV-6) | 三つの装置の効果・再現性・状態更新（SymPy）、記録を含む4量子ビット回路での条件付き確率（Qiskit） | `test_repeatable_instruments_on_rank_two_projectors_exact`、`test_repeatable_instruments_with_record_qubits` |
 | (XV-10)〜(XV-17)、(XV-19a)〜(XV-19d) | 因子の選び方の列挙、重みの和と分散、絶対値の近似と原点での誤差（SymPy・有理数） | `test_binomial_weights_and_bernstein_abs_exact` |
