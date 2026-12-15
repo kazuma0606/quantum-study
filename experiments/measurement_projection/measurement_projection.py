@@ -10,6 +10,8 @@
     uv run pytest experiments/measurement_projection -q                          # 検算
 """
 
+import math
+
 import numpy as np
 
 I2 = np.eye(2)
@@ -52,26 +54,37 @@ def M_op(x, N, M):
     return np.kron(proj(x, N), np.eye(M))
 
 
+def _projection_norm_and_probability(v):
+    """二乗が非正規化数になっても、丸める前のノルムを規格化に使う。"""
+    norm = math.hypot(*np.abs(v).ravel())
+    p = norm * norm
+    if norm and p == 0:
+        raise FloatingPointError("確率が浮動小数点の表現範囲を下回りました")
+    return norm, p
+
+
 def prob_input(psi, x, N, M):
     """P(x) = ‖(P_x⊗I)|Ψ⟩‖²"""
     v = M_op(x, N, M) @ psi
-    return float(np.vdot(v, v).real)
+    return _projection_norm_and_probability(v)[1]
 
 
 def prob_input_born(psi, x, N, M):
     """ボルン則 (IV-1)：P(x) = Σ_y |c_{x,y}|²"""
-    return float(np.sum(np.abs(coefficient_matrix(psi, N, M)[x]) ** 2))
+    row = np.asarray(coefficient_matrix(psi, N, M)[x], dtype=complex)
+    # 各項を先に二乗すると、和は表現できても全項が零に丸まる場合がある。
+    if np.max(np.abs(row)) < np.sqrt(np.finfo(float).tiny):
+        return _projection_norm_and_probability(row)[1]
+    return float(np.sum(np.abs(row) ** 2))
 
 
 # ---------------------------------------------------------------- 付録A
 def _conditional_state(v):
     """規格化前の射影から、全体系の条件付き状態とその結果の確率を返す。"""
-    p = float(np.vdot(v, v).real)
-    if p == 0:
-        if np.any(v):
-            raise FloatingPointError("確率が浮動小数点の表現範囲を下回りました")
+    norm, p = _projection_norm_and_probability(v)
+    if norm == 0:
         raise ValueError("確率 0 の結果に対する条件付き状態は定義できません")
-    return v / np.sqrt(p), p
+    return v / norm, p
 
 
 def post_measurement_state(psi, x, N, M):

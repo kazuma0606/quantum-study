@@ -17,7 +17,7 @@ uv run pytest experiments/measurement_projection -q                          # �
 
 ノートの付録D に、ノートの箇所とテストの対応表があります。図は [研究ノート/08_量子コンピュータ/figures/make_measurement_projection_figures.py](../../研究ノート/08_量子コンピュータ/figures/make_measurement_projection_figures.py) で作り、各図の値は `assert` でノートの式と照合しています。
 
-`post_measurement_state` と `result_register_collapse` は、どちらも測定後の全体系の状態と確率を返します。射影が零ベクトルなら条件付き状態は未定義なので `ValueError`、零でない射影の二乗ノルムが計算上 0 になった場合は `FloatingPointError` を送出します。
+`post_measurement_state` と `result_register_collapse` は、どちらも測定後の全体系の状態と確率を返します。射影が零ベクトルなら条件付き状態は未定義なので `ValueError`、零でない射影の二乗ノルムが計算上 0 になった場合は `FloatingPointError` を送出します。確率だけを求める関数も、真の零は 0 として返し、零でない射影の二乗が 0 に丸まったときは同じ例外で区別します。確率が最小の正の倍精度数まで丸められる場合は、二乗する前のノルムを使って規格化します。
 
 ## 引き継ぎ
 
