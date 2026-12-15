@@ -196,7 +196,7 @@ $$
 
 となります。これは入力レジスタと結果レジスタを合わせた量子状態です（$|x_i\rangle\in\mathcal H_A$、$|f(x_i)\rangle\in\mathcal H_B$、$|\Psi\rangle\in\mathcal H_A\otimes\mathcal H_B$。次元は「記法と約束」の宣言のとおり）。
 
-**求めたいもの**：この状態で入力レジスタを測定したとき、正解$x^\ast$が得られる確率$P(x^\ast)$。関数 $f$ を全候補について一度に計算しても、それだけでは正解を見つけたことになりません。測定したときに正解が出る確率がいくらか、を確かめるのが、この確率です。ここでの $x^\ast$ は候補の1つで、$f$ の中身には依存しません。具体的な $f$（$f(x)=1\Leftrightarrow x=x^\ast$）は、Part VIII の例で使います。
+**求めたいもの**は、(I-2) で入力を計算基底で測り、指定した候補 $x^\ast$ が得られる確率 $P(x^\ast)$ です。どの候補を正解と呼ぶかは問題ごとに決まります。確率の導出には、$x^\ast$ が候補の一つであることだけを使います。Part VIII では、$f(x)=1$ となる唯一の候補を正解とします。
 
 **方針**：正解に対応する状態の成分だけを取り出し（Part II・Part III）、その大きさから確率を求めます（Part IV〜Part VI）。
 
@@ -1722,7 +1722,7 @@ $$
 
 この Part では $t\in[-1,1]$ で、積分はリーマン積分です。$N$ は展開を打ち切る次数として使います。
 
-**無限次元の場合**。Part XIV では、全空間の次元が $n$ で、初めに $p$ 本あれば、$n-p$ 本を加えて正規直交基底にできました。空間を張った後は、$|x\rangle=\sum_i c_i|u_i\rangle$ に $\langle u_j|$ を掛けると $c_j=\langle u_j|x\rangle$ となり、(XIV-3) の残りは零です。
+**無限次元の場合**。Part XIV の全空間の次元 $dr$ をここでは $n$ と書きます。初めに $p$ 本あれば、$n-p$ 本を加えて正規直交基底にできました。空間を張った後は、$|x\rangle=\sum_i c_i|u_i\rangle$ に $\langle u_j|$ を掛けると $c_j=\langle u_j|x\rangle$ となり、(XIV-3) の残りは零です。
 
 関数の空間のように、有限個のベクトルでは張れない空間（無限次元の空間）では、$|y\rangle\neq0$ の回が限りなく続くことがあります。たとえば、区間 $[-1,1]$ の上の実数値の連続関数に、積分で内積を入れます（関数の変数は、入力のベクトル $|x\rangle$ と区別するため、$t$ と書きます）。
 
@@ -2515,19 +2515,19 @@ $$
 偶数次だけの組の例のように、組の本数が限りなく増えても、組から作る和がどの $f$ にも近づくとは限りません。そこで、どの $f$ にも近づくという条件を、式で定めます。$e_0,e_1,\dots$ に限らない、$C([-1,1];\mathbb R)$ の関数からなる正規直交な組 $\varphi_0,\varphi_1,\varphi_2,\dots$ を考えます。$f\in C([-1,1];\mathbb R)$ に対して、$s_N$ と同じように、組の最初の $N+1$ 本と $f$ との内積を係数にして足した和を、$p_N$ と書きます。
 
 $$
-p_N=\sum_{k=0}^N\langle\varphi_k,f\rangle\,\varphi_k
+p_N=\sum_{k=0}^N\langle\varphi_k,f\rangle\,\varphi_k\tag{XV-7a}
 $$
 
 $C([-1,1];\mathbb R)$ のどの関数 $f$ についても、次の式が成り立つとき、組 $\varphi_0,\varphi_1,\varphi_2,\dots$ は**完全**であるといいます。
 
 $$
-\lim_{N\to\infty}\langle f-p_N,f-p_N\rangle=0
+\lim_{N\to\infty}\langle f-p_N,f-p_N\rangle=0\tag{XV-7b}
 $$
 
 $\lim_{N\to\infty}$ は、$N$ を限りなく大きくしたときに近づく値を表します。離れ具合 $\langle f-p_N,f-p_N\rangle$ は $0$ 以上です。また、$s_N$ の離れ具合を係数で書いた計算で、$e_k$ を $\varphi_k$ に替えると（使ったのは、組が正規直交であることと内積の性質だけです）、次の式になります。
 
 $$
-\langle f-p_{N+1},f-p_{N+1}\rangle=\langle f-p_N,f-p_N\rangle-\langle\varphi_{N+1},f\rangle^2
+\langle f-p_{N+1},f-p_{N+1}\rangle=\langle f-p_N,f-p_N\rangle-\langle\varphi_{N+1},f\rangle^2\tag{XV-7c}
 $$
 
 引く項は $0$ 以上なので、離れ具合は、$N$ を1つ増やしても増えません。そのため、完全性の式は、どの $f$ についても、どんな正の数 $\varepsilon$ に対しても、（$f$ と $\varepsilon$ ごとに選んでよい）ある $N$ で離れ具合が $\varepsilon$ より小さくなることと同じです（増えないので、一度 $\varepsilon$ より小さくなれば、それより大きい $N$ でも小さいままです）。組を $e_0,e_1,\dots$ にとると、$p_N$ は $s_N$ です。
@@ -3308,7 +3308,7 @@ $$
 
 $k\ge1$ では、直交化で $\chi_k$ を入れた回に、$y=\chi_k-r$、$r=\sum_{i=0}^{k-1}\langle e_i,\chi_k\rangle\,e_i$ とおきました。$y$ を $k$ 回微分すると定数 $k!$ になり、$0$ ではないので（$y=0$ なら、微分も $0$ です）、どの回でも $y\neq0$ で、内積の3つ目の性質（零ベクトルでないベクトルのノルムの2乗は正）から、$\langle y,y\rangle>0$ です。
 
-(XIV-3) の直後では、$|y\rangle\neq0$ なら、$|y\rangle$ を $\sqrt{\langle y|y\rangle}$ で割って規格化したベクトル $|u_{p+1}\rangle=|y\rangle/\sqrt{\langle y|y\rangle}$ を、組に加えました。「無限次元の場合」の項目では、$|u_i\rangle$ を $e_{i-1}$ に、$p$ を $k$ に置き換えて、同じことを関数で行いました。$p=k$ なので、加える $|u_{p+1}\rangle=|u_{k+1}\rangle$ は $e_k$ にあたり、$y$ を $\sqrt{\langle y,y\rangle}$ で割って規格化した関数を $e_k$ としました。そこでは文で述べただけでしたが、式で書くと、次のとおりです。
+(XIV-3) の直後では、$|y\rangle\neq0$ なら、$|y\rangle$ を $\sqrt{\langle y|y\rangle}$ で割って規格化したベクトル $|u_{p+1}\rangle=|y\rangle/\sqrt{\langle y|y\rangle}$ を、組に加えました。Part XV §2 では、$|u_i\rangle$ を $e_{i-1}$ に、$p$ を $k$ に置き換えて、同じことを関数で行いました。$p=k$ なので、加える $|u_{p+1}\rangle=|u_{k+1}\rangle$ は $e_k$ にあたり、$y$ を $\sqrt{\langle y,y\rangle}$ で割って規格化した関数を $e_k$ としました。そこでは文で述べただけでしたが、式で書くと、次のとおりです。
 
 $$
 e_k=\frac{y}{\sqrt{\langle y,y\rangle}}\tag{XV-21}
@@ -3448,7 +3448,7 @@ $$
 w(t)=\sum_{k=0}^qa_kt^k,\qquad a_k=\sum_{(j,l,l')\in\Gamma_k}h_{j,l,l'}\tag{XV-23}
 $$
 
-(XV-23) は、$w$ が $t^0,\dots,t^q$ のスカラー倍の和で、その係数 $a_k$ が実数であることを、式で表しています（「無限次元の場合」の項目で、1次以下の多項式を $a+bt$（$a,b\in\mathbb R$）と書いたのと同じ形です）。多項式の次数が $q$ 以下とは、$t^0,\dots,t^q$ のスカラー倍の和で書けることなので（係数をすべて $0$ とした多項式 $0$ も、この形に書けます）、$w$ は $q$ 次以下の多項式です。近似定理の証明で文で述べたことが、式で確かめられました。
+(XV-23) は、$w$ が $t^0,\dots,t^q$ のスカラー倍の和で、その係数 $a_k$ が実数であることを、式で表しています（Part XV §2 で、1次以下の多項式を $a+bt$（$a,b\in\mathbb R$）と書いたのと同じ形です）。多項式の次数が $q$ 以下とは、$t^0,\dots,t^q$ のスカラー倍の和で書けることなので（係数をすべて $0$ とした多項式 $0$ も、この形に書けます）、$w$ は $q$ 次以下の多項式です。近似定理の証明で文で述べたことが、式で確かめられました。
 
 完全性の証明の初めでは、$w$ の次数が $D$ 以下となる $0$ 以上の整数 $D$ をとりましたが、どの整数をとるかは決めていませんでした。$q$ は $2$ 以上の整数なので、$0$ 以上の整数です。$w$ は $q$ 次以下なので、$q$ はこの条件を満たします。そこで、$D$ を $q$ に決めます。
 
@@ -3526,7 +3526,7 @@ $$
 
 $N\ge D$ のとき、$w$ が $e_0,\dots,e_N$ の線形結合で書けました。ただし、完全性で $f$ に近づくことを示すのは、$w$ ではなく、$s_N$ です。
 
-$s_N$ は、「無限次元の場合」の項目で、無限個の項の和を考える準備として作った和で、項を $e_0,\dots,e_N$ までに限り、各 $e_k$ への $f$ の成分（係数は内積 $\langle e_k,f\rangle$）を足したものでした。
+$s_N$ は、(XV-4) で、無限個の項の和を考える準備として作った和で、項を $e_0,\dots,e_N$ までに限り、各 $e_k$ への $f$ の成分（係数は内積 $\langle e_k,f\rangle$）を足したものでした。
 
 $$
 s_N=\sum_{k=0}^N\langle e_k,f\rangle\,e_k\qquad\text{(XV-4) の再掲}
@@ -3534,7 +3534,7 @@ $$
 
 完全性は、$N$ を大きくすると、この $s_N$ が $f$ に近づく（離れ具合が $0$ に近づく）ことでした。一方、$w$ が $f$ に近いことは、近似定理から分かっています。そこで、$s_N$ と $w$ を比べます。残るのは、$f$ と $s_N$ の離れ具合が、$f$ と $w$ の離れ具合以下であること、つまり、方針の式の左側の不等号 $\langle f-s_N,f-s_N\rangle\le\langle f-w,f-w\rangle$ を示すことです。
 
-そのために、「無限次元の場合」の項目で、$s_N$ を、その係数 $\langle e_k,f\rangle$ を別の実数に替えた和と比べた結果を使います。その項目では、比べる相手として、$e_0,\dots,e_N$ の線形結合で書ける関数を、$g$ と書きました。
+(XV-4)〜(XV-6) で、$s_N$ を、その係数 $\langle e_k,f\rangle$ を別の実数に替えた和と比べた結果を使います。(XV-5) では、比べる相手として、$e_0,\dots,e_N$ の線形結合で書ける関数を、$g$ と書きました。
 
 $$
 g=\sum_{k=0}^Nd_k\,e_k\quad(d_k\in\mathbb R)\qquad\text{(XV-5) の再掲}
@@ -3584,13 +3584,13 @@ $$
 \lim_{N\to\infty}\langle f-s_N,f-s_N\rangle=0\qquad\text{(XV-20) の再掲}
 $$
 
-この式の左辺の離れ具合について、「無限次元の場合」の項目で述べた2つのことを使います。1つ目は、離れ具合が $0$ 以上であることです。離れ具合 $\langle f-s_N,f-s_N\rangle$ は、差 $f-s_N$ の自分自身との内積で、$f$ も $s_N$ も連続関数なので、差も連続関数です。差が零でなければ、内積の3つ目の性質（零でない連続関数の、自分自身との内積は正）から、離れ具合は正です。差が零なら、離れ具合は $0$ です。
+この式の左辺の離れ具合について、Part XV §3 で述べた2つのことを使います。1つ目は、離れ具合が $0$ 以上であることです。離れ具合 $\langle f-s_N,f-s_N\rangle$ は、差 $f-s_N$ の自分自身との内積で、$f$ も $s_N$ も連続関数なので、差も連続関数です。差が零でなければ、内積の3つ目の性質（零でない連続関数の、自分自身との内積は正）から、離れ具合は正です。差が零なら、離れ具合は $0$ です。
 
 $$
 \langle f-s_N,f-s_N\rangle\ge0
 $$
 
-2つ目は、$N$ を1つ増やしても、離れ具合が増えないことです。「無限次元の場合」の項目では、$f$ と $s_N$ の離れ具合を、次のように係数で書きました。
+2つ目は、(XV-7c) のように、$N$ を1つ増やしても、離れ具合が増えないことです。(XV-7) では、$f$ と $s_N$ の離れ具合を、次のように係数で書きました。
 
 $$
 \langle f-s_N,f-s_N\rangle=\langle f,f\rangle-\sum_{k=0}^N\langle e_k,f\rangle^2\qquad\text{(XV-7) の両端}
@@ -3612,7 +3612,7 @@ $$
 
 1つ目と合わせると、$N_0$ より大きいどの $M$ でも、離れ具合は $0$ 以上 $\varepsilon_0$ 未満にとどまります。離れ具合が $0$ に近づくなら、どんな $\varepsilon_0$ に対しても、ある $N$ で $\varepsilon_0$ より小さくなります。逆に、どんな $\varepsilon_0$ に対しても、ある $N$ で $\varepsilon_0$ より小さくなるなら、いま見たとおり、その先はずっと $0$ 以上 $\varepsilon_0$ 未満なので、離れ具合は $0$ に近づきます。
 
-そのため、完全性の式は、次のことと同じです（「無限次元の場合」の項目で完全性を定めたときも、こう言い換えました）。どの $f$ についても、どんな正の数 $\varepsilon_0$ に対しても、（$f$ と $\varepsilon_0$ ごとに選んでよい）ある $N$ で、次の不等式が成り立つことです。
+そのため、完全性の式は、次のことと同じです（(XV-7b) で完全性を定めたときも、こう言い換えました）。どの $f$ についても、どんな正の数 $\varepsilon_0$ に対しても、（$f$ と $\varepsilon_0$ ごとに選んでよい）ある $N$ で、次の不等式が成り立つことです。
 
 $$
 \langle f-s_N,f-s_N\rangle<\varepsilon_0
@@ -4024,7 +4024,7 @@ $r=\inf S$ とします。下限の定義から、$r$ は下界です。$\vareps
 
 正の整数 $k$ ごとに実数 $a_k$ を1つずつ決めて、$a_1,a_2,a_3,\dots$ と並べたものを、**数列**といい、$a_k$ を数列の**項**といいます。添え字を $0$ から始めて $a_0,a_1,a_2,\dots$ と並べることもあり、その場合は、以下の $N$ と $k$ を $0$ 以上の整数とします。
 
-「無限次元の場合」の項目で完全性を定めたところでは、$\lim$ を、限りなく大きくしたときに近づく値と述べました。以下では、「近づく」を、次の意味で使います。数列 $a_1,a_2,\dots$ と実数 $\alpha$ について、どんな $\varepsilon>0$ に対しても、ある正の整数 $N$ があり、$k\ge N$ を満たすどの整数 $k$ でも $|a_k-\alpha|<\varepsilon$ となるとき、数列は $\alpha$ に**収束する**といいます。
+(XV-7b) で完全性を定めたところでは、$\lim$ を、限りなく大きくしたときに近づく値と述べました。以下では、「近づく」を、次の意味で使います。数列 $a_1,a_2,\dots$ と実数 $\alpha$ について、どんな $\varepsilon>0$ に対しても、ある正の整数 $N$ があり、$k\ge N$ を満たすどの整数 $k$ でも $|a_k-\alpha|<\varepsilon$ となるとき、数列は $\alpha$ に**収束する**といいます。
 
 同じところでは、正規直交な組 $\varphi_0,\varphi_1,\varphi_2,\dots$ と、$C([-1,1];\mathbb R)$ の関数 $f$ から作った和 $p_N$ について、どの $f$ でも離れ具合 $\langle f-p_N,f-p_N\rangle$ が $N\to\infty$ で $0$ に近づくことを、組が完全であることと定めました。そして、これを、どんな正の数 $\varepsilon$ に対しても、ある $N$ で離れ具合が $\varepsilon$ より小さくなること、と言い直しました。
 
@@ -5016,7 +5016,7 @@ $f(t)<c$ となることは、$f(t)\ge c$ とならないことと同じなの�
 
 値 $a$ の定数関数では、実数 $c$ について、$a>c$ なら、すべての点で値が $c$ より大きいので、値が $c$ より大きい点の集合は $[-1,1]$ です。$a\le c$ なら、そのような点はないので、空集合です。「可測集合とルベーグ測度」の項目で示したとおり、$[-1,1]$ と空集合は可測なので、定数関数は可測関数です。
 
-連続関数に進む前に、「無限次元の場合」の項目の $\chi_k(t)=t^k$ の $k=1$ の関数 $\chi_1(t)=t$ が可測関数であることを、直接確かめます。連続関数の証明で、区間を可測集合として扱うのに使います。実数 $c$ について、$\{\chi_1>c\}$ は、$t>c$ となる $[-1,1]$ の点 $t$ の集合です。$c<-1$ なら、$[-1,1]$ のすべての点が $t\ge-1>c$ を満たすので、$[-1,1]$ です。$-1\le c<1$ なら、右端だけを含む区間 $(c,1]$ で、「可測集合とルベーグ測度」の項目の区間についての主張（$a=c$、$b=1$ とした場合）から、可測です。$c\ge1$ なら、$t\le1\le c$ なので、空集合です。どの場合も可測なので、$\chi_1$ は可測関数です。
+連続関数に進む前に、(XV-3) の $\chi_k(t)=t^k$ の $k=1$ の関数 $\chi_1(t)=t$ が可測関数であることを、直接確かめます。連続関数の証明で、区間を可測集合として扱うのに使います。実数 $c$ について、$\{\chi_1>c\}$ は、$t>c$ となる $[-1,1]$ の点 $t$ の集合です。$c<-1$ なら、$[-1,1]$ のすべての点が $t\ge-1>c$ を満たすので、$[-1,1]$ です。$-1\le c<1$ なら、右端だけを含む区間 $(c,1]$ で、「可測集合とルベーグ測度」の項目の区間についての主張（$a=c$、$b=1$ とした場合）から、可測です。$c\ge1$ なら、$t\le1\le c$ なので、空集合です。どの場合も可測なので、$\chi_1$ は可測関数です。
 
 このことから、実数 $p<q$ について、$(p,q)\cap[-1,1]$ は可測です。$[-1,1]$ の点 $t$ が $(p,q)$ に属することは、$\chi_1(t)=t$ が $p$ より大きく $q$ より小さいことなので、$(p,q)\cap[-1,1]=\{\chi_1>p\}\cap\{\chi_1<q\}$ です。$\{\chi_1>p\}$ は可測で、$\{\chi_1<q\}$ は1つ目の主張から可測なので、2つの可測集合の共通部分として、可測です。
 
@@ -5897,7 +5897,7 @@ $k\ge3$ でも、$e_k$ は $P_k$ に $\sqrt{\frac{2k+1}2}$ を掛けたもので
 
 <!-- 出典（ルジャンドル多項式）：P_0=1, P_1=t, P_2=(3t^2-1)/2、直交性 ∫_{-1}^1 P_j P_k dt = 2/(2k+1)・δ_jk（したがって √((2k+1)/2) P_k が正規直交）、1, t, t^2, ... を直交化すると √((2k+1)/2) P_k になること：Wikipedia "Legendre polynomials"。k≤3 の一致は Claude が SymPy で確かめた（2026-11-23。関数のノートの出典コメントと同じ）。 -->
 
-**無限次元の場合のまとめ**：「無限次元の場合」の項目からここまでの結果を、まとめます。$C([-1,1];\mathbb R)$ で、$t$ のべき $\chi_0,\chi_1,\chi_2,\dots$ に順にグラム・シュミットの直交化を行うと、どの回でも $y\neq0$ になり、正規直交な組 $e_0,e_1,e_2,\dots$ は限りなく伸びます。$\mathbb C^n$ では、組は $n$ 本で止まりました（$n$ 本で $\mathbb C^n$ を張ると、どの $|x\rangle$ も組の線形結合になり、$|y\rangle=0$ になるからです）。
+**無限次元の場合のまとめ**：Part XV §1 からここまでの結果を、まとめます。$C([-1,1];\mathbb R)$ で、$t$ のべき $\chi_0,\chi_1,\chi_2,\dots$ に順にグラム・シュミットの直交化を行うと、どの回でも $y\neq0$ になり、正規直交な組 $e_0,e_1,e_2,\dots$ は限りなく伸びます。$\mathbb C^n$ では、組は $n$ 本で止まりました（$n$ 本で $\mathbb C^n$ を張ると、どの $|x\rangle$ も組の線形結合になり、$|y\rangle=0$ になるからです）。
 
 伸びた組は、ワイエルシュトラスの近似定理を使って示したとおり完全で、どの $f\in C([-1,1];\mathbb R)$ についても、パーセバルの等式が成り立ちます。連続関数の列の近づく先は、不連続な関数になることがあり、それも含めて扱うには $L^2$ を使います。$k=0,1,2$ では、$e_k$ が、ルジャンドル多項式 $P_k$ に $\sqrt{\frac{2k+1}2}$ を掛けたものと一致することを確かめました。$k\ge3$ でも同じであることは、知られている事実として引きました。
 
@@ -6870,7 +6870,7 @@ $$
 P(m)=\|K_m\Phi\|^2=\langle\Phi|K_m^\dagger K_m|\Phi\rangle,\qquad|\Phi_m\rangle=\frac{K_m|\Phi\rangle}{\sqrt{P(m)}}\tag{A-7}
 $$
 
-（$P(m)>0$ の結果についてです。$P(m)=0$ の結果は起こらないので、測定後の状態は定めません。）(A-6) は、すべての結果の確率の和を $1$ にするための条件です。(A-7) の確率を $m$ で足し、行列の積の分配法則で、和を $\langle\Phi|$ と $|\Phi\rangle$ の間に入れます。
+（状態の式は $P(m)>0$ の結果に限ります。$P(m)=0$ の結果は起こらないので、測定後の状態は定めません。）(A-6) は、すべての結果の確率の和を $1$ にするための条件です。(A-7) の確率を $m$ で足し、行列の積の分配法則で、和を $\langle\Phi|$ と $|\Phi\rangle$ の間に入れます。
 
 $$
 \sum_mP(m)=\sum_m\langle\Phi|K_m^\dagger K_m|\Phi\rangle=\Big\langle\Phi\Big|\Big(\sum_mK_m^\dagger K_m\Big)\Big|\Phi\Big\rangle
@@ -6963,7 +6963,7 @@ $$
 - 観測量：$A=A^\dagger\in\mathbb C^{d\times d}$。$A=A^\dagger$ なので、固有値は実数 $a_j\in\mathbb R$。
 - 密度行列：$\rho=|\Phi\rangle\langle\Phi|\in\mathbb C^{d\times d}$。
 
-$P(m)=0$ の結果は起こらないので、$|\Phi_m\rangle$ は、定めません。$m$ にわたる和では、$P(m)=0$ の項は $0$ とみなします（$P(m)$ が掛かっているため）。
+条件付き状態 $|\Phi_m\rangle$ を含む和は (A-8) と同じく $P(m)>0$ の結果に限ります。$P(m)=0$ では $|\Phi_m\rangle$ を定めません。
 
 これまでは、結果が分かっている場合に、測定後の状態を、状態ベクトル $|\Phi_m\rangle$ で表してきました。結果を記録しない場合は、どの $|\Phi_m\rangle$ になったかが分からないので、状態の表し方を決める必要があります。
 
@@ -7521,7 +7521,7 @@ $$
 q_j=\sum_{m:P(m)>0}P(m)\,\big|\langle a_j|\Phi_m\rangle\big|^2
 $$
 
-$q_j$ の意味を、確かめます。$P(j\mid m):=|\langle a_j|\Phi_m\rangle|^2$ は、結果 $m$ が出たあとの状態 $|\Phi_m\rangle$ を、基底 $\{|a_j\rangle\}$ で測ったときの、結果 $j$ の確率です。これは、結果 $m$ が出たという条件のもとでの、結果 $j$ の**条件付き確率**で、① の $p_j$ に、$|\varphi\rangle=|\Phi_m\rangle$ を入れたものです。全確率の法則から、$q_j=\sum_mP(m)\,P(j\mid m)$ は、結果 $m$ を記録せずに、そのあと基底 $\{|a_j\rangle\}$ で測ったときの、結果 $j$ の確率です。したがって、$\langle A\rangle$ は、次のように、値 $a_j$ と確率 $q_j$ の積の和になります。
+$q_j$ の意味を、確かめます。$P(j\mid m):=|\langle a_j|\Phi_m\rangle|^2$ は、結果 $m$ が出たあとの状態 $|\Phi_m\rangle$ を、基底 $\{|a_j\rangle\}$ で測ったときの、結果 $j$ の確率です。これは、結果 $m$ が出たという条件のもとでの、結果 $j$ の**条件付き確率**で、① の $p_j$ に、$|\varphi\rangle=|\Phi_m\rangle$ を入れたものです。全確率の法則から、$q_j=\sum_{m:P(m)>0}P(m)\,P(j\mid m)$ は、結果 $m$ を記録せずに、そのあと基底 $\{|a_j\rangle\}$ で測ったときの、結果 $j$ の確率です。したがって、$\langle A\rangle$ は、次のように、値 $a_j$ と確率 $q_j$ の積の和になります。
 
 $$
 \langle A\rangle=\sum_ja_j\,q_j
@@ -8544,7 +8544,7 @@ $$
 \rho_{\mathrm{ens}}=\sum_jp_j\,|\psi_j\rangle\langle\psi_j|\tag{A-29}
 $$
 
-(A-28) の左辺 $\sum_{m:P(m)>0}P(m)\,|\Phi_m\rangle\langle\Phi_m|$ は、この形です。添字 $j$ が結果 $m$、重み $p_j$ が確率 $P(m)$、状態 $|\psi_j\rangle$ が測定後の状態 $|\Phi_m\rangle$ にあたります（$P(m)\ge0$ で、$\sum_mP(m)=1$ は (A-6) から出ます。$P(m)=0$ の結果は $|\Phi_m\rangle$ が定まらないので、その項を $0$ と約束しました）。
+(A-28) の左辺 $\sum_{m:P(m)>0}P(m)\,|\Phi_m\rangle\langle\Phi_m|$ は、この形です。添字 $j$ が結果 $m$、重み $p_j$ が確率 $P(m)$、状態 $|\psi_j\rangle$ が測定後の状態 $|\Phi_m\rangle$ にあたります（$P(m)\ge0$ で、$\sum_mP(m)=1$ は (A-6) から出ます。$P(m)=0$ の結果は $|\Phi_m\rangle$ が定まらないので、左辺の和から除いています）。
 
 <!-- 出典（純粋状態）：Preskill, Ph219, Ch.2 §2.3, 式 (2.67) の後（「状態が ray なら純粋。そのとき ρ = |ψ><ψ|、ρ^2 = ρ」）。Wikipedia "Density matrix"（純粋状態：他の状態の確率的な混合として書けない状態）。 -->
 **純粋状態**は、測定前の $|\Phi\rangle$ のように、状態ベクトル $|\psi\rangle$ で記述できる状態です。その密度行列を $\rho_{\mathrm{pure}}$ と書くと、次の形になります。
@@ -8590,7 +8590,7 @@ $$
 \sum_mK_m\rho K_m^\dagger=K_0\rho K_0^\dagger=\big(K_0|0\rangle\big)\big(K_0|0\rangle\big)^\dagger=|0\rangle\langle0|
 $$
 
-で、状態ベクトル $|0\rangle$ の純粋状態です。(A-28) の形で見ると、$P(0)=\|K_0|0\rangle\|^2=1$、$P(1)=\|K_1|0\rangle\|^2=0$ なので、混ぜる状態が $|\Phi_0\rangle=|0\rangle$ の1つだけの場合です（$P(1)=0$ の項は、$0$ と約束した項です）。
+で、状態ベクトル $|0\rangle$ の純粋状態です。(A-28) の形で見ると、$P(0)=\|K_0|0\rangle\|^2=1$、$P(1)=\|K_1|0\rangle\|^2=0$ なので、混ぜる状態が $|\Phi_0\rangle=|0\rangle$ の1つだけの場合です（$P(1)=0$ なので左辺には $m=1$ の項がありません）。
 
 **$\pm$ 基底の復習**：次の例では、状態 $|+\rangle$ を使います。そこで、付録A-5-1 の初めの例（(A-8) の後）で定義した、次の状態を復習します。
 
@@ -11547,7 +11547,7 @@ $$
 $|y\rangle$ が組のすべてのベクトルと直交することを示します。$j$ を $1,\dots,p$ のどれか1つに決め、$\langle u_j|$ を $|y\rangle$ の定義の両辺に左から掛け、内積の線形性で、和の各項に分けます。
 
 $$
-\langle u_j|y\rangle=\langle u_j|x\rangle-\sum_{i=1}^p\langle u_i|x\rangle\,\langle u_j|u_i\rangle
+\langle u_j|y\rangle=\langle u_j|x\rangle-\sum_{i=1}^p\langle u_i|x\rangle\,\langle u_j|u_i\rangle\tag{A-65a}
 $$
 
 正規直交性 $\langle u_j|u_i\rangle=\delta_{ji}$ から、和は $i=j$ の項だけが残ります。
@@ -11995,7 +11995,7 @@ $$
 $|u_1\rangle$ と $|u_2\rangle$ が直交しているかを、$|y\rangle$ が組のベクトルと直交することを示した式で調べます。
 
 $$
-\langle u_j|y\rangle=\langle u_j|x\rangle-\sum_{i=1}^p\langle u_i|x\rangle\,\langle u_j|u_i\rangle\qquad(\text{グラム・シュミットの直交化の項目の式：再掲})
+\langle u_j|y\rangle=\langle u_j|x\rangle-\sum_{i=1}^p\langle u_i|x\rangle\,\langle u_j|u_i\rangle\qquad\text{(A-65a) の再掲}
 $$
 
 そこでは、$\langle u_j|u_i\rangle=\delta_{ji}$ を使い、和を $i=j$ の項だけにして、$0$ を導きました。記憶された $|u_1\rangle$ では $\langle u_1|u_1\rangle=1+\varepsilon^2$ なので、$j=1$、$p=1$、$|x\rangle=|\xi_2\rangle$ とすると、$0$ になりません。
@@ -13589,17 +13589,12 @@ Qiskit のコードと教科書の式を突き合わせるときは、最初に�
 
 # 付録D：検算の一覧
 
-このノートの式と数値は、[experiments/measurement_projection/](../../experiments/measurement_projection/README.md) のスクリプトとテスト、図のスクリプトの `assert` で確かめています。
+このノートのうち、下表の式と数値を、[experiments/measurement_projection/](../../experiments/measurement_projection/README.md) のスクリプトとテスト、図のスクリプトの `assert` で確かめています。
 
 追加の検算では、記号計算と数値計算を区別しています。無限個の項についての証明は本文にあります。
 
 | ノートの箇所 | 確かめたこと | テスト |
 |---|---|---|
-| Part XV・XVI | 符号関数の例・複素係数の有限和・幅と高さの積（SymPy） | test_projection_and_norm_examples_exact |
-| Part XII〜XIV | 同じ効果を持つ装置とユニタリ拡張 | test_same_effects_different_updates_and_dilation |
-| Part IX | 確率零の結果と微小な正の確率の区別 | test_conditioning_requires_positive_probability |
-| Part IX・XI | 候補外・零振幅・測定順・部分トレース（全16関数） | test_candidates_support_and_commuting_registers |
-| Part X | 位相を変えた射影確率（SymPy） | test_phase_and_discarded_record_exact |
 | Part II | $P^2=P$、$P^\dagger=P$、正解以外を零にする | `test_projector_properties` |
 | Part III §2-e | $(A\otimes B)(u\otimes v)=Au\otimes Bv$（(III-1)）。$(a,b)\otimes(c,d)=(ac,ad,bc,bd)$、$\lvert0\rangle\otimes\lvert0\rangle=(1,0,0,0)^T$ | `test_mixed_product_rule_3_1`、`test_kron_components_and_labels` |
 | Part III §2-f | $(A\otimes I_n)(I_m\otimes B)=A\otimes B=(I_m\otimes B)(A\otimes I_n)$、$X\otimes I\ne I\otimes X$、$A\otimes I_m$ の次元 | `test_identity_commutes_with_other_register_operator` |
@@ -13607,10 +13602,16 @@ Qiskit のコードと教科書の式を突き合わせるときは、最初に�
 | Part III §2-g-2 | CNOT は $B_1\otimes B_2$ に書けない（再配置行列の階数 $2$） | `test_cnot_is_not_a_tensor_product` |
 | Part IV | $P(x)=\sum_y\lvert c_{x,y}\rvert^2=\lVert(P_x\otimes I)\Phi\rVert^2=\langle\Phi\vert P_x\otimes I\vert\Phi\rangle$、$(P\otimes I)^\dagger(P\otimes I)=P\otimes I$ | `test_born_rule_and_projector_agree_for_random_states` |
 | Part IV §5 | $(\langle a\lvert\langle b\rvert)(\lvert c\rangle\lvert d\rangle)=\langle a\vert c\rangle\langle b\vert d\rangle$ | `test_inner_product_of_tensor_products_4_2` |
-| Part V、VI | $M_{x}\lvert\Psi\rangle=\frac1{\sqrt N}\lvert x\rangle\lvert f(x)\rangle$、$P(x)=\frac1N$（3つの $(n_{\mathrm{in}},n_{\mathrm{out}})$） | `test_uniform_superposition_gives_one_over_N` |
+| Part V、VI（全基底が候補） | $M_{x}\lvert\Psi\rangle=\frac1{\sqrt N}\lvert x\rangle\lvert f(x)\rangle$、$P(x)=\frac1N$（3つの $(n_{\mathrm{in}},n_{\mathrm{out}})$） | `test_uniform_superposition_gives_one_over_N` |
 | Part VII | $P(x^\ast)=\lvert\alpha_{x^\ast}\rvert^2$ | `test_general_amplitudes_give_alpha_squared` |
 | Part VIII | $\lvert\Psi\rangle$ の成分、$M_{11}$ の対角、$M_{11}\lvert\Psi\rangle=\frac12\lvert111\rangle$、確率 $\frac14$ | `test_example_8` |
 | Part VIII §2〜§6 | 基底の添字 $4a+2b+c+1$、4つの項の列ベクトル（1・3・5・8番目）、$M_x$ の対角と成分ごとの積、入力ごとのペアの確率 | `test_part8_column_vector_walkthrough` |
+| Part IX | 確率零の結果と微小な正の確率の区別 | `test_conditioning_requires_positive_probability` |
+| Part IX | 二乗後の丸めと規格化の分離 | `test_subnormal_probability_does_not_set_state_norm` |
+| Part IX・XI | 候補外・零振幅・測定順・部分トレース（全16関数） | `test_candidates_support_and_commuting_registers` |
+| Part X | 位相を変えた射影確率（SymPy） | `test_phase_and_discarded_record_exact` |
+| Part XII〜XIV | 同じ効果を持つ装置とユニタリ拡張 | `test_same_effects_different_updates_and_dilation` |
+| Part XV・XVI | 符号関数の例・複素係数の有限和・幅と高さの積（SymPy） | `test_projection_and_norm_examples_exact` |
 | 付録A-1 | $(A\otimes B)(A'\otimes B')=AA'\otimes BB'$（(A-1)）、$\mathrm{CNOT}^2=I$ | `test_mixed_product_of_tensor_products_and_cnot_squared` |
 | 付録A-1 | トレース、転置、共役転置、固有値、行列式、ユニタリ性 | `test_tensor_product_invariants` |
 | 付録A-1 | 大きさの違う組での混合積、$\Pi(A\otimes I_n)\Pi^{-1}=I_n\otimes A$、$\det(A\otimes I_n)=(\det A)^n$、$A\otimes B$ の対角化、3個の固有ベクトルのテンソル積 | `test_swap_permutation_turns_a_kron_i_into_i_kron_a` |
