@@ -819,3 +819,87 @@ def test_conditioning_requires_positive_probability(collapse):
         np.testing.assert_allclose(state, 1j * mp.ket(3, 4))
         with pytest.raises(FloatingPointError, match="表現範囲"):
             collapse(mp.ket(0, 4) + 1e-200 * mp.ket(3, 4), 1, 2, 2)
+
+
+def test_candidates_support_and_commuting_registers():
+    from itertools import product
+
+    from qiskit.quantum_info import Statevector, partial_trace
+
+    # 候補 00, 01, 11 のうち 01 の振幅は零。10 は候補外。
+    alpha = np.array([1, 0, 0, 1j]) / np.sqrt(2)
+    for labels in product(range(2), repeat=4):
+        psi = mp.psi_state(labels.__getitem__, 2, 1, alpha)
+        C = mp.coefficient_matrix(psi, 4, 2)
+        assert np.linalg.matrix_rank(C) == len({labels[0], labels[3]})
+        sv = Statevector(psi)
+        np.testing.assert_allclose(sv.probabilities([1, 2]), [0.5, 0, 0, 0.5])
+        reduced = partial_trace(sv, [0]).data
+        np.testing.assert_allclose(reduced, mp.reduced_input_state(psi, 4, 2))
+        for x, y in product(range(4), range(2)):
+            left = mp.M_op(x, 4, 2)
+            right = np.kron(np.eye(4), mp.proj(y, 2))
+            np.testing.assert_array_equal(left @ right, right @ left)
+            joint = abs(alpha[x]) ** 2 if labels[x] == y else 0
+            assert np.isclose(np.linalg.norm(left @ right @ psi) ** 2, joint)
+            if np.any(right @ psi):
+                state, p = mp.result_register_collapse(psi, y, 4, 2)
+                assert np.isclose(p * mp.prob_input(state, x, 4, 2), joint)
+
+
+def test_phase_and_discarded_record_exact():
+    from sympy import I, Matrix, Rational, eye, sqrt
+
+    psi = Matrix([1, I]) / sqrt(2)
+    rho = psi * psi.H
+    P = [Matrix.diag(1, 0), Matrix.diag(0, 1)]
+    discarded = sum((q * rho * q for q in P), Matrix.zeros(2))
+    assert rho[0, 1] == -I / 2
+    assert discarded == eye(2) / 2
+    for phase, expected in [(1, Rational(1, 2)), (I, 1), (-I, 0)]:
+        detector = Matrix([1, phase]) / sqrt(2)
+        assert (detector.H * rho * detector)[0].expand() == expected
+        assert (detector.H * discarded * detector)[0].expand() == Rational(1, 2)
+
+
+def test_same_effects_different_updates_and_dilation():
+    from qiskit.quantum_info import Statevector, partial_trace
+
+    ket0 = mp.ket(0, 2)
+    plus = mp.hadamard_all(1) @ ket0
+    P = [mp.proj(k, 2) for k in range(2)]
+    # 系が上位、環境が下位。制御反転後に系だけを反転した装置とも比べる。
+    for gate, flip in [(mp.I2, 0), (mp.X, 1)]:
+        U = np.kron(gate, mp.I2) @ mp.CNOT
+        V = U[:, ::2]
+        np.testing.assert_allclose(V.conj().T @ V, mp.I2)
+        omega = Statevector(V @ plus)
+        np.testing.assert_allclose(omega.probabilities([0]), [0.5, 0.5])
+        np.testing.assert_allclose(partial_trace(omega, [0]).data, mp.I2 / 2)
+        for m in range(2):
+            K = V[m::2, :]
+            np.testing.assert_allclose(K.conj().T @ K, P[m])
+            state, p = mp.result_register_collapse(omega.data, m, 2, 2)
+            assert np.isclose(p, 0.5)
+            np.testing.assert_allclose(state, np.kron(mp.ket(m ^ flip, 2), mp.ket(m, 2)))
+
+
+def test_projection_and_norm_examples_exact():
+    import sympy as sp
+
+    t = sp.Symbol("t", real=True)
+    f = 1 + sp.I * t
+    norm2 = lambda g: sp.integrate(sp.expand(sp.conjugate(g) * g), (t, -1, 1))
+    coeffs = []
+    residual = f
+    for k in range(4):
+        e = sp.sqrt(sp.Rational(2 * k + 1, 2)) * sp.legendre(k, t)
+        c = sp.integrate(e * f, (t, -1, 1))
+        coeffs.append(c)
+        residual -= c * e
+        assert norm2(residual) == norm2(f) - sum(abs(a) ** 2 for a in coeffs)
+    assert sp.simplify(residual) == 0
+    assert [abs(a) ** 2 / norm2(f) for a in coeffs] == [sp.Rational(3, 4), sp.Rational(1, 4), 0, 0]
+    j = sp.Symbol("j", integer=True, positive=True)
+    assert 2 * sp.integrate((1 - j * t) ** 2, (t, 0, 1 / j)) == 2 / (3 * j)
+    assert sp.integrate(j, (t, 0, 1 / j)) == 1
