@@ -125,8 +125,11 @@ def schmidt_probabilities(psi, N, M):
 
 
 def entropy_bits(p):
-    p = np.asarray([x for x in p if x > 1e-15])
-    return float(-(p * np.log2(p)).sum())
+    """規格化済みの確率分布のエントロピー。0 log₂ 0 だけを零として扱う。"""
+    values = tuple(map(float, p))
+    if any(not math.isfinite(x) or x < 0 for x in values):
+        raise ValueError("確率には有限の非負の値が必要です")
+    return math.fsum(-x * math.log2(x) for x in values if x > 0)
 
 
 def reduced_input_state(psi, N, M):
