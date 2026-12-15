@@ -1172,3 +1172,49 @@ def test_hermitian_maximum_and_singular_directions_exact():
         assert singular * left * positive.H == matrix
         if basis.cols > 2:
             assert matrix * basis[:, 2] == sp.zeros(matrix.rows, 1)
+
+
+def test_binomial_weights_and_bernstein_abs_exact():
+    """(XV-10)〜(XV-17)、(XV-19a)〜(XV-19d)。小次数の全展開と原点での厳密値。"""
+    from collections import Counter
+    from fractions import Fraction
+    from itertools import product
+    from math import comb
+
+    import sympy as sp
+
+    x = sp.Symbol("x", real=True)
+    for q in range(9):
+        # 各因子から x と 1-x のどちらを取るか列挙。空積、端点も含む。
+        counts = Counter(map(sum, product((0, 1), repeat=q)))
+        assert [counts[k] for k in range(q + 1)] == [comb(q, k) for k in range(q + 1)]
+        b = [counts[k] * x**k * (1 - x)**(q - k) for k in range(q + 1)]
+        assert sp.expand(sum(b)) == 1
+        assert [p.subs(x, 0) for p in b] == [1] + [0] * q
+        assert [p.subs(x, 1) for p in b] == [0] * q + [1]
+        if q < 2:
+            continue
+        assert sp.expand(sum(k * p for k, p in enumerate(b))) == q * x
+        second = sum(k * (k - 1) * p for k, p in enumerate(b))
+        assert sp.expand(second - q * (q - 1) * x**2) == 0
+        variance = sum((sp.Rational(k, q) - x)**2 * p for k, p in enumerate(b))
+        assert sp.expand(variance - x * (1 - x) / q) == 0
+        approx = sum(abs(sp.Rational(2 * k, q) - 1) * p for k, p in enumerate(b))
+        assert sp.expand(approx - approx.subs(x, 1 - x)) == 0
+        right = sum(2 * (1 - sp.Rational(2 * k, q)) * b[k] for k in range((q + 1) // 2))
+        assert sp.expand(approx - (2 * x - 1) - right) == 0
+        if q == 2:
+            assert sp.expand(approx - (1 + (2 * x - 1)**2) / 2) == 0
+
+    # 原点で標本値を重み付けした和と、隣り合う二項係数の差から得た式を比較。
+    previous = None
+    for q in range(2, 130):
+        exact = Fraction(sum(abs(2 * k - q) * comb(q, k) for k in range(q + 1)), q * 2**q)
+        r = q // 2
+        assert exact == Fraction(comb(2 * r, r), 4**r)
+        if q % 2 == 1:
+            assert exact == previous
+        elif q > 2:
+            assert exact == previous * Fraction(2 * r - 1, 2 * r)
+            assert exact < previous
+        previous = exact
