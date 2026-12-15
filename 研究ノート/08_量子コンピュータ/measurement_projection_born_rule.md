@@ -70,6 +70,8 @@
   - [1. 結果を出す行列と効果](#p12-1)
   - [2. 状態更新に残る情報](#p12-2)
   - [3. 同じ POVM を持つ二つの装置](#p12-3)
+  - [4. 再現性を要求すると、状態はどこまで決まるか](#p12-4)
+  - [5. 同じ結果を再現する三つの装置](#p12-5)
 - [Part XIII：環境を測る場合と記録を捨てる場合](#p13)
   - [1. 環境の記録を成分として取り出す](#p13-1)
   - [2. 残す記録で和の範囲が変わる](#p13-2)
@@ -77,6 +79,7 @@
   - [1. 入力の内積が保たれる部分](#p14-1)
   - [2. 二つの正規直交系を延長する](#p14-2)
   - [3. 1量子ビットの環境で確かめる](#p14-3)
+  - [4. 二つの記録用量子ビットで再現性の例を確かめる](#p14-4)
 - [Part XV：正規直交系の完全性と空間の完備性](#p15)
   - [1. 連続関数の内積と直交化](#p15-1)
   - [2. 単項式を直交化する](#p15-2)
@@ -1302,7 +1305,7 @@ $$
 
 **物理的仮定（リューダースの射影仮説）**。入力だけを測ります。ここでは、装置が $x$ だけを表示するという条件に、次の状態更新の仮定を加えます。結果が $x$ なら、ほかの入力の成分を取り除き、同じ $x$ に属する各 $y$ の振幅の比を位相も含めて保ちます。つまり、測定後の状態ベクトルは $M_x|\Phi\rangle$ に比例すると仮定します。
 
-(IV-4) から射影したベクトルのノルムは $\sqrt{P(X=x)}$ です。$P(X=x)>0$ のときに限り、このノルムで割れます。状態ベクトル全体に掛かる位相は確率に影響しないので、比例定数を正の実数に選びます。
+(IV-4) から射影したベクトルのノルムは $\sqrt{P(X=x)}$ です。$P(X=x)>0$ のときに限り、このノルムで割れます。状態ベクトルに共通の位相 $e^{i\theta}$ を掛けても、任意の基底で各係数の絶対値は $|e^{i\theta}|=1$ 倍です。そこで、比例定数を正の実数に選びます。
 
 $$
 |\Phi_x\rangle=\frac{M_x|\Phi\rangle}{\sqrt{P(X=x)}}.\tag{IX-3}
@@ -1566,6 +1569,8 @@ $$
 - [1. 結果を出す行列と効果](#p12-1)
 - [2. 状態更新に残る情報](#p12-2)
 - [3. 同じ POVM を持つ二つの装置](#p12-3)
+- [4. 再現性を要求すると、状態はどこまで決まるか](#p12-4)
+- [5. 同じ結果を再現する三つの装置](#p12-5)
 
 <!-- part-toc:end -->
 
@@ -1631,6 +1636,114 @@ $$
 
 (XII-4) から**すべての入力**で最初の結果分布が一致します。入力 $|+\rangle$ で結果 $0$ に条件付けると、両方とも確率 $1/2$ で、$Q_0|+\rangle=|0\rangle/\sqrt2$、$XQ_0|+\rangle=|1\rangle/\sqrt2$ です。規格化後の状態は直交します。直後に計算基底で $0$ を読む確率は A で $1$、B で $0$ です。したがって射影からなる POVM であっても、(IX-3) の更新は確率だけから推論できません。
 
+<a id="p12-4"></a>
+
+## 4. 再現性を要求すると、状態はどこまで決まるか
+
+(XII-5) の装置 B では、同じ装置をもう一度使うと表示が変わります。そこで、最初の結果が必ず再現される装置だけに絞ります。測定の間に系は変化せず、2回目にも同じ測定の規則を使えるとします。
+
+この節では $E_m$ がどれも直交射影で、(IX-1) と同じ積と和の関係を満たすとします。測定演算子 $K_{m\alpha}$ 自体が射影であるとは仮定しません。2回目に $m$ 以外の結果を得る効果は、残りの効果を足した $I_d-E_m$ です。
+
+純粋な入力 $|\psi\rangle$ に対し、最初の結果が $m$ で、次の結果が異なる**同時確率**を求めます。$p_m>0$ なら (XII-4) で条件付き確率に $p_m$ を掛け、(XII-3) を代入します。
+
+$$
+\begin{aligned}
+P(\text{最初が }m,\ \text{次が }m\text{ 以外})
+&=p_m\operatorname{tr}\big(\rho_m(I_d-E_m)\big)\\
+&=\sum_\alpha\operatorname{tr}\big(
+K_{m\alpha}|\psi\rangle\langle\psi|K_{m\alpha}^\dagger(I_d-E_m)\big)\\
+&=\sum_\alpha\langle\psi|K_{m\alpha}^\dagger(I_d-E_m)K_{m\alpha}|\psi\rangle\\
+&=\sum_\alpha\|(I_d-E_m)K_{m\alpha}|\psi\rangle\|^2 .
+\end{aligned}\tag{XII-6}
+$$
+
+3行目では (X-1a) を使いました。最後は、$E_m^\dagger=E_m$ と $E_m^2=E_m$ から $(I_d-E_m)^\dagger(I_d-E_m)=I_d-2E_m+E_m^2=I_d-E_m$ となるためです。$p_m=0$ なら同時確率は零です。(XII-2) の非負の和が零なので、各 $K_{m\alpha}|\psi\rangle$ も零です。従って、条件付き状態を経由せずに (XII-6) の両端の一致が分かります。
+
+再現性があれば、(XII-6) の最後の和はどの入力でも零です。各項が非負なので一つずつ零です。特に入力を計算基底の各ベクトルにすれば、行列 $(I_d-E_m)K_{m\alpha}$ のすべての列が零です。逆にこの行列が零なら、結果が変わる同時確率はどの純粋入力でも零で、混合入力でもその重み付き和は零です。よって
+
+$$
+\text{全入力で再現性がある}
+\quad\Longleftrightarrow\quad
+E_mK_{m\alpha}=K_{m\alpha}\quad(\text{すべての }m,\alpha).\tag{XII-7}
+$$
+
+つまり、出力は $E_m$ がそのまま残す部分空間の中にあります。そこで、残る方向がいくつあるかを調べます。
+
+**1次元の場合**。$E_m=|u\rangle\langle u|$、$\langle u|u\rangle=1$ とします。準備 $j$ の各ベクトルに (XII-7) を使うと、
+
+$$
+K_{m\alpha}|\psi_j\rangle
+=|u\rangle\langle u|K_{m\alpha}|\psi_j\rangle .
+$$
+
+右辺は $|u\rangle$ の定数倍です。従って (XII-3) で外積を足しても、$\mathcal I_m(\rho)$ は $|u\rangle\langle u|$ の非負の実数倍です。(X-1a) でこの射影のトレースは $1$ なので、(XII-4) から倍率は $p_m$ です。
+
+$$
+\mathcal I_m(\rho)=p_m|u\rangle\langle u|,\qquad
+\rho_m=|u\rangle\langle u|\quad(p_m>0).\tag{XII-8}
+$$
+
+ここで一意に決まったのは条件付きの密度行列です。次に、同じ結果に複数の独立な方向が残る場合を調べます。
+
+<a id="p12-5"></a>
+
+## 5. 同じ結果を再現する三つの装置
+
+今度は $A,B$ を各1量子ビットのレジスタとし、$A$ の値 $x=0,1$ を表示します。$P_x=|x\rangle\langle x|$、$M_x=P_x\otimes I_2$ とします。$M_x$ が残す部分空間は $|x,0\rangle,|x,1\rangle$ を基底とする2次元です。このように一つの結果に複数の独立な方向が対応することを縮退といいます。
+
+$B$ に作用させる行列として、$Z|0\rangle=|0\rangle$、$Z|1\rangle=-|1\rangle$ と定めます。(IX-4) の $R_y=I_2\otimes|y\rangle\langle y|$ も使います。次の三つの手順で、結果 $x$ に対応する測定演算子を比べます。
+
+| 手順 | 結果 $x$ に対応する行列 | 表示されない記録 |
+|---|---|---|
+| $A$ に (IX-3) を適用する | $M_x$ | なし |
+| その後で $B$ の位相を反転する | $(I_2\otimes Z)M_x$ | なし |
+| $B$ の計算基底の値も記録し、その値を捨てる | $R_0M_x,\ R_1M_x$ | $y$ |
+
+1行目の効果は $M_x^\dagger M_x=M_x$ です。2行目では $I_2\otimes Z$ が基底の符号だけを変えるので、その共役転置との積は $I_4$ です。3行目では (IX-1) と同じ基底上の計算から $R_y^\dagger R_y=R_y$、$R_0+R_1=I_4$ です。従って残る二つの効果も
+
+$$
+\begin{aligned}
+M_x^\dagger(I_2\otimes Z)^\dagger(I_2\otimes Z)M_x
+&=M_x I_4 M_x=M_x,\\
+\sum_{y=0}^1 M_x^\dagger R_y^\dagger R_y M_x
+&=M_x(R_0+R_1)M_x=M_x .
+\end{aligned}\tag{XII-9}
+$$
+
+三つの手順は、どの入力についても $x$ の確率が一致します。どの行列も、入力の各基底を零にするか $|x,0\rangle,|x,1\rangle$ のいずれかに符号を付けて移します。左からもう一度 $M_x$ を掛けても変わらず、(XII-7) によってどの手順も再現性を満たします。
+
+違いを調べるため、入力を $|+\rangle|+\rangle$ にします。$P_x|+\rangle=|x\rangle/\sqrt2$、$Z|+\rangle=|-\rangle$ なので、規格化前のベクトルは上から順に
+
+$$
+\begin{aligned}
+M_x|+\rangle|+\rangle&=\frac{|x\rangle|+\rangle}{\sqrt2},\\
+(I_2\otimes Z)M_x|+\rangle|+\rangle&=\frac{|x\rangle|-\rangle}{\sqrt2},\\
+R_yM_x|+\rangle|+\rangle
+&=\frac{|x\rangle|y\rangle\langle y|+\rangle}{\sqrt2}
+=\frac{|x\rangle|y\rangle}{2}\quad(y=0,1).
+\end{aligned}\tag{XII-10}
+$$
+
+最初の2行ではノルムの2乗は各 $1/2$、3行目では $y$ ごとに $1/4$ で、足すと $1/2$ です。3行目で $x$ だけを知ったときは、(XII-3) に従って二つの**外積**を足し、(XII-4) に従って確率 $1/2$ で割ります。和の中の射影を足すと、$A$ が $x$ の基底だけが残るので (IX-1) の $M_x$ です。
+
+$$
+\rho_x
+=\frac{\frac14\sum_{y=0}^1|x,y\rangle\langle x,y|}{1/2}
+=P_x\otimes\frac{I_2}{2}.\tag{XII-11}
+$$
+
+$B$ を $|+\rangle,|-\rangle$ の基底で測ります。$|+\rangle$ への射影の確率は、最初の2行では $|\langle+|+\rangle|^2=1$ と $|\langle+|-\rangle|^2=0$ です。3行目では、(XII-11) の $B$ の密度行列を (X-1b) に入れて $\langle+|I_2/2|+\rangle=1/2$ です。
+
+| 手順 | $x$ の確率 | $x$ を得た後の全体系の状態 | $A$ を測り直して $x$ を得る確率 | $B$ を測って $+$ を得る確率 |
+|---|---|---|---|---|
+| 射影のみ | $1/2$ | $P_x\otimes\lvert+\rangle\langle+\rvert$ | $1$ | $1$ |
+| 位相反転 | $1/2$ | $P_x\otimes\lvert-\rangle\langle-\rvert$ | $1$ | $0$ |
+| $y$ を記録して捨てる | $1/2$ | $P_x\otimes I_2/2$ | $1$ | $1/2$ |
+
+表の最後の2列は、$x$ に条件付けた後でどちらか一方の測定を選ぶ場合です。位相反転の手順は $y$ の値を一切記録しません。それでも相対位相が変わります。これで、縮退があると、同じ射影からなる POVM と再現性を指定しても、(IX-3) の相対振幅の保存までは導けないことが分かります。
+
+**照合先**。IBM Quantum の教材 *General formulation of quantum information* の [Projective measurements](https://github.com/Qiskit/documentation/blob/2db4b69bc63ae937e9649973b9d9d46b92c17262/learning/courses/general-formulation-of-quantum-information/general-measurements/formulations-of-measurements.ipynb) で射影したベクトルの規格化を、[From a Kraus representation](https://github.com/Qiskit/documentation/blob/2db4b69bc63ae937e9649973b9d9d46b92c17262/learning/courses/general-formulation-of-quantum-information/general-measurements/naimark-theorem.ipynb) でユニタリを追加しても結果の確率が変わらないことを確認しました。(XII-6)〜(XII-11) は本節までの式から導きました。
+
 ---
 
 <a id="p13"></a>
@@ -1676,7 +1789,7 @@ $u,v$ を計算基底のすべての組に選ぶと、すべての行列成分�
 
 ## 2. 残す記録で和の範囲が変わる
 
-環境の $m$ に属する基底への射影を足して測ります。(XIII-1) から該当する項だけが残ります。互いに直交する項のノルムの2乗の和は (XII-2) の $p_m$ です。残ったベクトルの外積を取り、(XI-2) で環境を消すと、環境側の $|\alpha\rangle\langle\alpha'|$ に相当する部分のトレースは $\delta_{\alpha,\alpha'}$ です。したがって入力 $\rho=|\psi\rangle\langle\psi|$ について
+環境の $m$ に属する基底への射影を足したものを一つの効果とし、環境に (IX-3) の更新を仮定します。(XIII-1) から該当する項だけが残ります。互いに直交する項のノルムの2乗の和は (XII-2) の $p_m$ です。残ったベクトルの外積を取り、(XI-2) で環境を消すと、環境側の $|\alpha\rangle\langle\alpha'|$ に相当する部分のトレースは $\delta_{\alpha,\alpha'}$ です。したがって入力 $\rho=|\psi\rangle\langle\psi|$ について
 
 $$
 \operatorname{Tr}_E\!\left[
@@ -1709,6 +1822,7 @@ $$
 - [1. 入力の内積が保たれる部分](#p14-1)
 - [2. 二つの正規直交系を延長する](#p14-2)
 - [3. 1量子ビットの環境で確かめる](#p14-3)
+- [4. 二つの記録用量子ビットで再現性の例を確かめる](#p14-4)
 
 <!-- part-toc:end -->
 
@@ -1765,6 +1879,8 @@ $$
 
 追加した基底の選び方は (XIV-5) に影響しません。測定演算子が指定するのはこの初期環境での作用です。
 
+ここで得たのは有限次元のユニタリ行列です。たとえば記録が3種類なら、環境を2量子ビットにして残りの1種類に零行列を割り当てられます。一般に $2^q\ge r$ となるように環境の量子ビット数 $q$ を選び、余分な $2^q-r$ 個の行列を零にすると、(XII-1) の和は変わらず、余分な結果の確率は零です。拡張の存在から、少数のゲートで実装できることまでは分かりません。
+
 <a id="p14-3"></a>
 
 ## 3. 1量子ビットの環境で確かめる
@@ -1777,6 +1893,26 @@ $$
 $$
 
 を得ます。環境が $0$ の項は左で $|00\rangle/\sqrt2$、右で $|10\rangle/\sqrt2$ です。環境を読む確率と、読んだ後の系の違いをここでも確認できます。
+
+<a id="p14-4"></a>
+
+## 4. 二つの記録用量子ビットで再現性の例を確かめる
+
+(XII-9) の三つの手順を同じ大きさの回路で比べます。系の $A,B$ の右に記録用の2量子ビットを置き、初めは両方を $0$ にします。以下、$u,v$ は $0$ または $1$ で、左から $A,B$、表示する記録、表示しない記録の順です。
+
+まず $A$ を制御とする CNOT で、表示する記録を $u$ にします。その後で何もしない場合、$B$ に $Z$ を掛ける場合、$B$ を制御として残りの記録を反転する場合を比べます。$Z|v\rangle=(-1)^v|v\rangle$ と CNOT の基底上の作用から、入力 $|u,v\rangle|0,0\rangle$ はそれぞれ
+
+$$
+\begin{array}{ll}
+\text{射影のみ}& |u,v\rangle|u,0\rangle,\\
+\text{位相反転}& (-1)^v|u,v\rangle|u,0\rangle,\\
+\text{二つの値を記録}& |u,v\rangle|u,v\rangle
+\end{array}\tag{XIV-6}
+$$
+
+に移ります。表示する記録を $x$ に絞ると $u=x$ の項だけが残ります。3行目では、$v$ の異なる2項の外積を取ったとき、最後の記録の内積が零です。(XIII-3) で記録を消すと、その交差項が消えます。1行目と2行目では最後の記録が共通なので、内積は $1$ です。
+
+$|+\rangle|+\rangle$ なら各 $|u,v\rangle$ の係数は $1/2$ です。表示が $x$ の2項を足すと、1行目は $|x\rangle|+\rangle/\sqrt2$、2行目は $|x\rangle|-\rangle/\sqrt2$ に共通の記録 $|x,0\rangle$ が付いたものです。3行目では最後の記録を捨て、表示 $x$ の確率 $1/2$ で割れば (XII-11) が得られます。1行目と3行目で違うのは、表示しない記録から $B$ の値を区別できるかどうかです。
 
 ---
 
@@ -6007,7 +6143,7 @@ $k\ge3$ でも、$e_k$ は $P_k$ に $\sqrt{\frac{2k+1}2}$ を掛けたもので
 6. Part VII：一般の入力では$P(x^\ast)=|\alpha_{x^\ast}|^2$で、$U_f$は入力の計算基底での確率を変えない。
 7. Part VIII：4候補の例で、行列$P_{11}\otimes I_2$（第7・第8対角成分だけが1）を使って$\frac14$になることを確認。
 8. Part IX〜XI：確率が正の結果に条件付けた測定後の状態を決めるには、更新の仮定が要ります。測定結果を区別せずに次の測定を予測するときは、条件付き状態の密度行列を確率で平均します。
-9. Part XII〜XIV：同じ POVM に複数の状態更新が対応します。環境の記録を含めると、(XII-1) を満たす測定演算子をユニタリと射影測定で実現できます。
+9. Part XII〜XIV：同じ POVM に複数の状態更新が対応します。縮退があると、再現性を課しても測定後の状態が異なる例があります。環境の記録を含めると、(XII-1) を満たす測定演算子をユニタリと射影測定で実現できます。
 10. Part XV〜XVI：完全性は展開に使う組の性質で、完備性は極限を受け入れる空間の性質です。
 
 ---
@@ -6917,7 +7053,7 @@ $$
 M_{x'}|\Phi_x\rangle=\frac{M_{x'}M_x|\Phi\rangle}{\sqrt{P(x)}}=0,\qquad\|M_{x'}\Phi_x\|^2=0
 $$
 
-で、確率は $0$ です。**(A-5) の更新を仮定し、間に別の操作を挟まなければ同じ結果が得られます**。(XII-5) が示すように、射影で確率を与えることだけでは再現性は保証されません。測定後の状態 $|\Phi_x\rangle$ は、入力レジスタが $x$ に確定した状態になっています。
+で、確率は $0$ です。**(A-5) の更新を仮定し、間に別の操作を挟まなければ同じ結果が得られます**。(XII-5) が示すように、射影で確率を与えることだけでは再現性は保証されません。また、(XII-7) の再現性を課しても、(XII-10) では測定後の状態が異なります。ここで (A-5) から得た測定後の状態 $|\Phi_x\rangle$ は、入力レジスタが $x$ に確定した状態になっています。
 
 <a id="A-5"></a>
 
@@ -13693,6 +13829,7 @@ Qiskit のコードと教科書の式を突き合わせるときは、最初に�
 | Part X | 位相を変えた射影確率（SymPy） | `test_phase_and_discarded_record_exact` |
 | (X-5)、(X-6) | 非対角成分の虚部の符号・異なる準備で同じ密度行列（SymPy） | `test_pairwise_probabilities_determine_hermitian_entries` |
 | Part XII〜XIV | 同じ効果を持つ装置とユニタリ拡張 | `test_same_effects_different_updates_and_dilation` |
+| (XII-7)〜(XII-11)、(XIV-6) | 三つの装置の効果・再現性・状態更新（SymPy）、記録を含む4量子ビット回路での条件付き確率（Qiskit） | `test_repeatable_instruments_on_rank_two_projectors_exact`、`test_repeatable_instruments_with_record_qubits` |
 | Part XV・XVI | 符号関数の例・複素係数の有限和・幅と高さの積（SymPy） | `test_projection_and_norm_examples_exact` |
 | 付録A-1 | $(A\otimes B)(A'\otimes B')=AA'\otimes BB'$（(A-1)）、$\mathrm{CNOT}^2=I$ | `test_mixed_product_of_tensor_products_and_cnot_squared` |
 | 付録A-1 | トレース、転置、共役転置、固有値、行列式、ユニタリ性 | `test_tensor_product_invariants` |
