@@ -23,3 +23,9 @@ This repository connects mathematical notes, executable checks, visualizations, 
 ## Task-specific workflows
 
 Use the repository skills in `.agents/skills/` for note review, note writing, notebook generation, figures, and quantum experiments when their descriptions match the task. The project agents in `.codex/agents/` are optional specialists for bounded delegated work, not a required step for ordinary tasks.
+
+## 測定ノートを再開するとき
+
+- 最初に [測定ノートの作業メモ](experiments/measurement_projection/README.md#引き継ぎ) と [執筆規約](docs/note_style.md) を読む。添付原稿全体は固定。固定版の作業ツリーでは目次・日付・式番号も書き換えない。編集案は別の作業ツリーで管理し、明示的な解除なしに固定版へ統合しない。
+- 数学の定義・公理・証明・引用と物理的仮定・実験事実を分ける。各等号の根拠と前提の順序を点検し、AI の記述や指摘も反例と境界条件で再検証する。必要な導出は本文に書き、参照には式番号を使う。記号の再利用は適用範囲を宣言する。数値的一致は証明や手計算済みの根拠にしない。
+- 節目ごとに作業メモの判断理由・根拠・残件を更新する。コミットの依頼があるときは対象だけをコミットし、両版を含む Git bundle の復元を確認する。master を直接編集しない。明示的な許可なく push しない。測定ノートの検算はローカルに限定し、実機ジョブを送らない。
