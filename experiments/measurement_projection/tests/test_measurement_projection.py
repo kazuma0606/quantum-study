@@ -1250,3 +1250,67 @@ def test_weighted_projection_chebyshev_and_conjugates():
     coeff = sp.integrate(sp.conjugate(basis), (t, -1, 1))
     assert coeff * basis == 1
     assert sp.conjugate(coeff) * basis == -1
+
+
+def test_interval_measurement_and_discarded_subdivision():
+    """(XVI-21a)〜(XVI-21e)。積分で出した重みを規格化した2方向に限って回路と照合。"""
+    import sympy as sp
+    from qiskit import QuantumCircuit
+    from qiskit.quantum_info import Statevector, partial_trace
+
+    t = sp.Symbol("t", real=True)
+    f = sp.sqrt(sp.Rational(3, 8)) * (1 + sp.I * t)
+
+    def inner(u, v, a, b):
+        return sp.integrate(sp.expand(sp.conjugate(u) * v), (t, a, b))
+
+    half = sp.Rational(1, 2)
+    assert inner(f, f, -1, 1) == 1
+    p = inner(f, f, 0, 1)
+    assert p == half
+    u = f / sp.sqrt(p)  # 区間 A の内側だけで積分する。
+    assert inner(u, u, 0, 1) == 1
+    pieces = [(0, half), (half, 1)]
+    weights = [inner(f, f, a, b) for a, b in pieces]
+    assert weights == [sp.Rational(13, 64), sp.Rational(19, 64)]
+    assert sum(weights) == p
+    # 次に右側区間を測る確率と、元の条件付き方向を測る確率を区別する。
+    assert inner(u, u, half, 1) == sp.Rational(19, 32)
+    after = 0
+    for (a, b), prob in zip(pieces, weights):
+        v = f / sp.sqrt(prob)
+        amp = inner(u, v, a, b)
+        assert sp.simplify(amp**2 - prob / p) == 0
+        after += prob / p * abs(amp)**2
+    assert sp.simplify(after) == sp.Rational(265, 512)
+
+    # 既に A を得た試行だけを考え、q0 を区間内の2方向、q1 を記録にする。
+    theta = 2 * np.arctan2(np.sqrt(19), np.sqrt(13))
+    for record, expected in [(False, 1), (True, 265 / 512)]:
+        circuit = QuantumCircuit(2)
+        circuit.ry(theta, 0)
+        if record:
+            circuit.cx(0, 1)
+        before = partial_trace(Statevector.from_instruction(circuit), [1])
+        np.testing.assert_allclose(before.probabilities(), [13 / 32, 19 / 32], atol=1e-14)
+        circuit.ry(-theta, 0)
+        result = Statevector.from_instruction(circuit).probabilities([0])
+        np.testing.assert_allclose(result, [expected, 1 - expected], atol=1e-14, rtol=0)
+
+
+def test_narrowing_intervals_do_not_define_a_normalized_point():
+    """(XVI-21f)。正規化前は零に近づき、正規化後は隣り合う項の距離が 1。"""
+    import sympy as sp
+
+    k = sp.Symbol("k", integer=True, nonnegative=True)
+    width = 4**(-k)
+    norm2 = width / 2
+    assert sp.limit(norm2, k, sp.oo) == 0
+    height = 2**k
+    assert sp.simplify(height**2 * width) == 1
+    # 交わりでの内積と、二つの区間の差を分けた積分を独立に計算。
+    overlap = height * (2 * height) * (width / 4)
+    squared_distance = (height - 2 * height)**2 * width / 4 + height**2 * (width - width / 4)
+    assert sp.simplify(overlap) == sp.Rational(1, 2)
+    assert sp.simplify(squared_distance) == 1
+    assert sp.simplify(squared_distance - (2 - 2 * overlap)) == 0
