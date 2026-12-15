@@ -12,6 +12,7 @@
 - **Part V**〜**VII**：$|\Psi\rangle$ に当てはめる、ノルムの2乗、一般の入力
 - **Part VIII**：数値例（4候補・正解1個）
 - **Part IX〜XI**：条件付き状態、測定記録を捨てた後の干渉、入力だけを測るときの部分トレース
+- **Part XII〜XIV**：POVM と状態更新、環境の測定とユニタリ拡張
 - **付録A**：テンソル積の性質（準備）、完全な射影測定、測定後の状態、POVM
 - **付録B**：結果レジスタを測る、係数行列とエンタングルメント
 - **付録C**：Qiskit の並び順
@@ -63,6 +64,17 @@
   - [1. 片方だけの測定を再現する行列](#p11-1)
   - [2. 積状態になるための必要十分条件](#p11-2)
   - [3. 結果を読んでから忘れる場合](#p11-3)
+- [Part XII：POVM で決まる確率と、装置ごとに異なる状態更新](#p12)
+  - [1. 結果を出す行列と効果](#p12-1)
+  - [2. 状態更新に残る情報](#p12-2)
+  - [3. 同じ POVM を持つ二つの装置](#p12-3)
+- [Part XIII：環境を測る場合と記録を捨てる場合](#p13)
+  - [1. 環境の記録を成分として取り出す](#p13-1)
+  - [2. 残す記録で和の範囲が変わる](#p13-2)
+- [Part XIV：測定演算子をユニタリな回路に拡張する](#p14)
+  - [1. 入力の内積が保たれる部分](#p14-1)
+  - [2. 二つの正規直交系を延長する](#p14-2)
+  - [3. 1量子ビットの環境で確かめる](#p14-3)
 - [まとめ](#summary)
 - [付録A：完全な射影測定、測定後の状態、POVM](#appA)
   - [A-1. 準備：テンソル積の性質](#A-1)
@@ -1444,6 +1456,224 @@ $$
 
 ---
 
+<a id="p12"></a>
+
+# Part XII：POVM で決まる確率と、装置ごとに異なる状態更新
+
+<!-- part-toc:start -->
+
+**この Part の内容**
+
+- [1. 結果を出す行列と効果](#p12-1)
+- [2. 状態更新に残る情報](#p12-2)
+- [3. 同じ POVM を持つ二つの装置](#p12-3)
+
+<!-- part-toc:end -->
+
+<a id="p12-1"></a>
+
+## 1. 結果を出す行列と効果
+
+ここから Part XIV までは系を $\mathbb C^d$ とし、結果 $m$ と、同じ結果の中で区別しない記録 $\alpha$ の組は有限個とします。各組に $d\times d$ 行列 $K_{m\alpha}$ を対応させます。
+
+**測定のモデル**。純粋状態 $|\psi\rangle$ に対し、細かい記録 $(m,\alpha)$ の確率を $\|K_{m\alpha}|\psi\rangle\|^2$、その確率が正なら規格化後のベクトルを条件付き状態とします。全確率を $1$ にするため、以下の条件を課します。
+
+$$
+\sum_{m,\alpha}K_{m\alpha}^\dagger K_{m\alpha}=I_d.\tag{XII-1}
+$$
+
+ノルムの定義でブラとケットの間に積が現れます。$\alpha$ を読まないので、排反な記録の確率を足します。
+
+$$
+p_m=\sum_\alpha\langle\psi|K_{m\alpha}^\dagger K_{m\alpha}|\psi\rangle
+=\langle\psi|E_m|\psi\rangle,\qquad
+E_m:=\sum_\alpha K_{m\alpha}^\dagger K_{m\alpha}.\tag{XII-2}
+$$
+
+各 $E_m$ は自己共役で、任意の $v$ に対し $v^\dagger E_m v=\sum_\alpha\|K_{m\alpha}v\|^2\ge0$ です。この性質を半正定値といいます。(XII-1) から $\sum_m E_m=I_d$ なので $\sum_m p_m=\langle\psi|\psi\rangle=1$ です。半正定値で和が恒等演算子となる族を有限結果の **POVM**（正作用素値測度）、その各要素を効果と呼びます。
+
+<a id="p12-2"></a>
+
+## 2. 状態更新に残る情報
+
+純粋入力に対して、結果 $m$ を得た中での記録 $\alpha$ の割合は、細かい確率を $p_m>0$ で割ったものです。(X-2) と同じく、各外積の規格化因子が細かい確率と消えます。混合入力 $\rho=\sum_j w_j|\psi_j\rangle\langle\psi_j|$ なら、準備 $j$ も細かい記録に含めて足します。分母には全準備を通じた $p_m$ を使います。分子は
+
+$$
+\sum_{j,\alpha}w_j K_{m\alpha}|\psi_j\rangle\langle\psi_j|K_{m\alpha}^\dagger
+=\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger
+=:\mathcal I_m(\rho).\tag{XII-3}
+$$
+
+各項のトレースは (X-1) の後の外積の公式から $w_j\|K_{m\alpha}|\psi_j\rangle\|^2$ です。また同じ公式で、$\operatorname{tr}(|\psi_j\rangle\langle\psi_j|E_m)=\langle\psi_j|E_m|\psi_j\rangle$ です。(XII-2) で両者の和を比べると、
+
+$$
+p_m=\operatorname{tr}\mathcal I_m(\rho)=\operatorname{tr}(\rho E_m),\qquad
+\rho_m=\frac{\mathcal I_m(\rho)}{p_m}\quad(p_m>0).\tag{XII-4}
+$$
+
+確率は零でも定まります。そのとき (XII-3) の各ベクトルは正の重みの準備で零なので分子も零です。結果ごとに規格化前の行列を与える写像の族を、ここでは測定インストゥルメントと呼びます。
+
+<a id="p12-3"></a>
+
+## 3. 同じ POVM を持つ二つの装置
+
+1量子ビットで $Q_m=|m\rangle\langle m|$（$m=0,1$）、$X|0\rangle=|1\rangle$、$X|1\rangle=|0\rangle$ とします。装置 A は $K_m=Q_m$、装置 B は記録した直後にビットを反転して $L_m=XQ_m$ とします。どちらも結果ごとに行列は一つです。$X$ は基底の置換なので $X^\dagger X=I$ です。
+
+$$
+L_m^\dagger L_m=Q_m X^\dagger X Q_m=Q_m^2=Q_m=K_m^\dagger K_m.\tag{XII-5}
+$$
+
+(XII-4) から**すべての入力**で最初の結果分布が一致します。入力 $|+\rangle$ で結果 $0$ に条件付けると、両方とも確率 $1/2$ で、$Q_0|+\rangle=|0\rangle/\sqrt2$、$XQ_0|+\rangle=|1\rangle/\sqrt2$ です。規格化後の状態は直交します。直後に計算基底で $0$ を読む確率は A で $1$、B で $0$ です。したがって射影からなる POVM であっても、(IX-3) の更新は確率だけから推論できません。
+
+---
+
+<a id="p13"></a>
+
+# Part XIII：環境を測る場合と記録を捨てる場合
+
+<!-- part-toc:start -->
+
+**この Part の内容**
+
+- [1. 環境の記録を成分として取り出す](#p13-1)
+- [2. 残す記録で和の範囲が変わる](#p13-2)
+
+<!-- part-toc:end -->
+
+<a id="p13-1"></a>
+
+## 1. 環境の記録を成分として取り出す
+
+系と環境の初期状態を $|\psi\rangle\otimes|0_E\rangle$ とします。環境は入力に依存しない単位ベクトルに準備し、相互作用を全体のユニタリ行列 $U$ で表すと仮定します。環境の正規直交基底を $|m,\alpha\rangle_E$ と書きます。$m$ が装置の表示、$\alpha$ が表示されない記録です。各 $m$ に属する基底の個数は異なってもかまいません。
+
+$U$ の出力を環境の基底で展開します。基底のブラを掛けると正規直交性で一つの係数ベクトルだけが残ります。入力から係数ベクトルへの写像は線形なので、
+
+$$
+\begin{aligned}
+K_{m\alpha}|\psi\rangle
+&:=(I_d\otimes{}_E\langle m,\alpha|)\,U(|\psi\rangle\otimes|0_E\rangle),\\
+|\Omega\rangle&:=U(|\psi\rangle\otimes|0_E\rangle)
+=\sum_{m,\alpha}K_{m\alpha}|\psi\rangle\otimes|m,\alpha\rangle_E .
+\end{aligned}\tag{XIII-1}
+$$
+
+任意の入力 $u,v$ の出力の内積を取ります。$U$ は内積を保ち、環境の初期ノルムは $1$ です。展開した二重和では異なる記録の内積が零になるので、
+
+$$
+\langle u|v\rangle
+=\sum_{m,\alpha}\langle u|K_{m\alpha}^\dagger K_{m\alpha}|v\rangle.\tag{XIII-2}
+$$
+
+$u,v$ を計算基底のすべての組に選ぶと、すべての行列成分について (XII-1) が成り立ちます。
+
+<a id="p13-2"></a>
+
+## 2. 残す記録で和の範囲が変わる
+
+環境の $m$ に属する基底への射影を足して測ります。(XIII-1) から該当する項だけが残ります。互いに直交する項のノルムの2乗の和は (XII-2) の $p_m$ です。残ったベクトルの外積を取り、(XI-2) で環境を消すと、環境側の $|\alpha\rangle\langle\alpha'|$ に相当する部分のトレースは $\delta_{\alpha,\alpha'}$ です。したがって入力 $\rho=|\psi\rangle\langle\psi|$ について
+
+$$
+\operatorname{Tr}_E\!\left[
+\sum_{\alpha,\alpha'}K_{m\alpha}\rho K_{m\alpha'}^\dagger
+\otimes |m,\alpha\rangle_E{}_E\langle m,\alpha'|
+\right]
+=\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger.\tag{XIII-3}
+$$
+
+右辺は (XII-3) です。正の確率のときだけ $p_m$ で割ります。入力が混合なら、各準備に対する等式を重み付きで足します。
+
+| 手元に残す記録 | 系の状態 |
+|---|---|
+| 結果 $m$ が分かる | $\mathcal I_m(\rho)/p_m$（$p_m>0$） |
+| 測ったが記録を全部捨てる | $\sum_m\mathcal I_m(\rho)$ |
+| 環境を測らず系だけを見る | $\operatorname{Tr}_E[U(\rho\otimes\lvert0_E\rangle\langle0_E\rvert)U^\dagger]$ |
+
+最後の行では (XIII-3) の計算で $m,m'$ も動きます。トレースが $\delta_{m,m'}\delta_{\alpha,\alpha'}$ を与えるので2行目に一致します。これは系だけの統計についての等式です。たとえば全体が $(|00\rangle+|11\rangle)/\sqrt2$ なら、環境を計算基底で測って記録を捨てると $|00\rangle\langle11|$ の係数は $1/2$ から $0$ になります。全体を再び操作できるときは区別できます。
+
+---
+
+<a id="p14"></a>
+
+# Part XIV：測定演算子をユニタリな回路に拡張する
+
+<!-- part-toc:start -->
+
+**この Part の内容**
+
+- [1. 入力の内積が保たれる部分](#p14-1)
+- [2. 二つの正規直交系を延長する](#p14-2)
+- [3. 1量子ビットの環境で確かめる](#p14-3)
+
+<!-- part-toc:end -->
+
+<a id="p14-1"></a>
+
+## 1. 入力の内積が保たれる部分
+
+今度は (XII-1) を満たす行列から出発します。記録 $(m,\alpha)$ の総数を $r\ge1$ とし、環境 $\mathbb C^r$ の正規直交基底に一つずつ記録を対応させます。$\mathbb C^d$ から $\mathbb C^d\otimes\mathbb C^r$ への線形写像を
+
+$$
+V|v\rangle:=\sum_{m,\alpha}K_{m\alpha}|v\rangle\otimes|m,\alpha\rangle_E\tag{XIV-1}
+$$
+
+と定めます。(IV-2) で内積が二つに分かれ、記録が同じ項だけが残ります。次に (XII-1) を使うと、
+
+$$
+\langle Vu|Vv\rangle
+=\langle u|\Big(\sum_{m,\alpha}K_{m\alpha}^\dagger K_{m\alpha}\Big)|v\rangle
+=\langle u|v\rangle.\tag{XIV-2}
+$$
+
+このような写像を等長写像と呼びます。$r>1$ なら $V$ は $dr$ 行 $d$ 列です。環境を指定の初期状態以外で用意した入力への作用も決めて、全体のユニタリを作ります。
+
+<a id="p14-2"></a>
+
+## 2. 二つの正規直交系を延長する
+
+系の計算基底を $|k\rangle$（この節では $k=1,\ldots,d$）、環境の初期単位ベクトルを $|0_E\rangle$ とします。$|a_k\rangle=|k\rangle|0_E\rangle$ は (IV-2) で、$|b_k\rangle=V|k\rangle$ は (XIV-2) で正規直交です。
+
+それぞれに次の手続きを行います。今の組を $|u_1\rangle,\ldots,|u_p\rangle$ とし、全体の計算基底を1本ずつ $|x\rangle$ として取り出します。すでにある方向の成分を引きます。
+
+$$
+|y\rangle=|x\rangle-\sum_{i=1}^p\langle u_i|x\rangle|u_i\rangle,\quad
+\langle u_j|y\rangle
+=\langle u_j|x\rangle-\sum_i\langle u_i|x\rangle\delta_{ji}=0.\tag{XIV-3}
+$$
+
+零なら $|x\rangle$ はすでに組の線形結合です。零でなければ $|y\rangle/\|y\|$ を加えます。(XIV-3) を $|x\rangle$ について解けば、どちらの場合も処理した $|x\rangle$ は組の線形結合です。これがグラム・シュミットの直交化です。全基底を処理した後の組は全空間を張ります。
+
+最後の組を列に並べた行列を $W$ とします。正規直交性から $W^\dagger W=I$、したがって任意の $Wc$ に対し $WW^\dagger Wc=Wc$ です。組は全空間を張るので $WW^\dagger=I_{dr}$ です。左辺の対角成分を足すと全成分の絶対値の2乗の和で、列ごとに足すと各列の寄与は $1$ です。右辺の対角和が $dr$ なので列はちょうど $dr$ 本です。$r=1$ なら加える本数は $dr-d=0$ です。
+
+両方の組をこうして延ばし、添字を $1,\ldots,dr$ にそろえます。
+
+$$
+U:=\sum_{j=1}^{dr}|b_j\rangle\langle a_j|,\qquad
+U|a_k\rangle=\sum_j|b_j\rangle\delta_{jk}=|b_k\rangle.\tag{XIV-4}
+$$
+
+積 $U^\dagger U$ では $\langle b_j|b_k\rangle=\delta_{jk}$ により $\sum_j|a_j\rangle\langle a_j|=I_{dr}$ が残ります。$UU^\dagger$ では $\langle a_j|a_k\rangle=\delta_{jk}$ により $\sum_j|b_j\rangle\langle b_j|=I_{dr}$ が残ります。よって $U$ はユニタリです。$k\le d$ での (XIV-4) を入力の各成分に使えば
+
+$$
+U(|v\rangle\otimes|0_E\rangle)=V|v\rangle.\tag{XIV-5}
+$$
+
+追加した基底の選び方は (XIV-5) に影響しません。測定演算子が指定するのはこの初期環境での作用です。
+
+<a id="p14-3"></a>
+
+## 3. 1量子ビットの環境で確かめる
+
+(XII-5) の装置 A なら $V|0\rangle=|00\rangle$、$V|1\rangle=|11\rangle$ です。環境を右に置き、$|01\rangle$ を $|01\rangle$ に、$|11\rangle$ を $|10\rangle$ に移すよう補うと、系を制御、環境を標的とする CNOT になります。装置 B ならその後に $X\otimes I$ を掛けます。入力 $|+\rangle|0\rangle$ からは、それぞれ
+
+$$
+\frac{|00\rangle+|11\rangle}{\sqrt2},\qquad
+\frac{|10\rangle+|01\rangle}{\sqrt2}
+$$
+
+を得ます。環境が $0$ の項は左で $|00\rangle/\sqrt2$、右で $|10\rangle/\sqrt2$ です。環境を読む確率と、読んだ後の系の違いをここでも確認できます。
+
+---
+
 <a id="summary"></a>
 
 # まとめ
@@ -1456,6 +1686,7 @@ $$
 6. Part VII：一般の入力では$P(x^\ast)=|\alpha_{x^\ast}|^2$で、$U_f$は入力の計算基底での確率を変えない。
 7. Part VIII：4候補の例で、行列$P_{11}\otimes I_2$（第7・第8対角成分だけが1）を使って$\frac14$になることを確認。
 8. Part IX〜XI：確率が正の結果に条件付けるには状態更新の仮定が要ります。測定結果を区別せずに次の測定を予測するときは、条件付き状態の密度行列を確率で平均します。
+9. Part XII〜XIV：同じ POVM に複数の状態更新が対応します。環境の記録を含めると、(XII-1) を満たす測定演算子をユニタリと射影測定で実現できます。
 
 ---
 
@@ -2270,7 +2501,7 @@ $$
 
 ## A-3. 測定後の状態（射影仮説）
 
-本編で使った物理の仮定は、ボルン則（Part IV §2）だけでした。測定した**後**の状態を決めるには、もう1つ仮定が要ります。
+(IV-4) は確率の式です。測定後の状態には (IX-3) の仮定を使います。ここではその規格化と、具体例で残る位相を確かめます。
 
 **記法と次元の宣言**：A-2 節と同じく、$\mathcal H_A=\mathbb C^m$（入力レジスタ）、$\mathcal H_B=\mathbb C^n$（結果レジスタ）で、測定前の状態は規格化されたベクトル
 
@@ -5466,7 +5697,7 @@ $$
 
 確率は同じで、測定後の状態は違い、主張と一致します。
 
-**入力レジスタの射影測定の場合**：入力レジスタの射影測定は、結果 $m$ を入力の値 $x$ とし、$K_m=M_x$（$M_x=P_x\otimes I$）とする場合です。Part IV §7 の補足の計算を再掲します。補題3 $(A\otimes B)^\dagger=A^\dagger\otimes B^\dagger$ で共役転置を各因子に分け、(A-1) $(A\otimes B)(A'\otimes B')=AA'\otimes BB'$ で積を各因子の積にし、$P_x^\dagger=P_x$、$P_x^2=P_x$、$I^\dagger=I$、$I^2=I$ を使います。
+**入力レジスタの射影測定の場合**：入力レジスタの射影測定は、結果 $m$ を入力の値 $x$ とし、$K_m=M_x$（$M_x=P_x\otimes I$）とする場合です。(IV-5) をテンソル積の計算でも確かめます。補題3 $(A\otimes B)^\dagger=A^\dagger\otimes B^\dagger$ で共役転置を各因子に分け、(A-1) $(A\otimes B)(A'\otimes B')=AA'\otimes BB'$ で積を各因子の積にし、$P_x^\dagger=P_x$、$P_x^2=P_x$、$I^\dagger=I$、$I^2=I$ を使います。
 
 $$
 (P_x\otimes I)^\dagger(P_x\otimes I)=(P_x^\dagger\otimes I^\dagger)(P_x\otimes I)=P_x^\dagger P_x\otimes I^\dagger I=P_x\otimes I\qquad(\text{(IV-5) をテンソル積で表示})
@@ -12041,7 +12272,7 @@ $$
 
 <!-- part-toc:end -->
 
-本編で測ったのは、入力レジスタだけです。付録Bでは、**結果レジスタ**を測ったとき入力レジスタに何が残るかと、$|\Psi\rangle$ がどれだけエンタングルしているかを、状態の係数を並べた行列（係数行列）で調べます。
+(IX-5) で扱った二つの測定の順序を、行列を使って確かめます。付録Bでは、**結果レジスタ**を測ったとき入力レジスタに何が残るかと、$|\Psi\rangle$ がどれだけエンタングルしているかを、状態の係数を並べた行列（係数行列）で調べます。
 
 **記法と次元の宣言**（付録A-1 節・A-2 節と同じ流儀）：入力レジスタの空間を $\mathcal H_A=\mathbb C^m$、結果レジスタの空間を $\mathcal H_B=\mathbb C^n$ とし、計算基底を $|x\rangle$（$x=0,\dots,m-1$）、$|y\rangle$（$y=0,\dots,n-1$）とします。状態は、次の式で書きます。
 
@@ -12627,6 +12858,7 @@ Qiskit のコードと教科書の式を突き合わせるときは、最初に�
 
 | ノートの箇所 | 確かめたこと | テスト |
 |---|---|---|
+| Part XII〜XIV | 同じ効果を持つ装置とユニタリ拡張 | test_same_effects_different_updates_and_dilation |
 | Part IX | 確率零の結果と微小な正の確率の区別 | test_conditioning_requires_positive_probability |
 | Part IX・XI | 候補外・零振幅・測定順・部分トレース（全16関数） | test_candidates_support_and_commuting_registers |
 | Part X | 位相を変えた射影確率（SymPy） | test_phase_and_discarded_record_exact |
