@@ -1314,3 +1314,50 @@ def test_narrowing_intervals_do_not_define_a_normalized_point():
     assert sp.simplify(overlap) == sp.Rational(1, 2)
     assert sp.simplify(squared_distance) == 1
     assert sp.simplify(squared_distance - (2 - 2 * overlap)) == 0
+
+
+def test_construct_effects_by_completing_the_square():
+    """(XII-2a)〜(XII-2d)。半正定値の特異な場合に零で割らない。"""
+    import sympy as sp
+
+    def triangular(effect):
+        """試験用の厳密な行列に対して右下の小行列へ繰り返す。"""
+        a = effect[0, 0]
+        if effect.rows == 1:
+            return sp.Matrix([[sp.sqrt(a)]])
+        b = effect[1:, 0]
+        block = effect[1:, 1:]
+        if a == 0:
+            assert b.is_zero_matrix
+            return sp.diag(0, triangular(block))
+        assert a.is_positive
+        row = sp.Matrix([[sp.sqrt(a)]]).row_join(b.H / sp.sqrt(a))
+        rest = triangular(sp.simplify(block - b * b.H / a))
+        return row.col_join(sp.zeros(rest.rows, 1).row_join(rest))
+
+    # 先頭と途中の対角が零、複素数、重複する列、1次元。
+    for matrix in [sp.zeros(1), sp.zeros(3), sp.Matrix([[0, 1, sp.I], [0, 0, 1]]),
+                   sp.Matrix([[1, 2, sp.I], [0, 0, 1]])]:
+        effect = matrix.H * matrix
+        k = triangular(effect)
+        assert k.is_upper
+        assert k.H * k == effect
+
+    # 両端を含む二つの効果。一般式の積も記号のまま照合。
+    eta, s = sp.symbols("eta s", real=True)
+    effects = []
+    for sign in (-1, 1):
+        e = sp.Matrix([[1, -sign * sp.I * eta], [sign * sp.I * eta, 1]]) / 2
+        k = sp.Matrix([[1, -sign * sp.I * eta], [0, s]]) / sp.sqrt(2)
+        assert (k.H * k).subs(s**2, 1 - eta**2) == e
+        for strength in [0, sp.Rational(3, 5), 1]:
+            target = e.subs(eta, strength)
+            out = triangular(target)
+            assert out.H * out == target
+            assert out == k.subs({eta: strength, s: sp.sqrt(1 - strength**2)})
+        effects.append(e)
+    assert sum(effects, sp.zeros(2)) == sp.eye(2)
+    # 対角成分が非負でも、先頭の対角が零で非対角が残る行列は効果ではない。
+    bad = sp.Matrix([[0, -sp.I], [sp.I, 1]])
+    v = sp.Matrix([sp.I, 1])
+    assert (v.H * bad * v)[0] == -1
