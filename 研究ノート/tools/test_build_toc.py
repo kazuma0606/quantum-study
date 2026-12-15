@@ -114,5 +114,34 @@ test_example
         check_references(source.replace("（XVI-13c）", "(XVI-13d)"), test)
     with pytest.raises(ValueError, match="重複"):
         check_references(source + r"\tag{XVI-13c}", test)
+    for label in ("L", "R", "★"):
+        with pytest.raises(ValueError, match="参照先"):
+            check_references(f"（ {label} ）" + source, test)
+        assert check_references(r"\tag{" + label + f"}}（{label}）" + source, test) == (2, 1)
     with pytest.raises(ValueError, match="付録D"):
         check_references(source, "# test_example")
+
+
+def test_checkpoint_matches_memo_with_frozen_and_draft_separate():
+    import hashlib
+
+    import pytest
+    from check_measurement_manuscripts import check_checkpoint
+
+    draft = ("検算\n" * 1000 + "最終行").encode()
+    revision = "1234567890abcdef" * 2 + "12345678"
+    digest = hashlib.sha256(draft).hexdigest()
+    memo = f"編集案の原稿最終変更は `{revision[:7]}`。1,001 行、SHA-256 は `{digest}`。".encode()
+    assert check_checkpoint(memo, memo, draft, revision) == revision[:7]
+    with pytest.raises(ValueError, match="作業メモが一致"):
+        check_checkpoint(memo, memo + b"!", draft, revision)
+    with pytest.raises(ValueError, match="Git"):
+        check_checkpoint(memo, memo, draft, "a" * 40)
+    with pytest.raises(ValueError, match="SHA-256"):
+        check_checkpoint(memo, memo, draft + b"!", revision)
+    wrong = memo.replace(b"1,001", b"1,000")
+    with pytest.raises(ValueError, match="行数"):
+        check_checkpoint(wrong, wrong, draft, revision)
+    for broken in (b"", memo + memo):
+        with pytest.raises(ValueError, match="一組"):
+            check_checkpoint(broken, broken, draft, revision)

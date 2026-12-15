@@ -4,6 +4,7 @@ import argparse
 import ast
 import hashlib
 import re
+import subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -68,8 +69,8 @@ def check_references(proposal, test_source):
     duplicates = [t for t, count in tags.items() if count > 1]
     if duplicates:
         raise ValueError(f"式番号が重複しています {duplicates}")
-    # この原稿の Part と付録の式番号を対象にする。
-    references = set(re.findall(r"[（(]([A-EIVX]+-\d+[a-z]?)[）)]", proposal))
+    # 数字のほか、テンソル積の左右 (L), (R) と置換行列の (★) を使う。
+    references = set(re.findall(r"[（(]\s*([A-EIVX]+-\d+[a-z]?|[LR★])\s*[）)]", proposal))
     missing = references - tags.keys()
     if missing:
         raise ValueError(f"参照先のない式番号 {sorted(missing)}")
@@ -81,12 +82,36 @@ def check_references(proposal, test_source):
     return len(tags), len(cited)
 
 
-def check(fixed_root, draft_root):
+def check_checkpoint(fixed_memo, draft_memo, draft_bytes, last_change):
+    """保存時と復元時に限り、両版で共有する作業メモの現在地を実物と照合する。"""
+    if fixed_memo != draft_memo:
+        raise ValueError("固定版と編集案の作業メモが一致しません")
+    # 作業履歴の欄に残した以前のハッシュを、現在の記録と取り違えない。
+    records = re.findall(
+        r"編集案の原稿最終変更は `([0-9a-f]{7,40})`。([0-9,]+) 行、SHA-256 は `([0-9a-f]{64})`",
+        draft_memo.decode("utf-8"),
+    )
+    if len(records) != 1:
+        raise ValueError("作業メモに編集案の原稿最終変更・行数・SHA-256 を一組記載してください")
+    revision, lines, expected = records[0]
+    if not last_change.startswith(revision):
+        raise ValueError(f"編集案の原稿最終変更は作業メモで {revision}、Git では {last_change}")
+    actual = hashlib.sha256(draft_bytes).hexdigest()
+    if expected != actual:
+        raise ValueError(f"編集案の SHA-256 が作業メモと異なります。実際の値は {actual}")
+    count = len(draft_bytes.splitlines())
+    if int(lines.replace(",", "")) != count:
+        raise ValueError(f"編集案の行数が作業メモと異なります。実際は {count} 行")
+    return revision
+
+
+def check(fixed_root, draft_root, *, checkpoint=False):
     raw = (fixed_root / NOTE).read_bytes()
     if hashlib.sha256(raw).hexdigest() != FROZEN_SHA256:
         raise ValueError("固定版が再添付原稿の SHA-256 と一致しません")
     fixed = raw.decode("utf-8")
-    proposal = (draft_root / NOTE).read_text(encoding="utf-8")
+    draft_bytes = (draft_root / NOTE).read_bytes()
+    proposal = draft_bytes.decode("utf-8")
     parts = re.findall(r"^# Part ([IVX]+)：", proposal, re.M)
     if parts != "I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI".split():
         raise ValueError("編集案の Part I〜XVI の順序を確認してください")
@@ -99,8 +124,17 @@ def check(fixed_root, draft_root):
     count = check_relocation(fixed, proposal)
     source = (draft_root / EXPERIMENT / "tests/test_measurement_projection.py").read_text(encoding="utf-8")
     tags, cited = check_references(proposal, source)
+    if checkpoint:
+        memo = EXPERIMENT / "README.md"
+        last_change = subprocess.check_output(
+            ["git", "log", "-1", "--format=%H", "--", str(NOTE)], cwd=draft_root, text=True
+        ).strip()
+        revision = check_checkpoint(
+            (fixed_root / memo).read_bytes(), (draft_root / memo).read_bytes(), draft_bytes, last_change
+        )
+        print(f"両版の作業メモが一致。編集案の原稿最終変更 {revision}、行数、SHA-256 を確認。")
     print(
-        f"固定版の SHA-256 と両版の目次が一致。旧アンカー、図、出典コメントを保持。"
+        "固定版の SHA-256 を確認。両版で目次の再生成差分なし。旧アンカー、図、出典コメントを保持。"
         f"移動した別行数式 {count} 件、式番号 {tags} 件、付録Dのテスト名 {cited} 件を照合。"
     )
 
@@ -109,8 +143,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("fixed", type=Path, help="固定版のルート")
     parser.add_argument("proposal", type=Path, help="編集案のルート")
+    parser.add_argument(
+        "--checkpoint", action="store_true", help="Git の原稿最終変更、行数、SHA-256 を両版の作業メモと照合"
+    )
     args = parser.parse_args()
     try:
-        check(args.fixed, args.proposal)
-    except (OSError, ValueError, SyntaxError) as error:
+        check(args.fixed, args.proposal, checkpoint=args.checkpoint)
+    except (OSError, ValueError, SyntaxError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"照合を中止しました。{error}\n")
