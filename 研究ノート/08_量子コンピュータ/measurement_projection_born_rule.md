@@ -1,6 +1,6 @@
 # 射影演算子による測定確率の計算 ―$P(x^\ast)=\big\|(|x^\ast\rangle\langle x^\ast|\otimes I)|\Psi\rangle\big\|^2=\tfrac1N$の導出―
 
-> **作成** 2026-10-17　**更新** 2026-10-27
+> **作成** 2026-10-17　**更新** 2026-12-15　**編集案**（固定版 48f8312 とは別に管理）
 > 入力レジスタを測ると正解の確率が $\frac1N$ になることを、射影演算子 $P_{x^\ast}\otimes I$ とボルン則から導出する。テンソル積の作用の証明、4候補の数値例、付録（完全な射影測定とPOVM、結果レジスタの測定とエンタングルメント、クロネッカー積の性質とQiskitの並び順、検算の一覧）。
 
 関数を計算する量子回路に、すべての候補の均等な重ね合わせを入力したあと、入力レジスタを測定して正解$x^\ast$が得られる確率が$\tfrac1N$であることを、射影演算子を使って導出します。物理の仮定（ボルン則）を使う箇所と、線形代数だけで導ける箇所を区別しながら進めます。最後に4候補の数値例で確認します。
@@ -17,7 +17,7 @@
 - **付録D**：検算の一覧
 - **付録E**：グラム行列で見直す（ノートで使ってきた内積の表を、1つの概念として整理する）
 
-**関連ファイル**：図は [figures/make_measurement_projection_figures.py](figures/make_measurement_projection_figures.py) で作っていて、各図の値はスクリプトの中で本文の式と照合しています。式と数値の検算は [experiments/measurement_projection/](../../experiments/measurement_projection/README.md)（スクリプトと52件のテスト、Qiskit での確認と、別ノートの部分トレースの検算を含む）。密度行列と完全性関係は[密度行列のノート](../05_量子力学/density_matrix_bracket_notation.md)、ブラケット記法とボルン則は[ブラケット記法のノート](../05_量子力学/bra_ket_notation_path_integral.md)、パウリ行列とブロッホ球は[パウリ行列のノート](../04_群論・代数/pauli_matrices_derivation_and_group.md)、指数関数とトロッター分解は[行列の指数関数のノート](../04_群論・代数/matrix_exponential_commutator_bch_trotter.md)、ノイズと量子チャネルは[ノイズのノート](../05_量子力学/noise_modeling_through_mri.md)にあります。
+**関連ファイル**：図は [figures/make_measurement_projection_figures.py](figures/make_measurement_projection_figures.py) で作っていて、各図の値はスクリプトの中で本文の式と照合しています。式と数値の検算は [experiments/measurement_projection/](../../experiments/measurement_projection/README.md)（スクリプトとテスト、Qiskit での確認と、別ノートの部分トレースの検算を含む）。密度行列と完全性関係は[密度行列のノート](../05_量子力学/density_matrix_bracket_notation.md)、ブラケット記法とボルン則は[ブラケット記法のノート](../05_量子力学/bra_ket_notation_path_integral.md)、パウリ行列とブロッホ球は[パウリ行列のノート](../04_群論・代数/pauli_matrices_derivation_and_group.md)、指数関数とトロッター分解は[行列の指数関数のノート](../04_群論・代数/matrix_exponential_commutator_bch_trotter.md)、ノイズと量子チャネルは[ノイズのノート](../05_量子力学/noise_modeling_through_mri.md)にあります。
 
 <a id="toc"></a>
 
@@ -28,7 +28,7 @@
 - [Part I：何を計算するのか](#p1)
 - [Part II：正解の成分だけを取り出す演算子|x^\*⟩⟨ x^\*|](#p2)
 - [Part III：なぜ⊗ Iが必要なのか](#p3)
-  - [1. 全体の状態は2つのレジスタのテンソル積](#p3-1)
+  - [1. 全体の状態空間と、入力だけに作用する演算子](#p3-1)
   - [2. テンソル積の演算子は、それぞれのレジスタに別々に作用する](#p3-2)
   - [3. M\_x^\*を各項に作用させる](#p3-3)
   - [4. 線形性：和の各項に別々に作用させてよい](#p3-4)
@@ -128,16 +128,20 @@ $$
 
 # Part I：何を計算するのか
 
-関数を計算する回路$U_f$は、結果レジスタを$|0\cdots0\rangle$に初期化しておくと
+この Part から Part VIII まで、候補の集合を $S=\{x_1,\ldots,x_N\}$ とします。$1\le N\le d_A$ です。$f$ が候補にしか定義されていないときは、候補外で任意の $q_B$ ビット列を返すように延長しておきます。
+
+結果レジスタを初めに零にそろえたとき、関数を計算する回路 $U_f$ には次の作用を求めます。
 
 $$
-U_f\,|x\rangle|0\cdots0\rangle=|x\rangle|f(x)\rangle
+U_f\,|x\rangle|0\cdots0\rangle=|x\rangle|f(x)\rangle\tag{I-1}
 $$
 
-と働く回路です（入力$x$を残したまま、結果レジスタに$f(x)$を書き込みます）。入力レジスタをすべての候補の均等な重ね合わせ$\frac1{\sqrt N}\sum_i|x_i\rangle$にして$U_f$を掛けると、$U_f$は線形なので和の各項に別々に作用し：
+これは回路の仕様です。たとえば任意の結果ビット列 $y$ に対し、$(x,y)$ を $(x,y\mathbin{\oplus} f(x))$ に移す置換を使えます。$\oplus$ は各ビットの排他的論理和です。同じ値を2回足すと元に戻るので全単射です。計算基底を並べ替えた行列の列は正規直交し、行列はユニタリです。$f$ 自体は単射でなくてもかまいません。
+
+入力を候補の均等な重ね合わせにすると、線形性により各項に (I-1) を適用できます。
 
 $$
-|\Psi\rangle:=\frac1{\sqrt N}\sum_{i=1}^N|x_i\rangle|f(x_i)\rangle
+|\Psi\rangle:=\frac1{\sqrt N}\sum_{i=1}^N|x_i\rangle|f(x_i)\rangle\tag{I-2}
 $$
 
 となります。これは入力レジスタと結果レジスタを合わせた量子状態です（$|x_i\rangle\in\mathcal H_A$、$|f(x_i)\rangle\in\mathcal H_B$、$|\Psi\rangle\in\mathcal H_A\otimes\mathcal H_B$。次元は「記法と約束」の宣言のとおり）。
@@ -159,7 +163,7 @@ $$
 **記法**：正解$x^\ast$についての演算子を
 
 $$
-P_{x^\ast}:=|x^\ast\rangle\langle x^\ast|
+P_{x^\ast}:=|x^\ast\rangle\langle x^\ast|\tag{II-1}
 $$
 
 と定義します。これは、正解$x^\ast$の方向（1次元の部分空間）への**射影演算子**です。$|x^\ast\rangle\in\mathcal H_A=\mathbb C^{d_A}$（列ベクトル）、$\langle x^\ast|$ は行ベクトルなので、$P_{x^\ast}$ は $d_A\times d_A$ の行列です。
@@ -167,7 +171,7 @@ $$
 **作用**：候補の基底ベクトル$|x_i\rangle$に作用させると、ブラとケットの積$\langle x^\ast|x_i\rangle$が数になるので：
 
 $$
-P_{x^\ast}|x_i\rangle=|x^\ast\rangle\langle x^\ast|x_i\rangle=\delta_{x^\ast,x_i}\,|x^\ast\rangle
+P_{x^\ast}|x_i\rangle=|x^\ast\rangle\langle x^\ast|x_i\rangle=\delta_{x^\ast,x_i}\,|x^\ast\rangle\tag{II-2}
 $$
 
 （最後は正規直交性$\langle x^\ast|x_i\rangle=\delta_{x^\ast,x_i}$です。）したがって：
@@ -193,13 +197,13 @@ $$
 
 **この Part の内容**
 
-- [1. 全体の状態は2つのレジスタのテンソル積](#p3-1)
+- [1. 全体の状態空間と、入力だけに作用する演算子](#p3-1)
 - [2. テンソル積の演算子は、それぞれのレジスタに別々に作用する](#p3-2)
   - [2-a. 設定：2つのレジスタ](#p3-2a)
   - [2-b. 複合系の状態空間](#p3-2b)
   - [2-c. ベクトルのテンソル積の定義](#p3-2c)
   - [2-d. 行列のテンソル積の定義](#p3-2d)
-  - [2-e. (III-1)の証明](#p3-2e)
+  - [2-e. 積ベクトルへの作用の証明](#p3-2e)
   - [2-f. 3つ以上のテンソル積](#p3-2f)
   - [2-g. どこまで分けられるか：分解の判定基準](#p3-2g)
 - [3. M\_x^\*を各項に作用させる](#p3-3)
@@ -209,14 +213,14 @@ $$
 
 <a id="p3-1"></a>
 
-## 1. 全体の状態は2つのレジスタのテンソル積
+## 1. 全体の状態空間と、入力だけに作用する演算子
 
 $|\Psi\rangle$の各項は$|x_i\rangle\otimes|f(x_i)\rangle$という、入力レジスタと結果レジスタのテンソル積です。$P_{x^\ast}$は入力レジスタの上の演算子なので、そのままでは全体の状態に作用させられません（たとえば入力が2量子ビット、結果が1量子ビットなら、$P_{x^\ast}$は$4\times4$、全体の状態は8次元です）。
 
 測定したいのは入力レジスタだけで、結果レジスタには何もしたくありません。そこで、結果レジスタには恒等演算子$I$を組み合わせて：
 
 $$
-M_{x^\ast}:=P_{x^\ast}\otimes I=|x^\ast\rangle\langle x^\ast|\otimes I
+M_{x^\ast}:=P_{x^\ast}\otimes I=|x^\ast\rangle\langle x^\ast|\otimes I\tag{III-0}
 $$
 
 と定義します。
@@ -227,13 +231,7 @@ $$
 
 ## 2. テンソル積の演算子は、それぞれのレジスタに別々に作用する
 
-この節の目標は、次の式(III-1)を証明することです：
-
-$$
-(A\otimes B)\big(|u\rangle\otimes|v\rangle\big)=A|u\rangle\otimes B|v\rangle\tag{III-1}
-$$
-
-Part III §2-a〜Part III §2-dで記号とテンソル積を定義し、Part III §2-eで(III-1)を証明します。Part III §2-fでは3つ以上のテンソル積に広げ、Part III §2-gでは、どこまで分けて計算できるかを扱います。
+各レジスタの演算子を別々に掛けてよい理由を、ベクトルと行列の成分から調べます。まず2つのレジスタで確かめ、次に3つ以上に広げます。
 
 <a id="p3-2a"></a>
 
@@ -288,7 +286,7 @@ $$
 (a|u_1\rangle+b|u_2\rangle)\otimes|v\rangle=a\,|u_1\rangle\otimes|v\rangle+b\,|u_2\rangle\otimes|v\rangle,\qquad|u\rangle\otimes(a|v_1\rangle+b|v_2\rangle)=a\,|u\rangle\otimes|v_1\rangle+b\,|u\rangle\otimes|v_2\rangle
 $$
 
-（これはテンソル積の定義の一部で、(III-1)のために新しく仮定したものではありません。）双線形性を左の因子、右の因子の順に使うと：
+（これはテンソル積の定義の一部で、作用の式のために新しく仮定したものではありません。）双線形性を左の因子、右の因子の順に使うと：
 
 $$
 |u\rangle\otimes|v\rangle=\Big(\sum_ku_k|k\rangle_A\Big)\otimes\Big(\sum_lv_l|l\rangle_B\Big)=\sum_ku_k\Big(|k\rangle_A\otimes\sum_lv_l|l\rangle_B\Big)=\sum_k\sum_lu_kv_l\,|k,l\rangle
@@ -302,7 +300,7 @@ $$
 
 これが「左の各成分に、右のベクトル全体を掛けて並べる（総当たりで成分同士の積を作る）」ことの式での表現です。
 
-**成分の並べ方**：成分の番号を組$(k,l)$で表し、$(0,0),(0,1),\dots,(0,n-1),(1,0),\dots,(m-1,n-1)$の順（左の番号$k$を固定して、右の番号$l$を先に進める順）に並べます。普通の列ベクトルの番号$\alpha$（0から数える）との対応は：
+**成分の並べ方**：成分の添字を組$(k,l)$で表し、$(0,0),(0,1),\dots,(0,n-1),(1,0),\dots,(m-1,n-1)$の順（左の添字$k$を固定して、右の添字$l$を先に進める順）に並べます。普通の列ベクトルの添字$\alpha$（0から数える）との対応は：
 
 $$
 \alpha=kn+l
@@ -322,7 +320,7 @@ $$
 
 ### 2-d. 行列のテンソル積の定義
 
-$A\otimes B$は$mn\times mn$の行列で、行の番号を組$(k,l)$、列の番号を組$(k',l')$で表して、成分を
+$A\otimes B$は$mn\times mn$の行列で、行の添字を組$(k,l)$、列の添字を組$(k',l')$で表して、成分を
 
 $$
 \boxed{\big(A\otimes B\big)_{(k,l),(k',l')}:=A_{kk'}\,B_{ll'}}
@@ -338,15 +336,15 @@ $$
 
 <a id="p3-2e"></a>
 
-### 2-e. (III-1)の証明
+### 2-e. 積ベクトルへの作用の証明
 
-**証明したい式**：Part III §2の冒頭で掲げた
+ベクトルの定義と行列の定義を使い、次の両辺の成分を比べます。
 
 $$
 (A\otimes B)\big(|u\rangle\otimes|v\rangle\big)=A|u\rangle\otimes B|v\rangle
 $$
 
-を、Part III §2-cとPart III §2-dの定義だけを使って証明します。
+ここで等号は、これから確かめる主張を表します。
 
 **方針**：2つのベクトルが等しいとは、次元が同じで、すべての成分が等しいことです。左辺は$mn\times mn$の行列$A\otimes B$と$mn$次元のベクトル$|u\rangle\otimes|v\rangle$の積なので$mn$次元、右辺は$m$次元のベクトル$A|u\rangle$と$n$次元のベクトル$B|v\rangle$のテンソル積なので$mn$次元で、次元は同じです。そこで、**右辺の第$(k,l)$成分と左辺の第$(k,l)$成分を別々に計算し、すべての$(k,l)$で一致することを示します。**
 
@@ -358,7 +356,7 @@ $$
 
 **左辺の第$(k,l)$成分**：
 
-*ステップ1（行列とベクトルの積の定義）*：行列$M$と列ベクトル$\mathbf z$の積の第$\alpha$成分は$(M\mathbf z)_\alpha=\sum_\beta M_{\alpha\beta}z_\beta$です。今は$M=A\otimes B$、$\mathbf z=|u\rangle\otimes|v\rangle$で、行の番号$\alpha$は組$(k,l)$、列の番号$\beta$は組$(k',l')$なので、「すべての列について足す」は「すべての$k'$とすべての$l'$について足す」ことです：
+*ステップ1（行列とベクトルの積の定義）*：行列$M$と列ベクトル$\mathbf z$の積の第$\alpha$成分は$(M\mathbf z)_\alpha=\sum_\beta M_{\alpha\beta}z_\beta$です。今は$M=A\otimes B$、$\mathbf z=|u\rangle\otimes|v\rangle$で、行の添字$\alpha$は組$(k,l)$、列の添字$\beta$は組$(k',l')$なので、「すべての列について足す」は「すべての$k'$とすべての$l'$について足す」ことです：
 
 $$
 \Big[(A\otimes B)\big(|u\rangle\otimes|v\rangle\big)\Big]_{(k,l)}=\sum_{k'=0}^{m-1}\sum_{l'=0}^{n-1}\big(A\otimes B\big)_{(k,l),(k',l')}\,\big(|u\rangle\otimes|v\rangle\big)_{(k',l')}
@@ -383,7 +381,7 @@ $$
 **結論**：次元が同じで、すべての成分が等しいので、
 
 $$
-\boxed{(A\otimes B)\big(|u\rangle\otimes|v\rangle\big)=A|u\rangle\otimes B|v\rangle}
+\boxed{(A\otimes B)\big(|u\rangle\otimes|v\rangle\big)=A|u\rangle\otimes B|v\rangle}\tag{III-1}
 $$
 
 が成り立ちます。これで(III-1)が証明されました。
@@ -426,7 +424,7 @@ $$
 
 #### 2-f-2. 成分による定義
 
-Part III §2-c、Part III §2-dと同じく、番号の3つの組で：
+Part III §2-c、Part III §2-dと同じく、添字の3つの組で：
 
 $$
 \big(|u\rangle\otimes|v\rangle\otimes|w\rangle\big)_{(k,l,r)}:=u_kv_lw_r,\qquad\big(A\otimes B\otimes C\big)_{(k,l,r),(k',l',r')}:=A_{kk'}B_{ll'}C_{rr'}
@@ -507,7 +505,7 @@ $$
 
 同じものを$n$個並べる場合は$V^{\otimes n}$と書きます（$V$はベクトル空間や行列などの、並べる対象です。記法と約束の$(\mathbb C^2)^{\otimes q}$がその例です）。行列のテンソル積は**クロネッカー積**とも呼ばれます。
 
-**設定**：$|u_i\rangle\in\mathbb C^{d_i}$、$A_i\in\mathbb C^{d_i\times d_i}$（$i=1,\dots,n$）とします。**記法**：成分の番号の組を$\mathbf k:=(k_1,\dots,k_n)$（$0\le k_i<d_i$）と書き、$\mathbf k'=(k_1',\dots,k_n')$も同様とします。
+**設定**：$|u_i\rangle\in\mathbb C^{d_i}$、$A_i\in\mathbb C^{d_i\times d_i}$（$i=1,\dots,n$）とします。**記法**：成分の添字の組を$\mathbf k:=(k_1,\dots,k_n)$（$0\le k_i<d_i$）と書き、$\mathbf k'=(k_1',\dots,k_n')$も同様とします。
 
 **成分による定義**：Part III §2-c、Part III §2-d、Part III §2-f-2を$n$個に広げて：
 
@@ -520,22 +518,22 @@ $$
 **補題（積の和は和の積）**：$a_1,\dots,a_n$を、それぞれ1つの添字の関数とします（$a_i$は添字$k_i'$の関数）。このとき：
 
 $$
-\sum_{k_1'}\sum_{k_2'}\cdots\sum_{k_n'}\ \prod_{i=1}^na_i(k_i')=\prod_{i=1}^n\Big(\sum_{k_i'}a_i(k_i')\Big)\tag{L$_n$}
+\sum_{k_1'}\sum_{k_2'}\cdots\sum_{k_n'}\ \prod_{i=1}^na_i(k_i')=\prod_{i=1}^n\Big(\sum_{k_i'}a_i(k_i')\Big)\tag{III-1a}
 $$
 
 右辺の$\sum_{k_i'}a_i(k_i')$は、$a_i$の値をすべての添字について足した**1つの数**です。和の添字は「すべての値について足す」ための目印なので、どの文字で書いても同じ数を表しますが、ここでは文字を付け替えずに済むよう、左辺と同じ$k_i'$のまま書いています。
 
 *証明*（$n$についての数学的帰納法）：次の2つを示します。
 
-**(i) $n=1$のとき**：(L$_1$)の左辺は$\sum_{k_1'}a_1(k_1')$、右辺も$\sum_{k_1'}a_1(k_1')$で、一致します。
+**(i) $n=1$のとき**：(III-1a) で $n=1$ とした式の左辺は$\sum_{k_1'}a_1(k_1')$、右辺も$\sum_{k_1'}a_1(k_1')$で、一致します。
 
 **(ii) $n-1$で成り立つなら、$n$でも成り立つ**：$n-1$のときの式（帰納法の仮定）は：
 
 $$
-\sum_{k_1'}\cdots\sum_{k_{n-1}'}\ \prod_{i=1}^{n-1}a_i(k_i')=\prod_{i=1}^{n-1}\Big(\sum_{k_i'}a_i(k_i')\Big)\tag{L$_{n-1}$}
+\sum_{k_1'}\cdots\sum_{k_{n-1}'}\ \prod_{i=1}^{n-1}a_i(k_i')=\prod_{i=1}^{n-1}\Big(\sum_{k_i'}a_i(k_i')\Big)\tag{III-1b}
 $$
 
-これを使って(L$_n$)を示します。
+これを使って(III-1a)を示します。
 
 *ステップa（最後の因子を総積から外に出す）*：総積の定義から、$n$個の積は「$n-1$個の積」と「$n$個目の因子」の積です：
 
@@ -543,7 +541,7 @@ $$
 \prod_{i=1}^na_i(k_i')=\Big[\prod_{i=1}^{n-1}a_i(k_i')\Big]\,a_n(k_n')
 $$
 
-*ステップb（一番内側の和の外に出す）*：(L$_n$)の左辺で、一番内側の和は$\sum_{k_n'}$です。ステップaの角括弧は$k_n'$を含まないので、$k_n'$について足すときは定数として扱えて、和の外に出せます（たとえば$\sum_kc\,b(k)=c\sum_kb(k)$と同じです）：
+*ステップb（一番内側の和の外に出す）*：(III-1a)の左辺で、一番内側の和は$\sum_{k_n'}$です。ステップaの角括弧は$k_n'$を含まないので、$k_n'$について足すときは定数として扱えて、和の外に出せます（たとえば$\sum_kc\,b(k)=c\sum_kb(k)$と同じです）：
 
 $$
 \sum_{k_1'}\cdots\sum_{k_{n-1}'}\sum_{k_n'}\Big[\prod_{i=1}^{n-1}a_i(k_i')\Big]a_n(k_n')=\sum_{k_1'}\cdots\sum_{k_{n-1}'}\Big[\prod_{i=1}^{n-1}a_i(k_i')\Big]\Big(\sum_{k_n'}a_n(k_n')\Big)
@@ -555,7 +553,7 @@ $$
 =\Big(\sum_{k_n'}a_n(k_n')\Big)\cdot\sum_{k_1'}\cdots\sum_{k_{n-1}'}\ \prod_{i=1}^{n-1}a_i(k_i')
 $$
 
-*ステップd（帰納法の仮定を使う）*：後ろの部分は(L$_{n-1}$)の左辺そのものなので、(L$_{n-1}$)の右辺に置き換えます：
+*ステップd（帰納法の仮定を使う）*：後ろの部分は(III-1b)の左辺そのものなので、(III-1b)の右辺に置き換えます：
 
 $$
 =\Big(\sum_{k_n'}a_n(k_n')\Big)\cdot\prod_{i=1}^{n-1}\Big(\sum_{k_i'}a_i(k_i')\Big)
@@ -567,9 +565,9 @@ $$
 =\prod_{i=1}^n\Big(\sum_{k_i'}a_i(k_i')\Big)
 $$
 
-これは(L$_n$)の右辺です。したがって、(L$_{n-1}$)が成り立てば(L$_n$)も成り立ちます。
+これは(III-1a)の右辺です。したがって、(III-1b)が成り立てば(III-1a)も成り立ちます。
 
-**結論**：(i)から$n=1$で成り立ち、(ii)から$n=1$で成り立てば$n=2$で、$n=2$で成り立てば$n=3$で、…と順に成り立つので、数学的帰納法により、すべての$n\ge1$で(L$_n$)が成り立ちます。$n=2$の場合が、Part III §2-eのステップ3です。
+**結論**：(i)から$n=1$で成り立ち、(ii)から$n=1$で成り立てば$n=2$で、$n=2$で成り立てば$n=3$で、…と順に成り立つので、数学的帰納法により、すべての$n\ge1$で(III-1a)が成り立ちます。$n=2$の場合が、Part III §2-eのステップ3です。
 
 **(III-1)の一般化**：
 
@@ -673,7 +671,7 @@ $$
 (U_1\otimes U_2)(V_1\otimes V_2)=U_1V_1\otimes U_2V_2
 $$
 
-これを付録A-1 では (A-1) として、一般の大きさで扱います。
+このように、同じ因子に作用する行列を、作用の順序を保ってまとめられます。
 
 <a id="p3-2g"></a>
 
@@ -737,7 +735,7 @@ $$
 
 ## 3. $M_{x^\ast}$を各項に作用させる
 
-(III-1) $(A\otimes B)(|u\rangle\otimes|v\rangle)=A|u\rangle\otimes B|v\rangle$ で$A=P_{x^\ast}$、$B=I$、$|u\rangle=|x_i\rangle$、$|v\rangle=|f(x_i)\rangle$とし、Part IIの結果 $P_{x^\ast}|x_i\rangle=\delta_{x^\ast,x_i}|x^\ast\rangle$ と$I|f(x_i)\rangle=|f(x_i)\rangle$を使います：
+(III-1) $(A\otimes B)(|u\rangle\otimes|v\rangle)=A|u\rangle\otimes B|v\rangle$ で$A=P_{x^\ast}$、$B=I$、$|u\rangle=|x_i\rangle$、$|v\rangle=|f(x_i)\rangle$とし、(II-2) $P_{x^\ast}|x_i\rangle=\delta_{x^\ast,x_i}|x^\ast\rangle$ と$I|f(x_i)\rangle=|f(x_i)\rangle$を使います：
 
 $$
 M_{x^\ast}\big(|x_i\rangle|f(x_i)\rangle\big)=\big(P_{x^\ast}|x_i\rangle\big)\otimes\big(I|f(x_i)\rangle\big)=\delta_{x^\ast,x_i}\,|x^\ast\rangle|f(x_i)\rangle\tag{III-2}
@@ -758,12 +756,10 @@ $$
 が成り立ちます（線形性）。これを繰り返し使うと、和についても
 
 $$
-M_{x^\ast}\Big(\sum_ic_i|v_i\rangle\Big)=\sum_ic_i\,M_{x^\ast}|v_i\rangle
+M_{x^\ast}\Big(\sum_ic_i|v_i\rangle\Big)=\sum_ic_i\,M_{x^\ast}|v_i\rangle\tag{III-3}
 $$
 
 です。これは$M_{x^\ast}$が射影演算子であることとは関係なく、行列で表されるすべての演算子（量子ゲートを含む）について成り立つ性質です。
-
----
 
 ---
 
@@ -791,10 +787,10 @@ $$
 
 ## 1. 一般の状態の展開
 
-入力レジスタと結果レジスタを合わせた一般の状態を、計算基底で
+入力レジスタと結果レジスタを合わせた規格化された一般の純粋状態を、計算基底で
 
 $$
-|\Phi\rangle=\sum_{x,y}c_{x,y}\,|x\rangle|y\rangle
+|\Phi\rangle=\sum_{x,y}c_{x,y}\,|x\rangle|y\rangle\tag{IV-0}
 $$
 
 と展開します（$x=0,\dots,d_A-1$ は入力、$y=0,\dots,d_B-1$ は結果の基底ラベル、$c_{x,y}$ は複素数の係数。$|\Phi\rangle\in\mathcal H_A\otimes\mathcal H_B$）。以下、一般の $x$ について $P_x:=|x\rangle\langle x|\in\mathbb C^{d_A\times d_A}$、$M_x:=P_x\otimes I\in\mathbb C^{d_Ad_B\times d_Ad_B}$ と書きます（$x=x^\ast$ なら Part II・Part III の $P_{x^\ast}$、$M_{x^\ast}$）。
@@ -803,13 +799,13 @@ $$
 
 ## 2. 仮定：ボルン則
 
-**全体を計算基底で測定したとき、$(x,y)$が得られる確率は$|c_{x,y}|^2$である。** これは量子力学の公理（ボルン則）で、このノートで物理の仮定を使うのはここだけです。
+**物理的仮定（ボルン則）**。規格化された状態を正規直交基底で測ると、各結果の確率は対応する係数の絶対値の2乗です。(IV-0) で全体を計算基底で測れば、結果 $(x,y)$ の確率は $|c_{x,y}|^2$ です。この仮定が与えるのは結果の分布です。測定後の状態はここでは決めません。
 
 <a id="p4-3"></a>
 
 ## 3. 入力レジスタだけを測定する場合
 
-入力が$x$になるのは、結果レジスタの値$y$が何であっても$(x,y)$が出た場合です。これらは互いに重ならない（同時には起こらない）ので、確率を足し合わせて：
+全体を測って入力の値だけを読むとき、同じ $x$ に対応する事象 $(x,y)$ は $y$ ごとに排反です。入力の計算基底だけを測る場合にもこの周辺分布を使うのが、局所測定に対するボルン則です。ここで一致を求めるのは入力の統計だけです。
 
 $$
 P(x)=\sum_y|c_{x,y}|^2\tag{IV-1}
@@ -836,7 +832,7 @@ $$
 $\delta_{x,x'}$は$x'=x$のときだけ$1$なので、$x'$についての和は$x'=x$の項だけが残ります：
 
 $$
-(P_x\otimes I)|\Phi\rangle=\sum_yc_{x,y}\,|x\rangle|y\rangle
+(P_x\otimes I)|\Phi\rangle=\sum_yc_{x,y}\,|x\rangle|y\rangle\tag{IV-1a}
 $$
 
 <a id="p4-5"></a>
@@ -890,34 +886,33 @@ $$
 です。各$y$について、$y'$の和は$y'=y$の項だけが残るので：
 
 $$
-\big\|(P_x\otimes I)|\Phi\rangle\big\|^2=\sum_yc_{x,y}^\ast c_{x,y}=\sum_y|c_{x,y}|^2
+\big\|(P_x\otimes I)|\Phi\rangle\big\|^2=\sum_yc_{x,y}^\ast c_{x,y}=\sum_y|c_{x,y}|^2\tag{IV-3}
 $$
 
 <a id="p4-7"></a>
 
 ## 7. 結論
 
-(IV-1) $P(x)=\sum_y|c_{x,y}|^2$ と、§6 の結果 $\big\|(P_x\otimes I)|\Phi\rangle\big\|^2=\sum_y|c_{x,y}|^2$ の右辺が同じなので：
+(IV-1) $P(x)=\sum_y|c_{x,y}|^2$ と、(IV-3) $\big\|(P_x\otimes I)|\Phi\rangle\big\|^2=\sum_y|c_{x,y}|^2$ の右辺が同じなので：
 
 $$
-\boxed{P(x)=\big\|(P_x\otimes I)|\Phi\rangle\big\|^2}
+\boxed{P(x)=\big\|(P_x\otimes I)|\Phi\rangle\big\|^2}\tag{IV-4}
 $$
 
 **取り出した成分のノルムの2乗が、入力レジスタの測定確率です。** 物理の仮定はボルン則（Part IV §2）だけで、それ以外は線形代数から導かれています。
 
-（**補足**（付録A-2・A-3 で使います）：Part IIの$P_x^\dagger=P_x$、$P_x^2=P_x$と、$I^\dagger=I$、$I^2=I$に、共役転置の性質$(A\otimes B)^\dagger=A^\dagger\otimes B^\dagger$（付録A-1の補題3）と混合積の公式(A-1)（付録A-1）を使うと
+**補足（射影の性質）**。(IV-1a) では、係数のうち入力が $x$ のものだけが残ります。したがって計算基底の順に並べた $M_x$ は実対角行列で、対角成分は $0$ または $1$ です。共役転置しても、各対角成分を二乗しても変わりません。
 
 $$
-(P_x\otimes I)^\dagger(P_x\otimes I)=(P_x^\dagger\otimes I^\dagger)(P_x\otimes I)=P_x^\dagger P_x\otimes I^\dagger I=P_x^2\otimes I=P_x\otimes I
+M_x^\dagger=M_x,\qquad M_x^2=M_x,\qquad M_x^\dagger M_x=M_x.\tag{IV-5}
 $$
 
-となります。また、ケット$M|\Phi\rangle$のブラは$\langle\Phi|M^\dagger$（積の共役転置は順序が逆）なので、$M=P_x\otimes I$とすると
+列ベクトルの各成分を複素共役にして行に並べると、積 $M_x|\Phi\rangle$ のブラは $\langle\Phi|M_x^\dagger$ です。(IV-4) にノルムの定義と (IV-5) を順に使います。
 
 $$
-\|M|\Phi\rangle\|^2=\langle\Phi|M^\dagger M|\Phi\rangle=\langle\Phi|(P_x\otimes I)|\Phi\rangle
+P(x)=\|M_x|\Phi\rangle\|^2=\langle\Phi|M_x^\dagger M_x|\Phi\rangle=\langle\Phi|M_x|\Phi\rangle.\tag{IV-6}
 $$
 
-とも書けます。上の式から $M_x^\dagger M_x=M_x$ なので、確率は $P(x)=\|M_x\Phi\|^2=\langle\Phi|M_x|\Phi\rangle$ です。）この形から、全部の$x$について確率を足すと$1$になること、測定した後の状態がどうなるかは、付録Aの A-2 節・A-3 節で扱います。
 
 ---
 
@@ -925,7 +920,7 @@ $$
 
 # Part V：$|\Psi\rangle$に当てはめる
 
-Part III §4の線形性 $M\big(\sum_ic_i|v_i\rangle\big)=\sum_ic_i\,M|v_i\rangle$ で、$M_{x^\ast}$をPart Iの$|\Psi\rangle$の和の各項に作用させます：
+(III-3) の線形性 $M\big(\sum_ic_i|v_i\rangle\big)=\sum_ic_i\,M|v_i\rangle$ で、$M_{x^\ast}$を(I-2) の$|\Psi\rangle$の和の各項に作用させます：
 
 $$
 M_{x^\ast}|\Psi\rangle=M_{x^\ast}\Big(\frac1{\sqrt N}\sum_{i=1}^N|x_i\rangle|f(x_i)\rangle\Big)=\frac1{\sqrt N}\sum_{i=1}^NM_{x^\ast}\big(|x_i\rangle|f(x_i)\rangle\big)
@@ -946,7 +941,7 @@ $$
 です。$x_1,\dots,x_N$はすべて異なり、正解$x^\ast$はその中にちょうど1つあるので、$\delta_{x^\ast,x_i}=1$となる$i$はただ1つで、ほかの項はすべて零です。残る項では$x_i=x^\ast$なので$f(x_i)=f(x^\ast)$です：
 
 $$
-\boxed{M_{x^\ast}|\Psi\rangle=\frac1{\sqrt N}\,|x^\ast\rangle|f(x^\ast)\rangle}
+\boxed{M_{x^\ast}|\Psi\rangle=\frac1{\sqrt N}\,|x^\ast\rangle|f(x^\ast)\rangle}\tag{V-1}
 $$
 
 ---
@@ -955,7 +950,7 @@ $$
 
 # Part VI：ノルムの2乗を取る
 
-Part IV §7から、$P(x^\ast)=\|M_{x^\ast}|\Psi\rangle\|^2$です。Part Vのベクトルのブラは、係数$\frac1{\sqrt N}$を複素共役にしたもの（実数なのでそのまま）を使って$\frac1{\sqrt N}\langle x^\ast|\langle f(x^\ast)|$です：
+(IV-4) から、$P(x^\ast)=\|M_{x^\ast}|\Psi\rangle\|^2$です。(V-1) のベクトルのブラは、係数$\frac1{\sqrt N}$を複素共役にしたもの（実数なのでそのまま）を使って$\frac1{\sqrt N}\langle x^\ast|\langle f(x^\ast)|$です：
 
 $$
 P(x^\ast)=\frac1{\sqrt N}\cdot\frac1{\sqrt N}\,\big(\langle x^\ast|\langle f(x^\ast)|\big)\big(|x^\ast\rangle|f(x^\ast)\rangle\big)
@@ -964,7 +959,7 @@ $$
 (IV-2) $(\langle a|\langle b|)(|c\rangle|d\rangle)=\langle a|c\rangle\langle b|d\rangle$ から、括弧の部分は$\langle x^\ast|x^\ast\rangle\,\langle f(x^\ast)|f(x^\ast)\rangle$で、どちらも規格化された基底ベクトルなので$1\cdot1=1$です。したがって：
 
 $$
-\boxed{P(x^\ast)=\frac1N}
+\boxed{P(x^\ast)=\frac1N}\tag{VI-1}
 $$
 
 ---
@@ -982,16 +977,16 @@ $$
 の場合、$U_f$を掛けた後の状態は、$U_f$が線形で$U_f|x_i\rangle|0\cdots0\rangle=|x_i\rangle|f(x_i)\rangle$なので
 
 $$
-U_f\Big(\sum_i\alpha_i|x_i\rangle\Big)|0\cdots0\rangle=\sum_i\alpha_i\,U_f|x_i\rangle|0\cdots0\rangle=\sum_i\alpha_i|x_i\rangle|f(x_i)\rangle
+U_f\Big[\Big(\sum_i\alpha_i|x_i\rangle\Big)\otimes|0\cdots0\rangle\Big]=\sum_i\alpha_i\,U_f|x_i\rangle|0\cdots0\rangle=\sum_i\alpha_i|x_i\rangle|f(x_i)\rangle\tag{VII-1}
 $$
 
-です。Part Vの$\frac1{\sqrt N}$が$\alpha_i$に置き換わるだけなので、Part Vと同じ計算（$\alpha_i$は定数なので外に出る）で、$M_{x^\ast}$を作用させると
+です。(VII-1) の右辺に $M_{x^\ast}$ を作用させます。(III-3) で係数を外に出し、(III-2) を代入すると、$x_i=x^\ast$ を満たす唯一の項が残ります。
 
 $$
-M_{x^\ast}\sum_i\alpha_i|x_i\rangle|f(x_i)\rangle=\sum_i\alpha_i\,\delta_{x^\ast,x_i}\,|x^\ast\rangle|f(x_i)\rangle=\alpha_{x^\ast}|x^\ast\rangle|f(x^\ast)\rangle
+M_{x^\ast}\sum_i\alpha_i|x_i\rangle|f(x_i)\rangle=\sum_i\alpha_i\,\delta_{x^\ast,x_i}\,|x^\ast\rangle|f(x_i)\rangle=\alpha_{x^\ast}|x^\ast\rangle|f(x^\ast)\rangle\tag{VII-2}
 $$
 
-が残ります（$\alpha_{x^\ast}$は$x_i=x^\ast$となる$i$の$\alpha_i$）。Part VIと同じ計算で、ブラの係数は複素共役$\alpha_{x^\ast}^\ast$になり（$\alpha_{x^\ast}$は一般に複素数）、(IV-2) $(\langle a|\langle b|)(|c\rangle|d\rangle)=\langle a|c\rangle\langle b|d\rangle$ から
+ここで $\alpha_{x^\ast}$ は $x_i=x^\ast$ を満たす $i$ の $\alpha_i$ を表します。(IV-4) に (VII-2) を入れます。ブラの係数は複素共役になり、(IV-2) で内積が分かれます。
 
 $$
 P(x^\ast)=\alpha_{x^\ast}^\ast\alpha_{x^\ast}\,\langle x^\ast|x^\ast\rangle\langle f(x^\ast)|f(x^\ast)\rangle=\alpha_{x^\ast}^\ast\alpha_{x^\ast}\cdot1\cdot1
@@ -1000,12 +995,12 @@ $$
 です。つまり：
 
 $$
-\boxed{P(x^\ast)=|\alpha_{x^\ast}|^2}
+\boxed{P(x^\ast)=|\alpha_{x^\ast}|^2}\tag{VII-3}
 $$
 
-これは、$U_f$を掛ける前に入力レジスタを測定した場合の確率と同じです。**$U_f$は各候補に$|f(x_i)\rangle$というラベルを付けるだけで、入力の振幅$\alpha_i$を変えない**ので、関数を計算しても正解の確率は増えません。均等な重ね合わせでは$\alpha_{x^\ast}=\frac1{\sqrt N}$なので$\frac1N$です。正解の確率を大きくするには、振幅$\alpha_i$そのものを動かす別の操作（グローバー探索の位相オラクルと拡散演算子）が必要です。
+計算前の入力を計算基底で測っても、ボルン則から同じ確率になります。$U_f$ は異なる入力の項を混ぜず、各項の結果レジスタに規格化されたラベルを付けるからです。候補外の入力は展開に現れないので、その確率は $0$ です。均等な場合は $|\alpha_{x^\ast}|^2=|1/\sqrt N|^2=1/N$ となり、(VI-1) と一致します。
 
-なお、入力レジスタを**単独で**測る確率は変わりませんが、結果レジスタとの間には相関が生まれます（均等な重ね合わせでは、$f$ が定数でなければ、$U_f$ は入力と結果をエンタングルさせる。一般の振幅では、振幅が零でない入力の上で $f$ が**複数の値を取る場合に限って**相関が生まれます。たとえば入力が $|0\rangle$ だけなら、非定数の $f$ でも出力は $|0\rangle|f(0)\rangle$ の積状態です。付録B-3）。結果レジスタを測ると入力レジスタの状態が変わることは、付録Bの B-2 節・B-3 節で扱います。
+この一致は入力の**計算基底**での確率についてです。別の基底で測るときにも一致するか、結果レジスタと相関が生じるかは、零でない振幅にどんなラベルが付くかに関係します。
 
 ---
 
@@ -1033,13 +1028,13 @@ $$
 候補は$x\in\{00,01,10,11\}$（$N=4$、入力レジスタは2量子ビット）、正解は$x^\ast=11$、関数は正解に印を付ける
 
 $$
-f(x)=\begin{cases}1&(x=11)\\0&(x\ne11)\end{cases}
+f(x)=\begin{cases}1&(x=11)\\0&(x\ne11)\end{cases}\tag{VIII-1}
 $$
 
-とします（結果レジスタは1量子ビット）。Part Iの状態は：
+とします（結果レジスタは1量子ビット）。(I-2) の状態は：
 
 $$
-|\Psi\rangle=\tfrac12\big(|00\rangle|0\rangle+|01\rangle|0\rangle+|10\rangle|0\rangle+|11\rangle|1\rangle\big)=\tfrac12\big(|000\rangle+|010\rangle+|100\rangle+|111\rangle\big)
+|\Psi\rangle=\tfrac12\big(|00\rangle|0\rangle+|01\rangle|0\rangle+|10\rangle|0\rangle+|11\rangle|1\rangle\big)=\tfrac12\big(|000\rangle+|010\rangle+|100\rangle+|111\rangle\big)\tag{VIII-2}
 $$
 
 （最初の2文字が入力、最後の1文字が結果です。）
@@ -1056,7 +1051,7 @@ $$
 | 恒等演算子 | $I_2$ | $2\times2$ の単位行列 |
 | 測定の演算子 | $M_{11}=P_{11}\otimes I_2$ | $8\times8$ の行列 |
 
-候補の個数は $N=4=d_A$ で、すべての基底が候補です。行列のテンソル積は $(P_{11}\otimes I_2)_{(k,l),(k',l')}=(P_{11})_{kk'}(I_2)_{ll'}$（Part III §2-d）で、行と列の番号 $(k,l)$ は $2k+l$ の順に並べます（$k$ が入力、$l$ が結果）。
+候補の個数は $N=4=d_A$ で、すべての基底が候補です。行列のテンソル積は $(P_{11}\otimes I_2)_{(k,l),(k',l')}=(P_{11})_{kk'}(I_2)_{ll'}$（Part III §2-d）で、行と列の添字 $(k,l)$ は $2k+l$ の順に並べます（$k$ が入力、$l$ が結果）。
 
 <a id="p8-2"></a>
 
@@ -1084,7 +1079,7 @@ $$
 
 ## 3. 射影演算子を行列で書く
 
-（この節では、行列の行と列を **1 から**数えます。Part III §2 の組の番号 $(k,l)$ は 0 から数えました。）
+（この節では、行列の行と列を **1 から**数えます。Part III §2 の組の添字 $(k,l)$ は 0 から数えました。）
 
 **$P_{11}$**：Part IIの定義から、$P_{11}=|11\rangle\langle11|$は、ケット（列ベクトル）とブラ（行ベクトル）の積です。$|11\rangle=(0,0,0,1)^T$ のブラは、成分が実数なので、そのまま横にした$\langle11|=(0,0,0,1)$です。
 
@@ -1153,7 +1148,7 @@ $$
 M_{11}|\Psi\rangle=\tfrac12|111\rangle
 $$
 
-(a)と(b)は一致しました。また、これは、Part Vの式$\frac1{\sqrt N}|x^\ast\rangle|f(x^\ast)\rangle$で、$N=4$、$x^\ast=11$、$f(x^\ast)=1$としたものにもなっています（$\frac1{\sqrt4}=\frac12$、$|x^\ast\rangle|f(x^\ast)\rangle=|11\rangle|1\rangle=|111\rangle$）。
+(a)と(b)は一致しました。また、これは、(V-1) $\frac1{\sqrt N}|x^\ast\rangle|f(x^\ast)\rangle$で、$N=4$、$x^\ast=11$、$f(x^\ast)=1$としたものにもなっています（$\frac1{\sqrt4}=\frac12$、$|x^\ast\rangle|f(x^\ast)\rangle=|11\rangle|1\rangle=|111\rangle$）。
 
 <a id="p8-5"></a>
 
@@ -1170,16 +1165,16 @@ $$
 **(b) 内積で**：Part VIと同じく、係数$\frac12$（実数）と基底ベクトルに分けて、
 
 $$
-P(11)=\big\|\tfrac12|111\rangle\big\|^2=\tfrac12\cdot\tfrac12\,\langle111|111\rangle=\tfrac14\cdot1=\tfrac14
+P(11)=\big\|\tfrac12|111\rangle\big\|^2=\tfrac12\cdot\tfrac12\,\langle111|111\rangle=\tfrac14\cdot1=\tfrac14\tag{VIII-3}
 $$
 
-です（$\langle111|111\rangle=1$：規格化された基底ベクトルの内積）。(a)と(b)は一致し、Part VIの$\frac1N$で$N=4$としたものとも一致します。
+です（$\langle111|111\rangle=1$：規格化された基底ベクトルの内積）。(a)と(b)は一致し、(VI-1) の$\frac1N$で$N=4$としたものとも一致します。
 
 <a id="p8-6"></a>
 
 ## 6. ほかの候補
 
-正解が$11$以外でも、同じ計算で確かめます。入力が$x$の項だけを残す演算子$M_x=P_x\otimes I_2$は、この Part の §3 と同じ作り方で、「入力が$x$である2つの基底の位置が$1$、ほかが$0$」の対角行列です。$|\Psi\rangle$の8個の成分を、**入力が同じもの2個ずつ**（入力$00$は1・2番目、$01$は3・4番目、$10$は5・6番目、$11$は7・8番目）に区切って見ます。
+(VIII-1) の正解は $11$ に固定し、ほかの入力が出る確率も求めます。入力が$x$の項だけを残す演算子$M_x=P_x\otimes I_2$は、この Part の §3 と同じ作り方で、「入力が$x$である2つの基底の位置が$1$、ほかが$0$」の対角行列です。$|\Psi\rangle$の8個の成分を、**入力が同じもの2個ずつ**（入力$00$は1・2番目、$01$は3・4番目、$10$は5・6番目、$11$は7・8番目）に区切って見ます。
 
 $$
 |\Psi\rangle=\tfrac12\big(\underbrace{1,\ 0}_{x=00},\ \underbrace{1,\ 0}_{x=01},\ \underbrace{1,\ 0}_{x=10},\ \underbrace{0,\ 1}_{x=11}\big)^T
@@ -1196,7 +1191,7 @@ $$
 
 $M_x|\Psi\rangle$も、同じペアだけを残したベクトルです。
 
-| 正解$x^\ast$ | $M_{x^\ast}\lvert\Psi\rangle$ | ノルムの2乗 |
+| 入力 $x$ | $M_{x}\lvert\Psi\rangle$ | ノルムの2乗 |
 |---|---|---|
 | $00$ | $\tfrac12\lvert000\rangle$（1番目だけ） | $\tfrac14$ |
 | $01$ | $\tfrac12\lvert010\rangle$（3番目だけ） | $\tfrac14$ |
@@ -1209,7 +1204,7 @@ $M_x|\Psi\rangle$も、同じペアだけを残したベクトルです。
 
 *左：$|\Psi\rangle$ の8成分（橙は入力が $11$ の基底）。中：$M_{11}|\Psi\rangle=\frac12|111\rangle$（入力が $11$ の成分だけが残る）。右：入力 $x$ の確率はどれも $\frac14=\frac1N$。図を描くときに、成分と確率を本文の式で確かめています。*
 
-**この先**：入力レジスタを測った**後**の状態は付録Aの A-3 節、結果レジスタを測るとどうなるか、$|\Psi\rangle$ がどれだけエンタングルしているかは付録B、教科書の式と Qiskit の並び順の違いは付録Cで扱います。
+ここまでで求めたのは、測定で得る確率です。次に、実際に得た値を条件にして、その後の状態を記述します。
 
 ---
 
@@ -1222,7 +1217,7 @@ $M_x|\Psi\rangle$も、同じペアだけを残したベクトルです。
 3. Part IV：取り出した成分のノルムの2乗が確率（ボルン則と、テンソル積の内積$\big(\langle a|\langle b|\big)\big(|c\rangle|d\rangle\big)=\langle a|c\rangle\langle b|d\rangle$から）。物理の仮定はボルン則だけ。
 4. Part V：$|\Psi\rangle$の和の各項に作用させると、$\delta_{x^\ast,x_i}$で正解の1項だけが残り$\frac1{\sqrt N}|x^\ast\rangle|f(x^\ast)\rangle$。
 5. Part VI：そのノルムの2乗が$P(x^\ast)=\frac1N$。
-6. Part VII：一般の入力では$P(x^\ast)=|\alpha_{x^\ast}|^2$で、$U_f$は入力の振幅を変えない。
+6. Part VII：一般の入力では$P(x^\ast)=|\alpha_{x^\ast}|^2$で、$U_f$は入力の計算基底での確率を変えない。
 7. Part VIII：4候補の例で、行列$P_{11}\otimes I_2$（第7・第8対角成分だけが1）を使って$\frac14$になることを確認。
 
 ---
@@ -1309,7 +1304,7 @@ $$
 |u\rangle\otimes(|v_1\rangle+|v_2\rangle)=|u\rangle\otimes|v_1\rangle+|u\rangle\otimes|v_2\rangle
 $$
 
-どの式も、テンソル積の定義（成分は $u_kv_l$）から、成分ごとに確かめられます。第 $(k,l)$ 成分を、定義 $(|u\rangle\otimes|v\rangle)_{(k,l)}=u_kv_l$ で計算すると
+どの式も、テンソル積の定義（成分は $u_kv_l$）から、成分ごとに確かめられます。第 $(k,l)$ 成分を、定義 $(|u\rangle\otimes|v\rangle)_{(k,l)}=u_kv_l$ に沿って書き、数の積の結合法則を使います。
 
 $$
 \big((c|u\rangle)\otimes|v\rangle\big)_{(k,l)}=(cu_k)\,v_l=c\,(u_kv_l)=\big(c\,(|u\rangle\otimes|v\rangle)\big)_{(k,l)}
@@ -1454,7 +1449,7 @@ $$
 =P_0P_0\otimes I_2I_2+P_0P_1\otimes I_2X+P_1P_0\otimes XI_2+P_1P_1\otimes XX
 $$
 
-です。ここで、$2\times2$ の行列の積を直接計算すると
+です。$P_0,P_1$ は対角行列なので、同じ位置の対角成分を掛けます。各位置で一方は $1$、他方は $0$ です。
 
 $$
 P_0P_0=P_0,\qquad P_1P_1=P_1,\qquad P_0P_1=\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}0&0\\0&1\end{pmatrix}=\begin{pmatrix}0&0\\0&0\end{pmatrix},\qquad P_1P_0=0
@@ -1516,7 +1511,7 @@ $$
 (A\otimes B)^T=A^T\otimes B^T,\qquad(A\otimes B)^\dagger=A^\dagger\otimes B^\dagger
 $$
 
-**証明**：転置の定義は「行と列の番号を入れ替える」、共役転置の定義は「さらに複素共役を取る」です：$(X^T)_{\alpha\beta}=X_{\beta\alpha}$、$(X^\dagger)_{\alpha\beta}=X_{\beta\alpha}^\ast$。まず転置の成分を、行の番号 $(k,l)$、列の番号 $(k',l')$ で計算します。
+**証明**：転置の定義は「行と列の添字を入れ替える」、共役転置の定義は「さらに複素共役を取る」です：$(X^T)_{\alpha\beta}=X_{\beta\alpha}$、$(X^\dagger)_{\alpha\beta}=X_{\beta\alpha}^\ast$。まず転置の成分を、行の添字 $(k,l)$、列の添字 $(k',l')$ で計算します。
 
 $$
 \big[(A\otimes B)^T\big]_{(k,l),(k',l')}=(A\otimes B)_{(k',l'),(k,l)}=A_{k'k}\,B_{l'l}=(A^T)_{kk'}\,(B^T)_{ll'}
@@ -1665,7 +1660,7 @@ $$
 
 **証明**：Part III §2-f の定義（成分で書いたもの。3つ目の因子の次元は $s$、成分の添字は $r$）を使います。$u\otimes v\otimes w$ の第 $(k,l,r)$ 成分は $u_kv_lw_r$、$A\otimes B\otimes C$ の第 $(k,l,r),(k',l',r')$ 成分は $A_{kk'}B_{ll'}C_{rr'}$ です。左辺の第 $(k,l,r)$ 成分を、行列とベクトルの積の定義で計算します。
 
-*(1) 積の定義*：すべての列の番号 $(k',l',r')$ について足して
+*(1) 積の定義*：すべての列の添字 $(k',l',r')$ について足して
 
 $$
 \big[(A\otimes B\otimes C)(u\otimes v\otimes w)\big]_{(k,l,r)}=\sum_{k',l',r'}A_{kk'}B_{ll'}C_{rr'}\;u_{k'}v_{l'}w_{r'}
@@ -2198,8 +2193,10 @@ $$
 
 結果を記録しない場合は、起こりうる各結果と、それぞれが出る確率を、**合わせて**扱う必要があります（実験では、記録せずに次の操作に使うことがあります）。合わせたものを表すために、状態を行列で表します。結果を記録しない場合の観測量の期待値を、行列でまとめて表す方法を見ます。観測量 $A$ は、$\mathcal H$ 上のエルミート行列（$d\times d$）です。結果を記録しない場合の期待値は、各結果 $m$ の状態 $|\Phi_m\rangle$ での期待値を、確率 $P(m)$ で平均したものです。
 
+以下、条件付き状態や条件付き確率を含む和では、$P(m)>0$ の結果だけを足すと約束します。
+
 $$
-\langle A\rangle=\sum_mP(m)\,\langle\Phi_m|A|\Phi_m\rangle\tag{A-8}
+\langle A\rangle=\sum_{m:P(m)>0}P(m)\,\langle\Phi_m|A|\Phi_m\rangle\tag{A-8}
 $$
 
 (A-8) の意味を確かめます。出発点は、物理量の期待値の定義です。物理量 $X$ が、値 $x_i$ を確率 $p_i$ で取るとき、$X$ の期待値は、値と確率の積の和です。
@@ -2474,7 +2471,7 @@ $$
 \begin{pmatrix}-1&0\\0&0\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}-x\\0\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}
 $$
 
-$x=0$ で、$|a_2\rangle=\begin{pmatrix}0\\1\end{pmatrix}$ です。求めた $a_j$ と $|a_j\rangle$ で、$A|a_j\rangle$ を計算すると、次のようになります。
+$x=0$ で、$|a_2\rangle=\begin{pmatrix}0\\1\end{pmatrix}$ です。求めた $a_j$ と $|a_j\rangle$ で、$A|a_j\rangle$ の各成分を行と列の積で求め、固有値を掛けた結果と比べます。
 
 $$
 A|a_1\rangle=\begin{pmatrix}2\\0\end{pmatrix}=2\,|a_1\rangle=a_1|a_1\rangle,\qquad A|a_2\rangle=\begin{pmatrix}0\\3\end{pmatrix}=3\,|a_2\rangle=a_2|a_2\rangle
@@ -2514,7 +2511,7 @@ $$
 \begin{pmatrix}1&1\\1&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}x+y\\x+y\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}
 $$
 
-$y=-x$ で、$|a_2\rangle=\dfrac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}$ です。求めた $a_j$ と $|a_j\rangle$ で、$A|a_j\rangle$ を計算すると、次のようになります。
+$y=-x$ で、$|a_2\rangle=\dfrac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}$ です。求めた $a_j$ と $|a_j\rangle$ で、$A|a_j\rangle$ の各成分を行と列の積で求め、固有値を掛けた結果と比べます。
 
 $$
 A|a_1\rangle=\frac{1}{\sqrt2}\begin{pmatrix}3\\3\end{pmatrix}=3\,|a_1\rangle=a_1|a_1\rangle,\qquad A|a_2\rangle=\frac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}=1\cdot|a_2\rangle=a_2|a_2\rangle
@@ -2789,7 +2786,7 @@ $$
 
 これは、期待値の定義 $\sum_ip_ix_i$ そのものです。
 
-**$P(m)=0$ の項**：(A-8) の和には、$P(m)=0$ の $m$ も含まれますが、$P(m)=0$ では $|\Phi_m\rangle$ が定まりません。しかし、① の結果から、規格化された任意の状態 $|\varphi\rangle$ で、$\langle\varphi|A|\varphi\rangle=\sum_ja_jp_j$ です（$p_j=|\langle a_j|\varphi\rangle|^2$）。① の展開 $|\varphi\rangle=\sum_jc_j|a_j\rangle$ と、$|\varphi\rangle$ のブラ $\langle\varphi|=\sum_kc_k^\ast\langle a_k|$ で $\langle\varphi|\varphi\rangle$ を書き、正規直交性 $\langle a_k|a_j\rangle=\delta_{kj}$ で $k=j$ の項だけを残します。
+**$P(m)=0$ の項**：(A-8) で和を制限した理由を確認します。$P(m)=0$ では $|\Phi_m\rangle$ が定まりません。しかし、① の結果から、規格化された任意の状態 $|\varphi\rangle$ で、$\langle\varphi|A|\varphi\rangle=\sum_ja_jp_j$ です（$p_j=|\langle a_j|\varphi\rangle|^2$）。① の展開 $|\varphi\rangle=\sum_jc_j|a_j\rangle$ と、$|\varphi\rangle$ のブラ $\langle\varphi|=\sum_kc_k^\ast\langle a_k|$ で $\langle\varphi|\varphi\rangle$ を書き、正規直交性 $\langle a_k|a_j\rangle=\delta_{kj}$ で $k=j$ の項だけを残します。
 
 $$
 \langle\varphi|\varphi\rangle=\sum_k\sum_jc_k^\ast c_j\,\delta_{kj}=\sum_j|c_j|^2
@@ -2809,7 +2806,7 @@ $$
 \sum_j|a_j|\,p_j\le\max_k|a_k|\sum_jp_j=\max_k|a_k|
 $$
 
-したがって、$P(m)\,\langle\Phi_m|A|\Phi_m\rangle$ は、$|\Phi_m\rangle$ をどう決めても、$0\times(\text{有限})=0$ です。$P(m)\,P(j\mid m)$ も同じで、$P(m)=0$ の項は、和に足しても足さなくても、同じ値なので、$0$ とみなせます。
+確率が零の添字に対して、便宜上どんな単位ベクトルを選んでも、その期待値は有限なので、重みを掛けた寄与は零です。これは和を零で補えるという意味です。条件付き状態や $P(j\mid m)$ 自体には値を割り当てません。
 
 **確認（同じ基底で測る場合）**：$K_m=|a_m\rangle\langle a_m|$（$m=1,\dots,d$）を (A-7) に代入すると、$K_m|\Phi\rangle=|a_m\rangle\langle a_m|\Phi\rangle$（$\langle a_m|\Phi\rangle$ は数）で、$\sqrt{P(m)}=\|K_m\Phi\|=|\langle a_m|\Phi\rangle|$ です。$P(m)>0$ のとき、$e^{i\theta}:=\langle a_m|\Phi\rangle/|\langle a_m|\Phi\rangle|$（$|e^{i\theta}|=1$）と置くと
 
@@ -4947,7 +4944,7 @@ $$
 
 **導出**：
 
-*(P1) 積の共役転置*：Part IV §7 の補足と、(A-27) の前半で使っている式を、成分で示します。$S$ を $n_1\times n_2$、$T$ を $n_2\times n_3$ の行列とします（$S$ の列の数と $T$ の行の数が等しいので、積 $ST$ が定義できます）。$(ST)^\dagger$ は $n_3\times n_1$ の行列で、成分の添字は $r=1,\dots,n_3$、$s=1,\dots,n_1$、積の和の添字は $t=1,\dots,n_2$ です。共役転置の定義から、$(ST)^\dagger$ の $(r,s)$ 成分は、$ST$ の $(s,r)$ 成分の複素共役です。
+*(P1) 積の共役転置*：(IV-6)と、(A-27) の前半で使っている式を、成分で示します。$S$ を $n_1\times n_2$、$T$ を $n_2\times n_3$ の行列とします（$S$ の列の数と $T$ の行の数が等しいので、積 $ST$ が定義できます）。$(ST)^\dagger$ は $n_3\times n_1$ の行列で、成分の添字は $r=1,\dots,n_3$、$s=1,\dots,n_1$、積の和の添字は $t=1,\dots,n_2$ です。共役転置の定義から、$(ST)^\dagger$ の $(r,s)$ 成分は、$ST$ の $(s,r)$ 成分の複素共役です。
 
 $$
 \big((ST)^\dagger\big)_{rs}=\big((ST)_{sr}\big)^\ast
@@ -5235,7 +5232,7 @@ $$
 **入力レジスタの射影測定の場合**：入力レジスタの射影測定は、結果 $m$ を入力の値 $x$ とし、$K_m=M_x$（$M_x=P_x\otimes I$）とする場合です。Part IV §7 の補足の計算を再掲します。補題3 $(A\otimes B)^\dagger=A^\dagger\otimes B^\dagger$ で共役転置を各因子に分け、(A-1) $(A\otimes B)(A'\otimes B')=AA'\otimes BB'$ で積を各因子の積にし、$P_x^\dagger=P_x$、$P_x^2=P_x$、$I^\dagger=I$、$I^2=I$ を使います。
 
 $$
-(P_x\otimes I)^\dagger(P_x\otimes I)=(P_x^\dagger\otimes I^\dagger)(P_x\otimes I)=P_x^\dagger P_x\otimes I^\dagger I=P_x\otimes I\qquad(\text{Part IV §7 の補足：再掲})
+(P_x\otimes I)^\dagger(P_x\otimes I)=(P_x^\dagger\otimes I^\dagger)(P_x\otimes I)=P_x^\dagger P_x\otimes I^\dagger I=P_x\otimes I\qquad(\text{(IV-5) をテンソル積で表示})
 $$
 
 $M_x=P_x\otimes I$ なので、入力レジスタの射影測定では、$E_m$ は測定演算子 $M_x$ に等しいです。
@@ -6029,7 +6026,7 @@ $$
 \sum_mK_m\rho K_m^\dagger\qquad(\text{A-19：再掲})
 $$
 
-(A-50) の分子 $\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger$ を、結果 $m$ でも足すと、$\sum_{m,\alpha}K_{m\alpha}\rho K_{m\alpha}^\dagger$ です。(A-19) の結果の番号 $m$ を組 $(m,\alpha)$ に置き換えた行列で、結果 $m$ も経路 $\alpha$ も記録しない場合の状態です。
+(A-50) の分子 $\sum_\alpha K_{m\alpha}\rho K_{m\alpha}^\dagger$ を、結果 $m$ でも足すと、$\sum_{m,\alpha}K_{m\alpha}\rho K_{m\alpha}^\dagger$ です。(A-19) の結果の添字 $m$ を組 $(m,\alpha)$ に置き換えた行列で、結果 $m$ も経路 $\alpha$ も記録しない場合の状態です。
 
 **環境をトレースアウトする**：$\rho_m$ を、全体の密度行列 $|\Omega_m\rangle\langle\Omega_m|$ の成分から作る方法を書きます。(E1) と同じく、系の計算基底を $|k\rangle$（$k=0,\dots,d-1$）、環境の計算基底を $|l\rangle_E$（$l=0,\dots,r-1$）とし、$|\Omega_m\rangle$ を展開します。
 
@@ -7122,7 +7119,7 @@ $$
 \langle y|y\rangle=\sum_{k=0}^{n-1}|y_k|^2\qquad(\text{グラム・シュミットの直交化の項目の式：再掲})
 $$
 
-各項は $0$ 以上で、$y_k\neq0$ となる項が1つあれば、和は正です。関数では、ベクトル $|y\rangle$ にあたるのが関数 $f$ で、成分の番号 $k$ が点 $t$ に、各項 $|y_k|^2$ が $f(t)^2$ に、和が積分に代わります。ただし、1点には幅がないので、連続でない関数では、$f(t)\neq0$ となる点があっても、積分が正になるとは限りません。そのため、$f(t)^2$ がある正の数より大きくなる、幅のある区間が要ります。連続性は、$f(t)\neq0$ となる点のまわりに、そのような区間があることを示すのに使います。
+各項は $0$ 以上で、$y_k\neq0$ となる項が1つあれば、和は正です。関数では、ベクトル $|y\rangle$ にあたるのが関数 $f$ で、成分の添字 $k$ が点 $t$ に、各項 $|y_k|^2$ が $f(t)^2$ に、和が積分に代わります。ただし、1点には幅がないので、連続でない関数では、$f(t)\neq0$ となる点があっても、積分が正になるとは限りません。そのため、$f(t)^2$ がある正の数より大きくなる、幅のある区間が要ります。連続性は、$f(t)\neq0$ となる点のまわりに、そのような区間があることを示すのに使います。
 
 方針は、そのような区間を1つ見つけ、積分のうち、その区間の部分は正、残りの部分は $0$ 以上であることを使うことです。
 
@@ -11308,7 +11305,7 @@ $$
 U|a_{j'}\rangle=\sum_{k=0}^{d-1}V|k\rangle\,\big(\langle k|\langle0_E|\big)|a_{j'}\rangle+\sum_{j=1}^{dr-d}|b_j\rangle\,\langle a_j|a_{j'}\rangle=|b_{j'}\rangle
 $$
 
-$U$ がユニタリであることを示します。広げた2つの基底に、番号を $i=1,\dots,dr$ とそろえて付け、$|k\rangle\otimes|0_E\rangle$ と $|a_j\rangle$ の組を $\{|f_i\rangle\}$、$V|k\rangle$ と $|b_j\rangle$ の組を $\{|g_i\rangle\}$ と書きます。上の2つの式から、$U|f_i\rangle=|g_i\rangle$ です。ブラ $\langle Uf_i|$ は、(P1) から $\langle f_i|U^\dagger$ です。
+$U$ がユニタリであることを示します。広げた2つの基底に、添字を $i=1,\dots,dr$ とそろえて付け、$|k\rangle\otimes|0_E\rangle$ と $|a_j\rangle$ の組を $\{|f_i\rangle\}$、$V|k\rangle$ と $|b_j\rangle$ の組を $\{|g_i\rangle\}$ と書きます。上の2つの式から、$U|f_i\rangle=|g_i\rangle$ です。ブラ $\langle Uf_i|$ は、(P1) から $\langle f_i|U^\dagger$ です。
 
 $$
 (ST)^\dagger=T^\dagger S^\dagger\qquad(\text{P1：再掲})
@@ -12307,7 +12304,7 @@ $$
 |00\rangle\mapsto|00\rangle,\quad|01\rangle\mapsto|01\rangle,\quad|10\rangle\mapsto|11\rangle,\quad|11\rangle\mapsto|10\rangle
 $$
 
-行列の第 $k$ 列は、添字 $k$ の基底ベクトルの行き先の列ベクトルです（量子ビットの番号の $j$ と区別して、列の番号は $k$ と書きます）。第 $0,1,2,3$ 列に、$|00\rangle,|01\rangle,|10\rangle,|11\rangle$ の行き先を並べると、次の行列です。
+行列の第 $k$ 列は、添字 $k$ の基底ベクトルの行き先の列ベクトルです（量子ビットの添字の $j$ と区別して、列の添字は $k$ と書きます）。第 $0,1,2,3$ 列に、$|00\rangle,|01\rangle,|10\rangle,|11\rangle$ の行き先を並べると、次の行列です。
 
 $$
 \mathrm{CNOT}=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}
@@ -12387,7 +12384,7 @@ Qiskit のコードと教科書の式を突き合わせるときは、最初に�
 
 # 付録D：検算の一覧
 
-このノートの式と数値は、[experiments/measurement_projection/](../../experiments/measurement_projection/README.md) のスクリプトとテスト（52件）、図のスクリプトの `assert` で確かめています。
+このノートの式と数値は、[experiments/measurement_projection/](../../experiments/measurement_projection/README.md) のスクリプトとテスト、図のスクリプトの `assert` で確かめています。
 
 | ノートの箇所 | 確かめたこと | テスト |
 |---|---|---|
@@ -12401,7 +12398,7 @@ Qiskit のコードと教科書の式を突き合わせるときは、最初に�
 | Part V、VI | $M_{x}\lvert\Psi\rangle=\frac1{\sqrt N}\lvert x\rangle\lvert f(x)\rangle$、$P(x)=\frac1N$（3つの $(n_{\mathrm{in}},n_{\mathrm{out}})$） | `test_uniform_superposition_gives_one_over_N` |
 | Part VII | $P(x^\ast)=\lvert\alpha_{x^\ast}\rvert^2$ | `test_general_amplitudes_give_alpha_squared` |
 | Part VIII | $\lvert\Psi\rangle$ の成分、$M_{11}$ の対角、$M_{11}\lvert\Psi\rangle=\frac12\lvert111\rangle$、確率 $\frac14$ | `test_example_8` |
-| Part VIII §2〜§6 | 基底の番号 $4a+2b+c+1$、4つの項の列ベクトル（1・3・5・8番目）、$M_x$ の対角と成分ごとの積、入力ごとのペアの確率 | `test_part8_column_vector_walkthrough` |
+| Part VIII §2〜§6 | 基底の添字 $4a+2b+c+1$、4つの項の列ベクトル（1・3・5・8番目）、$M_x$ の対角と成分ごとの積、入力ごとのペアの確率 | `test_part8_column_vector_walkthrough` |
 | 付録A-1 | $(A\otimes B)(A'\otimes B')=AA'\otimes BB'$（(A-1)）、$\mathrm{CNOT}^2=I$ | `test_mixed_product_of_tensor_products_and_cnot_squared` |
 | 付録A-1 | トレース、転置、共役転置、固有値、行列式、ユニタリ性 | `test_tensor_product_invariants` |
 | 付録A-1 | 大きさの違う組での混合積、$\Pi(A\otimes I_n)\Pi^{-1}=I_n\otimes A$、$\det(A\otimes I_n)=(\det A)^n$、$A\otimes B$ の対角化、3個の固有ベクトルのテンソル積 | `test_swap_permutation_turns_a_kron_i_into_i_kron_a` |
