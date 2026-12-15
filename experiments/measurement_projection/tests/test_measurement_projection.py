@@ -1123,3 +1123,8 @@ def test_uniform_candidates_and_schmidt_weights_by_result():
         np.testing.assert_allclose(U.conj().T @ U, np.eye(len(vectors)), atol=1e-14)
         np.testing.assert_allclose(reconstructed, psi, atol=1e-14)
         np.testing.assert_allclose(reduced, partial_trace(sv, b).data, atol=1e-14)
+        # 入力の準備方向を直接射影し、ラベルの確率の二乗和と比較する。
+        projected = np.kron(mp.density(alpha), np.eye(n)) @ psi
+        return_probability = np.vdot(projected, projected).real
+        assert np.isclose(return_probability, sum(p**2 for p in expected))
+        assert np.isclose(return_probability, np.trace(reduced @ reduced).real)
