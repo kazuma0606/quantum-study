@@ -1128,3 +1128,47 @@ def test_uniform_candidates_and_schmidt_weights_by_result():
         return_probability = np.vdot(projected, projected).real
         assert np.isclose(return_probability, sum(p**2 for p in expected))
         assert np.isclose(return_probability, np.trace(reduced @ reduced).real)
+
+
+def test_hermitian_maximum_and_singular_directions_exact():
+    """付録A・B。固有値の符号・縮退・零、長方形行列の特異方向と共役。"""
+    import sympy as sp
+
+    v = sp.Matrix([1, sp.I]) / sp.sqrt(2)
+    w = v.conjugate()
+    Y = sp.Matrix([[0, -sp.I], [sp.I, 0]])
+    A = sp.diag(Y, -1, 0)
+    B = sp.diag(sp.Matrix.hstack(v, w), 1, 1)
+    assert B.H * B == sp.eye(4)
+    assert B.H * A * B == sp.diag(1, -1, -1, 0)
+    # まだ固有ベクトルでない入力。残差方向の一階の変化を調べる。
+    x = sp.Matrix([1, 0, 1, 1]) / sp.sqrt(3)
+    lam = (x.H * A * x)[0]
+    r = A * x - lam * x
+    t = sp.Symbol("t", real=True)
+    z = x + t * r
+    difference = (z.H * (A - lam * sp.eye(4)) * z)[0]
+    assert lam == -sp.Rational(1, 3)
+    assert sp.Poly(difference, t).degree() == 2
+    assert sp.expand(difference - 2 * t * r.dot(r, hermitian=True)
+                     - t**2 * (r.H * (A - lam * sp.eye(4)) * r)[0]) == 0
+
+    # 係数行列の右特異ベクトルは、結果レジスタのケットに移すときに成分を共役にする。
+    C = sp.Matrix([[1, sp.I], [0, 0]]) / sp.sqrt(2)
+    rho_b = C.T * C.conjugate()
+    assert rho_b == v * v.H
+    assert (v.H * rho_b * v)[0] == 1
+    assert (v.H * C.H * C * v)[0] == 0
+    # 正の固有値が二重で、零固有値もある。共役転置して縦長にした場合も調べる。
+    V = sp.diag(sp.Matrix.hstack(v, w), 1)
+    C = sp.Matrix([[1, 0, 0], [0, 0, 1]]) * V.H / sp.sqrt(2)
+    for matrix, basis in [(C, V[:, [0, 2, 1]]), (C.H, sp.eye(2))]:
+        singular = sp.sqrt(2) / 2
+        gram = matrix.H * matrix
+        positive = basis[:, :2]
+        assert gram * positive == singular**2 * positive
+        left = matrix * positive / singular
+        assert left.H * left == sp.eye(2)
+        assert singular * left * positive.H == matrix
+        if basis.cols > 2:
+            assert matrix * basis[:, 2] == sp.zeros(matrix.rows, 1)
