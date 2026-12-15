@@ -61,3 +61,58 @@ def test_numbered_appendix_subsections_only_enter_local_toc():
     assert "A-5-3-1" not in toc
     assert "    - [A-5-3-1. 基底の延長](#A-5-3-1)" in body
     assert build(generated)[0] == generated
+
+
+def test_recovery_check_catches_stale_toc_without_writing():
+    import pytest
+    from check_measurement_manuscripts import check_toc
+
+    source = """# 測定
+
+<a id="toc"></a>
+
+<!-- toc:start -->
+<!-- toc:end -->
+
+# Part XVI：積分
+"""
+    generated = build(source)[0]
+    assert check_toc(generated, "編集案") == {"toc", "p16"}
+    with pytest.raises(ValueError, match="再生成結果"):
+        check_toc(generated.replace("：積分](#p16)", "：旧名](#p16)"), "編集案")
+
+
+def test_recovery_check_preserves_multiplicity_and_index_range():
+    from check_measurement_manuscripts import displays
+
+    def display(formula):
+        return f"$$\n{formula}\n$$\n"
+
+    body = r"\chi_k=y+r\quad(k\ge1)"
+    tagged = display(body + r"\tag{XV-22}")
+    copy = display(body + r"\qquad\text{(XV-22) の再掲}")
+    old = display(r"\chi_k=y+r\qquad(k\ge1\text{。完全性の証明の式：再掲})")
+    assert displays(tagged + copy) == displays(old + old) == {body: 2}
+    assert displays(copy.replace(r"\ge1", r"\ge0")) != displays(old)
+    assert displays(copy.replace("+r", "-r")) != displays(old)
+    assert displays(old + old) - displays(tagged) == {body: 1}
+
+
+def test_recovery_check_catches_missing_references_and_tests():
+    import pytest
+    from check_measurement_manuscripts import check_references
+
+    source = r"""\tag{XVI-13c}
+（XVI-13c）
+# 付録D：検算
+test_example
+# 付録E：まとめ
+"""
+    test = "def test_example(): pass"
+    assert check_references(source, test) == (1, 1)
+    with pytest.raises(ValueError, match="参照先"):
+        check_references(source.replace("（XVI-13c）", "(XVI-13d)"), test)
+    with pytest.raises(ValueError, match="重複"):
+        check_references(source + r"\tag{XVI-13c}", test)
+    with pytest.raises(ValueError, match="付録D"):
+        check_references(source, "# test_example")
