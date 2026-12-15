@@ -61,6 +61,7 @@
   - [1. 確率を平均する](#p10-1)
   - [2. 未測定と、測って記録を捨てた状態](#p10-2)
   - [3. 干渉が見える基底](#p10-3)
+  - [4. 測定確率からどこまで行列を決められるか](#p10-4)
 - [Part XI：積状態、エンタングルメント、部分トレース](#p11)
   - [1. 片方だけの測定を再現する行列](#p11-1)
   - [2. 積状態になるための必要十分条件](#p11-2)
@@ -159,7 +160,7 @@ $$
 \mathcal H_q:=(\mathbb C^2)^{\otimes q}\cong\mathbb C^{2^q}
 $$
 
-で、量子状態は規格化されたベクトル$|\psi\rangle\in\mathcal H_q$、$\langle\psi|\psi\rangle=1$です。計算基底$|j\rangle$（$j=0,\dots,2^q-1$）は、$j$を2進数で書いたビット列の順に並べます（例：2量子ビットでは$|00\rangle,|01\rangle,|10\rangle,|11\rangle$）。$|ab\rangle$は$|a\rangle\otimes|b\rangle$の略記で、$|u\rangle|v\rangle$も$|u\rangle\otimes|v\rangle$の略記です。量子ビットの個数$q$と状態空間の次元$2^q$は別のものです（Part III §2-f-5）。
+です。まず、規格化された状態ベクトル $|\psi\rangle\in\mathcal H_q$、$\langle\psi|\psi\rangle=1$ で表せる**純粋状態**を考えます。計算基底$|j\rangle$（$j=0,\dots,2^q-1$）は、$j$を2進数で書いたビット列の順に並べます（例：2量子ビットでは$|00\rangle,|01\rangle,|10\rangle,|11\rangle$）。$|ab\rangle$は$|a\rangle\otimes|b\rangle$の略記で、$|u\rangle|v\rangle$も$|u\rangle\otimes|v\rangle$の略記です。量子ビットの個数$q$と状態空間の次元$2^q$は別のものです（Part III §2-f-5）。
 
 ### このノートで使う記号
 
@@ -1278,7 +1279,7 @@ $M_x|\Psi\rangle$も、同じペアだけを残したベクトルです。
 
 (VIII-3) の $1/4$ は、測る前に計算した確率です。ここでは実際に入力が $11$ だった試行だけを選び、続けて結果レジスタを測ります。その前に、何を一つの結果として数えるかを定めます。
 
-この Part で $x$ は入力の全計算基底、$y$ は結果の全計算基底を動きます。$X,Y$ は各測定で読む値です。入力が $x$ の成分を残す $M_x$ を基底 $|u\rangle|v\rangle$ に掛けると、(IV-1a) から $u=x$ のときだけ元のベクトルが残ります。二度選べば異なる入力を同時に残せません。全部の $x$ について足すと各基底が一度だけ残ります。行列は各基底への作用で決まるので、
+この Part で $x$ は入力、$y$ は結果の計算基底のラベル全体を動きます。候補集合 $S$ は Part I と同じです。$X,Y$ は各測定で読む値です。入力が $x$ の成分を残す $M_x$ を基底 $|u\rangle|v\rangle$ に掛けると、(IV-1a) から $u=x$ のときだけ元のベクトルが残ります。二度選べば異なる入力を同時に残せません。全部の $x$ について足すと各基底が一度だけ残ります。行列は各基底への作用で決まるので、
 
 $$
 M_x M_{x'}=\delta_{xx'}M_x,\qquad
@@ -1299,7 +1300,9 @@ $$
 
 ## 2. 状態更新について何を仮定したか
 
-**物理的仮定（リューダースの射影仮説）**。入力だけを測り、同じ $x$ に属する異なる $y$ を装置が区別しない理想的な測定を次のようにモデル化します。結果 $x$ を得たとき、残った成分の相対振幅を保ちます。(IV-4) でそのノルムは $\sqrt{P(X=x)}$ なので、$P(X=x)>0$ のときに限り、
+**物理的仮定（リューダースの射影仮説）**。入力だけを測ります。ここでは、装置が $x$ だけを表示するという条件に、次の状態更新の仮定を加えます。結果が $x$ なら、ほかの入力の成分を取り除き、同じ $x$ に属する各 $y$ の振幅の比を位相も含めて保ちます。つまり、測定後の状態ベクトルは $M_x|\Phi\rangle$ に比例すると仮定します。
+
+(IV-4) から射影したベクトルのノルムは $\sqrt{P(X=x)}$ です。$P(X=x)>0$ のときに限り、このノルムで割れます。状態ベクトル全体に掛かる位相は確率に影響しないので、比例定数を正の実数に選びます。
 
 $$
 |\Phi_x\rangle=\frac{M_x|\Phi\rangle}{\sqrt{P(X=x)}}.\tag{IX-3}
@@ -1307,7 +1310,16 @@ $$
 
 規格化は分母を決めます。射影した方向を採用すること自体はボルン則から出ません。確率が零なら分子も零で、向きは決まりません。以下、条件付き状態は正の確率の結果だけに使います。
 
-状態を変える操作を挟まず同じ測定を繰り返すと、(IX-3) の分子に (IX-1) が作用するので $M_{x'}|\Phi_x\rangle=\delta_{x'x}|\Phi_x\rangle$ です。したがって2回目も $x$ となる確率は $1$ です。
+状態を変える操作を挟まず、同じ測定をもう一度行います。2回目の結果を $x'$ とします。(IX-3) を代入し、(IX-1) で射影の積を置き換えると、
+
+$$
+M_{x'}|\Phi_x\rangle
+=\frac{M_{x'}M_x|\Phi\rangle}{\sqrt{P(X=x)}}
+=\delta_{x'x}\frac{M_x|\Phi\rangle}{\sqrt{P(X=x)}}
+=\delta_{x'x}|\Phi_x\rangle .\tag{IX-3a}
+$$
+
+右辺のノルムの2乗は $x'=x$ で $1$、ほかでは $0$ です。このように、直後に同じ測定をすれば最初の結果が確率 $1$ で得られることを、ここでは**再現性**と呼びます。
 
 <a id="p9-3"></a>
 
@@ -1343,6 +1355,7 @@ $$
 - [1. 確率を平均する](#p10-1)
 - [2. 未測定と、測って記録を捨てた状態](#p10-2)
 - [3. 干渉が見える基底](#p10-3)
+- [4. 測定確率からどこまで行列を決められるか](#p10-4)
 
 <!-- part-toc:end -->
 
@@ -1350,7 +1363,7 @@ $$
 
 ## 1. 確率を平均する
 
-この Part では、有限次元の系を、確率 $w_j$ で規格化された $|\psi_j\rangle$ に準備します。$w_j>0$、$\sum_jw_j=1$ とし、準備の記録 $j$ を次の測定に使いません。次の測定で単位ベクトル $|b\rangle$ に対応する結果の確率は、全確率の公式とボルン則から
+この Part では、有限次元の系を準備する方法を有限個考えます。方法 $j$ を確率 $w_j$ で選び、規格化された $|\psi_j\rangle$ に準備します。$w_j>0$、$\sum_jw_j=1$ とし、準備の記録 $j$ を次の測定に使いません。次の測定で単位ベクトル $|b\rangle$ に対応する結果の確率は、全確率の公式とボルン則から
 
 $$
 \begin{aligned}
@@ -1362,7 +1375,27 @@ $$
 
 2行目で複素共役をブラとケットの交換に書き換え、3行目で共通のブラとケットを外に出しました。括弧内の行列を密度行列 $\rho$ と呼びます。各項は自己共役で、任意の列 $v$ に対して $v^\dagger\rho v=\sum_jw_j|\langle\psi_j|v\rangle|^2\ge0$ です。
 
-行列の対角成分の和をトレースと呼びます。基底を $|k\rangle$ とすると、外積 $|u\rangle\langle v|$ の対角成分は $u_k v_k^\ast$ です。足せば $\langle v|u\rangle$ なので、$\operatorname{tr}\rho=\sum_jw_j\langle\psi_j|\psi_j\rangle=1$ です。$|u\rangle=\rho|b\rangle$、$|v\rangle=|b\rangle$ と置けば、(X-1) は $\operatorname{tr}(\rho|b\rangle\langle b|)$ です。
+行列の対角成分の和をトレースと呼びます。正規直交基底 $|k\rangle$ で外積の対角成分を足すと、
+
+$$
+\operatorname{tr}(|u\rangle\langle v|)
+=\sum_k\langle k|u\rangle\langle v|k\rangle
+=\sum_k v_k^\ast u_k=\langle v|u\rangle .\tag{X-1a}
+$$
+
+各項に (X-1a) を使うと、規格化と重みの和から
+
+$$
+\operatorname{tr}\rho
+=\sum_j w_j\langle\psi_j|\psi_j\rangle
+=\sum_j w_j=1 .
+$$
+
+また、$|u\rangle=\rho|b\rangle$、$|v\rangle=|b\rangle$ と置くと (X-1) の確率をトレースで書けます。
+
+$$
+p_b=\langle b|\rho|b\rangle=\operatorname{tr}(\rho|b\rangle\langle b|).\tag{X-1b}
+$$
 
 <a id="p10-2"></a>
 
@@ -1378,7 +1411,7 @@ $$
 \end{aligned}\tag{X-2}
 $$
 
-分母の平方根が二つ掛かって重みと消えます。最後は (IV-5) を使い、$M_x|\Phi\rangle=0$ となる零行列の項を補いました。初期状態が混合でも各準備に適用して重み付きの和を取れば、分配法則で同じ式になります。
+分母の平方根が二つ掛かって重みと消えます。最後は (IV-5) を使い、$M_x|\Phi\rangle=0$ となる零行列の項を補いました。初期状態をいくつかの方法で準備した場合も、各準備に適用して重み付きの和を取れば、分配法則で同じ式になります。
 
 1量子ビットで $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ を用意します。計算基底の二つの射影は、左右から掛けるとそれぞれ左上または右下の成分だけを残します。
 
@@ -1387,7 +1420,7 @@ $$
 \rho'=\frac12\begin{pmatrix}1&0\\0&1\end{pmatrix}.\tag{X-3}
 $$
 
-$\rho'$ の2列は独立です。一つの状態ベクトルの外積の各列はそのベクトルの数倍なので、$\rho'$ を一つの状態ベクトルで表せません。計算基底での確率はどちらも半々ですが、$|+\rangle$ への射影の確率は、$\rho|+\rangle=|+\rangle$ と $\rho'|+\rangle=|+\rangle/2$ から、それぞれ $1$ と $1/2$ です。
+$\rho'$ の2列は独立です。一つの状態ベクトルの外積の各列はそのベクトルの数倍なので、$\rho'$ を一つの状態ベクトルの外積で表せません。このような状態を**混合状態**と呼びます。計算基底での確率はどちらも半々ですが、$|+\rangle$ への射影の確率は、$\rho|+\rangle=|+\rangle$ と $\rho'|+\rangle=|+\rangle/2$ から、それぞれ $1$ と $1/2$ です。
 
 <a id="p10-3"></a>
 
@@ -1410,6 +1443,47 @@ $$
 | $-\pi/2$ | $-1/2$ | $0$ | $1/2$ |
 
 非対角成分が零でなくても、実部だけを読む $\theta=0$ では差が出ません。どの基底での非対角成分を、どの測定で読むかを指定する必要があります。
+
+<a id="p10-4"></a>
+
+## 4. 測定確率からどこまで行列を決められるか
+
+今度は有限次元の系の密度行列を、いくつかの測定の確率から求めます。毎回同じ方法で新たに準備した系を使います。計算基底で測れば (X-1b) から対角成分 $\rho_{jj}$ が分かります。1次元ならこれで全部です。
+
+2次元以上では、異なる二つの基底ラベル $j,k$ を選びます。この節では $|b_\theta\rangle$ をこの2本の重ね合わせとします。
+
+$$
+|b_\theta\rangle=\frac{|j\rangle+e^{i\theta}|k\rangle}{\sqrt2}.
+$$
+
+$|b_{\theta+\pi}\rangle$ と組にして元の2本と置き換えれば、ほかの基底ベクトルとは直交したままです。(X-4) と同じ展開を使います。3次元以上では、選んだ2本に対応する対角成分の和が $1$ 未満のこともあります。その2成分の寄与を引くと、
+
+$$
+\begin{aligned}
+p_{b_\theta}-\frac{\rho_{jj}+\rho_{kk}}2
+&=\frac{e^{i\theta}\rho_{jk}+e^{-i\theta}\rho_{kj}}2\\
+&=\operatorname{Re}(e^{i\theta}\rho_{jk})
+=\begin{cases}
+\operatorname{Re}\rho_{jk}&(\theta=0),\\
+-\operatorname{Im}\rho_{jk}&(\theta=\pi/2).
+\end{cases}
+\end{aligned}\tag{X-5}
+$$
+
+最後の負号は $i(a+ib)=-b+ia$ から来ます。これで $\rho_{jk}$ の実部と虚部が分かり、反対側の成分は $\rho_{kj}=\rho_{jk}^\ast$ です。すべての組について同じことをすれば、これらの測定確率を再現する密度行列は一つに決まります。ここで考えたのは確率そのもので、有限回の実験で得る相対度数にはばらつきがあります。
+
+一方、準備の仕方までは決まりません。$|-\rangle=(|0\rangle-|1\rangle)/\sqrt2$ とします。$|+\rangle$ と $|-\rangle$ の外積は、足すと非対角成分だけが打ち消し合います。
+
+$$
+\frac{|+\rangle\langle+|+|-\rangle\langle-|}{2}
+=\frac14\left[
+\begin{pmatrix}1&1\\1&1\end{pmatrix}
++\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\right]
+=\frac{I_2}{2}
+=\frac{|0\rangle\langle0|+|1\rangle\langle1|}{2}.\tag{X-6}
+$$
+
+したがって、どちらの組を半々に選んでも、準備の記録を使わずに系だけを測ると (X-1b) が同じ確率を与えます。
 
 ---
 
@@ -1455,13 +1529,13 @@ $$
 
 ## 2. 積状態になるための必要十分条件
 
-(VII-1) の状態に戻ります。候補 $x_i$ では $a_{x_i}=\alpha_i$、候補外では $a_x=0$ と書き、$T=\{x:a_x\ne0\}$ を振幅の台とします。規格化から $T$ は空ではありません。各行には $c_{x,y}=a_x\delta_{y,f(x)}$ が入ります。(XI-1) の内側の和には $y=f(x)=f(x')$ のときだけ寄与があるので、
+(VII-1) の状態に戻ります。この節では Part I と同じ候補集合 $S$ を使い、候補外にも $f$ を任意に延長します。候補 $x_i$ では $a_{x_i}=\alpha_i$、候補外では $a_x=0$ と書き、$T=\{x:a_x\ne0\}$ を振幅の台とします。規格化から $T$ は空ではありません。各行には $c_{x,y}=a_x\delta_{y,f(x)}$ が入ります。(XI-1) の内側の和には $y=f(x)=f(x')$ のときだけ寄与があるので、
 
 $$
 (\rho_A)_{x,x'}=a_xa_{x'}^\ast\,\delta_{f(x),f(x')}.\tag{XI-3}
 $$
 
-対角成分は $|a_x|^2$ です。異なる入力でも同じラベルなら非対角成分が残り、違うラベルなら消えます。
+対角成分は $|a_x|^2$ です。異なる入力 $x,x'\in T$ では、同じラベルなら非対角成分が残り、違うラベルなら消えます。どちらかが $T$ の外ならラベルによらず零です。
 
 **十分性**。$T$ 上で $f$ が一定値 $y_0$ を取れば、零の項を除いて共通因子をくくれます。
 
@@ -1501,13 +1575,20 @@ $$
 
 ここから Part XIV までは系を $\mathbb C^d$ とし、結果 $m$ と、同じ結果の中で区別しない記録 $\alpha$ の組は有限個とします。各組に $d\times d$ 行列 $K_{m\alpha}$ を対応させます。
 
-**測定のモデル**。純粋状態 $|\psi\rangle$ に対し、細かい記録 $(m,\alpha)$ の確率を $\|K_{m\alpha}|\psi\rangle\|^2$、その確率が正なら規格化後のベクトルを条件付き状態とします。全確率を $1$ にするため、以下の条件を課します。
+**測定のモデル**。純粋状態 $|\psi\rangle$ に対し、細かい記録 $(m,\alpha)$ の確率を $\|K_{m\alpha}|\psi\rangle\|^2$、その確率が正なら規格化後のベクトルを条件付き状態とします。どの規格化された入力でも確率の和が $1$ になる条件を調べます。各ノルムを内積に直すと、和は次の形です。
+
+$$
+\sum_{m,\alpha}\|K_{m\alpha}|\psi\rangle\|^2
+=\langle\psi|\Big(\sum_{m,\alpha}K_{m\alpha}^\dagger K_{m\alpha}\Big)|\psi\rangle .
+$$
+
+括弧内は自己共役です。右辺がすべての単位ベクトルで $1$ になるとします。計算基底を入れると対角成分はすべて $1$ です。(X-5) の展開は自己共役性だけで使えます。2本ずつ重ね合わせると左辺の差に当たる量は $1-(1+1)/2=0$ なので、すべての非対角成分の実部と虚部が零です。逆に括弧内が単位行列なら、右辺は規格化から $1$ です。従って、次の等式が必要十分な条件です。
 
 $$
 \sum_{m,\alpha}K_{m\alpha}^\dagger K_{m\alpha}=I_d.\tag{XII-1}
 $$
 
-ノルムの定義でブラとケットの間に積が現れます。$\alpha$ を読まないので、排反な記録の確率を足します。
+ここで $m$ を一つ固定します。$\alpha$ を読まないので、排反な記録の確率を足します。
 
 $$
 p_m=\sum_\alpha\langle\psi|K_{m\alpha}^\dagger K_{m\alpha}|\psi\rangle
@@ -1529,7 +1610,7 @@ $$
 =:\mathcal I_m(\rho).\tag{XII-3}
 $$
 
-各項のトレースは (X-1) の後の外積の公式から $w_j\|K_{m\alpha}|\psi_j\rangle\|^2$ です。また同じ公式で、$\operatorname{tr}(|\psi_j\rangle\langle\psi_j|E_m)=\langle\psi_j|E_m|\psi_j\rangle$ です。(XII-2) で両者の和を比べると、
+左辺の各項のトレースは (X-1a) から $w_j\|K_{m\alpha}|\psi_j\rangle\|^2$ です。また同じ公式で、$\operatorname{tr}(|\psi_j\rangle\langle\psi_j|E_m)=\langle\psi_j|E_m|\psi_j\rangle$ です。(XII-2) で両者の和を比べると、
 
 $$
 p_m=\operatorname{tr}\mathcal I_m(\rho)=\operatorname{tr}(\rho E_m),\qquad
@@ -13610,6 +13691,7 @@ Qiskit のコードと教科書の式を突き合わせるときは、最初に�
 | Part IX | 二乗後の丸めと規格化の分離 | `test_subnormal_probability_does_not_set_state_norm` |
 | Part IX・XI | 候補外・零振幅・測定順・部分トレース（全16関数） | `test_candidates_support_and_commuting_registers` |
 | Part X | 位相を変えた射影確率（SymPy） | `test_phase_and_discarded_record_exact` |
+| (X-5)、(X-6) | 非対角成分の虚部の符号・異なる準備で同じ密度行列（SymPy） | `test_pairwise_probabilities_determine_hermitian_entries` |
 | Part XII〜XIV | 同じ効果を持つ装置とユニタリ拡張 | `test_same_effects_different_updates_and_dilation` |
 | Part XV・XVI | 符号関数の例・複素係数の有限和・幅と高さの積（SymPy） | `test_projection_and_norm_examples_exact` |
 | 付録A-1 | $(A\otimes B)(A'\otimes B')=AA'\otimes BB'$（(A-1)）、$\mathrm{CNOT}^2=I$ | `test_mixed_product_of_tensor_products_and_cnot_squared` |
