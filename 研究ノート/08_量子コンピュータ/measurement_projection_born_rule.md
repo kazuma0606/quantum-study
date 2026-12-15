@@ -1656,6 +1656,7 @@ $$
 **この Part の内容**
 
 - [1. 結果を出す行列と効果](#p12-1)
+  - [1-a. POVM から測定演算子を一組作る](#p12-1a)
 - [2. 状態更新に残る情報](#p12-2)
 - [3. 同じ POVM を持つ二つの装置](#p12-3)
 - [4. 再現性を要求すると、状態はどこまで決まるか](#p12-4)
@@ -1691,6 +1692,51 @@ E_m:=\sum_\alpha K_{m\alpha}^\dagger K_{m\alpha}.\tag{XII-2}
 $$
 
 各 $E_m$ は自己共役で、任意の $v$ に対し $v^\dagger E_m v=\sum_\alpha\|K_{m\alpha}v\|^2\ge0$ です。この性質を半正定値といいます。(XII-1) から $\sum_m E_m=I_d$ なので $\sum_m p_m=\langle\psi|\psi\rangle=1$ です。半正定値で和が恒等演算子となる族を有限結果の **POVM**（正作用素値測度）、その各要素を効果と呼びます。
+
+<a id="p12-1a"></a>
+
+### 1-a. POVM から測定演算子を一組作る
+
+逆方向を確かめます。半正定値で和が $I_d$ の行列 $E_m$ が与えられたとき、(XII-2) を満たす測定演算子を作れるでしょうか。各結果につき1個の行列で実現するには、効果を一つずつ $E=K^\dagger K$ の形に書ければ十分です。そうすれば (XII-1) が自動的に成り立ちます。
+
+**1. 第1成分を分ける**。$d=1$ なら $E=(a)$、$a\ge0$ に対して $K=(\sqrt a)$ です。$d\ge2$ では列ベクトルを $v=\begin{pmatrix}z\\y\end{pmatrix}$ と書き、$z\in\mathbb C$ と $y\in\mathbb C^{d-1}$ に分けます。自己共役性から、$E$ の右上は左下の列 $b$ の共役転置で、右下の $(d-1)\times(d-1)$ 行列 $B$ も自己共役です。$z=1$、$y=0$ の列で調べると、第1対角成分 $a$ は非負です。
+
+$$
+E=\begin{pmatrix}a&b^\dagger\\b&B\end{pmatrix},\qquad
+v^\dagger Ev=a|z|^2+z^\ast b^\dagger y+y^\dagger b z+y^\dagger By\ge0 .\tag{XII-2a}
+$$
+
+**2. $a>0$ のとき**。最初の3項を絶対値の2乗にまとめます。$|b^\dagger y|^2=y^\dagger b b^\dagger y$ なので、平方を作るために足した分を引くと
+
+$$
+v^\dagger Ev=
+\left|\sqrt a\,z+\frac{b^\dagger y}{\sqrt a}\right|^2
++y^\dagger\left(B-\frac{bb^\dagger}{a}\right)y .\tag{XII-2b}
+$$
+
+任意の $y$ について $z=-b^\dagger y/a$ と選べば第1項は零です。(XII-2a) から第2項は非負なので、自己共役行列 $B-bb^\dagger/a$ は半正定値です。次元が一つ小さい行列で因数分解ができると仮定し、$L^\dagger L=B-bb^\dagger/a$ を満たす $(d-1)\times(d-1)$ 行列 $L$ を取ります。
+
+列 $v$ を、(XII-2b) の絶対値の中身と $Ly$ を縦に並べた列に送る行列を $K$ とします。下の $0$ は $d-1$ 成分の列です。ブロックごとに積を取れば
+
+$$
+K=\begin{pmatrix}\sqrt a&b^\dagger/\sqrt a\\0&L\end{pmatrix},\qquad
+K^\dagger K=\begin{pmatrix}
+a&b^\dagger\\b&bb^\dagger/a+L^\dagger L
+\end{pmatrix}=E .\tag{XII-2c}
+$$
+
+**3. $a=0$ のとき**。ここで $a$ で割ることはできません。もし $b\ne0$ なら $y=b$、$z=-t$（$t>0$ は実数）とします。(XII-2a) の二次形式は $-2t\|b\|^2+b^\dagger Bb$ となり、$t$ を十分大きくすると負になります。したがって $b=0$ です。$z=0$ で調べれば $B$ は半正定値です。$L^\dagger L=B$ として、第1行と第1列をすべて零にした $K=\begin{pmatrix}0&0\\0&L\end{pmatrix}$ を取れば $K^\dagger K=E$ です。これで次元についての帰納法が完了しました。
+
+対角成分だけで判定できない例もあります。$E=\begin{pmatrix}0&-i\\i&1\end{pmatrix}$ は二つの対角成分がともに非負ですが、$v=\begin{pmatrix}i\\1\end{pmatrix}$ とすると $Ev=\begin{pmatrix}-i\\0\end{pmatrix}$ で $v^\dagger Ev=-1$ です。この行列は効果になりません。
+
+**複素成分のある2結果の例**。この例では $m=+1,-1$、$0\le\eta\le1$ とします。次の $E_m$ では $a=1/2$、$b=mi\eta/2$、$B=(1/2)$ です。(XII-2b) の右下の成分が $1/2-\eta^2/2$ になるので、(XII-2c) の手順で
+
+$$
+E_m=\frac12\begin{pmatrix}1&-mi\eta\\mi\eta&1\end{pmatrix},\qquad
+K_m=\frac1{\sqrt2}\begin{pmatrix}1&-mi\eta\\0&\sqrt{1-\eta^2}\end{pmatrix} .\tag{XII-2d}
+$$
+
+$K_m^\dagger K_m$ の右下は $(\eta^2+1-\eta^2)/2=1/2$ で、他の成分も $E_m$ と一致します。これで各 $E_m$ の半正定値性も確認できました。二つを足すと非対角成分が消えて $I_2$ です。$\eta=0$ ではどの入力でも両結果の確率は $1/2$、$\eta=1$ では第2行が零になります。後者で $|0\rangle$ を入れるとどちらの結果でも $K_m|0\rangle=|0\rangle/\sqrt2$ です。こうして確率を実現する方法を一つ得ました。
 
 <a id="p12-2"></a>
 
@@ -10950,6 +10996,8 @@ $$
 
 #### A-5-2-2. 半正定値行列の平方根による構成
 
+(XII-2c) では平方完成を使い、効果ごとに上三角行列を作りました。ここでは (A-8c)、(A-12a) が使えるので、同じ効果に対して行列自体が半正定値となる測定演算子を選びます。確率が一致することと、状態の更新が一致することを分けて確かめます。
+
 **$E_m$ から測定演算子を作る**：$E_m$ の2つの性質を満たす行列の組 $\{E_m\}$ が与えられたとき、$G_m^\dagger G_m=E_m$ を満たし、組 $\{G_m\}$ が測定演算子の組になる行列 $G_m$ を作ります。$G_m$ は、与えられた $E_m$ から新しく定める行列なので、(A-6)・(A-7) と、POVM の定義 $E_m:=K_m^\dagger K_m$ の測定演算子 $K_m$ とは別の文字を使います。
 
 **前提**：
@@ -10967,7 +11015,7 @@ $$
 **主張**：次の $G_m$（$E_m$ の平方根）は、エルミートで、$G_m^\dagger G_m=E_m$ を満たし、組 $\{G_m\}$ は (A-6) の $K_m$ を $G_m$ に置き換えた式を満たします。組 $\{G_m\}$ は測定演算子の組です。
 
 $$
-G_m:=\sum_j\sqrt{\lambda_j}\,|u_j\rangle\langle u_j|,\qquad G_m^\dagger G_m=E_m,\qquad\sum_mG_m^\dagger G_m=I
+G_m:=\sum_j\sqrt{\lambda_j}\,|u_j\rangle\langle u_j|,\qquad G_m^\dagger G_m=E_m,\qquad\sum_mG_m^\dagger G_m=I.\tag{A-44a}
 $$
 
 $G_m$ についての主張と、「$E_m$ の2つの性質」の主張（(P1)〜(P4)）を合わせると、次のことが言えます。任意の測定演算子の組 $\{K_m\}$（POVM の定義の $K_m$ と同じく任意の組で、$G_m$ に限りません）から $E_m=K_m^\dagger K_m$ として作れる組 $\{E_m\}$ の全体と、$E_m$ の2つの性質を満たす組 $\{E_m\}$ の全体は、ちょうど一致します。「2つの性質を満たす組は、どれも、測定演算子の組から作れる」向きを、組 $\{G_m\}$ が与えます。逆の「測定演算子の組から作った組は、2つの性質を満たす」向きを、「$E_m$ の2つの性質」の主張が与えます。
@@ -10991,7 +11039,7 @@ $$
 $E_m|u_k\rangle=\lambda_k|u_k\rangle$ は、定義の $|v\rangle$ を $|u_k\rangle$、$\lambda$ を $\lambda_k$ とした式で、$\langle u_k|u_k\rangle=1$ なので $|u_k\rangle\neq0$ です。$|u_k\rangle$ は、$E_m$ の固有値 $\lambda_k$ の固有ベクトルです。主張の $G_m$ の定義を再掲します。
 
 $$
-G_m:=\sum_j\sqrt{\lambda_j}\,|u_j\rangle\langle u_j|\qquad(\text{主張の定義：再掲})
+G_m:=\sum_j\sqrt{\lambda_j}\,|u_j\rangle\langle u_j|\qquad\text{(A-44a) の定義の再掲}
 $$
 
 $G_m$ は、スペクトル分解の $\lambda_j$ を $\sqrt{\lambda_j}$ に置き換えた行列です。同じ $|u_k\rangle$ に $G_m$ を作用させ、$\langle u_j|u_k\rangle=\delta_{jk}$ を入れます。
@@ -11061,6 +11109,32 @@ $$
 $$
 
 これで、1（エルミートな $G_m$ で、$G_m^2=E_m$ となるものを作ること）と、2（$G_m^\dagger G_m=E_m$ と $\sum_mG_m^\dagger G_m=I$）が示せました。組 $\{G_m\}$ は測定演算子の組なので、$E_m$ の2つの性質を満たす組は、どれも、測定演算子の組から作れます。逆の向き（測定演算子の組から作った $E_m$ が2つの性質を満たすこと）は、(P1)〜(P4) の結果です。2つの向きから、主張の「ちょうど一致する」が示せました。
+
+**一意に決まる範囲**。半正定値な平方根を選ぶ条件を調べます。(A-44a) から任意の $v$ に対して $v^\dagger G_m v=\sum_j\sqrt{\lambda_j}\,|\langle u_j|v\rangle|^2\ge0$ なので、$G_m$ は半正定値です。
+
+ほかに半正定値な $H$ で $H^2=E_m$ を満たすものがあるとします。(A-8c) により $H$ の正規直交固有基底を $|h_l\rangle$、固有値を $\mu_l$ とします。$\mu_l=\langle h_l|H|h_l\rangle\ge0$ です。$E_m$ の固有ベクトル $|u_j\rangle$ に $H^2$ を作用させ、左から $\langle h_l|$ を掛けます。$H$ が自己共役なので左側に作用させれば $\mu_l^2$ が出ます。右側に作用させると $H^2|u_j\rangle=E_m|u_j\rangle=\lambda_j|u_j\rangle$ です。
+
+$$
+(\mu_l^2-\lambda_j)\langle h_l|u_j\rangle=0 .
+$$
+
+$|u_j\rangle$ の展開に現れる零でない係数では、非負性から $\mu_l=\sqrt{\lambda_j}$ です。$\lambda_j=0$ でもこの結論は変わりません。各項に $H$ を作用させると
+
+$$
+H|u_j\rangle=\sum_l\mu_l\langle h_l|u_j\rangle|h_l\rangle
+=\sqrt{\lambda_j}|u_j\rangle=G_m|u_j\rangle .
+$$
+
+基底の全ベクトルで一致するので $H=G_m$ です。これが半正定値な平方根の一意性です。IBM Quantum の教材 [Naimark's theorem](https://github.com/Qiskit/documentation/blob/2db4b69bc63ae937e9649973b9d9d46b92c17262/learning/courses/general-formulation-of-quantum-information/general-measurements/naimark-theorem.ipynb) の冒頭で、半正定値という条件とスペクトル分解による構成を照合しました。
+
+**同じ効果で更新を比較する**。(XII-2d) の $\eta=1$ を取ります。$|v_m\rangle=(|0\rangle+mi|1\rangle)/\sqrt2$ とすると、外積の非対角成分は $-mi/2,mi/2$ なので $E_m=|v_m\rangle\langle v_m|$ です。単位ベクトルへの射影は半正定値で $E_m^2=E_m$ なので、その半正定値な平方根は $G_m=E_m$ です。(XII-2d) の上三角行列 $K_m$ と比べます。
+
+$$
+G_m|0\rangle=\frac{|v_m\rangle}{\sqrt2},\qquad
+K_m|0\rangle=\frac{|0\rangle}{\sqrt2} .\tag{A-44b}
+$$
+
+入力 $|0\rangle$ で最初に $m$ が出る確率は両方とも $1/2$ です。(A-44b) を規格化して同じ装置で測り直すと、同じ $m$ が出る確率は $G_m$ では $\langle v_m|E_m|v_m\rangle=1$、$K_m$ では $\langle0|E_m|0\rangle=1/2$ です。半正定値な平方根が一意でも、同じ効果を与える測定演算子は複数あります。
 
 **数値例での確かめ**：
 
@@ -14608,6 +14682,7 @@ Qiskit のコードと教科書の式を突き合わせるときは、最初に�
 | (XI-5)〜(XI-11) | 同じ関数で候補を替えた反例、複素振幅での逆像とシュミット係数、入力の準備方向への射影 | `test_uniform_candidates_and_schmidt_weights_by_result` |
 | Part X | 位相を変えた射影確率（SymPy） | `test_phase_and_discarded_record_exact` |
 | (X-5)、(X-6) | 非対角成分の虚部の符号・異なる準備で同じ密度行列（SymPy） | `test_pairwise_probabilities_determine_hermitian_entries` |
+| (XII-2a)〜(XII-2d) | 平方完成で効果を因数分解。零の対角、複素非対角成分、半正定値でない反例（SymPy） | `test_construct_effects_by_completing_the_square` |
 | Part XII〜XIV | 同じ効果を持つ装置とユニタリ拡張 | `test_same_effects_different_updates_and_dilation` |
 | (XII-7)〜(XII-11)、(XIV-6) | 三つの装置の効果・再現性・状態更新（SymPy）、記録を含む4量子ビット回路での条件付き確率（Qiskit） | `test_repeatable_instruments_on_rank_two_projectors_exact`、`test_repeatable_instruments_with_record_qubits` |
 | (XV-10)〜(XV-17)、(XV-19a)〜(XV-19d) | 因子の選び方の列挙、重みの和と分散、絶対値の近似と原点での誤差（SymPy・有理数） | `test_binomial_weights_and_bernstein_abs_exact` |
