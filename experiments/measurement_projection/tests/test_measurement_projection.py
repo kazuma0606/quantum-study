@@ -1085,3 +1085,41 @@ def test_entropy_keeps_small_positive_schmidt_probabilities():
     for invalid in (-1e-16, math.nan, math.inf):
         with pytest.raises(ValueError):
             mp.entropy_bits([1, invalid])
+
+
+def test_uniform_candidates_and_schmidt_weights_by_result():
+    """候補外でだけ値が違う場合と、複数の逆像を使う場合を比較。"""
+    from qiskit.quantum_info import Statevector, partial_trace
+
+    for labels, amplitudes, expected in [
+        ([1, 1, 0, 1], [1, 1, 0, 1], [0, 1]),
+        ([1, 1, 0, 1], [1, 1, 1, 1], [1 / 4, 3 / 4]),
+        ([2, 1, 2, 3, 0, 2, 1, 3], [1j, 2, -1, 1, 0, 1, 2j, -1j], [0, 8 / 13, 3 / 13, 2 / 13]),
+    ]:
+        m, n = len(labels), len(expected)
+        alpha = np.asarray(amplitudes) / np.linalg.norm(amplitudes)
+        psi = mp.psi_state(labels.__getitem__, m.bit_length() - 1, n.bit_length() - 1, alpha)
+        sv = Statevector(psi)
+        b = list(range(n.bit_length() - 1))  # B は下位の量子ビット
+        np.testing.assert_allclose(sv.probabilities(b), expected, atol=1e-14)
+        np.testing.assert_allclose(mp.schmidt_probabilities(psi, m, n), sorted(expected, reverse=True), atol=1e-14)
+
+        vectors = []
+        reconstructed = np.zeros_like(psi)
+        reduced = np.zeros((m, m), dtype=complex)
+        for y, p in enumerate(expected):
+            if not p:
+                with pytest.raises(ValueError, match="確率 0"):
+                    mp.result_register_collapse(psi, y, m, n)
+                continue
+            u = np.where(np.asarray(labels) == y, alpha, 0) / np.sqrt(p)
+            vectors.append(u)
+            conditional, prob = mp.result_register_collapse(psi, y, m, n)
+            np.testing.assert_allclose(conditional, np.kron(u, mp.ket(y, n)), atol=1e-14)
+            assert np.isclose(p, prob)
+            reconstructed += np.sqrt(p) * np.kron(u, mp.ket(y, n))
+            reduced += p * mp.density(u)
+        U = np.column_stack(vectors)
+        np.testing.assert_allclose(U.conj().T @ U, np.eye(len(vectors)), atol=1e-14)
+        np.testing.assert_allclose(reconstructed, psi, atol=1e-14)
+        np.testing.assert_allclose(reduced, partial_trace(sv, b).data, atol=1e-14)
