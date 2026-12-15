@@ -25,12 +25,12 @@
     mp18_partial_trace_blocks.png  付録A-5-3  環境のトレースアウト：d=2, r=3 の 6×6 行列をブロック R^(k,k') に分け、対角成分の和で 2×2 を作る
     mp19_partial_trace_example.png 付録A-5-3  トレースアウトの数値例：4×4 の |Ω_m><Ω_m| から 2×2 を作る
     mp20_state_vectors_not_subspace.png 付録A-5-3 (E5)  状態ベクトルの全体 Q（成分が実数の部分は円周）と、線形結合が Q から外れること、規格化で戻ること
-    mp21_continuous_norm_positive.png  付録A-5-3 無限次元の場合  連続関数 f≠0 のノルムの2乗が正：f(t)^2 > c の区間の長方形（面積 ℓc）と、外の部分は 0 以上
-    mp22_power_functions.png  付録A-5-3 無限次元の場合  χ0(t)=1、χ1(t)=t、χ2(t)=t^2 のグラフと、t=0.5 での値 1、0.5、0.25
-    mp23_abs_expansion.png    付録A-5-3 無限次元の場合  |t| を e_k で展開した和 s_N（N=0,2,4,10）
-    mp24_bernstein_abs.png    付録A-5-3 無限次元の場合  |t| とバーンスタイン多項式から作った w（q=2,8,32,128）
-    mp25_expansion_map.png    付録A-5-3 無限次元の場合  係数の決め方（微分・内積・連立方程式や最適化）と組の作り方で並べた、主な展開の見取り図
-    mp26_overlap_intervals.png  付録A-5-3 無限次元の場合  一様連続性の証明：J を重なりのある J^-, J^+ に分ける様子と、距離 ℓ/4 未満の2点が入る区間（2つの場合）
+    mp21_continuous_norm_positive.png  Part XV  連続関数 f≠0 のノルムの2乗が正：f(t)^2 > c の区間の長方形（面積 ℓc）と、外の部分は 0 以上
+    mp22_power_functions.png  Part XV  χ0(t)=1、χ1(t)=t、χ2(t)=t^2 のグラフと、t=0.5 での値 1、0.5、0.25
+    mp23_abs_expansion.png    Part XV  |t| を e_k で展開した和 s_N（N=0,2,4,10）
+    mp24_bernstein_abs.png    Part XV  |t| とバーンスタイン多項式から作った w（q=2,8,32,128）
+    mp25_expansion_map.png    Part XV  係数の決め方（微分・内積・連立方程式や最適化）と組の作り方で並べた、主な展開の見取り図
+    mp26_overlap_intervals.png  Part XV  一様連続性の証明：J を重なりのある J^-, J^+ に分ける様子と、距離 ℓ/4 未満の2点が入る区間（2つの場合）
 
 各図は、描く値が本文の式と一致することを assert で確認してから保存する。
 """
@@ -1005,7 +1005,7 @@ def mp20():
 
 # ------------------------------------------------------------------------------------- mp21
 def mp21():
-    # 付録A-5-3「無限次元の場合」：連続な f≠0 なら <f,f> ≥ ℓc > 0
+    # Part XV：連続な f≠0 なら <f,f> ≥ ℓc > 0
     f = lambda t: t - 0.2
     t0 = 0.8
     c = f(t0) ** 2 / 2  # 本文：c = f(t0)^2 / 2
@@ -1058,7 +1058,7 @@ def mp21():
 
 
 def mp22():
-    # 付録A-5-3「無限次元の場合」：χ_k(t)=t^k（k=0,1,2）のグラフ。各点 t に1つの値を対応させる
+    # Part XV：χ_k(t)=t^k（k=0,1,2）のグラフ。各点 t に1つの値を対応させる
     chis = [(r"$\chi_0(t)=1$", lambda t: np.ones_like(t), C_A),
             (r"$\chi_1(t)=t$", lambda t: t, C_B),
             (r"$\chi_2(t)=t^2$", lambda t: t ** 2, C_C)]
@@ -1089,7 +1089,7 @@ def mp22():
 
 
 def mp23():
-    # 付録A-5-3「無限次元の場合」：|t| を、χ_k(t)=t^k の直交化で作った e_k で展開した和 s_n=Σ_{k≤n}<e_k,f>e_k
+    # Part XV：|t| を、χ_k(t)=t^k の直交化で作った e_k で展開した和 s_n=Σ_{k≤n}<e_k,f>e_k
     from numpy.polynomial import Polynomial as P
     from numpy.polynomial import legendre as L
     x1, w1 = L.leggauss(40)  # [-1,1] のガウス求積（40 点で 79 次までの多項式は厳密）
@@ -1141,7 +1141,7 @@ def mp23():
 
 
 def mp24():
-    # 付録A-5-3「無限次元の場合」：ワイエルシュトラスの近似定理の証明のバーンスタイン多項式。
+    # Part XV：ワイエルシュトラスの近似定理の証明のバーンスタイン多項式。
     # f(t)=|t|、g(x)=f(2x-1)=|2x-1|、B_n(x)=Σ g(k/n) C(n,k) x^k (1-x)^(n-k)、p(t)=B_n((t+1)/2)
     from math import comb
 
@@ -1164,7 +1164,9 @@ def mp24():
     assert all(g.min() > -1e-12 for g in gaps.values())  # 差は 0 以上
     assert all(abs(t[g.argmax()]) < 1e-9 for g in gaps.values())  # 差の最大は t=0
     mx = [gaps[n].max() for n in ns]
-    assert np.allclose(mx[:2], [0.5, 35 / 128]) and np.allclose(mx[2:], [0.13995, 0.070386], atol=5e-5)  # 本文の値
+    # (XV-19d) の厳密値を倍精度に丸め、原点を含む格子での最大値と比較。
+    expected = [comb(2 * (n // 2), n // 2) / 4 ** (n // 2) for n in ns]
+    np.testing.assert_allclose(mx, expected, rtol=1e-12, atol=0)
     fig, ax = plt.subplots(figsize=(7.6, 4.6))
     ax.plot(t, np.abs(t), color="black", lw=2.6, label=r"$f(t)=|t|$")
     for n, col in zip(ns, [C_GRAY, C_A, C_B, C_C]):
@@ -1185,7 +1187,7 @@ def mp24():
 
 
 def mp25():
-    # 付録A-5-3「無限次元の場合」：係数の決め方（横）と組の作り方（縦）で並べた、主な展開の見取り図。
+    # Part XV：係数の決め方（横）と組の作り方（縦）で並べた、主な展開の見取り図。
     # 載せる15個と、各箱の文言は、出典で照合した一覧（案215）に合わせる。
     # 列：A 微分の値／B 正規直交な組との内積／C 連立方程式・最適化
     # 行：0 式で決まる／1 微分方程式の固有関数／2 データから作る
@@ -1254,7 +1256,7 @@ def mp25():
 
 
 def mp26():
-    # 付録A-5-3「無限次元の場合」：一様連続性の証明で、悪い区間 J=[τ1,τ2] を重なりのある J^-, J^+ に分ける。
+    # Part XV：一様連続性の証明で、悪い区間 J=[τ1,τ2] を重なりのある J^-, J^+ に分ける。
     # J^-=[τ1, τ1+3ℓ/4]、J^+=[τ1+ℓ/4, τ2]。距離が ℓ/4 より小さい2点 τ≤τ' は、
     # τ'≤τ1+3ℓ/4 なら2点とも J^-、τ'>τ1+3ℓ/4 なら τ>τ'-ℓ/4>τ1+ℓ/2 で2点とも J^+ に入る。
     # 横軸は (τ-τ1)/ℓ（0〜1）で描き、目盛りに記号を付ける。
