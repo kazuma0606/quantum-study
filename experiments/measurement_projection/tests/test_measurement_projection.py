@@ -986,3 +986,18 @@ def test_repeatable_instruments_with_record_qubits():
             readout = QuantumCircuit(2)
             readout.h(0)
             assert np.isclose(rho_ab.evolve(readout).probabilities([0])[0], p_plus, atol=1e-14)
+
+
+def test_pairwise_probabilities_determine_hermitian_entries():
+    """(X-5) の符号を一般の二行二列のブロックで確認。対角和を 1 としない。"""
+    import sympy as sp
+
+    a, b, u, v = sp.symbols("a b u v", real=True)
+    block = sp.Matrix([[a, u + sp.I * v], [u - sp.I * v, b]])
+    for phase, expected in [(1, u), (sp.I, -v)]:
+        ket = sp.Matrix([1, phase]) / sp.sqrt(2)
+        p = (ket.H * block * ket)[0]
+        assert sp.expand(p - (a + b) / 2) == expected
+    # (X-6) の二つの準備。
+    plus, minus = (sp.Matrix([1, k]) / sp.sqrt(2) for k in (1, -1))
+    assert (plus * plus.H + minus * minus.H) / 2 == sp.eye(2) / 2
