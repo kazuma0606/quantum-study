@@ -1361,3 +1361,49 @@ def test_construct_effects_by_completing_the_square():
     bad = sp.Matrix([[0, -sp.I], [sp.I, 1]])
     v = sp.Matrix([sp.I, 1])
     assert (v.H * bad * v)[0] == -1
+
+
+def test_repeatability_for_effects_with_and_without_hidden_records():
+    """有限次元で、表示の再現性と効果の射影性がどこで分かれるかを検算。"""
+    import sympy as sp
+
+    # 同じ射影の上三角因子と半正定値平方根。入力 0 と、表示後の同一結果を照合。
+    zero = sp.eye(2)[:, 0]
+    for sign in (-1, 1):
+        v = sp.Matrix([1, sign * sp.I]) / sp.sqrt(2)
+        e = v * v.H
+        for op, repeated in [(e, 1), (zero * v.H, sp.Rational(1, 2))]:
+            assert op.H * op == e
+            output = op * zero
+            assert (output.H * output)[0] == sp.Rational(1, 2)
+            assert 2 * (output.H * e * output)[0] == repeated
+
+    # 三次元の効果 E_m。測定演算子を二つ使うと、非射影でも表示を再現する。
+    u, v, w = [sp.eye(3)[:, i] for i in range(3)]
+    for p in [0, sp.Rational(2, 5), sp.Rational(1, 2), 1]:
+        instrument = []
+        for state, prob in [(u, p), (v, 1 - p)]:
+            e = state * state.H + prob * w * w.H
+            ops = (state * state.H, sp.sqrt(prob) * state * w.H)
+            root = state * state.H + sp.sqrt(prob) * w * w.H
+            assert sum((k.H * k for k in ops), sp.zeros(3)) == root.H * root == e
+            assert all(e * k == k for k in ops)
+            assert (e**2 == e) == (prob in (0, 1))
+            assert (e * root == root) == (prob in (0, 1))
+            # 入力 w で同じ表示が連続する同時確率。確率 0 の枝で割らない。
+            recorded = sum((w.H * k.H * e * k * w)[0] for k in ops)
+            direct = (w.H * root.H * e * root * w)[0]
+            assert recorded == prob
+            assert direct == prob**2
+            instrument.append((e, ops))
+        assert instrument[0][0] + instrument[1][0] == sp.eye(3)
+        for i, (_, ops) in enumerate(instrument):
+            others = instrument[1 - i][1]
+            assert all(n * k == sp.zeros(3) for k in ops for n in others)
+
+    # 一つの表示に行列一つの場合に使うトレース恒等式。再現性を仮定する前の形。
+    k = sp.Matrix(2, 2, sp.symbols("a:4", complex=True))
+    e, f = k.H * k, k * k.H
+    lhs = sp.trace((e - f)**2) + 2 * sp.trace(k * (sp.eye(2) - e) * k.H)
+    rhs = 2 * sp.trace(k.H * (sp.eye(2) - e) * k)
+    assert sp.expand(lhs - rhs) == 0
