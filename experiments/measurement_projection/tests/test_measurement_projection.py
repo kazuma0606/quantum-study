@@ -1218,3 +1218,35 @@ def test_binomial_weights_and_bernstein_abs_exact():
             assert exact == previous * Fraction(2 * r - 1, 2 * r)
             assert exact < previous
         previous = exact
+
+
+def test_weighted_projection_chebyshev_and_conjugates():
+    """同じ関数を同じ部分空間に射影。重みで最良の定数が変わる。"""
+    import sympy as sp
+
+    t, theta, c = sp.symbols("t theta c", real=True)
+    residual = (t**2 - c)**2
+    unweighted = sp.integrate(residual, (t, -1, 1))
+    weighted = sp.integrate(sp.expand(residual.subs(t, sp.cos(theta))), (theta, 0, sp.pi))
+    assert sp.expand(unweighted - (2 * (c - sp.Rational(1, 3))**2 + sp.Rational(8, 45))) == 0
+    assert sp.expand(weighted - sp.pi * ((c - sp.Rational(1, 2))**2 + sp.Rational(1, 8))) == 0
+
+    # 元の変数で両端を広義積分にし、余弦に移した計算を照合。
+    for k, expected in [(0, sp.pi), (1, 0), (2, sp.pi / 2), (4, 3 * sp.pi / 8)]:
+        assert sp.integrate(t**k / sp.sqrt(1 - t**2), (t, -1, 1)) == expected
+    for j in range(5):
+        for k in range(j + 1):
+            prod = sp.cos(j * theta) * sp.cos(k * theta)
+            norm2 = sp.pi if j == 0 else sp.pi / 2
+            assert sp.integrate(prod, (theta, 0, sp.pi)) == (norm2 if j == k else 0)
+
+    # 重みが片側で零なら、非零の連続関数を区別できない場合がある。
+    weight = sp.Max(t, 0)
+    invisible = sp.Max(-t, 0)
+    assert invisible.subs(t, -1) == 1
+    assert sp.integrate(weight * invisible**2, (t, -1, 1)) == 0
+    # 位相を変えた基底では共役を付ける引数を替えると射影が変わってしまう。
+    basis = sp.I / sp.sqrt(2)
+    coeff = sp.integrate(sp.conjugate(basis), (t, -1, 1))
+    assert coeff * basis == 1
+    assert sp.conjugate(coeff) * basis == -1
