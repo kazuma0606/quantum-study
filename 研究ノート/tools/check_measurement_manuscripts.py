@@ -1,0 +1,116 @@
+"""測定ノートの固定版と編集案を読み取り専用で照合する。引数は各作業ツリーのルート。"""
+
+import argparse
+import ast
+import hashlib
+import re
+from collections import Counter
+from pathlib import Path
+
+from build_toc import build
+
+NOTE = Path("研究ノート/08_量子コンピュータ/measurement_projection_born_rule.md")
+EXPERIMENT = Path("experiments/measurement_projection")
+FROZEN_SHA256 = "c12702b15b122955b31bad775ca753ef48797476a1148bf63ab79a3255cb54a9"
+
+
+def check_toc(text, edition):
+    generated, _, warnings, _ = build(text)
+    if warnings:
+        raise ValueError(f"{edition}の目次・リンクに警告 {warnings}")
+    if generated != text:
+        raise ValueError(f"{edition}の目次・アンカーが再生成結果と違います")
+    anchors = re.findall(r'<a id="([^"]+)"></a>', text)
+    if len(anchors) != len(set(anchors)):
+        raise ValueError(f"{edition}のアンカーが重複しています")
+    return set(anchors)
+
+
+def displays(text):
+    """移動時に変えた式番号・再掲注記だけを除く。内容の異なる同名の式や重複を見落とさない。"""
+    equations = Counter()
+    for formula in re.findall(r"^\$\$\n(.*?)\n\$\$$", text, re.M | re.S):
+        formula = re.sub(r"\\tag\{[^}\n]+\}$", "", formula)
+        # 固定版では添字の範囲と再掲注記が一つの括弧に入っていた。
+        formula = formula.replace(r"\qquad(k\ge1\text{。完全性の証明の式：再掲})", r"\quad(k\ge1)")
+        formula = re.sub(r"\\qquad\(\\text\{[^\n]*?再掲\}\)$", "", formula)
+        formula = re.sub(
+            r"\\qquad\\text\{\([IVX]+-\d+[a-z]?\)(?:, \([IVX]+-\d+\))? の(?:再掲|両端)\}$",
+            "",
+            formula,
+        )
+        equations[formula.strip()] += 1
+    return equations
+
+
+def check_relocation(fixed, proposal):
+    # この行番号は SHA-256 を照合した固定版にだけ使う。
+    lines = fixed.splitlines()
+    original = displays("\n".join(lines[7100:10710]))
+    if original.total() != 383:
+        raise ValueError(f"固定版 7101〜10710 行から抽出した数式が {original.total()} 件です。383 件のはずです")
+    moved = proposal[proposal.index("# Part XV："):proposal.index("# まとめ")]
+    missing = original - displays(moved)
+    if missing:
+        raise ValueError(f"移動した数式の差分 {missing.total()} 件。最初の式 {next(iter(missing))[:130]}")
+    for i, (source, repeat) in enumerate([(7572, 8880), (7608, 8888), (7692, 8894), (7736, 8944)], 4):
+        tag = f"XV-{i}"
+        formula = lines[source - 1] + r"\tag{" + tag + "}"
+        annotation = "両端" if i == 7 else "再掲"
+        copy = lines[repeat - 1].split(r"\qquad(\text")[0] + rf"\qquad\text{{({tag}) の{annotation}}}"
+        if formula not in moved or copy not in moved:
+            raise ValueError(f"固定版 {repeat}→{source} 行の ({tag}) の対応が変わっています")
+    return original.total()
+
+
+def check_references(proposal, test_source):
+    tags = Counter(re.findall(r"\\tag\{([^}]+)\}", proposal))
+    duplicates = [t for t, count in tags.items() if count > 1]
+    if duplicates:
+        raise ValueError(f"式番号が重複しています {duplicates}")
+    # この原稿の Part と付録の式番号を対象にする。
+    references = set(re.findall(r"[（(]([A-EIVX]+-\d+[a-z]?)[）)]", proposal))
+    missing = references - tags.keys()
+    if missing:
+        raise ValueError(f"参照先のない式番号 {sorted(missing)}")
+    appendix = proposal[proposal.index("# 付録D："):proposal.index("# 付録E：")]
+    tests = {node.name for node in ast.parse(test_source).body if isinstance(node, ast.FunctionDef)}
+    cited = set(re.findall(r"\btest_\w+", appendix))
+    if not cited or cited - tests:
+        raise ValueError(f"付録Dのテスト名を照合できません {sorted(cited - tests)}")
+    return len(tags), len(cited)
+
+
+def check(fixed_root, draft_root):
+    raw = (fixed_root / NOTE).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != FROZEN_SHA256:
+        raise ValueError("固定版が再添付原稿の SHA-256 と一致しません")
+    fixed = raw.decode("utf-8")
+    proposal = (draft_root / NOTE).read_text(encoding="utf-8")
+    parts = re.findall(r"^# Part ([IVX]+)：", proposal, re.M)
+    if parts != "I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI".split():
+        raise ValueError("編集案の Part I〜XVI の順序を確認してください")
+    lost = check_toc(fixed, "固定版") - check_toc(proposal, "編集案")
+    if lost:
+        raise ValueError(f"固定版から失われたアンカー {sorted(lost)}")
+    for pattern, label in [(r"!\[[^\]]*\]\([^)]+\)", "図"), (r"<!-- 出典.*?-->", "出典コメント")]:
+        if Counter(re.findall(pattern, fixed, re.S)) - Counter(re.findall(pattern, proposal, re.S)):
+            raise ValueError(f"固定版の{label}が保持されていません")
+    count = check_relocation(fixed, proposal)
+    source = (draft_root / EXPERIMENT / "tests/test_measurement_projection.py").read_text(encoding="utf-8")
+    tags, cited = check_references(proposal, source)
+    print(
+        f"固定版の SHA-256 と両版の目次が一致。旧アンカー、図、出典コメントを保持。"
+        f"移動した別行数式 {count} 件、式番号 {tags} 件、付録Dのテスト名 {cited} 件を照合。"
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("fixed", type=Path, help="固定版のルート")
+    parser.add_argument("proposal", type=Path, help="編集案のルート")
+    args = parser.parse_args()
+    try:
+        check(args.fixed, args.proposal)
+    except (OSError, ValueError, SyntaxError) as error:
+        parser.exit(1, f"照合を中止しました。{error}\n")
