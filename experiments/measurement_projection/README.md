@@ -15,7 +15,7 @@ uv run pytest experiments/measurement_projection -q                          # �
 | `measurement_projection.py` | 状態 $\lvert\Psi\rangle$、射影演算子 $M_x=P_x\otimes I$、確率、測定後の状態、係数行列とシュミット係数、測定演算子（Kraus）、Qiskit の回路、部分トレースと干渉の確率 |
 | `tests/test_measurement_projection.py` | ノートの各主張に対応する検算（一覧はノートの付録D） |
 
-ノートの付録D に、ノートの箇所とテストの対応表があります。図は [研究ノート/08_量子コンピュータ/figures/make_measurement_projection_figures.py](../../研究ノート/08_量子コンピュータ/figures/make_measurement_projection_figures.py) で作り、各図の値は `assert` でノートの式と照合しています。
+編集案の付録D に、ノートの箇所とテストの対応表があります。固定版の「52件」は添付当時の件数です。図は [研究ノート/08_量子コンピュータ/figures/make_measurement_projection_figures.py](../../研究ノート/08_量子コンピュータ/figures/make_measurement_projection_figures.py) で作り、各図の値は `assert` でノートの式と照合しています。
 
 `post_measurement_state` と `result_register_collapse` は、どちらも測定後の全体系の状態と確率を返します。射影が零ベクトルなら条件付き状態は未定義なので `ValueError`、零でない射影の二乗ノルムが計算上 0 になった場合は `FloatingPointError` を送出します。確率だけを求める関数も、真の零は 0 として返し、零でない射影の二乗が 0 に丸まったときは同じ例外で区別します。確率が最小の正の倍精度数まで丸められる場合は、二乗する前のノルムを使って規格化します。
 
@@ -35,36 +35,87 @@ uv run pytest experiments/measurement_projection -q                          # �
 | 固定版全体 | 本人指定、`48f8312` の Git blob と添付の SHA-256 を照合 | 一致。本人による手計算の範囲は未確認 |
 | 旧実装の入力・結果の規格化 | 状態 00 で結果 1 を指定。旧 52 件が通っても両方 NaN | `2d0f054` で零・微小な正値・二乗のアンダーフローを区別。54 件合格 |
 | 目次 | 付録 E を D の一部と誤認、XVI が未登録 | `caf4b4d` で修正。固定版を変更せず再生成結果との一致を確認 |
+| 条件付き状態の再検証 | 振幅 2×10⁻¹⁶² では、丸めた確率から平方根を取ると規格化後のノルムが約 0.900 | `8b02059` で二乗前のノルムを保持。表現不能な確率と数学的な零を分離 |
+| 編集案 Part I〜VIII | `74d82fd`。固定版 806 行の仮定の範囲、908 行の付録の先取り、1182・1199 行の入力と正解の混同を再検討 | (IV-5) を実対角行列から導出。正解は 11 のまま |
+| Part IX〜XIV | `635a8a7`、`b90585e`。入力2ビット・結果1ビットの全16関数、位相、同一 POVM の二装置を照合 | 支持集合上で判定。表示後の反転で再測定の結果が変わる。局所統計と全体系を区別 |
+| Part XV〜XVI | `b4c32b4`、`f6c2e27`、`0ec25c7`、`8adb84d`。有限次元の拡張と独立な固定版 7101〜10710 行を移動 | 別行数式 383 件を式番号・再掲注記などを除いて照合。単関数から単調収束、内積、完備性、稠密性、複素パーセバルの順に導出 |
+| 再掲箇所（固定版の行） | 8880→7572、8888→7608、8894→7692、8944→7736 | 順に (XV-4)、(XV-5)、(XV-6)、(XV-7) の両端。`c1098de` までに周辺の定義も特定 |
+| 付録と検査 | `ba45927`、`482be93`。長い付録Aを小目次から参照可能にした | 旧アンカー・図参照24件・出典コメント23件を保持。編集案の目次再生成差分と lint の指摘はいずれも零 |
 
-### 再開と復元
+### 現在地と次回の確認事項
 
-新しいスレッドではこの節と [AGENTS.md](../../AGENTS.md) を読み、`git status -sb`、`git worktree list`、`git log --oneline --all --graph -20`、`git ls-remote origin refs/heads/master` を確認する。参照先が bundle の場合は下の復元手順で GitHub の URL を設定する。リモートが進んでいても固定版を上書きしない。
+2026-12-15 の編集案 `c1098de` は 13,785 行、SHA-256 は `5c09bb4509024ee6d8b612d73e1a68a8962e0a6a78ba9ef03fa195c96613904f`。本文は査読用。固定版への採用は未決定。両ブランチでこのメモと検算を共有し、原稿・図の式参照・概念表の変更は編集案だけに置く。手計算済みと明示された範囲の変更は本人の指示があるまで行わない。
 
-節目では各作業ツリーの差分を確認し、対象の変更をコミットしてから、固定版のルートで次を実行する。未コミット・未追跡・無視ファイル、環境設定、外部の監査 DB は含まれない。端末外にも保存できるよう、毎回 bundle と検証値を利用者に渡す。
+- 計算環境は Python 3.12.14。`uv.lock` の主要版（NumPy 2.5.3、SymPy 1.14.0、SciPy 1.18.1、Qiskit 2.5.2、pytest 9.1.1、Matplotlib 3.11.2）を分離環境に入れた。`python -m pytest experiments/measurement_projection 研究ノート/tools/test_build_toc.py -q -W error` で測定59件・目次2件。状態ベクトルと行列による検算で、ショット・ノイズ・実機は使っていない。図26件は一時出力先で生成し数値検査を実行。mp24 の表示を確認。
+- 定理文は Part XVI 末尾の Mathlib 固定版を参照。Lean の形式証明は未実行。SymPy の有限例や表示検査では無限次元の証明の妥当性は判定できない。既存の全出典の再照合と全式の本人による手計算確認は未完了。
+- 次回は編集案の (IX-3) と (XII-5) の対比、(XVI-10)〜(XVI-13) の極限、(XVI-14)〜(XVI-16) の近似を手計算の確認候補にする。付録Aの詳解をどこまで残すかは、本文との重複だけで削らず、確認済みの式と照合して決める。
+- 共通の変更は固定版側から編集案側に反映する。固定版への逆向きのマージは禁止。今回の両ブランチの保存に限り本人が push を許可。次回以降に許可を持ち越さない。
+
+### 新しいスレッドでの再開
+
+まず [AGENTS.md](../../AGENTS.md)、この節、[執筆規約](../../docs/note_style.md) を読む。`git status -sb`、`git worktree list`、`git log --oneline --all --graph -20`、`git ls-remote origin refs/heads/master 'refs/heads/codex/measurement-*'` を確認する。GitHub に両ブランチがあれば、取得後、未使用のディレクトリにそれぞれの作業ツリーを作れる。既存の変更は残し、同名ブランチがあれば先端を比較する。`master` だけに戻って作業を始めない。
 
 ```bash
-fixed=codex/measurement-recovery
-draft=codex/measurement-proposal
-out="../measurement-$(git rev-parse --short "$fixed")-$(git rev-parse --short "$draft").bundle"
-git bundle create "$out" "refs/heads/$fixed" "refs/heads/$draft" refs/remotes/origin/master
-git bundle verify "$out"
-sha256sum "$out"
-```
-
-復元先は新規のディレクトリを使う。受け取ったファイルを `measurement.bundle` とした例。最初に SHA-256 を配布時の値と照合する。
-
-```bash
-sha256sum measurement.bundle
-git bundle list-heads measurement.bundle
-git clone -b codex/measurement-recovery measurement.bundle restored
-cd restored
+git fetch origin refs/heads/codex/measurement-recovery:refs/remotes/origin/codex/measurement-recovery refs/heads/codex/measurement-proposal:refs/remotes/origin/codex/measurement-proposal
+git worktree add -b codex/measurement-recovery ../fixed origin/codex/measurement-recovery
 git worktree add -b codex/measurement-proposal ../proposal origin/codex/measurement-proposal
-git fsck --full
-f=研究ノート/08_量子コンピュータ/measurement_projection_born_rule.md
-sha256sum "$f"
-git diff codex/measurement-recovery codex/measurement-proposal -- "$f"
-git remote set-url origin https://github.com/kazuma0606/quantum-study.git
-git ls-remote origin refs/heads/master
 ```
 
-両方の HEAD を `git bundle list-heads` と照合する。各ルートで `python 研究ノート/tools/build_toc.py --check "$f"` の「変更なし」を確かめ、上記の検算を行う。復元作業で push は不要。
+### バックアップの作成
+
+両方の差分を確認し、依頼された変更をコミットしてから固定版のルートで実行する。全履歴版は単独復元用。小型版は添付の容量制限に備えた差分で、指定の基点を含む Git 履歴が必要。どちらにも作業メモが入る。未コミット・未追跡・無視ファイルや環境設定は含まれない。出力はリポジトリ外に置き、検証後に利用者に渡す。
+
+```bash
+set -e
+fixed=refs/heads/codex/measurement-recovery
+draft=refs/heads/codex/measurement-proposal
+base=3e256332d96c43308bc7a731fe4d4daa1e471a1b
+out="../measurement-$(git rev-parse --short "$fixed")-$(git rev-parse --short "$draft")"
+git merge-base --is-ancestor "$base" "$fixed"
+git merge-base --is-ancestor "$base" "$draft"
+git bundle create "$out.bundle" "$fixed" "$draft" refs/remotes/origin/master
+git bundle create "$out-delta.bundle" "$fixed" "$draft" "^$base"
+git bundle verify "$out.bundle"
+git bundle verify "$out-delta.bundle"
+sha256sum "$out.bundle" "$out-delta.bundle"
+```
+
+### バックアップからの復元
+
+新規ディレクトリで配布時の SHA-256 と `git bundle list-heads` を確認する。以下は完全版を `measurement.bundle`、差分版を `measurement-delta.bundle` とした例。いずれか一方を使う。
+
+**完全版**。GitHub への接続は不要。バックアップのリモート名は `snapshot` にし、GitHub のブランチとは区別する。
+
+```bash
+git clone --origin snapshot -b codex/measurement-recovery measurement.bundle restored
+cd restored
+git fetch snapshot refs/remotes/origin/master:refs/remotes/origin/master
+git worktree add --no-track -b codex/measurement-proposal ../proposal snapshot/codex/measurement-proposal
+```
+
+**差分版**。作業ディレクトリ直下の `quantum-study` が基点の履歴を持つ場合に使う。手元のチェックアウトには書き込まない。
+
+```bash
+git init restored
+cd restored
+git fetch ../quantum-study 3e256332d96c43308bc7a731fe4d4daa1e471a1b:refs/remotes/origin/master
+git bundle verify ../measurement-delta.bundle
+git fetch ../measurement-delta.bundle 'refs/heads/codex/measurement-*:refs/heads/codex/measurement-*'
+git switch codex/measurement-recovery
+git worktree add ../proposal codex/measurement-proposal
+```
+
+**共通の確認**。`restored` で実行する。両先端を配布物の `git bundle list-heads` と比較し、固定版のハッシュを上記の値と照合する。次回の作業前に GitHub の最新の先端も確認する。
+
+```bash
+git fsck --full
+git worktree list --porcelain
+git remote add origin https://github.com/kazuma0606/quantum-study.git
+f=研究ノート/08_量子コンピュータ/measurement_projection_born_rule.md
+sha256sum "$f" "../proposal/$f"
+cmp experiments/measurement_projection/README.md ../proposal/experiments/measurement_projection/README.md
+python 研究ノート/tools/build_toc.py --check "$f"
+python 研究ノート/tools/build_toc.py --check "../proposal/$f"
+```
+
+両作業ツリーで「変更なし」を確認し、上の検算を再実行する。ハッシュ不一致や未コミット変更があれば、別の復元先で差分を調べる。復元に push は不要。
