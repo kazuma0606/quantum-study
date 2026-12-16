@@ -1,6 +1,7 @@
 """TeX のインストールがない環境でも、原稿と組版用データの対応を検査する。"""
 
 import re
+from hashlib import sha256
 from types import SimpleNamespace
 
 import pytest
@@ -17,6 +18,7 @@ def manuscript():
 
 def test_whole_manuscript_and_reciprocal_notes(manuscript):
     source, text, images = manuscript
+    assert "md-sha256=" + sha256(source.encode()).hexdigest() in text
     assert all((book.SOURCE.parent / img).is_file() for img in images)
     assert text.count(r"\begin{pairlead}") == text.count(r"\end{pairlead}") == 2
     assert r"\go{p16-1d}{図1と比べる" in text

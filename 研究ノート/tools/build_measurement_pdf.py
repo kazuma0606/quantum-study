@@ -1,12 +1,14 @@
 """編集案の Markdown を XeLaTeX で組む。生成物は作業ツリーの外に置ける。
 
 python 研究ノート/tools/build_measurement_pdf.py --output ../measurement.pdf
+python 研究ノート/tools/build_measurement_pdf.py --check-pdf ../measurement.pdf  # PyMuPDF を使用
 本文・図・目次・式番号の入力はノートの1ファイルとその参照画像だけ。
 このノートの Markdown 方言に限定し、見出しとリンクは build_toc と照合する。
 """
 import argparse
 from collections import Counter
 from datetime import datetime, timezone
+from hashlib import sha256
 import os
 from pathlib import Path
 import re
@@ -352,7 +354,7 @@ def render(source):
     title = re.fullmatch(r"# (.*?) ―\$(.*?)\$の導出―", lines[0])
     if not title:
         raise ValueError("ノートの表題を確認してください")
-    out = [TEMPLATE.read_text(encoding="utf-8"),
+    out = [TEMPLATE.read_text(encoding="utf-8").replace("@@MD_SHA256@@", sha256(source.encode()).hexdigest()),
            r"\cover{%s}{%s}{%s}" % (title[1], title[2], inline(lines[2][2:])),
            chapter("guide", "はじめに", "本書の読み方")]
     images, equations = [], {}
@@ -554,7 +556,7 @@ def make_pdf(output):
     output = Path(output)
     if output.suffix.lower() != ".pdf":
         raise ValueError("出力ファイルの拡張子は .pdf にしてください")
-    source = SOURCE.read_text(encoding="utf-8")
+    source = SOURCE.read_bytes().decode("utf-8")
     document, images = render(source)
     output.parent.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
@@ -599,15 +601,94 @@ def make_pdf(output):
     )
 
 
+def check_pdf(path):
+    """配布物を開き、印字されたページ番号・式番号とクリック後の位置を照合する。"""
+    try:
+        import pymupdf
+    except ImportError as error:
+        raise RuntimeError("PDF の検査には PyMuPDF が必要です（検査済みの版は 1.26.6）") from error
+
+    source = SOURCE.read_bytes().decode("utf-8")
+    equations = {eqid(t): f"({t})" for t in TAG.findall(source)}
+    figures = {Path(img).stem.split("_", 1)[0] for _, img in IMAGE.findall(source)}
+    notes = set(re.findall(r'<a id="cite16-(\d+)">', source))
+    entries = equations.keys() | figures
+    required = set(ANCHOR.findall(source)) | entries | {"figures", "equations", "last"}
+    indexed = Counter()
+    links = []
+    total = 0
+    with pymupdf.open(path) as pdf:
+        if pdf.metadata["keywords"] != "md-sha256=" + sha256(source.encode()).hexdigest():
+            raise ValueError("PDF に記録した原稿の SHA-256 が現在の Markdown と一致しません")
+        names = pdf.resolve_names()
+        if missing := required - names.keys():
+            raise ValueError(f"PDF にない飛び先 {sorted(missing)}")
+        for page in pdf:
+            words = page.get_text("words")
+            if any(w[4] == "??" for w in words):
+                raise ValueError(f"{page.number + 1} ページに未解決の参照があります")
+            targets = {}
+            for link in page.get_links():
+                if "uri" in link:
+                    continue
+                dest = link.get("nameddest")
+                if (dest not in names or not 0 <= link.get("page", -1) < len(pdf)
+                        or link["page"] != names[dest]["page"]):
+                    raise ValueError(f"{page.number + 1} ページから {dest} へのリンクが不正です")
+                targets[dest] = link["page"]
+                total += 1
+                if page.number < names["figures"]["page"] or dest not in entries:
+                    continue
+                indexed[dest] += 1
+                parts = [w[4].replace("‑", "-") for w in words
+                         if pymupdf.Point((w[0]+w[2])/2, (w[1]+w[3])/2) in link["from"]]
+                if not parts or parts[-1] != str(link["page"] + 1):
+                    raise ValueError(f"{dest} の索引の印字ページがリンク先と一致しません")
+                if dest in equations and parts[0] != equations[dest]:
+                    raise ValueError(f"式番号 {dest} と索引の表示が一致しません")
+            if page.number and not {"toc", "figures", "equations"} <= targets.keys():
+                raise ValueError(f"{page.number + 1} ページの案内リンクが不足しています")
+            links.append(targets)
+        if indexed != Counter(entries):
+            raise ValueError("図または式番号の索引に欠落・重複があります")
+        for dest, label in equations.items():
+            ref = names[dest]
+            page = pdf[ref["page"]]
+            top = page.rect.height - ref["to"][1]
+            # 参照文中の同じ番号を拾わず、飛び先の下、本文右端にあるタグを読む。
+            if not any(w[4].replace("‑", "-") == label and abs(w[2] - (page.rect.width - 17.5*72/25.4)) < 1
+                       and top - 1 < w[1] < top + 130 for w in page.get_text("words")):
+                raise ValueError(f"{label} のリンク先に印字された式番号が見つかりません")
+        for dest in figures:
+            ref = names[dest]
+            page = pdf[ref["page"]]
+            top = page.rect.height - ref["to"][1]
+            if not any(abs(img["bbox"][1] - top) < 2 for img in page.get_image_info()):
+                raise ValueError(f"{dest} のリンク先に図がありません")
+        first, second = names["mp27"], names["mp28"]
+        if (second["page"] != first["page"] + 1 or abs(first["to"][1] - second["to"][1]) > 1
+                or links[first["page"]].get("p16-1d-2") != second["page"]
+                or links[second["page"]].get("p16-1d") != first["page"]):
+            raise ValueError("積分の二図の位置または往復リンクを確認してください")
+        for number in notes:
+            a, b = f"cite16-{number}", f"ref16-{number}"
+            if b not in links[names[a]["page"]] or a not in links[names[b]["page"]]:
+                raise ValueError(f"出典注 ＊{number} が往復できません")
+        return (f"{len(pdf)}ページ、内部リンク{total}件、図{len(figures)}枚、"
+                f"式番号{len(equations)}件、出典注{len(notes)}組を照合しました")
+
+
 def main():
     parser = argparse.ArgumentParser(description="測定ノートの編集案を XeLaTeX で PDF にする")
-    parser.add_argument("--output", required=True, type=Path, help="出力する PDF のパス")
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--output", type=Path, help="出力する PDF のパス")
+    action.add_argument("--check-pdf", type=Path, help="現在の原稿と照合する PDF のパス（PyMuPDF を使用）")
     args = parser.parse_args()
     try:
-        report = make_pdf(args.output)
+        report = check_pdf(args.check_pdf) if args.check_pdf else make_pdf(args.output)
     except (OSError, RuntimeError, ValueError) as error:
         parser.exit(1, f"{error}\n")
-    print(f"{args.output}  {report}")
+    print(f"{args.check_pdf or args.output}  {report}")
 
 
 if __name__ == "__main__":
