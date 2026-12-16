@@ -33,6 +33,13 @@
     mp26_overlap_intervals.png  Part XV  一様連続性の証明：J を重なりのある J^-, J^+ に分ける様子と、距離 ℓ/4 未満の2点が入る区間（2つの場合）
     mp27_riemann_sum.png       Part XVI §1-d  放物線のリーマン和と二つの長方形の面積
     mp28_lebesgue_bands.png    Part XVI §1-d  同じ放物線で値の範囲を分けたときの二つの区間
+    mp29_joint_condition.png     Part IX   同時確率と条件付き確率
+    mp30_reduced_input.png       Part XI   測定方向と入力の密度行列
+    mp31_squared_error.png       Part XV   符号関数への二乗誤差
+    mp32_basis_position.png      Part XVI  基底の測定と位置の測定
+    mp33_open_cover.png          Part XVI  開被覆と端点
+    mp34_monotone_threshold.png  Part XVI  単調収束で比較する高さ
+    mp35_record_overlap.png      付録A-5-3  環境の記録と交差項
 
 各図は、描く値が本文の式と一致することを assert で確認してから保存する。
 """
@@ -1344,14 +1351,19 @@ def _square_partition():
     return np.array(edges, float), np.array(sample, float), np.array(heights, float)
 
 
-def _square_figure(*, by_value):
-    """Part XVI §1-d。同じ座標・曲線で、区間を選ぶ操作と値から戻る操作を比べる。"""
+def _jp_font():
     from matplotlib import font_manager
 
-    edges, sample, levels = _square_partition()
     fonts = {f.name for f in font_manager.fontManager.ttflist}
     jp = next((name for name in ("Noto Sans CJK JP", "Yu Gothic", "Meiryo", "Hiragino Sans",
                                 "IPAexGothic") if name in fonts), "sans-serif")
+    return jp
+
+
+def _square_figure(*, by_value):
+    """Part XVI §1-d。同じ座標・曲線で、区間を選ぶ操作と値から戻る操作を比べる。"""
+    edges, sample, levels = _square_partition()
+    jp = _jp_font()
     ink, axis, guide = "#152C46", "#50687D", "#9FAFBD"
     blue, orange, green = "#245FAD", "#B65115", "#007369"
     with plt.rc_context({"font.family": jp, "mathtext.fontset": "stix", "text.color": ink,
@@ -1442,7 +1454,269 @@ def mp28():
     _square_figure(by_value=True)
 
 
-FIGS = dict(mp01=mp01, mp02=mp02, mp03=mp03, mp04=mp04, mp05=mp05, mp06=mp06, mp07=mp07, mp08=mp08, mp09=mp09, mp10=mp10, mp11=mp11, mp12=mp12, mp13=mp13, mp14=mp14, mp15=mp15, mp16=mp16, mp17=mp17, mp18=mp18, mp19=mp19, mp20=mp20, mp21=mp21, mp22=mp22, mp23=mp23, mp24=mp24, mp25=mp25, mp26=mp26, mp27=mp27, mp28=mp28)
+# mp29〜35 は横幅をそろえ、白黒でも値・線種・端点で区別できるようにする。
+INK, MUTED, RULE = "#142E43", "#4D6372", "#C8D5DD"
+TEAL, BLUE, AMBER = "#006E64", "#195DA2", "#AC490F"
+MINT, PALE, FOG = "#E2F4EE", "#DDEBFA", "#EEF4F8"
+
+
+def _panel(name, height, draw):
+    with plt.rc_context({"font.family": _jp_font(), "mathtext.fontset": "stix", "text.color": INK,
+                         "xtick.color": MUTED, "ytick.color": MUTED, "axes.edgecolor": MUTED}):
+        fig = plt.figure(figsize=(10.8, height), facecolor="white")
+        draw(fig)
+        fig.savefig(OUT / name, dpi=200)
+        plt.close(fig)
+
+
+def _label(fig, x, y, text, size=14, color=INK, *, bold=False, center=False):
+    fig.text(x, y, text, fontsize=size, ha="center" if center else "left", va="center",
+             color=color, weight="bold" if bold else "normal")
+
+
+def _cell(fig, x, y, w, h, text, bg, color=INK, size=16):
+    fig.add_artist(Rectangle((x-w/2, y-h/2), w, h, transform=fig.transFigure,
+                             facecolor=bg, edgecolor="white", lw=1.55))
+    _label(fig, x, y, text, size, color, center=True)
+
+
+def mp29():
+    """(IX-4), (IX-5)。行全体と一つの列に制限した場合とで分母を比較する。"""
+    psi = mp.psi_state(F_EX, 2, 1)
+    joint = abs(psi.reshape(4, 2))**2
+    assert np.array_equal(4*joint, [[1, 0], [1, 0], [1, 0], [0, 1]])
+    assert joint.sum() == 1 and joint[3].sum() == joint[:, 1].sum() == 1/4
+    assert joint[3, 1] / joint[:, 1].sum() == 1
+
+    def draw(fig):
+        for i, title in enumerate(("$X$", "$Y=0$", "$Y=1$", "行の和")):
+            _cell(fig, .081+.106*i, .862, .106, .128, title, FOG, size=14)
+        for i, row in enumerate(joint):
+            y = .734-.128*i
+            bg = MINT if i == 3 else "white"
+            _cell(fig, .081, y, .106, .128, "$"+f"{i:02b}$", bg)
+            _cell(fig, .187, y, .106, .128, "$1/4$" if row[0] else "$0$", bg)
+            _cell(fig, .293, y, .106, .128, "$1/4$" if row[1] else "$0$",
+                  TEAL if row[1] else PALE, "white" if row[1] else INK)
+            _cell(fig, .399, y, .106, .128, "$1/4$", bg, TEAL if i == 3 else INK)
+        for i, val in enumerate(("列の和", "$3/4$", "$1/4$", "$1$")):
+            _cell(fig, .081+.106*i, .222, .106, .128, val, PALE if i == 2 else FOG,
+                  BLUE if i == 2 else INK, 14 if i == 0 else 16)
+        _label(fig, .51, .84, "全試行で、入力が 11 になる確率", 14, TEAL, bold=True)
+        _label(fig, .51, .693, r"$P(X=11)=0+1/4=1/4$", 19)
+        _label(fig, .51, .46, r"$Y=1$ の試行で、入力が 11 になる確率", 14, BLUE, bold=True)
+        _label(fig, .51, .27, r"$P(X=11\mid Y=1)=\dfrac{1/4}{1/4}=1$", 19)
+        _label(fig, .50, .068, "表の内側は同時確率です。条件を付けると、分母は青い列の和に変わります。",
+               12, MUTED, center=True)
+
+    _panel("mp29_joint_condition.png", 4.4, draw)
+
+
+def mp30():
+    """(XI-3), (XI-9)。同じ関数値を持つ入力間の非対角成分。"""
+    rho = mp.reduced_input_state(mp.psi_state(F_EX, 2, 1), 4, 2)
+    assert np.array_equal(4*rho, [[1, 1, 1, 0], [1, 1, 1, 0], [1, 1, 1, 0], [0, 0, 0, 1]])
+    a = np.ones(4)/2
+    assert np.trace(rho) == 1 and a @ rho @ a == 5/8
+    assert np.isclose(mp.prob_all_zero_after_hadamard(rho, 2), 5/8)
+
+    def draw(fig):
+        _label(fig, .068, .865, r"$\rho_A$", 20, center=True)
+        for i in range(4):
+            _label(fig, .157+.083*i, .865, "$"+f"{i:02b}$", 15, center=True)
+            _label(fig, .068, .724-.166*i, "$"+f"{i:02b}$", 15, center=True)
+            for j in range(4):
+                bg = TEAL if i == j else MINT if rho[i, j] else FOG
+                col = "white" if i == j else TEAL if rho[i, j] else MUTED
+                _cell(fig, .157+.083*j, .724-.166*i, .083, .166, "$1/4$" if rho[i, j] else "$0$", bg, col)
+        _label(fig, .515, .838, "計算基底では対角成分を読む", 15, TEAL, bold=True)
+        _label(fig, .515, .654, r"$P(X=x)=(\rho_A)_{x,x}=1/4$", 19)
+        _label(fig, .515, .458, "準備した方向では全成分を足す", 15, BLUE, bold=True)
+        _label(fig, .515, .276, r"$\langle a|\rho_A|a\rangle=\dfrac{1}{4}\times(4+6)\times\dfrac{1}{4}=\dfrac{5}{8}$", 19)
+        _label(fig, .5, .061, "色の濃い対角の 4 成分に、淡い緑の 6 成分が加わります。灰色の成分は零です。",
+               12, MUTED, center=True)
+
+    _panel("mp30_reduced_input.png", 4.45, draw)
+
+
+def mp31():
+    """(XV-26)〜(XV-28)。原点での値と、原点へ近づく極限を分ける。"""
+    from fractions import Fraction
+
+    def draw(fig):
+        ax, err = [fig.add_axes([x, .238, .397, .573]) for x in (.066, .565)]
+        for a in (ax, err):
+            a.spines[["top", "right"]].set_visible(False)
+            a.tick_params(labelsize=14, width=.8, length=3)
+            a.axvline(0, color=RULE, lw=.9, zorder=0)
+            a.set_xlabel("$t$", loc="right", fontsize=15, labelpad=-14)
+        _label(fig, .265, .922, r"連続な $f_2$ と符号関数", 15, bold=True, center=True)
+        _label(fig, .758, .922, r"差の二乗　$(f_j-\mathrm{sgn})^2$", 15, bold=True, center=True)
+        ax.set(xlim=(-1.10, 1.15), ylim=(-1.18, 1.18), yticks=[-1, 0, 1])
+        ax.set_xticks([-1, -.5, 0, .5, 1], ["$-1$", "$-1/2$", "$0$", "$1/2$", "$1$"])
+        ax.axhline(0, color=RULE, lw=.9)
+        ax.plot([-1, -.5, .5, 1], [-1, -1, 1, 1], color=TEAL, lw=2.7)
+        for sign in (-1, 1):
+            ax.plot([0, sign], [sign, sign], ls=(0, (4, 2.5)), lw=2, color=AMBER)
+            ax.plot(0, sign, "o", ms=7, mfc="white", mec=AMBER, mew=1.5)
+        ax.plot(0, 0, "o", color=INK, ms=6)
+        _label(fig, .095, .092, r"実線　$f_2$", 13, TEAL)
+        _label(fig, .265, .092, "破線　符号関数", 13, AMBER)
+        err.set(xlim=(-.56, .58), ylim=(0, 1.12), yticks=[0, .5, 1])
+        err.set_xticks([-.5, -.125, 0, .125, .5], ["$-1/2$", "$-1/8$", "$0$", "$1/8$", "$1/2$"])
+        for j, col, fill, denom in [(2, TEAL, MINT, 3), (8, BLUE, PALE, 12)]:
+            assert Fraction(2, 3*j) == Fraction(1, denom)
+            # (1 - j|t|)^2 の原点は穴。左右の極限から各片を描く。
+            u = np.linspace(0, 1/j, 401)
+            v = (1-j*u)**2
+            assert v[0] == 1 and v[-1] == 0
+            assert np.isclose(2*np.trapezoid(v, u), 1/denom, rtol=4e-6)
+            for sign in (-1, 1):
+                err.fill_between(sign*u, 0, v, color=fill)
+                err.plot(sign*u, v, color=col, lw=2.2)
+            loc = (-.33, .622) if j == 2 else (.301, .747)
+            err.annotate(f"$j={j}$\n面積 $1/{denom}$", xy=((-.5 if j == 2 else .5)/j, .25),
+                         xytext=loc, color=col, fontsize=13, ha="center",
+                         arrowprops={"arrowstyle": "-", "color": col, "lw": 1.1})
+        err.plot(0, 1, "o", mfc="white", mec=INK, mew=1.25, ms=7)
+        err.plot(0, 0, "o", color=INK, ms=6, clip_on=False, zorder=4)
+        _label(fig, .762, .092, r"原点では $0$、両側からの極限は $1$", 13, MUTED, center=True)
+
+    _panel("mp31_squared_error.png", 4.45, draw)
+
+
+def mp32():
+    """(XVI-20), (XVI-21)。係数の絶対値の二乗と、区間への積分。"""
+    import sympy as sp
+
+    t = sp.Symbol("t", real=True)
+    f = sp.sqrt(sp.Rational(3, 8)) * (1+sp.I*t)
+    basis = (1/sp.sqrt(2), sp.sqrt(sp.Rational(3, 2))*t)
+    coeffs = [sp.integrate(u*f, (t, -1, 1)) for u in basis]
+    assert sp.expand(sum(c*u for c, u in zip(coeffs, basis)) - f) == 0
+    p = [sp.Abs(c)**2 for c in coeffs]
+    loc = [sp.integrate(sp.expand(f*sp.conjugate(f)), (t, l, r)) for l, r in ((-1, 0), (0, 1))]
+    assert p == [sp.Rational(3, 4), sp.Rational(1, 4)] and loc == [sp.S.Half]*2
+
+    def draw(fig):
+        _label(fig, .04, .89, r"同じ状態　$f(t)=\sqrt{3/8}\,(1+it)$", 16, bold=True)
+        for y, vals, title, expr, labels, col, shade in [
+            (.615, p, "基底への射影", r"$|\langle e_k,f\rangle|^2$", ["k=0", "k=1"], TEAL, MINT),
+            (.298, loc, "位置の区間", r"$\int_A |f|^2\,d\lambda$", ["[-1,0)", "[0,1]"], BLUE, PALE),
+        ]:
+            _label(fig, .04, y+.048, title, 14, col, bold=True)
+            _label(fig, .04, y-.064, expr, 16)
+            left = .268
+            for i, v in enumerate(vals):
+                w = .70*float(v)
+                _cell(fig, left+w/2, y, w, .207, "$"+labels[i]+r"\quad "+f"{v}$",
+                      col if i == 0 else shade, "white" if i == 0 else col, 16)
+                left += w
+            assert np.isclose(left, .968)
+        _label(fig, .268, .078, r"どちらの行も確率の和は $1$。上の行で $k\geq 2$ の確率は零です。", 12, MUTED)
+
+    _panel("mp32_basis_position.png", 3.75, draw)
+
+
+def mp33():
+    """Part XVI §3-b。先頭 N 個の和集合を 1/10 の近くで拡大。"""
+    from fractions import Fraction
+
+    a, b = Fraction(1, 10), Fraction(1, 11)
+    for n in (9, 10):
+        left = min(Fraction(1, k+1) for k in range(2, n+1))
+        assert (left < a) == (n == 10)
+        assert left == (a if n == 9 else b)
+
+    def draw(fig):
+        ax = fig.add_axes([.16, .20, .797, .655])
+        ax.set(xlim=(.082, .114), ylim=(0, 1))
+        ax.axis("off")
+        for x in (a, b):
+            ax.axvline(float(x), ls="--", color=RULE, lw=1.1)
+            ax.text(float(x), 1.02, "$1/"+str(x.denominator)+"$", fontsize=16, ha="center")
+        for n, y, start in [(9, .77, a), (10, .34, b)]:
+            ax.text(.0815, y-.066, f"$N={n}$", fontsize=18, va="center", ha="right")
+            for x, v, end, col in [(a, y, .0825, TEAL), (start, y-.132, .1136, BLUE)]:
+                ax.annotate("", (end, v), (float(x), v),
+                            arrowprops={"arrowstyle": "->", "color": col, "lw": 1.9})
+                ax.plot(float(x), v, "o", mfc="white", mec=col, mew=1.5, ms=9, zorder=3)
+            ax.text(.084, y+.047, "最初の区間", fontsize=12.5, color=TEAL)
+            ax.text(.112, y-.24, f"第 {n} 区間", ha="right", fontsize=12.5, color=BLUE)
+        ax.add_patch(Rectangle((.0991, .58), .0018, .247, fill=False, color=AMBER, lw=1))
+        ax.text(.1017, .702, "抜ける", fontsize=13, color=AMBER, weight="bold")
+        ax.plot(float(a), .208, "o", ms=8, color=BLUE)
+        ax.text(.09895, .078, "含まれる", ha="right", fontsize=13, weight="bold", color=BLUE)
+        _label(fig, .5, .094, r"白丸は端点を含まない印。第 10 区間の左端は $1/11$ なので、$1/10$ は区間の中に入ります。",
+               12, MUTED, center=True)
+
+    _panel("mp33_open_cover.png", 3.75, draw)
+
+
+def mp34():
+    """Part XVI §7-b。単調増加列が cs に等しくなった点も A_n に含める。"""
+    from fractions import Fraction
+
+    c = Fraction(3, 4)
+    n = np.arange(1, 7)
+    h = [1-Fraction(1, int(k)) for k in n]
+    assert all(0 <= x < 1 for x in h) and h[3] == c
+    assert all((x >= c) == (k >= 4) for k, x in enumerate(h, 1))
+
+    def draw(fig):
+        ax = fig.add_axes([.135, .225, .54, .683])
+        ax.set(xlim=(.45, 6.5), ylim=(0, 1.085), xticks=n)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.tick_params(labelsize=14, length=3)
+        ax.set_yticks([0, .75, 1], ["$0$", "$cs=3/4$", "$s=1$"])
+        ax.axhline(1, ls="--", lw=1.45, color=AMBER)
+        ax.axhline(float(c), lw=1.35, color=TEAL)
+        for k, val in zip(n, h):
+            color = TEAL if val >= c else MUTED
+            ax.vlines(k, 0, float(val), color=color, lw=1.3, alpha=.65)
+            ax.plot(k, float(val), "o", ms=7, color=color, clip_on=False, zorder=4)
+        ax.plot(4, .75, "o", ms=14, mfc="none", mec=TEAL)
+        ax.set_xlabel("$n$", fontsize=16, loc="right", labelpad=-16)
+        _label(fig, .714, .85, r"常に $h_n<s$", 15, AMBER, bold=True)
+        _label(fig, .714, .694, r"$n\geq 4$ で $h_n\geq cs$", 15, TEAL, bold=True)
+        for k in [3, 4, 5]:
+            _label(fig, .744, .505-.112*(k-3), f"$h_{k}={h[k-1]}$", 16, TEAL if k == 4 else INK)
+        _label(fig, .5, .064, r"$s=h=1$ と $h_n=1-1/n$ の例。$n=4$ で高さが等しくなり、このときから区間全体が入ります。",
+               12, MUTED, center=True)
+
+    _panel("mp34_monotone_threshold.png", 4.0, draw)
+
+
+def mp35():
+    """(XIII-3) と付録A-5-3-3。行 α、列 α' に環境の内積 〈r_{α'}|r_α〉を置く。"""
+    records = [np.eye(2), np.array([[1, 1], [0, 0]])]
+    factors = [(r.conj().T @ r).T for r in records]
+    assert np.array_equal(factors[0], np.eye(2)) and np.array_equal(factors[1], np.ones((2, 2)))
+    # 環境ベクトルを各列とし、複素振幅を含む例で部分トレースからも比較。
+    c = np.array([1, 1j])/np.sqrt(2)
+    for r, inner in zip(records, factors):
+        coeffs = np.diag(c) @ r.T
+        assert np.allclose(coeffs @ coeffs.conj().T, np.outer(c, c.conj())*inner)
+
+    def draw(fig):
+        for x, matrix, color, title, subtitle in [
+            (.251, factors[0], TEAL, "直交する記録", "交差項に 0 が掛かる"),
+            (.749, factors[1], BLUE, "同じ記録", "交差項にも 1 が掛かる"),
+        ]:
+            _label(fig, x, .88, title, 16, color, bold=True, center=True)
+            for i, row in enumerate(matrix):
+                _label(fig, x-.027+.117*i, .712, rf"$\alpha'={i}$", 15, center=True)
+                _label(fig, x-.16, .548-.206*i, rf"$\alpha={i}$", 15, center=True)
+                for j, elem in enumerate(row):
+                    _cell(fig, x-.027+.117*j, .548-.206*i, .117, .206,
+                          "$1$" if elem else "$0$", color if i == j else FOG,
+                          "white" if i == j else color, 21)
+            _label(fig, x, .112, subtitle, 14, color, center=True)
+
+    _panel("mp35_record_overlap.png", 3.45, draw)
+
+
+FIGS = dict(mp01=mp01, mp02=mp02, mp03=mp03, mp04=mp04, mp05=mp05, mp06=mp06, mp07=mp07, mp08=mp08, mp09=mp09, mp10=mp10, mp11=mp11, mp12=mp12, mp13=mp13, mp14=mp14, mp15=mp15, mp16=mp16, mp17=mp17, mp18=mp18, mp19=mp19, mp20=mp20, mp21=mp21, mp22=mp22, mp23=mp23, mp24=mp24, mp25=mp25, mp26=mp26, mp27=mp27, mp28=mp28, mp29=mp29, mp30=mp30, mp31=mp31, mp32=mp32, mp33=mp33, mp34=mp34, mp35=mp35)
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(FIGS)
