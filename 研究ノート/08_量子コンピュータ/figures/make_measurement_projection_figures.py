@@ -31,6 +31,8 @@
     mp24_bernstein_abs.png    Part XV  |t| とバーンスタイン多項式から作った w（q=2,8,32,128）
     mp25_expansion_map.png    Part XV  係数の決め方（微分・内積・連立方程式や最適化）と組の作り方で並べた、主な展開の見取り図
     mp26_overlap_intervals.png  Part XV  一様連続性の証明：J を重なりのある J^-, J^+ に分ける様子と、距離 ℓ/4 未満の2点が入る区間（2つの場合）
+    mp27_riemann_sum.png       Part XVI §1-d  放物線のリーマン和と二つの長方形の面積
+    mp28_lebesgue_bands.png    Part XVI §1-d  同じ放物線で値の範囲を分けたときの二つの区間
 
 各図は、描く値が本文の式と一致することを assert で確認してから保存する。
 """
@@ -1317,7 +1319,130 @@ def mp26():
     fig.savefig(OUT / "mp26_overlap_intervals.png", dpi=150, bbox_inches="tight", pad_inches=0.2)
     plt.close(fig)
 
-FIGS = dict(mp01=mp01, mp02=mp02, mp03=mp03, mp04=mp04, mp05=mp05, mp06=mp06, mp07=mp07, mp08=mp08, mp09=mp09, mp10=mp10, mp11=mp11, mp12=mp12, mp13=mp13, mp14=mp14, mp15=mp15, mp16=mp16, mp17=mp17, mp18=mp18, mp19=mp19, mp20=mp20, mp21=mp21, mp22=mp22, mp23=mp23, mp24=mp24, mp25=mp25, mp26=mp26)
+def _square_partition():
+    """Part XVI §1-d。幅を足す順だけを変えたときの二つの有限和を照合する。"""
+    from fractions import Fraction as Fr
+
+    edges = [Fr(j, 4) for j in range(-4, 5)]
+    heights = [t**2 for t in edges[4:]]
+    # リーマン和。連続な放物線の各小区間で、原点に近い方の端点を選ぶ。
+    sample = [min((a, b), key=abs) for a, b in zip(edges, edges[1:])]
+    areas = [(b - a) * x**2 for a, b, x in zip(edges, edges[1:], sample)]
+    # 値の帯を左閉右開とし、最後の帯だけは値 1 を含める。
+    # (XVI-0g) の単関数の積分を、帯の端点から独立に計算する。
+    lengths = [2 * (b - a) for a, b in zip(edges[4:], edges[5:])]
+    grouped = [low * width for low, width in zip(heights, lengths)]
+    assert sum(lengths) == 2
+    assert areas[1] == areas[6] == Fr(1, 16)
+    assert areas[1] + areas[6] == grouped[2] == Fr(1, 8)
+    assert sum(areas) == sum(grouped) == Fr(7, 16) < Fr(2, 3)
+    for t in edges + [(a + b) / 2 for a, b in zip(edges, edges[1:])]:
+        bands = [i for i, (a, b) in enumerate(zip(heights, heights[1:]))
+                 if a <= t**2 < b or (i == 3 and t**2 == 1)]
+        assert len(bands) == 1
+        assert (bands == [2]) == (-Fr(3, 4) < t <= -Fr(1, 2) or Fr(1, 2) <= t < Fr(3, 4))
+    return np.array(edges, float), np.array(sample, float), np.array(heights, float)
+
+
+def _square_figure(*, by_value):
+    """Part XVI §1-d。同じ座標・曲線で、区間を選ぶ操作と値から戻る操作を比べる。"""
+    from matplotlib import font_manager
+
+    edges, sample, levels = _square_partition()
+    fonts = {f.name for f in font_manager.fontManager.ttflist}
+    jp = next((name for name in ("Noto Sans CJK JP", "Yu Gothic", "Meiryo", "Hiragino Sans",
+                                "IPAexGothic") if name in fonts), "sans-serif")
+    ink, axis, guide = "#152C46", "#50687D", "#9FAFBD"
+    blue, orange, green = "#245FAD", "#B65115", "#007369"
+    with plt.rc_context({"font.family": jp, "mathtext.fontset": "stix", "text.color": ink,
+                         "xtick.color": ink, "ytick.color": ink, "axes.edgecolor": axis}):
+        fig = plt.figure(figsize=(10.8, 5.1), facecolor="white")
+        ax = fig.add_axes([.078, .175, .590, .678])
+        ax.set(xlim=(-1.065, 1.065), ylim=(-.018, 1.054))
+        ax.spines[["right", "top"]].set_visible(False)
+        ax.spines["bottom"].set_position(("data", 0))
+        ax.spines["left"].set_bounds(0, 1)
+        ax.set_xticks(edges, [r"$-1$", r"$-\frac{3}{4}$", r"$-\frac{1}{2}$", r"$-\frac{1}{4}$",
+                              r"$0$", r"$\frac{1}{4}$", r"$\frac{1}{2}$", r"$\frac{3}{4}$", r"$1$"])
+        ax.set_yticks(levels[1:], [r"$\frac{1}{16}$", r"$\frac{1}{4}$", r"$\frac{9}{16}$", r"$1$"])
+        ax.tick_params(length=3, color=axis, pad=6, labelsize=15)
+        ax.text(1.085, 0, "$t$", fontsize=15, ha="left", va="center")
+        ax.text(0, .818, r"$f(t)=t^2$", ha="center", fontsize=18)
+        t = np.linspace(-1, 1, 801)
+        ax.plot(t, t**2, color=ink, lw=2.1, zorder=4)
+        # 2枚目は横の帯が隠れないよう、選んだ二つの長方形だけを描く。
+        for i, (a, b, x) in enumerate(zip(edges, edges[1:], sample)):
+            if by_value and i not in (1, 6):
+                continue
+            color, fill = "#829AAF", "#E2EAF2"
+            if i in (1, 6):
+                color, fill = (green, "#9ADCD0") if by_value else (
+                    (blue, "#B3D1F6") if i == 1 else (orange, "#FFD3A9"))
+            ax.add_patch(Rectangle((a, 0), b - a, x**2, fc=fill, ec=color, lw=1.25, zorder=2))
+            if not by_value:
+                ax.plot(x, x**2, marker="o", ms=6, mec="white", mfc=color, mew=.9, zorder=6)
+                if i in (1, 6):
+                    ax.text((a + b) / 2, .118, "$A$" if i == 1 else "$B$", ha="center", va="center",
+                            fontsize=16, color=color, zorder=5)
+        # 図の右は強調した部分だけの計算。全体の近似値との混同を避ける。
+        fig.add_artist(plt.Line2D([.703, .703], [.16, .855], color="#D5DFE6", lw=1.0))
+
+        def caption(y, text, size=12, color=ink, bold=False):
+            fig.text(.738, y, text, ha="left", va="center", fontsize=size, color=color,
+                     weight="bold" if bold else "normal")
+
+        if by_value:
+            title = "ルベーグ積分の近似　値の範囲を四つに分ける"
+            for h in levels[1:]:
+                ax.hlines(h, -1.065, 1.065, color=green if h in levels[2:4] else guide,
+                          ls=(0, (4, 3)), lw=1.05, zorder=1)
+            ax.axhspan(levels[2], levels[3], color="#E0F3F0", zorder=0)
+            for sign in (-1, 1):
+                u = sign * np.linspace(edges[6], edges[7], 121)
+                ax.plot(u, u**2, lw=4.1, color=green, zorder=5)
+                ax.plot(u, np.zeros_like(u), color=green, lw=4.1, zorder=5)
+                for x, center in [(u[0], green), (u[-1], "white")]:
+                    ax.plot([x, x], [0, x**2], color=green, ls=":", lw=1.3, zorder=3)
+                    ax.plot([x, x], [0, x**2], "o", mfc=center, mec=green, mew=1.5, ms=6,
+                            clip_on=False, zorder=6)
+            caption(.80, "色の帯に入る条件", 12, green, True)
+            caption(.69, r"$\frac{1}{4}\ \leq\ t^2\ <\ \frac{9}{16}$", 20)
+            caption(.54, "横軸上の長さの合計", 11, axis)
+            caption(.44, r"$\frac{1}{4}+\frac{1}{4}=\frac{1}{2}$", 19)
+            caption(.30, "帯の下端の値 × 長さ", 11, green, True)
+            caption(.19, r"$\frac{1}{4}\times\frac{1}{2}=\frac{1}{8}$", 21, green)
+            key = "●  端を含む　　○  端を含まない　　横軸上の太線が選ばれた範囲"
+            name = "mp28_lebesgue_bands.png"
+        else:
+            title = "リーマン和　横軸の区間を八つに分ける"
+            for x in edges:
+                ax.vlines(x, 0, 1, color=guide, ls=(0, (3, 4)), lw=.92, zorder=1)
+            for i, color in [(1, blue), (6, orange)]:
+                ax.hlines(levels[2], edges[i], edges[i + 1], color=color, lw=2, zorder=4)
+            caption(.80, "左の長方形 A", 12, blue, True)
+            caption(.69, r"$\frac{1}{4}\times\frac{1}{4}=\frac{1}{16}$", 19)
+            caption(.54, "右の長方形 B", 12, orange, True)
+            caption(.44, r"$\frac{1}{4}\times\frac{1}{4}=\frac{1}{16}$", 19)
+            caption(.30, "二つの面積の和", 11, ink, True)
+            caption(.19, r"$\frac{1}{16}+\frac{1}{16}=\frac{1}{8}$", 21)
+            key = "●  各小区間で選んだ点　　原点に近い端で長方形の高さを決める"
+            name = "mp27_riemann_sum.png"
+
+        fig.text(.052, .935, title, ha="left", va="center", fontsize=15, weight="bold")
+        fig.text(.372, .048, key, ha="center", va="center", fontsize=10.5, color=axis)
+        fig.savefig(OUT / name, dpi=160)
+        plt.close(fig)
+
+
+def mp27():
+    _square_figure(by_value=False)
+
+
+def mp28():
+    _square_figure(by_value=True)
+
+
+FIGS = dict(mp01=mp01, mp02=mp02, mp03=mp03, mp04=mp04, mp05=mp05, mp06=mp06, mp07=mp07, mp08=mp08, mp09=mp09, mp10=mp10, mp11=mp11, mp12=mp12, mp13=mp13, mp14=mp14, mp15=mp15, mp16=mp16, mp17=mp17, mp18=mp18, mp19=mp19, mp20=mp20, mp21=mp21, mp22=mp22, mp23=mp23, mp24=mp24, mp25=mp25, mp26=mp26, mp27=mp27, mp28=mp28)
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(FIGS)
