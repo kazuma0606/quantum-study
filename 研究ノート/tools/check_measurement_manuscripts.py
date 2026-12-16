@@ -70,7 +70,7 @@ def check_references(proposal, test_source):
     if duplicates:
         raise ValueError(f"式番号が重複しています {duplicates}")
     # 数字のほか、テンソル積の左右 (L), (R) と置換行列の (★) を使う。
-    references = set(re.findall(r"[（(]\s*([A-EIVX]+-\d+[a-z]?|[LR★])\s*[）)]", proposal))
+    references = set(re.findall(r"[（(]\s*((?:[A-G]|[IVX]+)-\d+[a-z]?|[LR★])\s*[）)]", proposal))
     missing = references - tags.keys()
     if missing:
         raise ValueError(f"参照先のない式番号 {sorted(missing)}")

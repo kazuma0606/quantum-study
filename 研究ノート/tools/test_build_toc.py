@@ -145,3 +145,32 @@ def test_checkpoint_matches_memo_with_frozen_and_draft_separate():
     for broken in (b"", memo + memo):
         with pytest.raises(ValueError, match="一組"):
             check_checkpoint(broken, broken, draft, revision)
+
+
+def test_appendix_f_g_links_and_equation_references():
+    import pytest
+    from check_measurement_manuscripts import check_references
+
+    source = """# 測定
+
+<a id="toc"></a>
+
+<!-- toc:start -->
+<!-- toc:end -->
+
+# 付録D：検算
+
+test_example
+
+# 付録E：まとめ
+"""
+    for letter in "FG":
+        source += f"\n# 付録{letter}：測定\n\n## {letter}-1. 設定\n\n（{letter}-1）\n\n$$\nx=1\\tag{{{letter}-1}}\n$$\n"
+    text, _, warnings, _ = build(source)
+    assert not warnings and build(text)[0] == text
+    test = "def test_example(): pass"
+    assert check_references(text, test) == (2, 1)
+    for letter in "FG":
+        assert f"](#{letter}-1)" in text and f' id="app{letter}"' in text
+        with pytest.raises(ValueError, match=f"{letter}-999"):
+            check_references(text + f"({letter}-999)", test)

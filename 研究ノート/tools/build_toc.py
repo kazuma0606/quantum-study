@@ -20,7 +20,7 @@
 見出しを増やす・直す・番号を振り直したときは、もう一度実行すれば目次が更新される（何度実行しても同じ結果になる）。
 
 アンカー名の規則:
-  Part n          → p{n}（Part 0 は p0）、付録 → appA / appB / appC / appD / appE、補遺 → supp、まとめ → summary
+  Part n          → p{n}（Part 0 は p0）、付録 → appA / appB / appC / appD / appE / appF / appG など、補遺 → supp、まとめ → summary
   Part の節 "## 2."      → p{n}-2        小項目 "### 4-c." → p{n}-4c（補遺は supp-2、supp-2c）
   付録の節 "## A-3." / "### B-2-5." → A-3 / B-2-5、付録の「まとめ」→ A-sum / B-sum / C-sum
 """
