@@ -1,0 +1,188 @@
+% build_measurement_pdf.py が本文・ページ参照・図版を組み立てる。XeLaTeX 用。
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=17.5mm,right=17.5mm,top=22mm,bottom=21mm,headheight=21pt,headsep=7mm,footskip=10.8mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,graphicx,lmodern,fix-cm}
+\usepackage[table]{xcolor}
+\usepackage{tikz,longtable,needspace,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,pdfborder={0 0 0},colorlinks=true,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
+\usepackage{bookmark}
+\setmainfont{Noto Sans CJK JP}
+\newfontfamily\headline{Noto Serif CJK JP}
+\newfontfamily\latin{Nimbus Sans}[BoldFont=NimbusSans-Bold.otf]
+\newfontfamily\codefont{DejaVu Sans Mono}[Scale=.9]
+\XeTeXlinebreaklocale "ja-u-lb-strict"
+\XeTeXlinebreakskip=0pt plus .13em minus .055em
+\definecolor{ink}{HTML}{142E43}
+\definecolor{muted}{HTML}{4D6372}
+\definecolor{teal}{HTML}{006E64}
+\definecolor{blue}{HTML}{195DA2}
+\definecolor{gold}{HTML}{A1470D}
+\definecolor{mint}{HTML}{E4F4EF}
+\definecolor{fog}{HTML}{EFF5F8}
+\definecolor{paperblue}{HTML}{E4EEFA}
+\definecolor{linegray}{HTML}{C6D5DF}
+\definecolor{sea}{HTML}{9ABCBF}
+\hypersetup{urlcolor=blue,linkcolor=teal,pdftitle={射影演算子による測定確率の計算},
+ pdfsubject={均等な入力から正解を読み出す確率の導出、状態更新、無限次元の測定},
+ pdfauthor={quantum-study},pdfstartview=FitH,pdfdisplaydoctitle=true}
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\bodyfont}{\sz{10.6}{17.4}}
+\newcommand{\smallfont}{\sz{9.4}{14.7}}
+\newcommand{\minifont}{\sz{8.4}{12.8}}
+\setlength{\parindent}{0pt}
+\newcommand{\normalspace}{\setlength{\parskip}{4.3pt plus 1pt minus 1pt}}
+\newcommand{\shortspace}{\setlength{\parskip}{3.0pt plus 1pt minus 1.4pt}}
+\normalspace
+\setlength{\emergencystretch}{2em}
+\setlength{\lineskip}{2.8pt}
+\setlength{\lineskiplimit}{1.5pt}
+\setlength{\tabcolsep}{5pt}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\brokenpenalty=3000
+\raggedbottom
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\newcommand{\go}[2]{\hyperlink{#1}{#2}}
+\newcommand{\jump}[2]{\hyperlink{#1}{\textcolor{blue}{#2}}}
+\newcommand{\eqgo}[2]{\hyperlink{#1}{\textcolor{blue}{\mbox{#2}}}}
+% 飛び先の先頭（特に縦長の行列）がページ上端に隠れないようにする。
+\newcommand{\toplink}[2]{\raisebox{#2}[0pt][0pt]{\hypertarget{#1}{}}\label{pg:#1}}
+\newcommand{\locate}[1]{\ifvmode\hypertarget{#1}{}\label{pg:#1}\else\toplink{#1}{19pt}\fi}
+\newcommand{\pnum}[1]{\pageref*{pg:#1}}
+\newcommand{\booktitle}{射影演算子による測定確率の計算}
+\newcommand{\running}{\booktitle}
+\newcommand{\upanchor}{start}
+\newcommand{\partnamejp}{読み方}
+\newcommand{\runhead}[3]{\gdef\running{#1}\gdef\upanchor{#2}\gdef\partnamejp{#3}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\go{\upanchor}{\minifont\bfseries\color{teal}\partnamejp\hspace{2mm}\textcolor{sea}{／}\hspace{2mm}\running}}
+\fancyhead[R]{{\latin\minifont\color{muted}QUANTUM STUDY\quad\textcolor{teal}{08}}}
+\fancyfoot[L]{\go{start}{\minifont\color{muted}\booktitle}}
+\fancyfoot[C]{\minifont\go{toc}{目次}\enspace\textcolor{linegray}{／}\enspace\go{figures}{図の索引}\enspace\textcolor{linegray}{／}\enspace\go{equations}{式番号索引}}
+\fancyfoot[R]{\latin\sz{9.2}{12}\bfseries\color{teal}\thepage\hspace{1.2mm}\textcolor{muted}{/ \pnum{last}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .7pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{linegray}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footruleskip}{7pt}
+\newcommand{\major}[3]{%
+ \par\noindent\locate{#1}{\color{teal}\sz{11.6}{15}\bfseries #2}\par\nobreak
+ \vspace{1.2mm}\noindent{\color{ink}\headline\bfseries\sz{18.6}{26}#3\par}\nobreak\vspace{1.5mm}}
+\newcommand{\leveltwo}[2]{%
+ \par\Needspace{6.2\baselineskip}\addvspace{13pt}\noindent
+ \locate{#1}{\sz{13.5}{20}\bfseries\color{ink}\textcolor{teal}{\rule[-1.9pt]{2.6pt}{13pt}}\hspace{2.5mm}#2\par}\nobreak\vspace{1.5pt}}
+\newcommand{\levelthree}[2]{%
+ \par\Needspace{5.6\baselineskip}\addvspace{11pt}\noindent\locate{#1}{\sz{12}{18.2}\bfseries\color{teal}#2\par}\nobreak}
+\newcommand{\levelfour}[2]{%
+ \par\Needspace{5.4\baselineskip}\addvspace{9.5pt}\noindent\locate{#1}{\sz{11.1}{17.5}\bfseries\color{blue}#2\par}\nobreak}
+% 目次の各項目は表題とページ数を一つのリンクにする。
+\newcommand{\tocline}[4]{%
+ \par\noindent\begingroup\parskip=0pt
+ \ifnum#1=0\relax\sz{11.2}{17}\bfseries\color{teal}\else
+ \ifnum#1=1\relax\sz{9.8}{15}\color{ink}\else\sz{9.1}{14}\color{muted}\fi\fi
+ \hbox to\linewidth{\hspace{#2mm}\hyperlink{#3}{\ifnum#1=0\color{teal}\else\ifnum#1=1\color{ink}\else\color{muted}\fi\fi #4\hspace{3mm}%
+ {\color{linegray}\leaders\hrule height .4pt\hfill}\hspace{3mm}\makebox[8mm][r]{\pnum{#3}}}}\par\endgroup}
+\newcommand{\tocname}[1]{\par\noindent{\smallfont\bfseries\color{muted}#1}\par\nobreak}
+\newcommand{\tocend}{\par\vspace{5pt}{\color{linegray}\hrule height .5pt}\vspace{4pt}}
+\newcommand{\bulletpara}[3]{%
+ \par\begingroup\leftskip=#1mm\hangindent=5.7mm\hangafter=1
+ \noindent\makebox[5.7mm][l]{\color{teal}\bfseries #2}#3\par\endgroup}
+\newcommand{\sublead}[1]{\textcolor{teal}{\bfseries #1}}
+\newcommand{\bookemph}[1]{\textcolor{teal}{#1}}
+\newcommand{\marknote}[1]{%
+ \par\begingroup\setlength{\fboxsep}{8pt}
+ \noindent\textcolor{teal}{\vrule width 1.7pt}\colorbox{mint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-1.7pt\relax}%
+ \setlength{\parskip}{3pt}\sz{10.1}{16.3}#1\end{minipage}}\par\endgroup}
+\newcommand{\sourceentry}[1]{\par\begingroup\smallfont\color{muted}\hangindent=2.7em\hangafter=1\noindent #1\par\endgroup}
+\newcommand{\codesample}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent
+ \colorbox{fog}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\sz{8.7}{12.3}#1\end{minipage}}\par\endgroup}
+\newcommand{\inlinecode}[1]{{\codefont\color{ink}#1}}
+\newcommand{\celltext}[1]{\raggedright\arraybackslash\strut #1\rule[-5.2pt]{0pt}{5.2pt}}
+\newcommand{\headtext}[1]{\raggedright\arraybackslash\leavevmode\color{teal}\bfseries\rule[-6.2pt]{0pt}{20.5pt}#1\strut}
+% 数式の形は原稿から取得。幅を超える場合だけ、等号や区切りから組み直した行を使う。
+\newbox\exprbox
+\newbox\tagbox
+\newdimen\exprwidth
+\newcommand{\expression}[5]{%
+ \par\begingroup\addvspace{3pt}\noindent
+ \setbox\exprbox=\hbox{$\displaystyle #3$}%
+ \setbox\tagbox=\hbox{\if\relax\detokenize{#2}\relax\else\hskip 8pt{\smallfont\color{teal}\bfseries (#2)}\fi}%
+ \exprwidth=\dimexpr\linewidth-\wd\tagbox-1pt\relax
+ \ifdim\wd\exprbox>\exprwidth
+   \if\relax\detokenize{#4}\relax\else
+    \typeout{BOOKWRAP #5}%
+    \setbox\exprbox=\hbox{$\displaystyle #4$}%
+   \fi
+ \fi
+ \ifdim\wd\exprbox>\exprwidth
+    \typeout{BOOKFIT #5 \the\wd\exprbox\space to \the\exprwidth}%
+    \setbox\exprbox=\hbox{\resizebox{\exprwidth}{!}{\box\exprbox}}%
+ \fi
+ \hbox to\linewidth{\if\relax\detokenize{#1}\relax\else\toplink{#1}{\dimexpr\ht\exprbox+9pt\relax}\fi
+ \ifdim\wd\exprbox<\dimexpr\exprwidth-\wd\tagbox\relax\hskip \wd\tagbox\fi
+ \hfil\box\exprbox\hfil\box\tagbox}\par\endgroup}
+\newcommand{\illustration}[4]{%
+ \par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}
+ \centering\locate{#1}\includegraphics[width=.995\linewidth,height=.68\textheight,keepaspectratio]{#2}\par
+ \vspace{3pt}{\raggedright\smallfont\color{muted}\textcolor{teal}{\bfseries #3}\hspace{1.6mm}#4\par}
+ \end{minipage}\par\addvspace{6pt}}
+\newcommand{\eqentry}[2]{%
+ \hyperlink{#1}{\makebox[.19\linewidth][l]{\smallfont\color{blue}#2\hfill\color{muted}\pnum{#1}\hspace{3mm}}}}
+% §1-d の左右で、図までの高さをそろえる。
+\newenvironment{pairlead}{\clearpage\vbox to 180pt\bgroup\vspace{.5pt}}{\par\vfil\egroup}
+\begin{document}
+\bodyfont\color{ink}
+% 表紙では (VIII-2) の四つの成分を射影の前後で並べる。図の上下は状態の更新を表さない。
+\newcommand{\cover}[3]{%
+\thispagestyle{empty}\noindent\locate{start}\bookmark[dest=start,level=0]{射影演算子による測定確率の計算}%
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+  every node/.style={text=ink,inner sep=0pt}]
+\draw[teal,line width=1pt] (17.5,23)--(192.5,23);
+\node[anchor=west] at (17.5,16) {\latin\sz{10.2}{12}\bfseries\color{teal}QUANTUM STUDY\hspace{3mm}\textcolor{sea}{/}\hspace{3mm}08};
+\node[anchor=east] at (192.5,16) {\smallfont\bfseries\color{teal}量子コンピュータ　研究ノート};
+\node[anchor=west] at (17.5,44.5) {\headline\sz{25.8}{30}\bfseries #1};
+\node[anchor=west] at (17.5,64.2) {\sz{16.1}{20}\color{teal}$\displaystyle #2$ \hspace{1mm}{\headline\sz{14}{18}の導出}};
+\node[anchor=west] at (17.5,89.3) {\sz{12.8}{17}\bfseries\go{p8}{4候補で確かめる}};
+\node[anchor=east] at (192.5,89.3) {\smallfont\color{muted}入力 $11$ を選ぶ射影　$M_{11}=|11\rangle\langle 11|\otimes I_2$};
+\fill[fog] (17.5,97.5)rectangle(192.5,172.5);
+\node[anchor=west] at (22.5,113) {\sz{12}{15}$|\Psi\rangle$};
+\node[anchor=west] at (22.5,145) {\sz{12}{15}$M_{11}|\Psi\rangle$};
+\foreach \x/\val/\bit/\id in {65/00/0/0,99.5/01/0/1,134/10/0/2,168.5/11/1/3}{
+ \ifnum\id=3 \def\bg{mint}\def\stroke{teal}\else\def\bg{white}\def\stroke{linegray}\fi
+ \fill[\bg] (\x-14,104.5)rectangle(\x+14,121.5);
+ \node at (\x,113){\sz{12.4}{16}$\frac12|\val\rangle|\bit\rangle$};
+ \draw[-{Stealth[length=1.8mm]},\stroke,line width=1pt] (\x,123.4)--(\x,134.4);
+ \ifnum\id=3
+   \fill[teal] (\x-14,136.5)rectangle(\x+14,153.5);
+   \node at (\x,145){\sz{12.4}{16}\color{white}$\frac12|11\rangle|1\rangle$};
+ \else
+   \node at (\x,145){\sz{12.4}{16}\color{muted}$0$};
+   \node at (\x+17.25,113){\smallfont\color{muted}$+$};
+   \node at (\x+17.25,145){\smallfont\color{muted}$+$};
+ \fi}
+\node[anchor=west] at (22.5,163) {\smallfont\color{muted}射影で残るのは右端の一項です。};
+\node[anchor=east] at (182.5,163) {\sz{12.4}{16}\color{teal}$P(11)=\|M_{11}|\Psi\rangle\|^2=(1/2)^2=1/4$};
+\node[anchor=west] at (17.5,192) {\sz{12.5}{17}\bfseries 本書の構成};
+\node[anchor=east] at (192.5,192) {\smallfont\go{toc}{目次}　\textcolor{sea}{／}　\go{figures}{図の索引}　\textcolor{sea}{／}　\go{equations}{式番号索引}};
+\foreach \y/\an/\nm/\ttl/\col in {
+207/p1/I--VIII/正解を読み出す確率/teal,
+220/p9/IX--XI/測定後の状態と記録の扱い/blue,
+233/p12/XII--XIV/測定装置と環境/gold,
+246/p15/XV--XVI/発展編　無限次元の測定/ink,
+259/appA/付録 A～G/導出の詳細と測定の具体例/teal}{
+ \draw[linegray,line width=.45pt] (17.5,\y-6.5)--(192.5,\y-6.5);
+ \draw[\col,line width=1.6pt] (17.8,\y-3.3)--(17.8,\y+3.3);
+ \node[anchor=west] at (22,\y) {\go{\an}{\btcover\bfseries\color{\col}\nm}};
+ \node[anchor=west] at (63,\y) {\go{\an}{\btcover\color{ink}\ttl}};
+ \node[anchor=east] at (191,\y) {\go{\an}{\btcover\color{\col}\pnum{\an}}};}
+\draw[teal,line width=.8pt](17.5,272.5)--(192.5,272.5);
+\node[anchor=west] at (17.5,280) {\minifont\color{muted}#3};
+\node[anchor=east] at (192.5,280) {\minifont\go{guide}{本書の読み方へ}};
+\end{scope}
+\end{tikzpicture}\null\clearpage}
+\newcommand{\btcover}{\sz{10.8}{13.5}}
