@@ -4490,7 +4490,7 @@ $$
 \sum_{k=1}^n f(\xi_k)\,\Delta t_k\tag{XVI-0r}
 $$
 
-幅の最大値を $0$ に近づけたとき、分け方にも点の選び方にもよらず和が同じ数に近づけば、その数が[リーマン積分](../01_基礎・ベクトル解析/functions_linear_maps_derivatives_integrals.md#p5-1)です。
+幅の最大値を $0$ に近づけたとき、分け方にも点の選び方にもよらず和が同じ数に近づけば、その数が[リーマン積分](../01_基礎・ベクトル解析/functions_linear_maps_derivatives_integrals.md#p5-1)です。<a id="cite16-1"></a><sup>[＊1](#ref16-1)</sup>
 
 **ルベーグ積分**を考える出発点として、値が有限個で、値ごとに集めた点の集合に長さを定められる場合を見ます。(XV-27) の符号関数の2乗なら、二行の表にまとめられます。
 
@@ -4529,7 +4529,7 @@ $[-1,1]$ の部分集合 $A$ で $1$、その外で $0$ をとる関数を考え
 
 $[-1,1]$ 上の $f(t)=t^2$ を、[§1-b](#p16-1b) の表と同じように、値ごとに一行ずつ書けるでしょうか。
 
-例えば、値がちょうど $1/4$ になるのは $t=-1/2,\,1/2$ の二点です。ほかの値を選んでも、対応する点は多くて二つです。一行ごとの長さは $0$ で、しかも行は無限に必要です。そこで、**値に幅を持たせて、一つの範囲を一行にまとめる**ことを考えます。
+例えば、値がちょうど $1/4$ になるのは $t=-1/2,\,1/2$ の二点です。ほかの値を選んでも、対応する点は多くて二つです。そのままでは表は有限行に収まらず、どの行にも長さ $0$ の集合しか現れません。そこで、**値に幅を持たせて、一つの範囲を一行にまとめる**ことを考えます。
 
 **図1　リーマン和では、横軸を先に区切る**
 
@@ -4584,7 +4584,7 @@ $$
 
 **何を先に分けたか**
 
-図1では $t$ の区間ごとに高さを選び、図2では高さの範囲ごとに $t$ を集めました。図1の $A,B$ は、図2では一組です。ほかの帯でも、左右の幅 $1/4$ を足すと長さは $1/2$ です。一番下の帯では、左右が原点でつながって一つの区間になります。
+図1では $t$ の区間ごとに高さを選び、図2では高さの範囲ごとに $t$ を集めました。<a id="cite16-2"></a><sup>[＊2](#ref16-2)</sup>図1の $A,B$ は、図2では一組です。ほかの帯でも、左右の幅 $1/4$ を足すと長さは $1/2$ です。一番下の帯では、左右が原点でつながって一つの区間になります。
 
 図1では左右が対称なので、右半分の和を2倍します。図2では四つの帯ごとに、下端の値に長さ $1/2$ を掛けます。
 
@@ -4600,7 +4600,9 @@ $$
 \end{aligned}
 $$
 
-今回は同じ長方形を使えるように区切ったため、**近似の段階で**和が一致しました。区切り方や標本点を変えると、二つの和は一般には一致しません。実際の積分値は [Part XV §2](#p15-2) でも計算したとおりです。
+今回は同じ長方形を使えるように区切ったため、**近似の段階で**和が一致しました。例えば、図1で長方形 $B$ の標本点だけを $1/2$ から $3/4$ に変えると、その面積は $1/16$ から $(3/4)^2\times(1/4)=9/64$ に変わります。図2では帯の分け方を変えていないので、和は $7/16$ のままです。
+
+実際の積分値は [Part XV §2](#p15-2) でも計算したとおりです。
 
 $$
 \int_{-1}^1 t^2\,dt=\left[\frac{t^3}{3}\right]_{-1}^1
@@ -4608,6 +4610,14 @@ $$
 $$
 
 図2のように高さを有限個に丸める方法で、どこまで元の関数に近づけるでしょうか。[§7-b](#p16-7b) で下からの近似を使って積分を定め、[§8-a](#p16-8a) で刻みを細かくします。連続関数での一致は [§9-b](#p16-9b) で証明します。二つの方法で積分できる関数の範囲が違うことは、[§6-b](#p16-6b) の例で確かめます。
+
+**出典**
+
+上付きの＊印で節末の注へ、注の番号で本文へ移れます。「原注」は旧稿に記録された資料で、今回の改訂では原文を再確認できていません。
+
+<a id="ref16-1"></a>[＊1](#cite16-1)　Jiří Lebl, *Basic Analysis I* の[リーマン和に関する演習](https://github.com/jirilebl/ra/blob/e6b8e692c1bddb48612a92ac6d1a503a744f02a3/ch-riemann.tex#L730-L744)。分割の幅と、各小区間での標本点に対する条件を参照。
+
+<a id="ref16-2"></a>[＊2](#cite16-2)　原注　英語版 Wikipedia「[Lebesgue integral](https://en.wikipedia.org/wiki/Lebesgue_integral)」で、定義域を分ける方法と値の範囲を分ける方法を比較しています。図1・図2の分け方と計算はこのノートの例です。
 
 <!-- 出典（ルベーグ積分の方針）：リーマン和と、リーマン積分の定義（小区間の幅の最大が δ より小さい分け方なら、点の選び方によらず、リーマン和と積分の差が ε より小さい）：英語版 Wikipedia "Riemann integral"。リーマン積分は定義域を区間に分け、ルベーグ積分は値の範囲を分ける、という説明：英語版 Wikipedia "Lebesgue integral"（Folland, Real Analysis, 1999 の引用）。区間では幅に等しく、重なりのない集合の列について足し算になり、ずらしても変わらない長さを、実数のすべての部分集合に割り当てることはできないこと：英語版 Wikipedia "Non-measurable set" の Historical constructions の節（"The Vitali set shows that no countably additive, translation-invariant measure can be defined on every subset of the real line while assigning a length to each interval."）。同じ記事によれば、足し算を有限個の集合に限れば、実数直線と平面ではそのような長さがある（Banach 1923）ので、「列」の条件は外せない。また、ヴィタリの構成は選択公理を使う（英語版 Wikipedia "Vitali set"）。"Lebesgue integral" の Measure theory の節にも、同じ趣旨の文（"it is actually impossible to assign a length to all subsets of R in a way that preserves some natural additivity and translation invariance properties"）がある。L^p 空間はルベーグにちなんで名付けられ、ルベーグ空間とも呼ばれる（Dunford & Schwartz 1958, III.3。Bourbaki によれば最初に導入したのは F. Riesz 1910）、p は関数の絶対値の p 乗を積分することを表す：英語版 Wikipedia "Lp space"。Claude が 2026-12-12 に確かめた。 -->
 
@@ -4644,7 +4654,7 @@ $$
 
 [Part XV §4](#p15-4) では、ある実数 $R$ に対して、すべての $t\in S$ が $|t|\le R$ を満たすとき、$S$ は**有界**であると定めました。$|t|\le R$ は $-R\le t\le R$ と同じなので、有界な集合では、$R$ が上界、$-R$ が下界で、上にも下にも有界です。
 
-上界は、あっても1つとは限りません。$M$ が上界なら、$M$ より大きいどの数も上界です。上界のうち最も小さいもの、つまり、次の2つの条件を満たす実数 $s$ を、$S$ の**上限**といいます。
+上界は、あっても1つとは限りません。$M$ が上界なら、$M$ より大きいどの数も上界です。上界のうち最も小さいもの、つまり、次の2つの条件を満たす実数 $s$ を、$S$ の**上限**といいます。<a id="cite16-3"></a><sup>[＊3](#ref16-3)</sup>
 
 - $s$ は $S$ の上界である。
 - $S$ のどの上界 $M$ に対しても、$s\le M$ である。
@@ -4730,7 +4740,7 @@ $M<t$ なので、$M$ は上界ではありません。これは、$M$ を上界
 
 以上の2つから、$s$ は上限の定義の2つの条件を満たし、$S$ の上限です。
 
-実数の作り方によっては、上に有界な空でない集合に上限があることを、実数の連続性を言い表す公理として、証明せずに出発点にします。区間縮小法の原理は、アルキメデスの性質と合わせると、この性質と同じ内容になることが知られています（ここでは証明せず、以下でも使いません）。このノートでは、その2つの性質から、上限があることを導きました。
+実数の作り方によっては、上に有界な空でない集合に上限があることを、実数の連続性を言い表す公理として、証明せずに出発点にします。区間縮小法の原理は、アルキメデスの性質と合わせると、この性質と同じ内容になることが知られています（ここでは証明せず、以下でも使いません）。このノートでは、その2つの性質から、上限があることを導きました。<a id="cite16-4"></a><sup>[＊4](#ref16-4)</sup>
 
 次に、下限があることを示します。
 
@@ -4855,7 +4865,7 @@ $1$ は、$J_0=[0,2]$ にも、$j\ge1$ の $J_j=[1-2^{1-j},1]$ にも入りま�
 
 2つの整数 $p,q$（$q\neq0$）を使って $\frac pq$ と書ける実数を、**有理数**といいます。整数の集合を $\mathbb Z$ と書いたのと同じく、有理数の集合を $\mathbb Q$ と書きます。
 
-> 実数 $a<b$ に対して、$a<r<b$ となる有理数 $r$ がある。
+> 実数 $a<b$ に対して、$a<r<b$ となる有理数 $r$ がある。<a id="cite16-5"></a><sup>[＊5](#ref16-5)</sup>
 
 方針は、次のとおりです。分母 $q$ を、$\frac1q$ が $b-a$ より小さくなるように選びます。すると、$\frac1q$ ずつ並ぶ数 $\frac pq$（$p$ は整数）の間隔は、区間 $(a,b)$ の幅より小さいので、どれかが $a$ と $b$ の間に入ります。
 
@@ -4917,9 +4927,9 @@ $$
 r_1=0,\qquad r_{2m}=v_m,\qquad r_{2m+1}=-v_m\qquad(m=1,2,3,\dots)
 $$
 
-$1$ 以上のどの整数も、$1$ か、$2m$ か、$2m+1$（$m$ は正の整数）のどれかなので、$r_j$ はすべての正の整数 $j$ で決まります。有理数 $r$ は、$0$ なら $r_1$ です。正なら、ある $v_m$ に等しいので $r_{2m}$ です。負なら、$r=\frac pq$（$p,q$ は整数、$q\neq0$）と書くと、$-r=\frac{-p}q$ は正の有理数なので、ある $v_m$ に等しく、$r=-v_m=r_{2m+1}$ です。したがって、どの有理数も、この列のどこかに出てきます。
+$1$ 以上のどの整数も、$1$ か、$2m$ か、$2m+1$（$m$ は正の整数）のどれかなので、$r_j$ はすべての正の整数 $j$ で決まります。有理数 $r$ は、$0$ なら $r_1$ です。正なら、ある $v_m$ に等しいので $r_{2m}$ です。負なら、$r=\frac pq$（$p,q$ は整数、$q\neq0$）と書くと、$-r=\frac{-p}q$ は正の有理数なので、ある $v_m$ に等しく、$r=-v_m=r_{2m+1}$ です。したがって、どの有理数も、この列のどこかに出てきます。<a id="cite16-6"></a><sup>[＊6](#ref16-6)</sup>
 
-一方で、実数全体の集合は、列に並べられないことが知られています（カントールによる。ここでは証明せず、以下でも使いません）。
+一方で、実数全体の集合は、列に並べられないことが知られています（カントールによる。ここでは証明せず、以下でも使いません）。<a id="cite16-7"></a><sup>[＊7](#ref16-7)</sup>
 
 <a id="p16-2c"></a>
 
@@ -5043,6 +5053,18 @@ $$
 
 組の列の順に足すと、$k+l=n$ の $n-1$ 個の組の項はどれも $\frac1{2^n}$ なので、$k+l=n$ の組までの部分和は、$n=2,3,4,5,6$ で $\frac14,\frac12,\frac{11}{16},\frac{13}{16},\frac{57}{64}$ です。主張から $X=Y=1$ で、性質1から、これらの部分和はどれも $1$ 以下です。
 
+**出典**
+
+<a id="ref16-3"></a>[＊3](#cite16-3)　Lebl, *Basic Analysis I* の[上界・下界、上限・下限の定義](https://github.com/jirilebl/ra/blob/e6b8e692c1bddb48612a92ac6d1a503a744f02a3/ch-real-nums.tex#L60-L81)。上限は上界のうち最小のもの、下限は下界のうち最大のものです。
+
+<a id="ref16-4"></a>[＊4](#cite16-4)　Lebl の[上限性質](https://github.com/jirilebl/ra/blob/e6b8e692c1bddb48612a92ac6d1a503a744f02a3/ch-real-nums.tex#L121-L126)と[アルキメデスの性質](https://github.com/jirilebl/ra/blob/e6b8e692c1bddb48612a92ac6d1a503a744f02a3/ch-real-nums.tex#L697-L708)。区間縮小法との関係についての原注は英語版 Wikipedia「[Completeness of the real numbers](https://en.wikipedia.org/wiki/Completeness_of_the_real_numbers)」。
+
+<a id="ref16-5"></a>[＊5](#cite16-5)　Lebl の[有理数の稠密性](https://github.com/jirilebl/ra/blob/e6b8e692c1bddb48612a92ac6d1a503a744f02a3/ch-real-nums.tex#L709-L714)。任意の異なる二実数の間に有理数があるという主張です。
+
+<a id="ref16-6"></a>[＊6](#cite16-6)　Lebl の[可算集合の定義](https://github.com/jirilebl/ra/blob/e6b8e692c1bddb48612a92ac6d1a503a744f02a3/ch-vol1-intro.tex#L1106-L1113)と[整数の組を使った有理数の列挙](https://github.com/jirilebl/ra/blob/e6b8e692c1bddb48612a92ac6d1a503a744f02a3/ch-vol1-intro.tex#L1146-L1163)。有限集合も可算に含めます。
+
+<a id="ref16-7"></a>[＊7](#cite16-7)　Lebl の[カントールの定理](https://github.com/jirilebl/ra/blob/e6b8e692c1bddb48612a92ac6d1a503a744f02a3/ch-real-nums.tex#L2069-L2075)。実数全体の一部である区間 $(0,1]$ だけでも列に並べられません。
+
 <!-- 出典（有理数と、列に並べられる集合）：可算集合の定義（有限集合も含める）と、別の呼び方：英語版 Wikipedia "Countable set"（"it is finite or it can be put in one to one correspondence with the set of natural numbers"、"An alternative style uses countable to mean what is here called countably infinite, and at most countable to mean what is here called countable"、空でない集合が可算であることと、自然数からの全射があることが同じ："S is empty or there exists a surjective function from ℕ to S."）。有理数の集合が可算で、実数の集合が可算でないこと：同じ記事（"ℤ (the set of all integers) and ℚ (the set of all rational numbers) are countable."、"The set of real numbers is uncountable"）、英語版 Wikipedia "Cantor's diagonal argument"（"The uncountability of the real numbers was already established by Cantor's first uncountability proof"）。組を斜めの順に数える並べ方（カントールの対関数）：英語版 Wikipedia "Pairing function"（"The graphical shape of Cantor's pairing function, a diagonal progression, is a standard trick in working with infinite sequences and countability."）。有理数が実数の中で稠密であること：英語版 Wikipedia "Rational number"（"the rational numbers form a dense subset of the real numbers"）。Claude が 2026-12-12 に確かめた。 -->
 
 <a id="p16-3"></a>
@@ -5077,7 +5099,7 @@ $[-1,1]$ の部分集合 $A$ について、$A$ を覆う開区間の列のう�
 
 $\mathcal W(A)$ は空ではありません。$k=1,2,\dots$ に対する開区間 $\big(-\frac4{2^k},\frac4{2^k}\big)$ の列は、1つ目が $(-2,2)$ で $[-1,1]$ を含むので、$A$ を覆います。幅は $\frac8{2^k}$ なので、幅の和は、前の主張を $c=8$ で使うと $8$ で、$8$ は $\mathcal W(A)$ の要素です。
 
-また、$0$ は $\mathcal W(A)$ の下界です。[§2-c](#p16-2c) の性質1（どの部分和も和以下）から、幅の和は最初の部分和 $b_1-a_1>0$ 以上だからです。したがって、[§2-a](#p16-2a) で示したとおり、下に有界な空でない集合 $\mathcal W(A)$ には下限があります。この下限を、$A$ の**外測度**と呼び、$\lambda^*(A)$ と書きます。
+また、$0$ は $\mathcal W(A)$ の下界です。[§2-c](#p16-2c) の性質1（どの部分和も和以下）から、幅の和は最初の部分和 $b_1-a_1>0$ 以上だからです。したがって、[§2-a](#p16-2a) で示したとおり、下に有界な空でない集合 $\mathcal W(A)$ には下限があります。この下限を、$A$ の**外測度**と呼び、$\lambda^*(A)$ と書きます。<a id="cite16-8"></a><sup>[＊8](#ref16-8)</sup>
 
 $$
 \lambda^*(A)=\inf\mathcal W(A)\tag{XVI-0a}
@@ -5127,7 +5149,7 @@ $$
 
 正の整数 $k$ ごとに、外測度について分かったことの2つ目（どの正の数に対しても、幅の和が、外測度にその正の数を足した値より小さい、覆う開区間の列がある）を、$A_k$ と正の数 $\frac\varepsilon{2^k}$ に使うと、$A_k$ を覆う開区間の列で、幅の和が $\lambda^*(A_k)+\frac\varepsilon{2^k}$ より小さいものがあります。
 
-そのような列は、$k$ ごとに1つとは限らず、ここでは選び方の規則を決めません。それでも、$k=1,2,\dots$ のそれぞれについて1つずつ選び、選んだ列をすべて一度に使います。$k$ ごとに、そのような列をすべて集めた集合は、前の段落のとおり空ではありません。このように、空でない集合の列があるとき、各集合から要素を1つずつ一度に選べることを保証するのは、**可算選択公理**と呼ばれる、集合の扱いについての約束（公理）です。可算選択公理は、集合の個数を限らない選択公理を、可算個の集合の場合に限ったものです。選択公理を含まないツェルメロ・フレンケルの集合論からは証明できないことが、コーエンによって示されています。また、解析学の多くの結果が、この公理に頼っています。[§2-a](#p16-2a) の実数についての二つの前提に加え、ここでは集合についての可算選択公理も証明せずに使います。
+そのような列は、$k$ ごとに1つとは限らず、ここでは選び方の規則を決めません。それでも、$k=1,2,\dots$ のそれぞれについて1つずつ選び、選んだ列をすべて一度に使います。$k$ ごとに、そのような列をすべて集めた集合は、前の段落のとおり空ではありません。このように、空でない集合の列があるとき、各集合から要素を1つずつ一度に選べることを保証するのは、**可算選択公理**と呼ばれる、集合の扱いについての約束（公理）です。可算選択公理は、集合の個数を限らない選択公理を、可算個の集合の場合に限ったものです。選択公理を含まないツェルメロ・フレンケルの集合論からは証明できないことが、コーエンによって示されています。また、解析学の多くの結果が、この公理に頼っています。[§2-a](#p16-2a) の実数についての二つの前提に加え、ここでは集合についての可算選択公理も証明せずに使います。<a id="cite16-9"></a><sup>[＊9](#ref16-9)</sup>
 
 可算選択公理を使って $k$ ごとに選んだ列を、$(a_{k,1},b_{k,1}),(a_{k,2},b_{k,2}),\dots$ とし、幅の和を $\gamma_k$ と書きます。$\gamma_k$ は $\mathcal W(A_k)$ の要素で、実数です。
 
@@ -5231,7 +5253,7 @@ $r_1,\dots,r_8$ が $0,1,-1,\frac12,-\frac12,2,-2,\frac13$ なので、$x_1,\dot
 
 > 閉区間 $[a,b]$（$a\le b$）を、開区間の列 $(u_1,v_1),(u_2,v_2),\dots$ が覆うなら、ある正の整数 $N$ について、最初の $N$ 個の開区間 $(u_1,v_1),\dots,(u_N,v_N)$ が $[a,b]$ を覆う。
 
-この主張は、ハイネ・ボレルの被覆定理と呼ばれる定理の1つの形です。ボレルが 1895 年に最初に示した形も、覆う側の集合を可算個に限ったものでした。
+この主張は、ハイネ・ボレルの被覆定理と呼ばれる定理の1つの形です。ボレルが 1895 年に最初に示した形も、覆う側の集合を可算個に限ったものでした。<a id="cite16-10"></a><sup>[＊10](#ref16-10)</sup>
 
 この証明の中では、閉区間 $J$ が、どの正の整数 $N$ についても、最初の $N$ 個の開区間では覆えないとき、$J$ を**悪い区間**と呼びます。一様連続性の証明でも悪い区間と呼びましたが、条件は違います。区間を2つに分けて悪い方を残し、区間縮小法の原理で得た点から矛盾を導く、という形が同じなので、同じ名前にしました。$[a,b]$ が悪い区間だとして、矛盾を導きます。
 
@@ -5371,6 +5393,14 @@ $N=3$ の部分和は $\frac{11}{20}+\frac1{40}+\frac1{80}=\frac{47}{80}$ で、
 
 開区間などの外測度では、たとえば、右端だけを含む区間 $\big(0,\frac12\big]$ の外測度は $\frac12$ です。$\big[0,\frac12\big]$ は $\big(0,\frac12\big]\cup\big\{0,\frac12\big\}$ に含まれ、$\frac12=\lambda^*\big(\big[0,\frac12\big]\big)\le\lambda^*\big(\big(0,\frac12\big]\big)+0$ となっています。
 
+**出典**
+
+<a id="ref16-8"></a>[＊8](#cite16-8)　原注　英語版 Wikipedia「[Lebesgue measure](https://en.wikipedia.org/wiki/Lebesgue_measure)」の Carathéodory characterization。ここでは $[-1,1]$ の部分集合を開区間の列で覆います。
+
+<a id="ref16-9"></a>[＊9](#cite16-9)　原注　英語版 Wikipedia「[Axiom of countable choice](https://en.wikipedia.org/wiki/Axiom_of_countable_choice)」。ここで選ぶのは、各 $A_k$ に対する覆い一つずつです。
+
+<a id="ref16-10"></a>[＊10](#cite16-10)　Lebl の[有限部分被覆](https://github.com/jirilebl/ra/blob/e6b8e692c1bddb48612a92ac6d1a503a744f02a3/ch-metric.tex#L2078-L2081)と[ハイネ・ボレルの定理](https://github.com/jirilebl/ra/blob/e6b8e692c1bddb48612a92ac6d1a503a744f02a3/ch-metric.tex#L2434-L2447)。有限個の添字の最大値を $N$ とすれば、最初の $N$ 個でも覆えます。1895 年の記述の原注は英語版 Wikipedia「[Heine–Borel theorem](https://en.wikipedia.org/wiki/Heine–Borel_theorem)」。
+
 <!-- 出典（区間の外測度）：区間の測度が幅 b−a であること、開区間は端の点の測度が 0 なので同じ測度であること：英語版 Wikipedia "Lebesgue measure" の Examples の節（"Any closed interval [a,b] of real numbers is Lebesgue-measurable, and its Lebesgue measure is the length b−a."、"The open interval (a,b) has the same measure, since the difference between the two sets consists only of the end points a and b, which each have measure zero."）。最初の有限個で覆えること（ハイネ・ボレルの被覆定理）：英語版 Wikipedia "Heine–Borel theorem"（"S is compact, that is, every open cover of S has a finite subcover"。History の節 "Émile Borel in 1895 was the first to state and prove a form of what is now called the Heine–Borel theorem."、"His formulation was restricted to countable covers."。Proofs の節の Proof 1 は、二等分と入れ子の箱で示す（"Through bisection of each of the sides of T0, …"））。日本語の名前は、日本語版 Wikipedia「ハイネ・ボレルの被覆定理」。Claude が 2026-12-12 に確かめた。 -->
 
 <a id="p16-4"></a>
@@ -5397,7 +5427,7 @@ $$
 
 そのため、この式は、$\lambda^*(E)=\lambda^*(E\cap A)+\lambda^*(E\setminus A)$ と書けます。つまり、$E$ を、$A$ に属する部分と属さない部分に分けると、外測度が2つの部分の外測度の和になる、ということです。
 
-そこで、$A$ で分けると外測度が和になることを、$A\cup B$ の形の集合に限らず、$[-1,1]$ のどの部分集合についても求めます。$[-1,1]$ の部分集合 $A$ が、$[-1,1]$ のどの部分集合 $E$ についても次の式を満たすとき、$A$ は**可測**である、または、$A$ は**可測集合**であるといいます。この条件を、**カラテオドリの条件**と呼びます（ギリシアの数学者コンスタンティン・カラテオドリ（Constantin Carathéodory）にちなむ名前です）。以下、この式を、$A$ についての条件の式と呼びます。
+そこで、$A$ で分けると外測度が和になることを、$A\cup B$ の形の集合に限らず、$[-1,1]$ のどの部分集合についても求めます。$[-1,1]$ の部分集合 $A$ が、$[-1,1]$ のどの部分集合 $E$ についても次の式を満たすとき、$A$ は**可測**である、または、$A$ は**可測集合**であるといいます。この条件を、**カラテオドリの条件**と呼びます（ギリシアの数学者コンスタンティン・カラテオドリ（Constantin Carathéodory）にちなむ名前です）。以下、この式を、$A$ についての条件の式と呼びます。<a id="cite16-11"></a><sup>[＊11](#ref16-11)</sup>
 
 $$
 \lambda^*(E)=\lambda^*(E\cap A)+\lambda^*(E\setminus A)\tag{XVI-0b}
@@ -5675,11 +5705,11 @@ $$
 \lambda(A)=\lambda^*(A)\tag{XVI-0c}
 $$
 
-このルベーグ測度を集合の長さとします。[§3-b](#p16-3b) から、区間の長さはその幅です。[§1-b](#p16-1b) の二つの区間は重なりのない可測集合なので、その和集合の長さは $1+1=2$ です。一点だけの集合も可測で、長さは $0$ です。
+このルベーグ測度を集合の長さとします。[§3-b](#p16-3b) から、区間の長さはその幅です。[§1-b](#p16-1b) の二つの区間は重なりのない可測集合なので、その和集合の長さは $1+1=2$ です。一点だけの集合も可測で、長さは $0$ です。<a id="cite16-12"></a><sup>[＊12](#ref16-12)</sup>
 
-区間で幅に一致し、重なりのない集合の列について加法的で、平行移動で変わらない長さを、実数直線のすべての部分集合に定めることは、選択公理のもとではできません。この既知の結果はここでは証明せず、以下の議論にも使いません。
+区間で幅に一致し、重なりのない集合の列について加法的で、平行移動で変わらない長さを、実数直線のすべての部分集合に定めることは、選択公理のもとではできません。<a id="cite16-13"></a><sup>[＊13](#ref16-13)</sup>この既知の結果はここでは証明せず、以下の議論にも使いません。
 
-ルベーグ測度の「測度」は、次の意味の一般的な言葉です。集合 $X$ の部分集合の集まりで、空集合を含み、補集合（$X$ から除いた差）をとる操作と、列の和集合をとる操作で閉じているもの（集まりに属する集合から、これらの操作で作った集合が、また集まりに属するもの）を、**完全加法族**（σ-加法族とも呼びます）といいます。完全加法族に属する集合に、$0$ 以上の実数か $\infty$ を割り当てる関数で、空集合には $0$ を割り当て、重なりのない列の和集合には、各集合に割り当てた値の和（値に $\infty$ があれば、和は $\infty$ とします）を割り当てるものを、**測度**といいます。この節で示したことから、$[-1,1]$ の可測集合の集まりは、$X=[-1,1]$ の完全加法族で、ルベーグ測度は、この完全加法族に属する集合に値を割り当てる測度です。
+ルベーグ測度の「測度」は、次の意味の一般的な言葉です。集合 $X$ の部分集合の集まりで、空集合を含み、補集合（$X$ から除いた差）をとる操作と、列の和集合をとる操作で閉じているもの（集まりに属する集合から、これらの操作で作った集合が、また集まりに属するもの）を、**完全加法族**（σ-加法族とも呼びます）といいます。完全加法族に属する集合に、$0$ 以上の実数か $\infty$ を割り当てる関数で、空集合には $0$ を割り当て、重なりのない列の和集合には、各集合に割り当てた値の和（値に $\infty$ があれば、和は $\infty$ とします）を割り当てるものを、**測度**といいます。<a id="cite16-14"></a><sup>[＊14](#ref16-14)</sup>この節で示したことから、$[-1,1]$ の可測集合の集まりは、$X=[-1,1]$ の完全加法族で、ルベーグ測度は、この完全加法族に属する集合に値を割り当てる測度です。
 
 ここまでの主張に、例をはめます。区間の外測度は、[§3-b](#p16-3b) の主張から、区間の幅です。まず、可測集合を選ぶ条件では、$A=[-1,0]$、$E=\big[-\frac12,\frac12\big]$ とすると、$E\cap A=\big[-\frac12,0\big]$、$E\setminus A=\big(0,\frac12\big]$ です。外測度は $\frac12$ と $\frac12$ で、和は $1=\lambda^*(E)$ なので、この $E$ では、条件の式が成り立っています。一方の向きの不等号についての主張も、この $E$ では等号で成り立っています。
 
@@ -5729,6 +5759,18 @@ $E\cap[-1,0]=\big[-\frac12,0\big]$ と $E\setminus[-1,0]=\big(0,\frac12\big]$ �
 
 ルベーグ測度では、たとえば $\lambda\big(\big[0,\frac12\big)\big)=\frac12$、$\lambda(Q_1)=0$、$\lambda(Q_1^c)=2$ です。
 
+**出典**
+
+Mathlib へのリンクは、このリポジトリの Lean プロジェクトが指定する版の定義・定理を指します。積分や $L^2$ の性質は、区間 $[-1,1]$ について本文で導きます。
+
+<a id="ref16-11"></a>[＊11](#cite16-11)　Mathlib の [IsCaratheodory](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/OuterMeasure/Caratheodory.lean#L55-L60)。任意の集合を内側と外側に分けたときの外測度の等式です。
+
+<a id="ref16-12"></a>[＊12](#cite16-12)　Mathlib の[区間の測度](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean#L79-L113)と[一点の測度](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean#L126)。[§3-a](#p16-3a) で一点について、[§3-b](#p16-3b) で区間について導いた値と照合しています。
+
+<a id="ref16-13"></a>[＊13](#cite16-13)　原注　英語版 Wikipedia「[Non-measurable set](https://en.wikipedia.org/wiki/Non-measurable_set)」の Historical constructions と「[Vitali set](https://en.wikipedia.org/wiki/Vitali_set)」。選択公理のもとでの反例です。
+
+<a id="ref16-14"></a>[＊14](#cite16-14)　Mathlib の [MeasurableSpace](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/MeasurableSpace/Defs.lean#L48-L59) と [Measure](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean#L78-L81)。可測集合の閉性と、重なりのない可測集合の列に対する加法性を参照。
+
 <!-- 出典（可測集合とルベーグ測度）：カラテオドリの条件による可測集合の定義と、ルベーグ測度を可測集合の外測度とすること：英語版 Wikipedia "Lebesgue measure" の Carathéodory characterization の節（"A set E satisfies Carathéodory's criterion whenever, for every A⊆ℝn, we have: λ∗(A)=λ∗(A∩E)+λ∗(A∩E∁)."、"Sets E satisfying the Carathéodory criterion are said to be Lebesgue-measurable. The set of all such E forms a σ-algebra."、"The Lebesgue measure of such a set is defined as its Lebesgue outer measure:" λ(E)=λ∗(E)）。同じ記事の Construction of the Lebesgue measure の節は、差の形 λ∗(S)=λ∗(S∩A)+λ∗(S∖A) で書いている。同じ記事の Properties の節（"If A is Lebesgue-measurable, then so is its complement."、"Countable unions and intersections of Lebesgue-measurable sets are Lebesgue-measurable."、重なりのない可測集合の列の和集合は可測で、測度は各集合の測度の和になること）。条件の名前と、カラテオドリが最初に述べたこと：英語版 Wikipedia "Carathéodory's criterion"（"It was first formulated by Constantin Carathéodory."、"S is not required to be a measurable set."）、日本語版 Wikipedia「ルベーグ測度」（「カラテオドリの条件」）、日本語版 Wikipedia「コンスタンティン・カラテオドリ」（「ギリシアの数学者。測度論の研究で知られる。」）。外測度が 0 の集合は可測であること、可測集合の全体が σ-加法族をなし、外測度をそこに制限すると測度になること、可測性の証明では "≥" の向きだけを示せばよいこと：英語版 Wikipedia "Outer measure"（"Every subset A⊆X such that μ(A)=0 is μ-measurable."、"Given any outer measure μ on a set X, the collection of all μ-measurable subsets of X is a σ-algebra. The restriction of μ to this σ-algebra is a measure."、"So it is only necessary to prove the "≥" inequality."）。完全加法族の定義と名前：英語版 Wikipedia "σ-algebra"（全体を含み、補集合と可算個の和集合で閉じる）、日本語版 Wikipedia「完全加法族」（「空集合を元に持ち補演算と可算合併に関して閉じた集合の集合である」、別名「σ-加法族」）。測度の定義：英語版 Wikipedia "Measure (mathematics)"（"μ(∅)=0"、"Countable additivity (or σ-additivity): For all countable collections {Ek} of pairwise disjoint sets in Σ, μ(⋃Ek)=∑μ(Ek)"）、日本語版 Wikipedia「測度論」（「空集合の測度は 0 である。」、完全加法性）。重なりがないこと（互いに素）：英語版 Wikipedia "Disjoint sets"（"two sets are said to be disjoint sets if they have no element in common."、"A collection of two or more sets is called disjoint if any two distinct sets of the collection are disjoint."）、日本語版 Wikipedia「測度論」（「互いに素な集合」）。区間が可測であることの証明（覆う開区間を c で2つに分け、項ごとの和で押さえる）は、[-1,1] の部分集合に限るために、こちらで組んだもの。Claude が 2026-12-12 に確かめた。 -->
 
 <a id="p16-5"></a>
@@ -5745,7 +5787,7 @@ $$
 
 不等号を $\ge$、$<$、$\le$ に替えた集合と、等号にした集合も、$\{f\ge c\}$、$\{f<c\}$、$\{f\le c\}$、$\{f=c\}$ と書きます。また、実数 $c,d$ について、$c<f(t)\le d$ となる $[-1,1]$ の点 $t$ をすべて集めた集合を、$\{c<f\le d\}$ と書きます。
 
-どんな実数 $c$ についても $\{f>c\}$ が可測集合であるとき、$f$ を**可測関数**と呼びます。関数の和とスカラー倍は、これまでと同じく、各点の値の和と、各点の値に掛けたもので定めます。関数 $f,g$ の積 $fg$ は、各点で値の積 $f(t)g(t)$ をとった関数です。$f$ の2乗 $f^2$ は $ff$ で、絶対値 $|f|$ は、各点で値の絶対値 $|f(t)|$ をとった関数です。
+どんな実数 $c$ についても $\{f>c\}$ が可測集合であるとき、$f$ を**可測関数**と呼びます。<a id="cite16-15"></a><sup>[＊15](#ref16-15)</sup>関数の和とスカラー倍は、これまでと同じく、各点の値の和と、各点の値に掛けたもので定めます。関数 $f,g$ の積 $fg$ は、各点で値の積 $f(t)g(t)$ をとった関数です。$f$ の2乗 $f^2$ は $ff$ で、絶対値 $|f|$ は、各点で値の絶対値 $|f(t)|$ をとった関数です。
 
 次に、可測集合の列の共通部分を考えます。集合の列 $A_1,A_2,\dots$ のすべてに属する要素をすべて集めた集合を、列の**共通部分**と呼び、$\bigcap_{k=1}^\infty A_k$ と書きます（2つの集合の共通部分 $A\cap B$ を、列に広げたものです）。
 
@@ -5930,6 +5972,10 @@ $n\ge N$ では $\frac\beta n\le\frac\beta N$ なので、$\big(\frac\beta n,1\b
 
 $t=\frac1{10}$ では、$f(t)-c=\operatorname{sgn}\big(\frac1{10}\big)-\frac12=\frac12$ で、$\frac2{f(t)-c}=4$ より大きい整数 $m$ として、$m=5$ がとれます。$n\ge10$ では $\frac1n\le\frac1{10}$ なので $f_n\big(\frac1{10}\big)=1=f\big(\frac1{10}\big)$ です。$N=10$ とすると、$n\ge N$ で $|f_n(t)-f(t)|=0<\frac15$ で、$f_n(t)=1>\frac12+\frac15$ です。
 
+**出典**
+
+<a id="ref16-15"></a>[＊15](#cite16-15)　Mathlib の [measurable_of_Ioi](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Constructions/BorelSpace/Order.lean#L651-L654)。実数値の場合、区間 $(c,\infty)$ の逆像が本文の $\{f>c\}$ です。
+
 <!-- 出典（可測関数）：実数値の関数 f が（ルベーグ）可測であることは、どの実数 α についても {f>α} が可測であることと同じで、不等号を ≥・<・≤ に替えても同じであること、連続関数はルベーグ可測であること：英語版 Wikipedia "Measurable function" の Notable classes of measurable functions の節、日本語版 Wikipedia「可測関数」の「ルベーグ可測関数」の節。2つの複素数値可測関数の和と積は可測であること、実数値可測関数の列の各点の上限・下限・上極限・下極限は可測であること、距離空間に値をとる可測関数の列が各点で収束すれば極限も可測であること：同じ2つの記事の Properties of measurable functions（「性質」）の節。スカラー倍・2乗・絶対値が可測であることは、2つの記事には書かれておらず、この項目で示した。この項目の証明（列の共通部分を補集合と和集合で書くこと、{f≥c} を {f>c−1/m} の共通部分で書くこと、連続関数で端が有理数の区間を集めること、和で間に有理数をはさむこと、積を和と2乗で書くこと、極限で 1/m の幅をとること）は、2つの記事には書かれておらず、こちらで組んだもの。Claude が 2026-12-12 に確かめた。 -->
 
 <a id="p16-6"></a>
@@ -5948,7 +5994,7 @@ $$
 \mathbf 1_A(t)=\begin{cases}1&(t\in A)\\ 0&(t\in[-1,1],\ t\notin A)\end{cases}
 $$
 
-指示関数は $\chi_A$ とも書かれます。このノートでは (XV-3) で $\chi_k(t)=t^k$ と書いたので、指示関数には $\mathbf 1_A$ を使います。
+指示関数は $\chi_A$ とも書かれます。<a id="cite16-16"></a><sup>[＊16](#ref16-16)</sup>このノートでは (XV-3) で $\chi_k(t)=t^k$ と書いたので、指示関数には $\mathbf 1_A$ を使います。
 
 $\mathbf 1_A$ が可測関数であることは、$A$ が可測集合であることと同じです。実数 $c$ について、$\{\mathbf 1_A>c\}$ を求めます。$c<0$ なら、$\mathbf 1_A$ の値 $0$ と $1$ はどちらも $c$ より大きいので、$\{\mathbf 1_A>c\}=[-1,1]$ です。$0\le c<1$ なら、値が $c$ より大きいのは値が $1$ の点、つまり $A$ の点だけなので、$\{\mathbf 1_A>c\}=A$ です。$c\ge1$ なら、どちらの値も $c$ 以下なので、$\{\mathbf 1_A>c\}=\emptyset$ です。
 
@@ -5970,7 +6016,7 @@ $$
 
 逆に、可測集合 $B_1,\dots,B_n$（$n$ は正の整数で、重なりがあってもよい）と実数 $d_1,\dots,d_n$ について、$\sum_{j=1}^nd_j\mathbf 1_{B_j}$ は単関数です。各 $\mathbf 1_{B_j}$ は可測関数なので、[§5](#p16-5) の3つ目の主張（スカラー倍と和）を、項の数だけくり返し使うと、可測関数です。各点 $t$ での値は、$t$ が属する $B_j$ の $d_j$ をすべて足した数（どの $B_j$ にも属さなければ $0$）で、$t$ がどの $B_j$ に属するかで決まります。各 $j$ について、属するか属さないかの2通りなので、組み合わせは $2^n$ 通りで、とる値は $2^n$ 個以下です。
 
-単関数 $s$ がとる互いに異なる値を $c_1,\dots,c_m$、$A_i=\{s=c_i\}$ とします。[§1-b](#p16-1b) の表の各行に当たる積を足し、次の和を $s$ の**積分**と定めます。
+単関数 $s$ がとる互いに異なる値を $c_1,\dots,c_m$、$A_i=\{s=c_i\}$ とします。[§1-b](#p16-1b) の表の各行に当たる積を足し、次の和を $s$ の**積分**と定めます。<a id="cite16-17"></a><sup>[＊17](#ref16-17)</sup>
 
 $$
 \int s\,d\lambda=\sum_{i=1}^mc_i\lambda(A_i)\tag{XVI-0g}
@@ -6148,7 +6194,7 @@ $s+u$ の値は、$[-1,0)$ で $-1+1=0$、$\{0\}$ で $0+0=0$、$(0,1]$ で $1+1
 
 ### 6-b. リーマン和が一つの値に近づかない例
 
-[§1-d](#p16-1d) の放物線ではどちらの積分も使えます。ここで、$[-1,1]$ の有理数全体 $Q_1$ の指示関数を、同じ二通りの方法で調べます。有理数で $1$、無理数で $0$ となるこの関数をディリクレ関数といいます。
+[§1-d](#p16-1d) の放物線ではどちらの積分も使えます。ここで、$[-1,1]$ の有理数全体 $Q_1$ の指示関数を、同じ二通りの方法で調べます。有理数で $1$、無理数で $0$ となるこの関数をディリクレ関数といいます。<a id="cite16-18"></a><sup>[＊18](#ref16-18)</sup>
 
 幅が正の小区間を一つとります。[§2-b](#p16-2b) から、両端の間に有理数があります。無理数もあるでしょうか。
 
@@ -6177,6 +6223,14 @@ $$
 
 どの小区間にも値 $1$ の点があることと、それらをすべて集めた集合の長さが $0$ であることは両立します。
 
+**出典**
+
+<a id="ref16-16"></a>[＊16](#cite16-16)　原注　英語版 Wikipedia「[Indicator function](https://en.wikipedia.org/wiki/Indicator_function)」。指示関数を表す二つの記号を参照。
+
+<a id="ref16-17"></a>[＊17](#cite16-17)　Mathlib の [SimpleFunc](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Function/SimpleFunc.lean#L42-L49) と [SimpleFunc.lintegral](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Function/SimpleFunc.lean#L945-L947)。後者は (XVI-0g) のうち値が非負の場合に対応します。
+
+<a id="ref16-18"></a>[＊18](#cite16-18)　Lebl, *Basic Analysis I* の[ディリクレ関数の例](https://github.com/jirilebl/ra/blob/e6b8e692c1bddb48612a92ac6d1a503a744f02a3/ch-riemann.tex#L151-L166)では $[0,1]$ の下和と上和を比較しています。ここでは $[-1,1]$ で標本点を選び、二つのリーマン和を作ります。
+
 <!-- 出典（単関数とその積分）：指示関数の定義（A の点で 1、それ以外で 0）と、記号 1_A のほかに χ_A も使われること、characteristic function とも呼ばれること：英語版 Wikipedia "Indicator function"（"the indicator function of A is the function 𝟏A defined by 𝟏A(x)=1 if x∈A, and 𝟏A(x)=0 otherwise."、"Other common notations are 𝟙_A and χA."）、日本語版 Wikipedia「指示関数」（記号として χA(x)、1A(x) などが用いられる。特性関数ともよぶ）。単関数を、有限個の値をとる（可測な）関数とする言い方と、可測集合の指示関数の有限個の線形結合とする言い方があること、単関数の積分を Σ a_k μ(A_k) で定めること、単関数の和・差・積・スカラー倍が単関数であること：英語版 Wikipedia "Simple function"（"Formally, a simple function is a finite linear combination of indicator functions of measurable sets."、"simple functions attain only a finite number of values. Some authors also require simple functions to be measurable"、"The sum, difference, and product of two simple functions are again simple functions, and multiplication by constant keeps a simple function simple"）、日本語版 Wikipedia「単関数」（「有限個の値しか取らないものをいう」「単関数は可測であることが要求されることもある」「可測集合の指示関数の有限な線型結合」）。積分が書き表し方によらないこと、線形性、単調性は、2つの記事には書かれておらず、この項目の証明（とる値ごとにまとめ直す、共通部分で分ける、差の積分が 0 以上）は、こちらで組んだもの。Claude が 2026-12-12 に確かめた。 -->
 
 <a id="p16-7"></a>
@@ -6202,7 +6256,7 @@ $$
 
 ### 7-b. 下から近づける
 
-非負の可測関数 $h$ には、値 $+\infty$ も許します。可測性は引き続き実数 $c$ に対する $\{h>c\}$ で判定します。非負の有限値単関数 $s$ による次の上限を**定義**にします。
+非負の可測関数 $h$ には、値 $+\infty$ も許します。可測性は引き続き実数 $c$ に対する $\{h>c\}$ で判定します。非負の有限値単関数 $s$ による次の上限を**定義**にします。<a id="cite16-19"></a><sup>[＊19](#ref16-19)</sup>
 
 $$
 \int h:=\sup\left\{\int s:0\le s\le h,\ s\text{ は単関数}\right\}.\tag{XVI-2}
@@ -6227,7 +6281,7 @@ $$
 =c\sum_{i=1}^l a_i\lambda(D_i\cap A_n).
 $$
 
-各 $D_i\cap A_n$ に (XVI-1) を使います。右辺は**有限和**なので項ごとに極限を取れます。よって $L\ge c\sum_i a_i\lambda(D_i)=c\int s$ です。$D$ の測度は $2$ で $s$ は有界なので $\int s$ は有限です。$c$ を $1$ に近づけて $L\ge\int s$、最後に $s$ 全体で上限を取って $L\ge\int h$ を得ます。これで **単調収束定理** が示せました。
+各 $D_i\cap A_n$ に (XVI-1) を使います。右辺は**有限和**なので項ごとに極限を取れます。よって $L\ge c\sum_i a_i\lambda(D_i)=c\int s$ です。$D$ の測度は $2$ で $s$ は有界なので $\int s$ は有限です。$c$ を $1$ に近づけて $L\ge\int s$、最後に $s$ 全体で上限を取って $L\ge\int h$ を得ます。これで **単調収束定理** が示せました。<a id="cite16-20"></a><sup>[＊20](#ref16-20)</sup>
 
 $$
 0\le h_n\uparrow h
@@ -6235,6 +6289,12 @@ $$
 $$
 
 右辺が無限大でも、上の議論は無限大どうしを引いていません。例えば各 $h_n$ を $\sum_{k=1}^n 2^k\mathbf1_{(2^{-k},2^{1-k}]}$ とすると、各区間の幅が $2^{-k}$ なので $\int h_n=n$ です。極限は各点で有限でも積分は無限大です。
+
+**出典**
+
+<a id="ref16-19"></a>[＊19](#cite16-19)　Mathlib の [lintegral_eq_nnreal](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Integral/Lebesgue/Basic.lean#L155-L160)。下から近似する単関数の値を有限の非負実数に限っても、積分の上限は同じです。
+
+<a id="ref16-20"></a>[＊20](#cite16-20)　Mathlib の [lintegral_iSup](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean#L34-L35)。非負の可測関数の増加列について、(XVI-3) の $h$ を各点での上限で、積分の極限を積分の上限で表しています。値は $+\infty$ でもかまいません。
 
 <a id="p16-8"></a>
 
@@ -6250,7 +6310,7 @@ $$
 s_n(h)=2^{-n}\lfloor 2^n\min(h,n)\rfloor.\tag{XVI-4}
 $$
 
-値 $k/2^n$ の集合は $0\le k<n2^n$ なら $\{k/2^n\le h<(k+1)/2^n\}$、上端では $\{h\ge n\}$ です。有限個の可測集合に分かれるので単関数です。次の段階では上限が上がり、以前の格子点もすべて使えるため、小さくなることはありません。$h(t)<\infty$ なら $n>h(t)$ で差は $2^{-n}$ 未満、$h(t)=\infty$ なら $s_n(h)(t)=n$ です。従って $s_n(h)\uparrow h$ です。
+値 $k/2^n$ の集合は $0\le k<n2^n$ なら $\{k/2^n\le h<(k+1)/2^n\}$、上端では $\{h\ge n\}$ です。有限個の可測集合に分かれるので単関数です。次の段階では上限が上がり、以前の格子点もすべて使えるため、小さくなることはありません。$h(t)<\infty$ なら $n>h(t)$ で差は $2^{-n}$ 未満、$h(t)=\infty$ なら $s_n(h)(t)=n$ です。従って $s_n(h)\uparrow h$ です。<a id="cite16-21"></a><sup>[＊21](#ref16-21)</sup>
 
 非負可測関数 $g,h$ について $s_n(g)+s_n(h)$ は非負単関数で、$g+h$ に向かい増加します。(XVI-3)、単関数の加法性、非負数の増加列の和の極限の順で、
 
@@ -6259,7 +6319,7 @@ $$
 =\lim_n\left(\int s_n(g)+\int s_n(h)\right)=\int g+\int h.\tag{XVI-5}
 $$
 
-一方でも無限大に発散すれば和もその項以上なので発散します。実数 $a>0$ についても $a s_n(h)\uparrow ah$ と単関数のスカラー倍の性質から $\int ah=a\int h$ です。$a=0$ なら零関数とし、その積分は零とします。
+(XVI-5) は非負可測関数の積分の加法性です。<a id="cite16-22"></a><sup>[＊22](#ref16-22)</sup>どちらかの積分が無限大なら、その関数だけを積分した値以上になるので、和の積分も無限大です。実数 $a>0$ についても $a s_n(h)\uparrow ah$ と単関数のスカラー倍の性質から $\int ah=a\int h$ です。$a=0$ なら零関数とし、その積分は零とします。
 
 <a id="p16-8b"></a>
 
@@ -6274,6 +6334,12 @@ $$
 $u,v$ が非負で積分が有限、$f=u-v$ なら $|f|\le u+v$ から可積分です。$f^++v=f^-+u$ に (XVI-5) を使い、有限の数を移項すれば $\int f=\int u-\int v$ です。したがって $f+g=(f^++g^+)-(f^-+g^-)$ で正負をまとめてもよく、(XVI-5) から積分は和に分かれます。負の定数倍では正負が入れ替わります。また $f\le g$ なら $\int(g-f)\ge0$ より $\int f\le\int g$ です。
 
 複素数値の $f=u+iv$ では実部 $u$ と虚部 $v$ が可測であることを可測の定義とします。$|u|,|v|\le|f|\le|u|+|v|$ なので、両方の可積分性は $\int|f|<\infty$ と同値です。$\int f:=\int u+i\int v$ と定めます。$if=-v+iu$ から $\int if=i\int f$ で、実数についての線形性と合わせて複素線形です。虚部の符号を変えると $\int f^\ast=(\int f)^\ast$ も分かります。
+
+**出典**
+
+<a id="ref16-21"></a>[＊21](#cite16-21)　Mathlib の [eapprox](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Function/SimpleFunc.lean#L867-L888) も、非負可測関数を単関数の増加列で下から近似します。(XVI-4) では刻みを $2^{-n}$ としました。
+
+<a id="ref16-22"></a>[＊22](#cite16-22)　Mathlib の [lintegral_add_left](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean#L291-L292) は二つの非負関数のうち左の関数に可測性を仮定します。本文では両方を可測としました。
 
 <a id="p16-9"></a>
 
@@ -6292,7 +6358,9 @@ $$
 =\frac1n\lambda(\{h\ge1/n\})\ge0.
 $$
 
-$\{h>0\}=\bigcup_{n\ge1}\{h\ge1/n\}$ なので、$h$ は零集合の外で零です。この意味を「ほとんど至る所で零」といいます。
+両端が $0$ なので、どの正の整数 $n$ についても $\lambda(\{h\ge1/n\})=0$ です。$\{h>0\}=\bigcup_{n\ge1}\{h\ge1/n\}$ は可算個の零集合の和集合です。従って $h$ は零集合の外で零です。このことを「ほとんど至る所で零」といいます。
+
+これで次の同値が示せました。<a id="cite16-23"></a><sup>[＊23](#ref16-23)</sup>
 
 $$
 h\ge0:\qquad \int h=0\quad\Longleftrightarrow\quad h=0\ \text{ほとんど至る所}.\tag{XVI-7}
@@ -6315,6 +6383,10 @@ $$
 
 任意の標本点で成り立つのでリーマン和の極限がルベーグ積分です。区間を分けても同じ評価が使え、有限個の端点の値は §9-a で無視できます。これで Part XV の連続関数の内積と、区間ごとに連続な式に分けた符号関数の例を同じ積分で扱えます。
 
+**出典**
+
+<a id="ref16-23"></a>[＊23](#cite16-23)　Mathlib の [lintegral_eq_zero_iff](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Integral/Lebesgue/Basic.lean#L337-L338)。非負可測関数について、積分が零であることと、ほとんど至る所で零であることの同値です。
+
 <a id="p16-10"></a>
 
 ## 10. L² の定義と内積
@@ -6325,9 +6397,9 @@ $$
 
 $D$ 上の有限な複素数値可測関数 $f$ で $\int |f|^2<\infty$ となるものを集めます。ここで「有限」は各点で値が複素数であるという意味で、有界性は求めません。$f=u+iv$ なら $|f|^2=u^2+v^2$ は §5 の実数値関数の性質から可測です。$|f|$ も $c\ge0$ では $\{|f|>c\}=\{|f|^2>c^2\}$、$c<0$ では集合全体になるので可測です。
 
-$f\sim g$ を「$\{t:f(t)\ne g(t)\}$ が零集合」と定めます。自分自身との差の集合は空、左右の交換でも集合は同じです。$f\ne h$ となる点は $f\ne g$ または $g\ne h$ となる点なので、零集合の和集合の性質から推移律も成り立ちます。この同値関係でまとめた一つの組を同値類と呼び、同値類の全体を $L^2(D;\mathbb C)$ と定義します。実数値に限れば $L^2(D;\mathbb R)$ です。以下、代表元と同値類に同じ文字を使います。
+$f\sim g$ を「$\{t:f(t)\ne g(t)\}$ が零集合」と定めます。自分自身との差の集合は空、左右の交換でも集合は同じです。$f\ne h$ となる点は $f\ne g$ または $g\ne h$ となる点なので、零集合の和集合の性質から推移律も成り立ちます。この同値関係でまとめた一つの組を同値類と呼び、同値類の全体を $L^2(D;\mathbb C)$ と定義します。<a id="cite16-24"></a><sup>[＊24](#ref16-24)</sup>実数値に限れば $L^2(D;\mathbb R)$ です。以下、代表元と同値類に同じ文字を使います。
 
-積分と空間の名は、数学者アンリ・ルベーグ（Henri Lebesgue）に由来します。$L^2$ はルベーグ空間の一つで、肩の $2$ は絶対値の2乗を積分することを表します。
+積分と空間の名は、数学者アンリ・ルベーグ（Henri Lebesgue）に由来します。<a id="cite16-25"></a><sup>[＊25](#ref16-25)</sup>$L^2$ はルベーグ空間の一つで、肩の $2$ は絶対値の2乗を積分することを表します。
 
 代表元を変えても和やスカラー倍が変わるのは例外集合の和集合の中だけです。複素数の三角不等式と $(|f|-|g|)^2\ge0$ から
 
@@ -6381,6 +6453,12 @@ $$
 $$
 \|f+g\|_2\le\|f\|_2+\|g\|_2.\tag{XVI-9}
 $$
+
+**出典**
+
+<a id="ref16-24"></a>[＊24](#cite16-24)　Mathlib の [Lp](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Function/LpSpace/Basic.lean#L87-L90) と [toLp_eq_toLp_iff](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Function/LpSpace/Basic.lean#L117-L118)。ほとんど至る所で等しい関数が $L^p$ の同じ元を表します。
+
+<a id="ref16-25"></a>[＊25](#cite16-25)　原注　英語版 Wikipedia「[Lp space](https://en.wikipedia.org/wiki/Lp_space)」。ルベーグ空間の名称を参照。
 
 <a id="p16-11"></a>
 
@@ -6456,7 +6534,7 @@ $$
 <\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon.
 $$
 
-したがって元の列が $L^2$ の元に収束します。実数値の列なら (XVI-12) の和も実数値で、[§1-a の目標1](#p16-1a) の完備性が示せました。
+したがって元の列が $L^2$ の元に収束します。実数値の列なら (XVI-12) の和も実数値で、[§1-a の目標1](#p16-1a) の完備性が示せました。<a id="cite16-26"></a><sup>[＊26](#ref16-26)</sup>
 
 部分列や代表元の選び方で別の極限 $g$ も得られたとすると、(XVI-9) より $\|f-g\|_2\le\|f-f_n\|_2+\|f_n-g\|_2$ です。右辺が零に近づくので、(XVI-7) と (XVI-8) により $f,g$ は同じ同値類です。
 
@@ -6529,6 +6607,10 @@ $$
 $$
 
 $j=1$ では $f_1=0$ なので $\|f\|_2^2=5/36$ です。ノルムでの誤差は零に近づきますが、選んだ代表元では $f_j(0)=j-1$ です。測度零の例外を処理する箇所がここにあります。
+
+**出典**
+
+<a id="ref16-26"></a>[＊26](#cite16-26)　Mathlib の [instCompleteSpace](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Function/LpSpace/Complete.lean#L393-L396)。値域が完備で $1\le p$ の場合の定理です。ここでは値域を実数または複素数とし、$p=2$ としました。
 
 <a id="p16-12"></a>
 
@@ -6650,7 +6732,7 @@ $$
 =\|f-h\|_2^2<(\sqrt\delta)^2=\delta.
 $$
 
-これが (XVI-0) です。
+これが (XVI-0) です。<a id="cite16-27"></a><sup>[＊27](#ref16-27)</sup>
 
 <a id="p16-12d"></a>
 
@@ -6694,6 +6776,10 @@ $$
 $$
 
 この例で任意に小さくできたのは、(XVI-16c) で求めた二乗積分です。
+
+**出典**
+
+<a id="ref16-27"></a>[＊27](#cite16-27)　Mathlib の [ContinuousMap.toLp_denseRange](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Function/ContinuousMapDense.lean#L358-L366)。コンパクトな定義域と弱正則な有限測度のもとで、$1\le p<\infty$ の場合の定理です。本文では区間上で連続関数を構成しました。
 
 <a id="p16-13"></a>
 
@@ -6810,7 +6896,7 @@ $$
 \boxed{\sum_{k=0}^\infty|\langle e_k,f\rangle|^2=\|f\|_2^2}.\tag{XVI-20}
 $$
 
-これが複素 $L^2$ でのパーセバルの等式です。有限和の等式はどの正規直交系でも成り立つので、逆にすべての $f$ で無限和の等式が成り立てば残差が零に近づき、組は完全です。
+これが複素 $L^2$ でのパーセバルの等式です。<a id="cite16-28"></a><sup>[＊28](#ref16-28)</sup>有限和の等式はどの正規直交系でも成り立つので、逆にすべての $f$ で無限和の等式が成り立てば残差が零に近づき、組は完全です。
 
 では、空間の完備性が役立つのはどこでしょうか。今度は関数を与えずに、$\sum_k|a_k|^2<\infty$ を満たす複素数列から始めます。$S_N=\sum_{k=0}^N a_ke_k$、$M>N$ とすると、先ほどの有限和の計算で
 
@@ -6965,6 +7051,10 @@ $$
 
 したがってこの列はコーシー列にならず、$L^2$ のノルムでは収束しません。指定した代表元は $t\ne0$ でやがて零になり、$t=0$ で発散します。ほとんど至る所での零への収束と、ノルムでの収束の違いです。正の確率の結果で毎回規格化できることは、確率零の一点に対する状態の存在を保証しません。
 
+**出典**
+
+<a id="ref16-28"></a>[＊28](#cite16-28)　Mathlib の [HilbertBasis.tsum_inner_mul_inner](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Analysis/InnerProductSpace/l2Space.lean#L470-L472) で二つの引数を同じ $f$ にすると、(XVI-20) の形になります。
+
 <a id="p16-16"></a>
 
 ## 16. ルジャンドル多項式との対応
@@ -7086,7 +7176,7 @@ $$
 P_0(t)=1,\qquad P_1(t)=t,\qquad P_2(t)=\frac{3t^2-1}2
 $$
 
-(XVI-28) を最初の3項に使うと、Part XV §2 で直交化した結果と一致します。$e_2$ は [関数のノートの Part IX §7](../01_基礎・ベクトル解析/functions_linear_maps_derivatives_integrals.md#p9-7) でも扱っています。
+(XVI-28) を最初の3項に使うと、Part XV §2 で直交化した結果と一致します。<a id="cite16-29"></a><sup>[＊29](#ref16-29)</sup>$e_2$ は [関数のノートの Part IX §7](../01_基礎・ベクトル解析/functions_linear_maps_derivatives_integrals.md#p9-7) でも扱っています。
 
 $$
 e_0=\sqrt{\frac12}\,P_0=\frac1{\sqrt2},\qquad e_1=\sqrt{\frac32}\,P_1=\sqrt{\frac32}\,t,\qquad e_2=\sqrt{\frac52}\,P_2=\sqrt{\frac52}\cdot\frac{3t^2-1}2=\sqrt{\frac58}\,\big(3t^2-1\big)
@@ -7122,15 +7212,15 @@ $$
 (1-t^2)\,P_k''(t)-2t\,P_k'(t)+k(k+1)\,P_k(t)=0\tag{XVI-30}
 $$
 
-**規約の照合**。端点の値は [SymPy 1.14.0 の legendre](https://github.com/sympy/sympy/blob/sympy-1.14.0/sympy/functions/special/polynomials.py#L773-L783)、二乗ノルムと最高次の係数は [SciPy 1.18.1 の legendre](https://github.com/scipy/scipy/blob/v1.18.1/scipy/special/_orthogonal.py#L2679-L2683) の規約と一致します。これらは (XVI-28) の証明には使っていません。
+**規約の照合**。端点での値は SymPy の規約と、二乗ノルムと最高次の係数は SciPy の規約と一致します。<a id="cite16-30"></a><sup>[＊30](#ref16-30)</sup>
 
-Mathlib の [shiftedLegendre](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/RingTheory/Polynomial/ShiftedLegendre.lean#L40-L47) は、変数を $t=1-2x$ とすると比較できます。$t^2-1=-4x(1-x)$ であり、連鎖律から $t$ による微分1回が $x$ による微分の $-1/2$ 倍です。(XVI-23) に入れると、$(-4)^k(-1/2)^k=2^k$ なので
+Mathlib の shiftedLegendre は、変数を $t=1-2x$ とすると比較できます。<a id="cite16-31"></a><sup>[＊31](#ref16-31)</sup>$t^2-1=-4x(1-x)$ であり、連鎖律から $t$ による微分1回が $x$ による微分の $-1/2$ 倍です。(XVI-23) に入れると、$(-4)^k(-1/2)^k=2^k$ なので
 
 $$
 P_k(1-2x)=\frac{1}{k!}\frac{d^k}{dx^k}\big(x^k(1-x)^k\big).
 $$
 
-これは整数係数多項式についての同ファイルの定理を実数上で読んだ式です。$k=1$ では $1-2x$ で、変数の向きも確認できます。
+これは整数係数多項式についてのMathlib の定理を実数上で読んだ式です。$k=1$ では $1-2x$ で、変数の向きも確認できます。
 
 <!-- 出典（ルジャンドル多項式）：P_0=1, P_1=t, P_2=(3t^2-1)/2、直交性 ∫_{-1}^1 P_j P_k dt = 2/(2k+1)・δ_jk（したがって √((2k+1)/2) P_k が正規直交）、1, t, t^2, ... を直交化すると √((2k+1)/2) P_k になること：Wikipedia "Legendre polynomials"。k≤3 の一致は Claude が SymPy で確かめた（2026-11-23。関数のノートの出典コメントと同じ）。 -->
 
@@ -7144,14 +7234,13 @@ $C([-1,1];\mathbb R)$ で、$t$ のべき $\chi_0,\chi_1,\chi_2,\dots$ に順に
 
 連続関数から $L^2$ に移る際には、(XVI-13) で部分列の誤差を評価し、コーシー条件で元の列全体の収束を導きました。連続関数で近似できることは (XVI-16a) で別に示しました。測定確率の和に直接使ったのは、(XVI-19) の直交性と、選んだ組の完全性から得た (XVI-20) です。
 
-**定理の照合先**。このリポジトリの Lean プロジェクトが指定する Mathlib の版で、次の定理文を参照しました。本文は区間 $[-1,1]$ についての導出です。下の一般定理を証明の前提にはしていません。
+**出典**
 
-| 本文 | 対応する Mathlib の定理・仮定 |
-|---|---|
-| (XVI-3) | [lintegral_iSup](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean#L34-L35)。非負拡張実数値の可測な増加列 |
-| §11 | [instCompleteSpace](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Function/LpSpace/Complete.lean#L393-L396)。値域が完備で $1\le p$、ここでは $p=2$ |
-| §12 | [ContinuousMap.toLp_denseRange](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/MeasureTheory/Function/ContinuousMapDense.lean#L358-L366)。コンパクトな定義域、弱正則な有限測度、$p\ne\infty$ |
-| (XVI-20) | [HilbertBasis.tsum_inner_mul_inner](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Analysis/InnerProductSpace/l2Space.lean#L470-L472)。二つの引数を同じ元にした場合 |
+<a id="ref16-29"></a>[＊29](#cite16-29)　原注　英語版 Wikipedia「[Legendre polynomials](https://en.wikipedia.org/wiki/Legendre_polynomials)」。低次の式と直交性を参照。一般の次数での規格化は (XVI-27) から導きました。
+
+<a id="ref16-30"></a>[＊30](#cite16-30)　[SymPy 1.14.0 の legendre](https://github.com/sympy/sympy/blob/sympy-1.14.0/sympy/functions/special/polynomials.py#L773-L783) と [SciPy 1.18.1 の legendre](https://github.com/scipy/scipy/blob/v1.18.1/scipy/special/_orthogonal.py#L2679-L2683)。規約の照合に用いたもので、(XVI-28) の証明には使っていません。
+
+<a id="ref16-31"></a>[＊31](#cite16-31)　Mathlib の [shiftedLegendre](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/RingTheory/Polynomial/ShiftedLegendre.lean#L40-L47) とそのロドリゲスの公式。区間の向きは $x=0$ が $t=1$ に対応するように取ります。
 
 ---
 
