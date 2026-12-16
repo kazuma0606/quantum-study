@@ -1,4 +1,4 @@
-"""射影演算子による測定確率のノートの検算（本編、付録A〜C）。"""
+"""射影演算子による測定確率のノートの検算（本編、付録A〜G）。"""
 
 import sys
 from pathlib import Path
@@ -1407,3 +1407,85 @@ def test_repeatability_for_effects_with_and_without_hidden_records():
     lhs = sp.trace((e - f)**2) + 2 * sp.trace(k * (sp.eye(2) - e) * k.H)
     rhs = 2 * sp.trace(k.H * (sp.eye(2) - e) * k)
     assert sp.expand(lhs - rhs) == 0
+
+
+def test_repeat_or_prepare_independently():
+    """付録F。入力を測り直す場合と、独立な複数の入力を測る場合の全履歴を比べる。"""
+    from itertools import product
+    from fractions import Fraction
+
+    # 候補外の基底、N=1、r=1 も含める。正解は常に 11。
+    for candidates in [(3,), (1, 3), (0, 1, 3), (0, 1, 2, 3)]:
+        n = len(candidates)
+        alpha = [int(x in candidates) / np.sqrt(n) for x in range(4)]
+        psi = mp.psi_state(F_EXAMPLE, 2, 1, alpha=alpha)
+        for r in (1, 2, 3):
+            success_same = success_fresh = 0
+            for path in product(range(4), repeat=r):
+                state = psi
+                fresh = 1
+                for x in path:
+                    # 規格化前の枝を掛けていくと、零確率でも割り算が要らない。
+                    state = mp.M_op(x, 4, 2) @ state
+                    fresh *= mp.prob_input_born(psi, x, 4, 2)
+                same = np.vdot(state, state).real
+                if len(set(path)) > 1:
+                    assert same == 0
+                if 3 in path:
+                    success_same += same
+                    success_fresh += fresh
+            assert success_same == pytest.approx(1 / n)
+            assert success_fresh == pytest.approx(float(1 - Fraction(n - 1, n)**r))
+            if (n, r) == (4, 2):
+                assert (success_same, success_fresh) == (1/4, 7/16)
+
+
+def test_two_projections_in_both_orders():
+    """付録G。両方が「はい」の確率。非可換でも順序差が現れない状態も調べる。"""
+    import sympy as sp
+
+    psi = sp.Matrix([1, 0, 1, 0, 1, 0, 0, 1]) / 2
+    m = sp.kronecker_product(sp.diag(0, 0, 0, 1), sp.eye(2))
+    q = sp.kronecker_product(sp.ones(4) / 4, sp.eye(2))
+    assert m * q != q * m
+    assert m * q * m == m / 4 and q * m * q == q / 4
+    for a, b, expected in [(m, q, sp.Rational(1, 16)), (q, m, sp.Rational(5, 32))]:
+        assert a**2 == a == a.H
+        both = b * a * psi
+        assert (both.H * both)[0] == expected
+        # 規格化して条件付き確率を掛ける経路でも同じ値。
+        first = a * psi
+        p = (first.H * first)[0]
+        cond = b * first / sp.sqrt(p)
+        assert (cond.H * cond)[0] == sp.Rational(1, 4) == expected / p
+        # 初めに入力の計算基底で測って記録を捨てると、入力は I_4/4。
+        dephased = sp.diag(*[abs(x)**2 for x in psi])
+        assert sp.trace(b * a * dephased * a * b) == sp.Rational(1, 16)
+
+
+def test_two_projection_records_in_qiskit():
+    """付録G。各射影の真偽を別の量子ビットに写し、全4通りの確率を照合。"""
+    from qiskit import QuantumCircuit
+    from qiskit.quantum_info import Statevector
+
+    psi = mp.psi_state(F_EXAMPLE, 2, 1)
+    ops = {"M": mp.M_op(3, 4, 2), "Q": np.kron(np.ones((4, 4)) / 4, np.eye(2))}
+    for order, joint in [("MQ", 1/16), ("QM", 5/32)]:
+        qc = QuantumCircuit(5)  # |2回目, 1回目, 入力上位, 入力下位, 結果>
+        qc.h([2, 1])
+        qc.ccx(2, 1, 0)
+        for name, flag in zip(order, (3, 4)):
+            if name == "Q":  # |++> を |11> に移して判定し、基底を戻す。
+                qc.h([2, 1])
+                qc.x([2, 1])
+            qc.ccx(2, 1, flag)
+            if name == "Q":
+                qc.x([2, 1])
+                qc.h([2, 1])
+        actual = Statevector.from_instruction(qc).probabilities([3, 4])
+        first, second = [ops[k] for k in order]
+        predicted = [np.linalg.norm(b @ a @ psi)**2
+                     for b in (np.eye(8) - second, second)
+                     for a in (np.eye(8) - first, first)]
+        np.testing.assert_allclose(actual, predicted, atol=2e-15, rtol=0)
+        assert actual[3] == pytest.approx(joint)
