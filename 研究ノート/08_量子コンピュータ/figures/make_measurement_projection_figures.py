@@ -57,7 +57,20 @@ import measurement_projection as mp  # noqa: E402
 
 OUT = Path(__file__).resolve().parent
 
-plt.rcParams["font.family"] = ["Yu Gothic", "Meiryo", "sans-serif"]
+
+def _jp_font():
+    """全図で日本語を描けるフォントを使う。文字化けした図で原図を上書きしない。"""
+    from matplotlib import font_manager
+
+    fonts = {f.name for f in font_manager.fontManager.ttflist}
+    for name in ("Noto Sans CJK JP", "Yu Gothic", "Meiryo", "Hiragino Sans",
+                 "IPAexGothic", "IPA Gothic", "IPAGothic", "Noto Sans JP"):
+        if name in fonts:
+            return name
+    raise RuntimeError("日本語フォントが必要です。Noto Sans CJK JP などを導入してください。")
+
+
+plt.rcParams["font.family"] = _jp_font()
 plt.rcParams["axes.unicode_minus"] = False
 plt.rcParams["mathtext.fontset"] = "cm"
 C_A, C_B, C_BAD, C_GRAY, C_C = "#1f77b4", "#e67e00", "#d62728", "#888888", "#2ca02c"
@@ -1349,15 +1362,6 @@ def _square_partition():
         assert len(bands) == 1
         assert (bands == [2]) == (-Fr(3, 4) < t <= -Fr(1, 2) or Fr(1, 2) <= t < Fr(3, 4))
     return np.array(edges, float), np.array(sample, float), np.array(heights, float)
-
-
-def _jp_font():
-    from matplotlib import font_manager
-
-    fonts = {f.name for f in font_manager.fontManager.ttflist}
-    jp = next((name for name in ("Noto Sans CJK JP", "Yu Gothic", "Meiryo", "Hiragino Sans",
-                                "IPAexGothic") if name in fonts), "sans-serif")
-    return jp
 
 
 def _square_figure(*, by_value):
