@@ -44,6 +44,24 @@ def displays(text):
     return equations
 
 
+def check_appendix_map(fixed, proposal):
+    """付録Aの旧番号から、内容が同じ Part XV の式を引けることを確認する。"""
+    def numbered(text):
+        formulas = {}
+        for body in re.findall(r"^\$\$\n(.*?)\n\$\$$", text, re.M | re.S):
+            if match := re.search(r"\\tag\{([^}]+)\}", body):
+                formulas[match[1]] = body.replace(match[0], "").strip()
+        return formulas
+
+    links = re.findall(r"\| (A-\d+) \| \((XV-\d+[a-z]?)\) (?=\|)", proposal)
+    if Counter(key for key, _ in links) != Counter(f"A-{k}" for k in range(66, 76)):
+        raise ValueError("付録Aの対応表には旧 A-66〜A-75 が各1件必要です")
+    old, new = numbered(fixed), numbered(proposal)
+    for key, target in links:
+        if key not in old or key in new or old[key] != new.get(target):
+            raise ValueError(f"付録Aの対応表と数式が一致しません {key} → {target}")
+
+
 def check_relocation(fixed, proposal):
     # この行番号は SHA-256 を照合した固定版にだけ使う。
     lines = fixed.splitlines()
@@ -61,6 +79,7 @@ def check_relocation(fixed, proposal):
         copy = lines[repeat - 1].split(r"\qquad(\text")[0] + rf"\qquad\text{{({tag}) の{annotation}}}"
         if formula not in moved or copy not in moved:
             raise ValueError(f"固定版 {repeat}→{source} 行の ({tag}) の対応が変わっています")
+    check_appendix_map(fixed, proposal)
     return original.total()
 
 
