@@ -1489,3 +1489,102 @@ def test_two_projection_records_in_qiskit():
                      for a in (np.eye(8) - first, first)]
         np.testing.assert_allclose(actual, predicted, atol=2e-15, rtol=0)
         assert actual[3] == pytest.approx(joint)
+
+
+# -------------------------------------------- 第1巻、本文で追う短い導出
+def test_abs_projection_by_moments():
+    """Part XV §3。偶数次だけで解き、奇数次も含む全残差と二乗積分を別に確かめる。"""
+    import sympy as sp
+
+    t = sp.Symbol("t", real=True)
+    for m, nums, denom, error in (
+        (2, (15, 210, -105), 128, sp.Rational(1, 384)),
+        (5, (14553, 945945, -3153150, 6432426, -6235515, 2263261),
+         262144, sp.Rational(147, 524288)),
+    ):
+        g = sp.Matrix(m + 1, m + 1, lambda i, j: sp.Rational(2, 2*i + 2*j + 1))
+        b = sp.Matrix([sp.Rational(1, i + 1) for i in range(m + 1)])
+        a = g.LUsolve(b)
+        assert a == sp.Matrix(nums) / denom
+        p = sum(c * t**(2*j) for j, c in enumerate(a))
+        residual = sp.Abs(t) - p
+        for k in range(2*m + 1):
+            assert sp.integrate(residual * t**k, (t, -1, 1)) == 0
+        assert sp.integrate(residual**2, (t, -1, 1)) == sp.Rational(2, 3) - b.dot(a) == error
+
+
+def test_abs_projection_on_three_trigonometric_functions():
+    """Part XV §3。定数・余弦・正弦の規格化と、絶対値関数の射影。"""
+    import sympy as sp
+
+    t = sp.Symbol("t", real=True)
+    basis = sp.Matrix([1 / sp.sqrt(2 * sp.pi), sp.cos(t) / sp.sqrt(sp.pi),
+                       sp.sin(t) / sp.sqrt(sp.pi)])
+    interval = (t, -sp.pi, sp.pi)
+    assert sp.integrate(basis * basis.T, interval) == sp.eye(3)
+    coefficients = sp.integrate(sp.Abs(t) * basis, interval)
+    assert basis.dot(coefficients) == sp.pi / 2 - 4 * sp.cos(t) / sp.pi
+
+
+def test_legendre_polar_coordinate_change():
+    """Part XVI §16-c。任意の二階微分可能な関数に対する変数変換と端点以外での方程式。"""
+    import sympy as sp
+
+    theta, t = sp.symbols("theta t", real=True)
+    p = sp.Function("p")(t)
+    angle = p.subs(t, sp.cos(theta))
+    lhs = sp.diff(sp.sin(theta) * sp.diff(angle, theta), theta) / sp.sin(theta)
+    rhs = sp.diff((1 - t**2) * sp.diff(p, t), t).subs(t, sp.cos(theta))
+    assert sp.trigsimp(sp.factor(lhs - rhs)) == 0
+    for k in range(5):
+        y = sp.legendre(k, sp.cos(theta))
+        assert sp.trigsimp(sp.diff(sp.sin(theta) * sp.diff(y, theta), theta)
+                           + sp.sin(theta) * k * (k + 1) * y) == 0
+
+
+def test_two_eigenvalues_and_expectation():
+    """付録A。測定値 1 と 3 の平均が 2 でも、2 は固有値ではない。"""
+    import sympy as sp
+
+    a = sp.Matrix([[2, 1], [1, 2]])
+    state = sp.Matrix([1, 0])
+    assert a.eigenvals() == {1: 1, 3: 1}
+    mean = 0
+    for value, sign in ((3, 1), (1, -1)):
+        v = sp.Matrix([1, sign]) / sp.sqrt(2)
+        assert a * v == value * v
+        projected = v * v.H * state
+        prob = projected.dot(projected)
+        assert prob == sp.Rational(1, 2)
+        mean += value * prob
+    assert mean == (state.H * a * state)[0] == 2
+
+
+def test_relaxation_channel_on_excited_state():
+    """付録A。振幅減衰、0≦γ≦1。平方根を明示的に実数として扱う。"""
+    import sympy as sp
+
+    gamma = sp.Symbol("gamma", nonnegative=True)
+    k0 = sp.diag(1, sp.sqrt(1 - gamma))
+    k1 = sp.Matrix([[0, sp.sqrt(gamma)], [0, 0]])
+    # 領域内で行列は実。端点も含めて転置が随伴になる。
+    assert k0.T * k0 + k1.T * k1 == sp.eye(2)
+    excited = sp.diag(0, 1)
+    out = k0 * excited * k0.T + k1 * excited * k1.T
+    assert out == sp.diag(gamma, 1 - gamma)
+    assert out.subs(gamma, 0) == excited
+    assert out.subs(gamma, 1) == sp.diag(1, 0)
+
+
+def test_hadamard_interference_from_equal_labels():
+    """付録B。結果を三通りに取り、二つの入力に対する全ラベルの組を確かめる。"""
+    import sympy as sp
+
+    h = sp.Matrix([[1, 1], [1, -1]]) / sp.sqrt(2)
+    for first in range(3):
+        for second in range(3):
+            # 入力を行、結果を列とする振幅行列。
+            c = sp.Matrix.vstack(sp.eye(3).row(first), sp.eye(3).row(second)) / sp.sqrt(2)
+            assert (c * c.H).diagonal() == sp.Matrix([[sp.S.Half, sp.S.Half]])
+            after = h * c
+            assert (after * after.H)[0, 0] == (1 + int(first == second)) * sp.S.Half
