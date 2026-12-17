@@ -88,3 +88,52 @@ def test_failure_keeps_existing_pdf(tmp_path, monkeypatch, manuscript):
     assert list(tmp_path.iterdir()) == [out]
     with pytest.raises(ValueError, match="拡張子"):
         book.make_pdf(tmp_path / "notes.md")
+
+
+def test_markdown_only_links_and_printed_sources(manuscript):
+    source, text, _ = manuscript
+    rows = [line for line in source.splitlines() if book.is_supplement(line)]
+    assert rows
+    for row in rows:
+        for _, target in re.findall(r"\[([^]]+)\]\(([^)]+)\)", row):
+            path, _, key = target.partition("#")
+            asset = (book.SOURCE.parent / path).resolve()
+            assert asset.is_relative_to(book.ROOT) and asset.is_file()
+            if key:
+                assert key in book.ANCHOR.findall(asset.read_text(encoding="utf-8"))
+    for name in ("関連資料", "編集案", "固定版 48f8312", "kazuma0606/quantum-study",
+                 "test\\_", "experiments/", ".py}", ".md}"):
+        assert name not in text
+    assert r"\href{https://github.com/leanprover-community/" in text
+    assert r"\go{A-guide}" in text and r"\locate{A-guide}" in text
+
+
+def test_supplements_cannot_silently_hide_body_or_citations():
+    row = "**関連資料**　[関数](../01_基礎・ベクトル解析/functions.md#p9-7)"
+    assert book.is_supplement(row + "　[コード](figures/script.py)")
+    assert not book.is_supplement("この段落は印刷する。")
+    for extra in ("　補足です。", "　$x$", "　[本文](#p15-3)", "　[＊1](https://example.org)",
+                  "　[不正](/file.py)", "　[式 $a$](extra.md)"):
+        with pytest.raises(ValueError, match="関連資料"):
+            book.is_supplement(row + extra)
+    with pytest.raises(ValueError, match="相対リンク"):
+        book.inline("詳細は[別資料](functions.md#p9-7)にあります。")
+
+
+def test_only_check_identifiers_are_removed_from_the_printed_table():
+    header = ["| 本書の箇所 | 確かめたこと | テスト |", "|---|---|---|"]
+    comparison = r"| (A-11a) | 平均は $2$ | "
+    ids = "`test_one`、`test_two`"
+    result = book.table(header + [comparison + ids + " |"], checks=True)
+    assert r"\eqgo{eq-A-11a}" in result and "平均は $2$" in result
+    assert "テスト" not in result and "test" not in result
+    for bad in (ids + " と証明", "$m=0$", "`test_one`、参照", "[参照](#p1)", ""):
+        with pytest.raises(ValueError, match="テスト列"):
+            book.table(header + [comparison + bad + " |"], checks=True)
+
+
+def test_loss_of_external_source_is_detected(manuscript):
+    source, text, paths = manuscript
+    damaged = text.replace(r"\href{https://", r"\href{https://wrong.example/", 1)
+    with pytest.raises(ValueError, match="外部出典"):
+        book.check_document(source, damaged, paths)

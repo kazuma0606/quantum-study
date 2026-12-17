@@ -15,7 +15,6 @@ import re
 import shutil
 import subprocess
 import tempfile
-from urllib.parse import quote
 
 from build_toc import build, plain
 from check_measurement_manuscripts import NOTE
@@ -24,7 +23,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SOURCE = ROOT / NOTE
 TEMPLATE = HERE / "measurement_book.tex"
-REPO = "https://github.com/kazuma0606/quantum-study/blob/codex/measurement-proposal/"
+# 別資料を読まなくても追える本文を印刷する。対象はリンクだけを並べた独立行に限る。
+SUPPLEMENT = "**関連資料**"
+LOCAL_LINK = re.compile(r"\[[^][<>$\x60]+\]\((?:\.\./){0,2}(?:[\w・-]+/)*[\w-]+\.(?:md|py)(?:#[\w-]+)?\)")
+SOURCE_LINK = re.compile(r"\]\((https?://[^ )]+)\)")
+CHECK_HEADER = ["本書の箇所", "確かめたこと", "テスト"]
+CHECK_IDS = re.compile(r"\x60test_\w+\x60(?:、\x60test_\w+\x60)*|\x60figures/make_measurement_projection_figures\.py\x60")
 TAG = re.compile(r"\\tag\{([^}]+)\}")
 ANCHOR = re.compile(r'<a id="([^"]+)"></a>')
 REF = re.compile(r"[（(]((?:[IVX]+|[A-G])-\d+[a-z]?|[LR★])[）)]")
@@ -60,18 +64,20 @@ def code_text(s):
     )
 
 
+def is_supplement(text):
+    if not text.startswith(SUPPLEMENT):
+        return False
+    # 数式や本文、出典、書内リンクが一緒に書かれていたら黙って消さない。
+    links = text[len(SUPPLEMENT):].strip().split("　")
+    if not all(LOCAL_LINK.fullmatch(link) for link in links):
+        raise ValueError("関連資料の行には相対リンクだけを置いてください " + text)
+    return True
+
+
 def href(target):
-    if target.startswith(("https://", "http://")):
-        url = target
-    else:
-        path, _, fragment = target.partition("#")
-        dest = (SOURCE.parent / path).resolve()
-        if not dest.is_file():
-            raise ValueError("相対リンクのファイルがありません " + target)
-        url = REPO + quote(dest.relative_to(ROOT).as_posix())
-        if fragment:
-            url += "#" + quote(fragment)
-    return url.replace("%", r"\%").replace("#", r"\#")
+    if not target.startswith(("https://", "http://")):
+        raise ValueError("本文の相対リンクを関連資料の行に分けてください " + target)
+    return target.replace("%", r"\%").replace("#", r"\#")
 
 
 def running_text(s):
@@ -171,7 +177,8 @@ WIDTHS = {
     "手元": (34, 66), "線形最小": (49, 51), "書き方": (20, 33, 27, 20),
     "問う対象": (23, 45, 32), "値": (14, 46, 40), "問い": (42, 58), "装置": (22, 35, 43),
     "性質": (29, 71), "本編の問い": (36, 34, 30), "語": (19, 30, 25, 26),
-    "ノートの箇所": (21, 41, 38), "測る手順": (23, 26, 26, 25), "測る順序": (22, 18, 39, 21),
+    "記号": (11, 37, 52), "本書の箇所": (26, 74), "確かめたい計算": (43, 23, 34),
+    "$s$": (10, 21, 21, 21, 27), "測る手順": (23, 26, 26, 25), "測る順序": (22, 18, 39, 21),
 }
 
 
@@ -194,12 +201,20 @@ def table_widths(head):
     return [100/len(head)] * len(head)
 
 
-def table(rows):
+def table(rows, *, checks=False):
     cells = [[v.strip() for v in line[1:-1].split("|")] for line in rows]
-    width = table_widths(cells[0])
-    n = len(width)
-    if len(cells) < 3 or any(len(row) != n for row in cells) or not set("".join(cells[1])) <= set("-: "):
+    n = len(cells[0])
+    if (len(cells) < 3 or any(len(row) != n for row in cells)
+            or not set("".join(cells[1])) <= set("-: ")):
         raise ValueError("表の列を確認 " + rows[0])
+    if checks:
+        # Markdown の付録Dだけが具体的なテスト名を必要とする。説明欄は全行を残す。
+        if cells[0] != CHECK_HEADER or not all(CHECK_IDS.fullmatch(row[-1]) for row in cells[2:]):
+            raise ValueError("付録Dのテスト列を確認してください")
+        cells = [row[:-1] for row in cells]
+    width = table_widths(cells[0])
+    if len(width) != len(cells[0]):
+        raise ValueError("表の列幅を確認 " + rows[0])
     spec = "".join(r"p{\dimexpr%.6f\linewidth-2\tabcolsep\relax}" % (x/100) for x in width)
 
     def row(line, command):
@@ -288,6 +303,8 @@ def indexes(images, equations, titles):
         label = ("Part I ～ XIV", "Part XV ～ XVI", "付録 A ～ G")[j]
         out.append(chapter(dest, "式番号索引", label, section="式番号索引　"+label))
         out.append(r"\begingroup\parskip=1pt\smallfont\color{muted}式番号の右の数字は掲載ページです。式番号を選ぶと、その式へ移ります。\par")
+        if lo == "appA":
+            out.append(r"\noindent\go{A-guide}{A-66 ～ A-75 の移動先　付録Aの読み方　\pnum{A-guide}頁}\par")
         active = False
         for part, title in titles.items():
             if part == hi:
@@ -320,11 +337,13 @@ def figure_title(name, alt):
 
 
 def paragraph(s):
+    if s.startswith('<a id="A-guide">'):
+        return r"\par\Needspace{415pt}\noindent " + inline(s) + r"\par\nobreak"
     if s.startswith("**照合先**"):
         return r"\par\begingroup\smallfont\raggedright " + inline(s) + r"\par\endgroup"
     if s == "**何を先に分けたか**":
         return r"\par\Needspace{360pt}\noindent " + inline(s) + r"\par\nobreak"
-    if s.startswith(("区間の書き方をまとめると", "3つの場合を、表にまとめます", "**ルベーグ積分**を考える出発点")):
+    if s.startswith(("**角度を変数にすると**", "区間の書き方をまとめると", "3つの場合を、表にまとめます", "**ルベーグ積分**を考える出発点")):
         return r"\par\Needspace{199pt}" + inline(s) + r"\par"
     if s.startswith(("最後に、直交化と展開で", "**(5) 付録B の係数行列", "**補足（(A-6) の足す順序）",
                      "階数とエントロピーを、次の4つ", "状態ベクトルの成分を、添字の順に")):
@@ -366,7 +385,7 @@ def render(source):
         raw = lines[i]
         text = raw.strip()
         i += 1
-        if not text or text == "---":
+        if not text or text == "---" or is_supplement(text):
             continue
         if text in ("<!-- toc:start -->", "<!-- part-toc:start -->"):
             i = lines.index(text.replace(":start", ":end"), i)+1
@@ -396,7 +415,7 @@ def render(source):
             else:
                 dest = anchor or f"head-{line}"
                 # 比較や反例をまとめた短い最終節は、見出しと計算を一緒に読む。
-                if dest == "p16-1":
+                if dest in {"p15-1", "p16-1"}:
                     out.append(r"\clearpage")
                 elif dest == "p16-1d":
                     comparison = inline(label)
@@ -460,7 +479,7 @@ def render(source):
         if text.startswith("|") and text.endswith("|"):
             while i < len(lines) and lines[i].startswith("|"):
                 i += 1
-            out.append(table(lines[line-1:i]))
+            out.append(table(lines[line-1:i], checks=parent == "appD"))
             continue
         img = IMAGE.fullmatch(text)
         if img:
@@ -517,6 +536,9 @@ def check_document(source, document, paths):
     jumps += re.findall(r"\\tocline\{\d+\}\{\d+\}\{([^{}]+)\}", document)
     if Counter(re.findall(r"\]\(#([^)]+)\)", data)) - Counter(jumps):
         raise ValueError("原稿中の内部リンクが失われました")
+    sources = Counter(href(uri) for uri in SOURCE_LINK.findall(data))
+    if sources != Counter(re.findall(r"\\href\{([^{}]+)\}", document)):
+        raise ValueError("外部出典のリンクが原稿と一致しません")
     tables = re.findall(r"^(?:> )?\|[ :-]+\|[| :-]+$", data, re.M)
     if len(tables) != document.count(r"\begin{tabular}") + document.count(r"\begin{longtable}"):
         raise ValueError("表の件数が原稿と一致しません")
@@ -614,6 +636,8 @@ def check_pdf(path):
     notes = set(re.findall(r'<a id="cite16-(\d+)">', source))
     entries = equations.keys() | figures
     required = set(ANCHOR.findall(source)) | entries | {"figures", "equations", "last"}
+    expected_uris = set(SOURCE_LINK.findall(re.sub(r"<!--.*?-->", "", source, flags=re.S)))
+    printed_uris = set()
     indexed = Counter()
     links = []
     total = 0
@@ -627,9 +651,15 @@ def check_pdf(path):
             words = page.get_text("words")
             if any(w[4] == "??" for w in words):
                 raise ValueError(f"{page.number + 1} ページに未解決の参照があります")
+            joined = "".join(w[4] for w in words)
+            if re.search(r"編集案|固定版48f8312|関連資料|\.md\b|\.py\b|test_|experiments/|figures/", joined):
+                raise ValueError(f"{page.number + 1} ページに原稿管理用の表記があります")
             targets = {}
             for link in page.get_links():
                 if "uri" in link:
+                    printed_uris.add(link["uri"])
+                    if "github.com/kazuma0606/quantum-study" in link["uri"]:
+                        raise ValueError(f"{page.number + 1} ページに作業用のリンクがあります")
                     continue
                 dest = link.get("nameddest")
                 if (dest not in names or not 0 <= link.get("page", -1) < len(pdf)
@@ -649,6 +679,9 @@ def check_pdf(path):
             if page.number and not {"toc", "figures", "equations"} <= targets.keys():
                 raise ValueError(f"{page.number + 1} ページの案内リンクが不足しています")
             links.append(targets)
+        # 一つのリンクが改行をまたぐと PDF では領域が複数になる。URL の集合で比べる。
+        if expected_uris != printed_uris:
+            raise ValueError("PDF の外部出典のリンクが原稿と一致しません")
         if indexed != Counter(entries):
             raise ValueError("図または式番号の索引に欠落・重複があります")
         for dest, label in equations.items():
@@ -666,16 +699,18 @@ def check_pdf(path):
             if not any(abs(img["bbox"][1] - top) < 2 for img in page.get_image_info()):
                 raise ValueError(f"{dest} のリンク先に図がありません")
         first, second = names["mp27"], names["mp28"]
-        if (second["page"] != first["page"] + 1 or abs(first["to"][1] - second["to"][1]) > 1
+        # 表紙を1ページと数えて、図1を偶数の左ページ、図2を右ページに置く。
+        if (first["page"] % 2 != 1 or second["page"] != first["page"] + 1
+                or abs(first["to"][1] - second["to"][1]) > 1
                 or links[first["page"]].get("p16-1d-2") != second["page"]
                 or links[second["page"]].get("p16-1d") != first["page"]):
-            raise ValueError("積分の二図の位置または往復リンクを確認してください")
+            raise ValueError("積分の二図の見開きと往復リンクを確認してください")
         for number in notes:
             a, b = f"cite16-{number}", f"ref16-{number}"
             if b not in links[names[a]["page"]] or a not in links[names[b]["page"]]:
                 raise ValueError(f"出典注 ＊{number} が往復できません")
         return (f"{len(pdf)}ページ、内部リンク{total}件、図{len(figures)}枚、"
-                f"式番号{len(equations)}件、出典注{len(notes)}組を照合しました")
+                f"式番号{len(equations)}件、出典注{len(notes)}組、外部URL{len(printed_uris)}件を照合しました")
 
 
 def main():
