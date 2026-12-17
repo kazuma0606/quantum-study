@@ -174,3 +174,22 @@ test_example
         assert f"](#{letter}-1)" in text and f' id="app{letter}"' in text
         with pytest.raises(ValueError, match=f"{letter}-999"):
             check_references(text + f"({letter}-999)", test)
+
+
+def test_appendix_map_tracks_the_original_equation_contents():
+    import pytest
+    from check_measurement_manuscripts import check_appendix_map
+
+    def formula(n, tag):
+        return "$$\n" + rf"t^{n}\tag{{{tag}}}" + "\n$$\n"
+
+    fixed = "".join(formula(i, f"A-{i}") for i in range(66, 76))
+    moved = "".join(formula(i, f"XV-{i-55}") for i in range(66, 76))
+    rows = [f"| A-{i} | (XV-{i-55}) | A-{i+5} | (XV-{i-50}) |\n" for i in range(66, 71)]
+    table = "".join(rows)
+    check_appendix_map(fixed, moved + table)
+    for broken in (table + rows[0], table.removeprefix(rows[0]), table.replace("XV-11", "XV-12")):
+        with pytest.raises(ValueError, match="対応表"):
+            check_appendix_map(fixed, moved + broken)
+    with pytest.raises(ValueError, match="A-75"):
+        check_appendix_map(fixed, moved.replace("t^75", "t^74") + table)
